@@ -1,1 +1,1 @@
-window.__CQ_OSS_VER__="v2.0";window.__CQ_OSS_SEQ__=222;window.__CQ_OSS_LABEL__="v2.0（正式版）";window.__CQ_OSS_FIXNO__=1;window.__CQ_OSS_UTITLE__="v2.0：春日夏日二合一正式版";window.__CQ_OSS_UITEMS__=["卡版本 / 世界书 2.0","文字版夏日硬静音","推演分页原生嵌入，夏日模式显示不生效说明","地图按当前片区过滤，修复卡顿","苦主列表显示","白纸主题兼容"];
+window.__CQ_OSS_VER__="v2.01";window.__CQ_OSS_SEQ__=223;window.__CQ_OSS_LABEL__="v2.01（正式版）";window.__CQ_OSS_FIXNO__=1;window.__CQ_OSS_UTITLE__="v2.01：春日世界书保持修复";window.__CQ_OSS_UITEMS__=["卡版本 / 世界书 2.01","修复春日世界书被文字版切回夏日","春日选择跨重启保留","游戏版切文字版继承春日"];
