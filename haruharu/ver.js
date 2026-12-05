@@ -1,1 +1,1 @@
-window.__CQ_OSS_VER__="v2.01";window.__CQ_OSS_SEQ__=223;window.__CQ_OSS_LABEL__="v2.01（正式版）";window.__CQ_OSS_FIXNO__=1;window.__CQ_OSS_UTITLE__="v2.01：春日世界书保持修复";window.__CQ_OSS_UITEMS__=["卡版本 / 世界书 2.01","修复春日世界书被文字版切回夏日","春日选择跨重启保留","游戏版切文字版继承春日"];
+window.__CQ_OSS_VER__="v2.02";window.__CQ_OSS_SEQ__=224;window.__CQ_OSS_LABEL__="v2.02（正式版）";window.__CQ_OSS_FIXNO__=1;window.__CQ_OSS_UTITLE__="v2.02：手机端图鉴修复";window.__CQ_OSS_UITEMS__=["手机端立绘图鉴 / 插图管理器不再飞出屏幕","遮罩按可视高度铺满并可滚动","关闭按钮与页签始终可点","卡版本 / 世界书 2.02"];
