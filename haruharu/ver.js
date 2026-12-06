@@ -1,1 +1,1 @@
-window.__CQ_OSS_VER__="v2.06";window.__CQ_OSS_SEQ__=228;window.__CQ_OSS_LABEL__="v2.06（正式版）";window.__CQ_OSS_FIXNO__=1;window.__CQ_OSS_UTITLE__="v2.06：热更实时更新验证";window.__CQ_OSS_UITEMS__=["热更链路验证版：2.05 热更卡无需重导，直接拉取 2.06 脚本","卡版本 / 世界书 / 加载器序号同步到 2.06（seq 228）"];
+window.__CQ_OSS_VER__="v2.07";window.__CQ_OSS_SEQ__=229;window.__CQ_OSS_LABEL__="v2.07（正式版）";window.__CQ_OSS_FIXNO__=1;window.__CQ_OSS_UTITLE__="v2.07：卡名统一 + 热更验证";window.__CQ_OSS_UITEMS__=["卡名统一为「春日夏日狂想曲-二合一」","热更链路验证：2.06 热更卡无需重导，自动拉取 2.07 脚本","卡版本 / 世界书 / 加载器序号同步到 2.07（seq 229）"];
