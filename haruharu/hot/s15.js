@@ -1,4 +1,4 @@
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=227;window.__SPR_CARD_VER="v2.05";window.__SPR_CARD_LABEL__="v2.05（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=228;window.__SPR_CARD_VER="v2.06";window.__SPR_CARD_LABEL__="v2.06（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 /* ★ 2026-11-24：装载标记 —— 20-heal 垫片用它判断 10-core 是否已在场，避免二次加载 */
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
 /* ============================================================

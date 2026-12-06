@@ -1078,7 +1078,7 @@
         }
       } catch (e3) {}
       if (!txt) txt = String(coverGet('__TH_WB_EXPECT_VER__') || '');
-      txt = 'v2.05';
+      txt = 'v2.06';
       el.textContent = txt;
     } catch (e4) {}
   }
