@@ -147,17 +147,6 @@
        松本美咲仍然退场，这批里没有她的图。
        ────────────────────────────────────────────────────────────────── */
 
-    /* ── 吉川美穗 ── */
-'吉川美穗|口交': [], /* imgckr 已死，待补图（原 1 张） */
-        '吉川美穗|手交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__授乳+手交_11.png"],
-        '吉川美穗|喂奶手交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/meisui/meisui_4喂奶手交_002.png'],
-        '吉川美穗|乳交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__乳交_01.png"],
-        '吉川美穗|做爱': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_02.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_03.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_04.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_05.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱尾声_09.png"],
-
     /* ── 春日久美子 ── */
         '春日久美子|口交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_2口交_001.png",
         "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_2口交_002.png"],
@@ -216,28 +205,9 @@
         "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱尾声_14.png",
         "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱尾声_15.png"],
 
-    /* ── 香本千玲 ── */
-        '香本千玲|口交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/香本/香本_2口交_001.png', 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/香本/香本_2口交_002.png'],
-        '香本千玲|手交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__手交_17.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__手交_18.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__授乳+手交_19.png"],
-        '香本千玲|喂奶手交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/香本/香本_4喂奶手交_002.png'],
-        '香本千玲|乳交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__乳交_01.png"],
-        '香本千玲|做爱': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_02.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_03.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_04.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_05.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_06.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_07.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_08.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_09.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_10.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱尾声_14.png"],
-
-    /* ── 月读澪 ── */
-        '月读澪|手交': [], /* imgckr 已死，待补图（原 1 张） */
-        '月读澪|乳交': [], /* imgckr 已死，待补图（原 1 张） */
-        '月读澪|做爱': [], /* imgckr 已死，待补图（原 1 张） */
+    /* ── 月读澪 ── ★ 2026-12-07：作者只给了这一张做爱图；手交 / 乳交没有图，不列。
+       吉川美穗 / 香本千玲 的旧插图整组删除（作者要求），两人只剩新插图池。 */
+    '月读澪|做爱': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mio@main/mio__做爱_01.png'],
 
     /* ── 神代凛音 ── */
         '神代凛音|手交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__手交_22.png",

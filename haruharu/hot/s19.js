@@ -287,7 +287,7 @@
      自定义写库时只保留角色的「姓名 / 所在地 / 在场状态=false」，
      不写心里话、正在做、具体正在做等动态字段 —— 那些等正文第一次写到再让 AI 补。 */
   function normOpeningMode(v) { return v === 'custom' ? 'custom' : 'preset'; }
-  var TH_PLACE_OF = { '夏日乡间': '姑姑家·客厅', '夏越村': '春日大平家·客厅', '公寓': '301室-客厅', '神社': '神社客房' };
+  var TH_PLACE_OF = { '夏日乡间': '姑姑家·客厅', '夏越村': '春日大平家·前院', '公寓': '301室-客厅', '神社': '神社客房' };
   var TH_HOME_OF = {
     '美雪': '姑姑家·主卧', '结衣': '结衣的房间', '莉音': '莉音的房间', '镜': '学校',
     '灯里': '公园', '凉花': '山上', '雫': '商店', '美月': '海边',
@@ -302,7 +302,7 @@
     '水野千晴': '305室-客厅', '藤宫紫苑': '407室-客厅',
     '智本大和': '公寓楼下', '神谷健太': '203室-客厅', '早川慎二': '303室-客厅',
     '白石恭介': '407室-客厅', '冈坂日川': '305室-客厅', '冈坂太郎': '305室-客厅',
-    '神代凛音': '神社主卧', '月读澪': '神社主卧', '斋宫若叶': '神社主卧',
+    '神代凛音': '神社主卧·凛音', '月读澪': '神社主卧·澪', '斋宫若叶': '神社主卧·若叶',
     '白蔵主': '后山·苔庭与石组', '御神木之灵': '后山林道·苔石与老杉'
   };
   function thHomeOf(name, fallback) {
@@ -509,7 +509,7 @@
        开场白自带的 <JSONPatch> 里明写 地点=开场白；confirmStart 提取的就是这份，
        所以之前怎么补写都会被它盖回「开场白」。这里把种子/开场白里所有地点 op 删掉，
        按所选篇章写死落点（跟 10-core 的 arcHomePlace / 三份 INIT_PATCH 同一套值）。 */
-    var PLACE_OF = { '夏越村': '春日大平家·客厅', '公寓': '301室-客厅', '神社': '神社客房' };
+    var PLACE_OF = { '夏越村': '春日大平家·前院', '公寓': '301室-客厅', '神社': '神社客房' };
     var ak = String((opt && opt.arc) || '夏越村');
     var placeVal = PLACE_OF[ak] || PLACE_OF['夏越村'];
     arr = arr.filter(function (op) { return String(op.path || '') !== '/主角信息/地点'; });
@@ -691,6 +691,15 @@
       }
       var statObj = opsToStatData(patched);
       var errs = await writeStatData(statObj);
+      /* 2026-12-07：开局立刻落到所选落点 —— 以前只写变量不切壳，乡村篇会停在开场白黑屏 */
+      try {
+        var _land = '';
+        try { _land = String((statObj['主角信息'] || {})['地点'] || ''); } catch (eL0) {}
+        var _sw = null;
+        try { _sw = (window.top && window.top.__thSwitchScene) || window.__thSwitchScene; } catch (eS0) {}
+        if (!_sw) { try { var _si = window.top && window.top.setupInteractions; if (_si && typeof _si.switchSceneLocation === 'function') _sw = _si.switchSceneLocation; } catch (eS1) {} }
+        if (_land && typeof _sw === 'function') _sw(_land, { free: true });
+      } catch (eLand) {}
 
       /* ④ 完成标记（chat 级；写失败不拦 —— 变量兜底判据还在） */
       try {

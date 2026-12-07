@@ -49,29 +49,7 @@
      由 07-图床同步.js 从同层版提取，勿手改；要改先改同层版再重跑。
      ══════════════════════════════════════════════════════════ */
   var GALLERY_POOLS = {
-  "吉川美穗|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱前夕+足交前夕_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱前夕_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱前夕_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__足交_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__足交_13.png"
-  ],'吉川美穗|口交': [], /* imgckr 已死，待补图（原 1 张） */
-  "吉川美穗|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__授乳+手交_11.png"
-  ],
-  "吉川美穗|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__授乳+手交_11.png"
-  ],
-  "吉川美穗|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__乳交_01.png"
-  ],
-  "吉川美穗|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_02.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_03.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱尾声_09.png"
-  ],
+/* imgckr 已死，待补图（原 1 张） */
   "春日久美子|口交": ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_2口交_001.png",
         "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_2口交_002.png"],
   "春日久美子|手交": [
@@ -184,44 +162,9 @@
     "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱尾声_14.png",
     "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱尾声_15.png"
   ],
-  "香本千玲|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱前夕_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱前夕_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱前夕_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__足交_21.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__足交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__足交前夕+做爱前夕_23.png"
-  ],
-  "香本千玲|口交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/香本/香本_2口交_001.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/香本/香本_2口交_002.png"
-  ],
-  "香本千玲|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__手交_17.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__手交_18.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__授乳+手交_19.png"
-  ],
-  "香本千玲|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__授乳+手交_19.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__授乳_20.png"
-  ],
-  "香本千玲|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__乳交_01.png"
-  ],
-  "香本千玲|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_02.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_03.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱尾声_14.png"
-  ],'月读澪|手交': [], /* imgckr 已死，待补图（原 1 张） */
-  '月读澪|乳交': [], /* imgckr 已死，待补图（原 1 张） */
-  '月读澪|做爱': [], /* imgckr 已死，待补图（原 1 张） */
+  /* ★ 2026-12-07：作者给的月读澪做爱图只有这一张；手交 / 乳交没有图，不列。
+     吉川美穗 / 香本千玲 的旧插图已删（只剩新图）。 */
+  '月读澪|做爱': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mio@main/mio__做爱_01.png'],
   "神代凛音|手交": [
     "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__手交_22.png",
     "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__手交_23.png",
@@ -290,9 +233,6 @@
   "春日久美子|偷窥刚脱衣服": [
     "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__偷窥-刚脱衣服_15.png",
     "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__偷窥刚脱衣服_18.png"
-  ],
-  "吉川美穗|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__偷窥刚脱内裤_10.png"
   ],
   "神谷奈绪|手势前戏": [
     "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱前夕_08.png",
@@ -679,12 +619,6 @@
   ],
   "春日静奈|偷窥刚脱衣服": [
     "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__偷窥刚脱衣服_17.png"
-  ],
-  "香本千玲|偷窥完全脱光": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__偷窥全部脱光_15.png"
-  ],
-  "香本千玲|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__偷窥刚脱内裤_16.png"
   ],
   "藤宫紫苑|手势前戏": [
     "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__手势前戏_18.png",

@@ -58,6 +58,7 @@
       if (!w) {
         w = d.createElement('div');
         w.id = ID;
+        w.setAttribute('data-t0', String(Date.now()));   /* ★ 2026-12-07：孤儿清扫用 */
         w.setAttribute('style',
           'position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;margin:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;'
           + 'background:rgba(6,9,6,.62);pointer-events:none;animation:thBootFade .25s ease-out;');
@@ -143,4 +144,16 @@
       window.top.addEventListener('keydown', bail, true);
     }
   } catch (e5) {}
+
+  /* 2026-12-07：清掉热更加载器遗留的 xz-hot-mask —— EMB 没有 loader，不该有这块板子 */
+  try {
+    setInterval(function () {
+      try {
+        if (window.__TH_LOADER_PRESENT__ || (window.top && window.top.__TH_LOADER_PRESENT__)) return;
+        var _dx = (window.top && window.top.document) || document;
+        var _xm = _dx.getElementById('xz-hot-mask');
+        if (_xm && _xm.parentNode) _xm.parentNode.removeChild(_xm);
+      } catch (eX) {}
+    }, 2000);
+  } catch (eXI) {}
 })();

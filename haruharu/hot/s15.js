@@ -1,4 +1,4 @@
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=230;window.__SPR_CARD_VER="v2.08";window.__SPR_CARD_LABEL__="v2.08（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=240;window.__SPR_CARD_VER="v2.10";window.__SPR_CARD_LABEL__="v2.10（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = true;
 /* ★ 2026-11-24：装载标记 —— 20-heal 垫片用它判断 10-core 是否已在场，避免二次加载 */
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -392,65 +392,38 @@ var SCENE_IMG_SETS = {
    时段怎么分：05:00–16:30 白天｜16:30–18:30 日落｜18:30–次日 05:00 夜晚
    （由脚本读游戏内时间自动切，玩家不用管） */
 var SHRINE_IMG_SETS = {
-  tunnel:    { name: '鸟居长廊',           day: 'https://a.imgckr.com/2026/10/10/Xwt2G.jpg', dusk: 'https://a.imgckr.com/2026/10/10/XwgzJ.jpg', night: 'https://a.imgckr.com/2026/10/10/XwIJR.jpg' },
-  yard:      { name: '神龛佛堂外（大院）', day: 'https://a.imgckr.com/2026/10/10/XwSMu.jpg', dusk: 'https://a.imgckr.com/2026/10/10/XlBzK.png', night: 'https://a.imgckr.com/2026/10/10/XlJ5v.png' },
-  hall_in:   { name: '神龛佛堂里',         day: 'https://a.imgckr.com/2026/10/10/Xlc7d.jpg', dusk: 'https://a.imgckr.com/2026/10/10/XlUEi.jpg', night: 'https://a.imgckr.com/2026/10/10/Xl9OF.jpg' },
-  guest:     { name: '神社客房',           day: 'https://a.imgckr.com/2026/10/10/XlYCy.jpg', dusk: 'https://a.imgckr.com/2026/10/10/XlAA8.jpg', night: 'https://a.imgckr.com/2026/10/10/XlXa0.jpg' },
-  onsen:     { name: '神社温泉',           day: 'https://a.imgckr.com/2026/10/10/XwNDM.jpg', dusk: 'https://a.imgckr.com/2026/10/10/XwMWU.jpg', night: 'https://a.imgckr.com/2026/10/10/XwDva.jpg' },
-  main_room: { name: '神社主卧',           day: 'https://a.imgckr.com/2026/10/10/Xl3cn.jpg', dusk: 'https://a.imgckr.com/2026/10/10/XlLz7.jpg', night: 'https://a.imgckr.com/2026/10/10/XlO5f.jpg' },
-  main_room_out: { name: '神社主卧外',     day: 'https://a.imgckr.com/2026/10/10/XwqCe.jpg', dusk: 'https://a.imgckr.com/2026/10/10/Xw7vq.jpg', night: 'https://a.imgckr.com/2026/10/10/XwQWE.jpg' },
-  shop_out:  { name: '神社小铺外',         day: 'https://a.imgckr.com/2026/10/10/XwC7s.jpg', dusk: 'https://a.imgckr.com/2026/10/10/XwhLS.jpg', night: 'https://a.imgckr.com/2026/10/10/Xwp4l.jpg' },
-  /* ★ 小铺里只给了一张图，先填在白天；其余两档会自动降级用这张 */
-  shop_in:   { name: '神社小铺里',         day: 'https://a.imgckr.com/2026/10/10/XljM5.png', dusk: '', night: '' },
-  /* ══ ★ v157：神社后山 19 个正式场景（D:/App/ComfyUI/wb_scenes/春日狂想曲/神社后山_夏）══
-     19 场景 × 昼/黄昏/夜 = 57 张，1152×648 progressive JPEG q86，已去元数据。
-     文件名 sbNN_<时段>.jpg，与 v146 那批四季图在仓库里隔离子目录存放，互不干扰。
-     ★ 这些键会被 thImgUrlsEverything() 自动扫到，不用另加清单 ——
-       但**只取当前季节那一档**（见 thImgUrlsEverything 里 pushSet 的注释）。
-     ⚠ 注意基础档 day/dusk/night 写的是 **shrine_summer（夏）**这套，
-       而 seasons 里只有春/秋/冬。所以：
-         · 玩家选「夏」⇒ seasons['夏'] 不存在 ⇒ 退回基础档 = 夏 ✓
-         · 玩家选春/秋/冬 ⇒ 用 seasons[那一季]，基础档的夏图**不会被下载** ✓
-       别再往 seasons 里硬塞一个「夏」，那等于把夏图存两份。 */
+  /* ══ ★ 2026-12-07：神社篇院内场景图整批重做 ══════════════════════════════════
+     图床 haruharu-shrine-v3 / shrine_v3，1376×768。原来那批 a.imgckr.com 的图已全部失效（404）。
+     10 个地点 × 早 / 日落 / 晚；神社小铺里只有一张「全天」，另两档留空、由 pickTimeUrl 自动降级。
+     ★ 三位巫女各有一间主卧（神社主卧·凛音 / ·澪 / ·若叶），三间共用 main_room 这一组。
+     ★ 樱花巨树下（cherry）是这次新增的院内地点。
+     ★ 后山由 19 处削减到 4 处（back_01 / back_03 / back_06 / back_19），并进神社片区；四季图照旧。 */
+  tunnel:        { name: '鸟居长廊', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/torii_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/torii_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/torii_night.jpg' },
+  yard:          { name: '神龛佛堂外', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_night.jpg' },
+  hall_in:       { name: '神龛佛堂里', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/hall_in_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/hall_in_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/hall_in_night.jpg' },
+  cherry:        { name: '樱花巨树下', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/cherry_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/cherry_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/cherry_night.jpg' },
+  guest:         { name: '神社客房', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/guest_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/guest_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/guest_night.jpg' },
+  onsen:         { name: '神社温泉', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/onsen_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/onsen_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/onsen_night.jpg' },
+  main_room:     { name: '神社主卧', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_night.jpg' },
+  main_room_out: { name: '神社主卧外', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_out_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_out_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_out_night.jpg' },
+  shop_out:      { name: '神社小铺外', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_out_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_out_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_out_night.jpg' },
+  /* 小铺里只有一张图：填在白天，其余两档自动降级用这张 */
+  shop_in:       { name: '神社小铺里', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_in_day.jpg', dusk: '', night: '' },
+  /* ══ ★ v157：神社后山正式场景 ══ 2026-12-07 由 19 处削减到 4 处（约 80%）。
+     基础档 day/dusk/night 是 shrine_summer（夏）这套，seasons 里只有春/秋/冬：
+       · 玩家选「夏」⇒ seasons['夏'] 不存在 ⇒ 退回基础档 ✓
+       · 选春/秋/冬 ⇒ 用 seasons[那一季]，基础档的夏图不会被下载 ✓
+     夜里春 / 夏 / 秋是同一张（山里夜色不随季节变），只有冬天落雪。 */
   back_01: { name: '后山入口·夏樱', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_night.jpg',
     seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb01_night.jpg' } } },
-  back_02: { name: '后山参道·石阶上行', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb02_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb02_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb02_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb02_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb02_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb02_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb02_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb02_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb02_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb02_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb02_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb02_night.jpg' } } },
   back_03: { name: '后山·苔庭与石组', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_night.jpg',
     seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb03_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb03_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb03_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb03_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb03_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb03_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb03_night.jpg' } } },
-  back_04: { name: '后山·溪谷小桥', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb04_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb04_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb04_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb04_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb04_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb04_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb04_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb04_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb04_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb04_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb04_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb04_night.jpg' } } },
-  back_05: { name: '后山·竹林深处', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb05_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb05_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb05_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb05_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb05_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb05_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb05_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb05_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb05_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb05_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb05_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb05_night.jpg' } } },
   back_06: { name: '后山林道·苔石与老杉', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb06_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb06_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb06_night.jpg',
     seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb06_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb06_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb06_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb06_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb06_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb06_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb06_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb06_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb06_night.jpg' } } },
-  back_07: { name: '后山回望·神社全景', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb07_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb07_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb07_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb07_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb07_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb07_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb07_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb07_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb07_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb07_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb07_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb07_night.jpg' } } },
-  back_08: { name: '后山·夕阳下的屋脊', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb08_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb08_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb08_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb08_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb08_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb08_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb08_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb08_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb08_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb08_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb08_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb08_night.jpg' } } },
-  back_09: { name: '后山·夜望灯火', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb09_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb09_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb09_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb09_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb09_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb09_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb09_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb09_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb09_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb09_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb09_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb09_night.jpg' } } },
-  back_10: { name: '山中·古老石段与鸟居', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb10_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb10_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb10_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb10_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb10_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb10_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb10_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb10_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb10_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb10_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb10_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb10_night.jpg' } } },
-  back_11: { name: '山中末社·苔覆小祠', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb11_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb11_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb11_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb11_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb11_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb11_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb11_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb11_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb11_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb11_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb11_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb11_night.jpg' } } },
-  back_12: { name: '山中·石佛群', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb12_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb12_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb12_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb12_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb12_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb12_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb12_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb12_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb12_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb12_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb12_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb12_night.jpg' } } },
-  back_13: { name: '山中·倒木与小径', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb13_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb13_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb13_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb13_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb13_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb13_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb13_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb13_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb13_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb13_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb13_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb13_night.jpg' } } },
-  back_14: { name: '山中·不动瀑布', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb14_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb14_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb14_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb14_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb14_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb14_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb14_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb14_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb14_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb14_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb14_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb14_night.jpg' } } },
-  back_15: { name: '神山·巨岩与注连绳', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb15_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb15_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb15_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb15_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb15_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb15_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb15_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb15_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb15_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb15_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb15_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb15_night.jpg' } } },
-  back_16: { name: '神山·风穴与雾', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb16_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb16_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb16_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb16_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb16_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb16_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb16_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb16_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb16_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb16_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb16_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb16_night.jpg' } } },
-  back_17: { name: '神山山脊·云海', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb17_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb17_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb17_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb17_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb17_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb17_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb17_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb17_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb17_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb17_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb17_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb17_night.jpg' } } },
-  back_18: { name: '神山·眺望台与远山', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb18_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb18_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb18_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb18_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb18_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb18_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb18_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb18_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb18_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb18_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb18_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb18_night.jpg' } } },
   back_19: { name: '神山·山巅遥拜所', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_night.jpg',
     seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb19_night.jpg' } } }
 };
+
 /* ★ v159：神社场景组按「季节 → 时段」取图。
    季节档没给某张（比如 春 的夜图，就是夏夜那张逐字节副本）时，
    自动回退到 base 组，和 pickTimeUrl 的降级规则叠着用，永不白屏。 */
@@ -466,38 +439,27 @@ function shrineSetUrl(set) {
   return pickTimeUrl(set);
 }
 
-/* 9 个固值地名 → 上面那一组的键（名字必须与「地点总表 神社篇」一字不差） */
+/* 神社篇固值地名 → 上面那一组的键（名字必须与「地点总表 神社篇」一字不差）
+   ★ 2026-12-07：院内 12 个 + 后山 4 个；三间主卧共用 main_room。 */
 var SHRINE_IMG_KEY = {
   '鸟居长廊': 'tunnel',
   '神龛佛堂外': 'yard',
   '神龛佛堂里': 'hall_in',
+  '樱花巨树下': 'cherry',
+  '神社主卧·凛音': 'main_room',
+  '神社主卧·澪': 'main_room',
+  '神社主卧·若叶': 'main_room',
+  '神社主卧外': 'main_room_out',
   '神社客房': 'guest',
   '神社温泉': 'onsen',
-  '神社主卧': 'main_room',
-  '神社主卧外': 'main_room_out',
   '神社小铺外': 'shop_out',
   '神社小铺里': 'shop_in',
-  /* ★ v157：神社后山 19 个新增正式地点 */
   '后山入口·夏樱': 'back_01',
-  '后山参道·石阶上行': 'back_02',
   '后山·苔庭与石组': 'back_03',
-  '后山·溪谷小桥': 'back_04',
-  '后山·竹林深处': 'back_05',
   '后山林道·苔石与老杉': 'back_06',
-  '后山回望·神社全景': 'back_07',
-  '后山·夕阳下的屋脊': 'back_08',
-  '后山·夜望灯火': 'back_09',
-  '山中·古老石段与鸟居': 'back_10',
-  '山中末社·苔覆小祠': 'back_11',
-  '山中·石佛群': 'back_12',
-  '山中·倒木与小径': 'back_13',
-  '山中·不动瀑布': 'back_14',
-  '神山·巨岩与注连绳': 'back_15',
-  '神山·风穴与雾': 'back_16',
-  '神山山脊·云海': 'back_17',
-  '神山·眺望台与远山': 'back_18',
   '神山·山巅遥拜所': 'back_19'
 };
+
 
 /* ══ ★ v135：四季场景图池（四个系列）═══════════════════════════════
    用户稍后给图床链接，直接往下面四个对象里按「场景键」填 URL 即可，
@@ -1318,10 +1280,15 @@ var MAP_TOPOLOGY = {
     { label: '进正殿（神龛佛堂里）', target: '神龛佛堂里' },
     { label: '去神社主卧外', target: '神社主卧外' },
     { label: '♨️ 去神社温泉', target: '神社温泉' },
-    { label: '去神社小铺外', target: '神社小铺外' }
+    { label: '去神社小铺外', target: '神社小铺外' },
+    { label: '去樱花巨树下', target: '樱花巨树下' }
   ],
   '神龛佛堂里': [
     { label: '出门（回神龛佛堂外）', target: '神龛佛堂外' }
+  ],
+  /* ★ 2026-12-07：院内新增 —— 大院里那棵老樱树底下 */
+  '樱花巨树下': [
+    { label: '回神龛佛堂外', target: '神龛佛堂外' }
   ],
   /* ★ v165g：两处补回程。以前只有「出门」，进去就出不来。 */
   '神社客房': [
@@ -1330,11 +1297,21 @@ var MAP_TOPOLOGY = {
   '神社温泉': [
     { label: '出浴场（回神龛佛堂外）', target: '神龛佛堂外' }
   ],
-  '神社主卧': [
+  /* ★ 2026-12-07：三位巫女各有一间主卧，门都开在共用檐廊（神社主卧外）上。
+     这四处是一体：凛音的主卧 / 澪的主卧 / 若叶的主卧 / 主卧外。 */
+  '神社主卧·凛音': [
+    { label: '出门（到神社主卧外）', target: '神社主卧外' }
+  ],
+  '神社主卧·澪': [
+    { label: '出门（到神社主卧外）', target: '神社主卧外' }
+  ],
+  '神社主卧·若叶': [
     { label: '出门（到神社主卧外）', target: '神社主卧外' }
   ],
   '神社主卧外': [
-    { label: '拉开拉门（进神社主卧）', target: '神社主卧' },
+    { label: '拉开拉门（进凛音的主卧）', target: '神社主卧·凛音' },
+    { label: '拉开拉门（进澪的主卧）', target: '神社主卧·澪' },
+    { label: '拉开拉门（进若叶的主卧）', target: '神社主卧·若叶' },
     { label: '敲门（进神社客房）', target: '神社客房' },
     { label: '往下走（到神龛佛堂外）', target: '神龛佛堂外' }
   ],
@@ -1345,118 +1322,22 @@ var MAP_TOPOLOGY = {
   '神社小铺里': [
     { label: '走出小铺', target: '神社小铺外' }
   ],
-  /* ══ ★ v157：神社后山 19 个正式地点，山脚 → 山巅 ══
-     ★ v162：原先全山一条返回路都没有，走到山巅就彻底困住（神山·山巅遥拜所甚至是空数组）。
-     现在每个地点的「来路」都自动补一条 kind=back 的返回，入口还能走回鸟居长廊。
-     去路顺序保持「由近及远」，渲染时按海拔自动判 ↑ / ← / → 图标。 */
+  /* ══ ★ v157：神社后山 —— ★ 2026-12-07 由 19 处削减到 4 处（约 80%），并进神社片区。
+     入口 ⇄ 苔庭 ⇄ 林道 ⇄ 山巅，一条道走到底，每一处都能原路退回。 */
   '后山入口·夏樱': [
     { label: '返回: 鸟居长廊', target: '鸟居长廊' },
-    { label: '前往: 后山参道·石阶上行', target: '后山参道·石阶上行' },
     { label: '前往: 后山·苔庭与石组', target: '后山·苔庭与石组' }
   ],
-  '后山参道·石阶上行': [
-    { label: '返回: 后山入口·夏樱', target: '后山入口·夏樱' },
-    { label: '前往: 后山·苔庭与石组', target: '后山·苔庭与石组' },
-    { label: '前往: 后山·溪谷小桥', target: '后山·溪谷小桥' },
-    { label: '前往: 后山回望·神社全景', target: '后山回望·神社全景' }
-  ],
   '后山·苔庭与石组': [
-    { label: '返回: 后山参道·石阶上行', target: '后山参道·石阶上行' },
     { label: '返回: 后山入口·夏樱', target: '后山入口·夏樱' },
-    { label: '前往: 后山·竹林深处', target: '后山·竹林深处' },
-    { label: '前往: 后山·溪谷小桥', target: '后山·溪谷小桥' }
-  ],
-  '后山·溪谷小桥': [
-    { label: '返回: 后山·苔庭与石组', target: '后山·苔庭与石组' },
-    { label: '返回: 后山参道·石阶上行', target: '后山参道·石阶上行' },
-    { label: '前往: 后山·竹林深处', target: '后山·竹林深处' },
-    { label: '前往: 后山林道·苔石与老杉', target: '后山林道·苔石与老杉' },
-    { label: '前往: 后山·夕阳下的屋脊', target: '后山·夕阳下的屋脊' }
-  ],
-  '后山·竹林深处': [
-    { label: '返回: 后山·溪谷小桥', target: '后山·溪谷小桥' },
-    { label: '返回: 后山·苔庭与石组', target: '后山·苔庭与石组' },
-    { label: '前往: 后山林道·苔石与老杉', target: '后山林道·苔石与老杉' },
-    { label: '前往: 山中·古老石段与鸟居', target: '山中·古老石段与鸟居' }
+    { label: '前往: 后山林道·苔石与老杉', target: '后山林道·苔石与老杉' }
   ],
   '后山林道·苔石与老杉': [
-    { label: '返回: 后山·竹林深处', target: '后山·竹林深处' },
-    { label: '返回: 后山·溪谷小桥', target: '后山·溪谷小桥' },
-    { label: '前往: 山中·古老石段与鸟居', target: '山中·古老石段与鸟居' },
-    { label: '前往: 山中末社·苔覆小祠', target: '山中末社·苔覆小祠' },
-    { label: '前往: 后山·夜望灯火', target: '后山·夜望灯火' }
-  ],
-  '后山回望·神社全景': [
-    { label: '返回: 后山参道·石阶上行', target: '后山参道·石阶上行' },
-    { label: '前往: 后山·夕阳下的屋脊', target: '后山·夕阳下的屋脊' }
-  ],
-  '后山·夕阳下的屋脊': [
-    { label: '返回: 后山回望·神社全景', target: '后山回望·神社全景' },
-    { label: '返回: 后山·溪谷小桥', target: '后山·溪谷小桥' },
-    { label: '前往: 后山·夜望灯火', target: '后山·夜望灯火' },
-    { label: '前往: 山中·石佛群', target: '山中·石佛群' }
-  ],
-  '后山·夜望灯火': [
-    { label: '返回: 后山·夕阳下的屋脊', target: '后山·夕阳下的屋脊' },
-    { label: '返回: 后山林道·苔石与老杉', target: '后山林道·苔石与老杉' },
-    { label: '前往: 山中·石佛群', target: '山中·石佛群' }
-  ],
-  '山中·古老石段与鸟居': [
-    { label: '返回: 后山林道·苔石与老杉', target: '后山林道·苔石与老杉' },
-    { label: '返回: 后山·竹林深处', target: '后山·竹林深处' },
-    { label: '前往: 山中末社·苔覆小祠', target: '山中末社·苔覆小祠' },
-    { label: '前往: 山中·倒木与小径', target: '山中·倒木与小径' }
-  ],
-  '山中末社·苔覆小祠': [
-    { label: '返回: 山中·古老石段与鸟居', target: '山中·古老石段与鸟居' },
-    { label: '返回: 后山林道·苔石与老杉', target: '后山林道·苔石与老杉' },
-    { label: '前往: 山中·石佛群', target: '山中·石佛群' },
-    { label: '前往: 山中·倒木与小径', target: '山中·倒木与小径' }
-  ],
-  '山中·石佛群': [
-    { label: '返回: 山中末社·苔覆小祠', target: '山中末社·苔覆小祠' },
-    { label: '返回: 后山·夜望灯火', target: '后山·夜望灯火' },
-    { label: '返回: 后山·夕阳下的屋脊', target: '后山·夕阳下的屋脊' },
-    { label: '前往: 山中·不动瀑布', target: '山中·不动瀑布' },
-    { label: '前往: 神山·巨岩与注连绳', target: '神山·巨岩与注连绳' }
-  ],
-  '山中·倒木与小径': [
-    { label: '返回: 山中末社·苔覆小祠', target: '山中末社·苔覆小祠' },
-    { label: '返回: 山中·古老石段与鸟居', target: '山中·古老石段与鸟居' },
-    { label: '前往: 山中·不动瀑布', target: '山中·不动瀑布' },
-    { label: '前往: 神山·风穴与雾', target: '神山·风穴与雾' }
-  ],
-  '山中·不动瀑布': [
-    { label: '返回: 山中·倒木与小径', target: '山中·倒木与小径' },
-    { label: '返回: 山中·石佛群', target: '山中·石佛群' },
-    { label: '前往: 神山·巨岩与注连绳', target: '神山·巨岩与注连绳' },
-    { label: '前往: 神山·风穴与雾', target: '神山·风穴与雾' }
-  ],
-  '神山·巨岩与注连绳': [
-    { label: '返回: 山中·不动瀑布', target: '山中·不动瀑布' },
-    { label: '返回: 山中·石佛群', target: '山中·石佛群' },
-    { label: '前往: 神山·风穴与雾', target: '神山·风穴与雾' },
-    { label: '前往: 神山山脊·云海', target: '神山山脊·云海' }
-  ],
-  '神山·风穴与雾': [
-    { label: '返回: 神山·巨岩与注连绳', target: '神山·巨岩与注连绳' },
-    { label: '返回: 山中·不动瀑布', target: '山中·不动瀑布' },
-    { label: '返回: 山中·倒木与小径', target: '山中·倒木与小径' },
-    { label: '前往: 神山山脊·云海', target: '神山山脊·云海' }
-  ],
-  '神山山脊·云海': [
-    { label: '返回: 神山·风穴与雾', target: '神山·风穴与雾' },
-    { label: '返回: 神山·巨岩与注连绳', target: '神山·巨岩与注连绳' },
-    { label: '前往: 神山·眺望台与远山', target: '神山·眺望台与远山' },
-    { label: '前往: 神山·山巅遥拜所', target: '神山·山巅遥拜所' }
-  ],
-  '神山·眺望台与远山': [
-    { label: '返回: 神山山脊·云海', target: '神山山脊·云海' },
+    { label: '返回: 后山·苔庭与石组', target: '后山·苔庭与石组' },
     { label: '前往: 神山·山巅遥拜所', target: '神山·山巅遥拜所' }
   ],
   '神山·山巅遥拜所': [
-    { label: '返回: 神山·眺望台与远山', target: '神山·眺望台与远山' },
-    { label: '返回: 神山山脊·云海', target: '神山山脊·云海' }
+    { label: '返回: 后山林道·苔石与老杉', target: '后山林道·苔石与老杉' }
   ]
 };
 
@@ -1473,16 +1354,8 @@ var LCS_ACT_POOL = {
     '口交': ['https://a.imgckr.com/2026/10/13/XGQBU.png'],
     '手交': ['https://a.imgckr.com/2026/10/13/XGSrM.png'],
   },
-  '吉川美穗': {
-    '乳交': ['https://a.imgckr.com/2026/10/13/XGklR.png'],
-    '做爱': ['https://a.imgckr.com/2026/10/13/XV0xJ.png'],
-    '口交': ['https://a.imgckr.com/2026/10/13/XVJ3G.png'],
-    '手交': ['https://a.imgckr.com/2026/10/13/XVfJa.png'],
-  },
   '月读澪': {
-    '做爱': ['https://a.imgckr.com/2026/10/13/XVigS.png'],
-    '乳交': ['https://a.imgckr.com/2026/10/13/XVUYl.png'],
-    '手交': ['https://a.imgckr.com/2026/10/13/XVYFe.png'],
+    '做爱': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mio@main/mio__做爱_01.png'],   /* 2026-12-07：作者只给了这一张；手交 / 乳交没有图 */
   },
   '神代凛音': {
     '乳交': ['https://a.imgckr.com/2026/10/13/XVvyq.png'],
@@ -1509,11 +1382,6 @@ var LCS_ACT_POOL = {
     '乳交': ['https://a.imgckr.com/2026/10/13/XVaLf.png'],
     '做爱': ['https://a.imgckr.com/2026/10/13/XV14L.png'],
     '手交': ['https://a.imgckr.com/2026/10/13/XVKth.png'],
-  },
-  '香本千玲': {
-    '乳交': ['https://a.imgckr.com/2026/10/13/XVmvm.png'],
-    '做爱': ['https://a.imgckr.com/2026/10/13/XV4WX.png'],
-    '手交': ['https://a.imgckr.com/2026/10/13/XVEDg.png'],
   },
 };
 /* 按 人物+动作 取一张插图 URL（多图时按动作名做确定性轮换，避免每次刷新都变） */
@@ -1805,7 +1673,9 @@ var TH_MAP_AREAS = [
   /* ★ v165P：夏越村框扩到 y=40 —— 公园-伐木场那支挪到了村内底部空地
      （y=30~37），房屋块只到 y=23，中间 y=24~29 是空的走道。 */
   { key: '夏越村', x0: 0, y0: 0, x1: 46, y1: 25, label: '夏越村', color: '#8a7a52', cx: 23, cy: 12 },
-  { key: '神社', x0: 66, y0: 1, x1: 82, y1: 16, label: '山上神社', color: '#a35a4a', cx: 74, cy: 8 },
+  /* ★ 2026-12-07：神社片区向右扩到 x=106 —— 后山削减到 4 处后并进神社篇地图，
+     不再是独立片区（下面那条「后山」已删）。片区框之间仍然互不重叠。 */
+  { key: '神社', x0: 66, y0: 0, x1: 106, y1: 21, label: '山上神社', color: '#a35a4a', cx: 86, cy: 10 },
   /* ★ v165N：公寓片区扩框（y0 11→6）。
      玩家原话：「把里和外，前和里的同一个场所的格子，搞点间隔，
                字全部重叠了和格子」
@@ -1832,10 +1702,7 @@ var TH_MAP_AREAS = [
      一格能到 5.3px（原来 21×29 的长条是 3.86px）。
      这就是「相隔远」的量化解释：长条框套方画布，两边必有一边白给。 */
   { key: '公寓', x0: 47, y0: 0, x1: 65, y1: 18, label: '幸福公寓', color: '#6d7a74', cx: 55, cy: 9 },
-  /* ★ v157：神社后山。苔绿（比夏越村的土黄更冷一点，读得出「进了深山」），
-     和风三档土色里的第四档，不用霓虹色。
-     ★ v165O：横向整体右移到 85 起。 */
-  { key: '后山', x0: 83, y0: 0, x1: 106, y1: 21, label: '神社后山', color: '#5f7355', cx: 94, cy: 10 }
+  /* ★ 2026-12-07：「神社后山」独立片区取消 —— 后山削减到 4 处，并入上面的神社片区。 */
 ];
 /* [地点全名, x, y] —— 名字必须与 MAP_TOPOLOGY / 地点总表一字不差 */
 var TH_MAP_DEF = [
@@ -2094,37 +1961,21 @@ var TH_MAP_DEF = [
   ['鸟居长廊', 68, 7],
   ['神龛佛堂里', 72, 3],
   ['神龛佛堂外', 72, 7],
-  ['神社温泉', 72, 11],
-  ['神社客房', 77, 3],
-  ['神社主卧外', 77, 7],
-  ['神社小铺外', 77, 11],
-  ['神社小铺里', 77, 15],
-  ['神社主卧', 81, 7],
-  /* ★ v157：神社后山 19 个正式地点
-     ★ v165O：横向整体右移 29（片区搬到 65 起），列距 4 → 6、行距 2 → 3 */
-  ['后山入口·夏樱', 84, 20],
-  ['后山参道·石阶上行', 88, 16],
-  ['后山·苔庭与石组', 84, 12],
-  ['后山·溪谷小桥', 91, 12],
-  ['后山·竹林深处', 84, 8],
-  ['后山林道·苔石与老杉', 91, 8],
-  ['后山回望·神社全景', 98, 16],
-  ['后山·夕阳下的屋脊', 98, 12],
-  ['后山·夜望灯火', 98, 8],
-  ['山中·古老石段与鸟居', 84, 4],
-  ['山中末社·苔覆小祠', 91, 4],
-  ['山中·石佛群', 98, 4],
-  ['山中·倒木与小径', 84, 0],
-  ['山中·不动瀑布', 91, 0],
-  ['神山·巨岩与注连绳', 98, 0],
-  ['神山·风穴与雾', 105, 4],
-  ['神山山脊·云海', 105, 8],
-  ['神山·眺望台与远山', 105, 12],
-  /* ★ v165P：山巅从 (88,20) 挪到 (94,20) ——
-     它连着「眺望台(97,0)」和「山脊·云海(91,0)」，原来在最下方，
-     两条线要纵穿整个后山 6 个格子。现在靠右下方，
-     走 y=20 这行横到 x=97 再上去，只贴边不穿中间的点。 */
-  ['神山·山巅遥拜所', 105, 20]
+  ['樱花巨树下', 72, 15],
+  /* ★ 2026-12-07：三位巫女各有一间主卧（同一张图，三间都在主卧外那道檐廊上） */
+  ['神社主卧·凛音', 77, 3],
+  ['神社主卧·澪', 77, 7],
+  ['神社主卧·若叶', 77, 11],
+  ['神社主卧外', 77, 15],
+  ['神社客房', 81, 3],
+  ['神社温泉', 81, 7],
+  ['神社小铺外', 81, 11],
+  ['神社小铺里', 81, 15],
+  /* ★ 2026-12-07：后山由 19 处削减到 4 处，坐标收进神社片区框（x 66~106） */
+  ['后山入口·夏樱', 86, 3],
+  ['后山·苔庭与石组', 86, 8],
+  ['后山林道·苔石与老杉', 86, 13],
+  ['神山·山巅遥拜所', 86, 18]
 ];
 /* 四户人家的 7 个屋内点（前院已在拓扑里），铺在各自前院下方的房间块。
    ★ v165O：横向步长 4 → 12。
@@ -3236,6 +3087,7 @@ function thMapFmtMin(m) {
 function thMapHere() {
   var lab = '', sc = '';
   try { lab = currentPlaceLabel(); } catch (e1) {}
+  if (!lab || lab === '未知地点') { try { var _sdM = getSD() || null; if (_sdM && _sdM['主角信息']) lab = String(_sdM['主角信息']['地点'] || ''); } catch (eSD) {} }
   /* ★ 22:10：人在「303室-客厅」时，地图上要落到「303室」那一格 */
   var _u0 = thMapUnitOf(lab);
   if (_u0 && TH_MAP_GRID[_u0]) return _u0;
@@ -3839,6 +3691,13 @@ function thSceneCardKeys(area) {
   return out;
 }
 function thSceneCardGroupName(area, k) {
+  /* ★ 2026-12-07 神社篇：三间主卧 + 主卧外是一体（同一组、同一张卡）；
+     后山 4 处并进了神社片区，仍归「后山」一组。 */
+  if (area === '神社') {
+    if (/^神社主卧·/.test(k) || k === '神社主卧外') return '神社主卧';
+    if (/^(后山|山中|神山)/.test(k)) return '后山';
+    return k;
+  }
   if (area === '夏越村') {
     var i = k.indexOf('·');
     return i > 0 ? k.slice(0, i) : k;
@@ -3853,12 +3712,203 @@ function thSceneCardGroupName(area, k) {
   /* 原作夏日 / 其它未分区：按 · 或房号归组，别一个房间一张卡 */
   var dot = k.indexOf('·');
   if (dot > 0) return k.slice(0, dot);
-  var rm = /^(d+室)-/.exec(k);
+  var rm = /^(\d+室)-/.exec(k);
   if (rm) return rm[1];
-  var cr = /^(公寓d楼走廊)-/.exec(k);
+  var cr = /^(公寓\d楼走廊)-/.exec(k);
   if (cr) return cr[1];
   return k;
 }
+var _thNavIdx = -1;
+function _thNavDoc() { try { return getDoc(); } catch (e0) { return document; } }
+function thNavHereRaw() {
+  var raw = '';
+  try { raw = String(currentPlaceLabel() || ''); } catch (e0) {}
+  if (raw && raw !== '未知地点') return raw;
+  try {
+    var sd = getSD() || null;
+    var p = sd && sd['主角信息'] && sd['主角信息']['地点'];
+    if (p) return String(p);
+  } catch (e1) {}
+  return raw || '';
+}
+function thNavHere() { try { return thMapHere(); } catch (e0) { return ''; } }
+function thNavHereLabel() {
+  var raw = thNavHereRaw();
+  if (raw) return raw;
+  try {
+    var sh = thEl('th-gal-shell-root');
+    if (sh) {
+      var sc = sh.getAttribute('data-scene') || '';
+      var rm = sh.getAttribute('data-room') || '';
+      if (sc === 'single-room' && rm) {
+        var hk = sh.getAttribute('data-current-house') || 'bl';
+        var hn = (typeof HOUSES !== 'undefined' && HOUSES[hk]) ? HOUSES[hk].name : '';
+        if (hn) return hn + '·' + ((typeof ROOM_NAMES !== 'undefined' && ROOM_NAMES[rm]) || rm);
+      }
+      if (sc && sc !== 'single-room') return sc;
+    }
+  } catch (e1) {}
+  return thNavHere() || '…';
+}
+function thNavClean(txt) {
+  return String(txt || '').replace(/^(前往|返回|去往)\s*[:：]\s*/, '').replace(/^[▶◀↑←→↩🚶🚗🚪🛒🏪⛩️\s]+/, '').trim();
+}
+function thNavDestName(r) {
+  var tg = String((r && r.target) || '');
+  if (tg.indexOf('indoor-') === 0) {
+    var p = tg.split('-');
+    var hn = (typeof HOUSES !== 'undefined' && HOUSES[p[1]]) ? HOUSES[p[1]].name : '';
+    var rn = (typeof ROOM_NAMES !== 'undefined' && ROOM_NAMES[p[2]]) ? ROOM_NAMES[p[2]] : p[2];
+    return (hn ? hn + '·' : '') + rn;
+  }
+  return tg || thNavClean(r && r.label);
+}
+function thNavVenueKey(here) {
+  var h = String(here || '');
+  var dot = h.indexOf('·');
+  if (dot > 0) return h.slice(0, dot);
+  var m = /^(\d+室)-/.exec(h);
+  if (m) return m[1];
+  return h;
+}
+function thNavVenueList(here) {
+  var h = String(here || '');
+  /* ★ 2026-12-07 神社篇住处：三间主卧 + 主卧外是一体，◀▶ 只在这四处之间转。
+     光秃秃的「神社主卧」是旧存档写法，算在凛音那间的位置上。 */
+  var UNITS = [['神社主卧·凛音', '神社主卧·澪', '神社主卧·若叶', '神社主卧外']];
+  for (var ui = 0; ui < UNITS.length; ui++) {
+    if (UNITS[ui].indexOf(h) >= 0 || (h === '神社主卧' && UNITS[ui].indexOf('神社主卧·凛音') >= 0)) {
+      var ur = UNITS[ui].filter(function (k) { return !!TH_MAP_GRID[k]; });
+      if (ur.length) return ur;
+    }
+  }
+  var PAIRS = [['小卖铺前', '小卖铺里'], ['林间庙宇前', '林间庙宇里'], ['便利店前', '便利店里'], ['神社小铺外', '神社小铺里'], ['神龛佛堂外', '神龛佛堂里']];
+  for (var pi = 0; pi < PAIRS.length; pi++) {
+    if (PAIRS[pi].indexOf(h) >= 0) {
+      var pr = PAIRS[pi].filter(function (k) { return !!TH_MAP_GRID[k]; });
+      if (pr.length) return pr;
+    }
+  }
+  var v = thNavVenueKey(h);
+  var out = [];
+  for (var k in TH_MAP_GRID) {
+    if (!Object.prototype.hasOwnProperty.call(TH_MAP_GRID, k)) continue;
+    if (k.indexOf('通往') >= 0 || k === '开场白') continue;
+    if (k === v || k.indexOf(v + '·') === 0 || k.indexOf(v + '-') === 0) out.push(k);
+  }
+  var order = [];
+  function push(k) { if (k && out.indexOf(k) >= 0 && order.indexOf(k) < 0) order.push(k); }
+  push(v + '·前院');
+  push(v + '·玄关');
+  var keys = (typeof ROOM_KEYS_ORDER !== 'undefined') ? ROOM_KEYS_ORDER : [];
+  for (var i = 0; i < keys.length; i++) {
+    var rn = (typeof ROOM_NAMES !== 'undefined' && ROOM_NAMES[keys[i]]) ? ROOM_NAMES[keys[i]] : keys[i];
+    push(v + '·' + rn);
+    push(v + '-' + rn);
+  }
+  for (var j = 0; j < out.length; j++) push(out[j]);
+  return order;
+}
+function thNavCtx() {
+  var here = thNavHereRaw() || thNavHere();
+  return { here: here, list: thNavVenueList(here) };
+}
+function thNavMove(dir) {
+  var ctx = thNavCtx();
+  var list = ctx.list;
+  if (!list.length) { try { thMapToast('这里没有可切换的地点'); } catch (e0) {} return; }
+  var idx = list.indexOf(ctx.here);
+  if (idx < 0) idx = 0;
+  var nx = idx + dir;
+  if (nx < 0) nx = list.length - 1;
+  if (nx >= list.length) nx = 0;
+  if (nx === idx) { try { thMapToast('这一体只有这一个地点'); } catch (e1) {} return; }
+  var dest = list[nx];
+  var destName = dest;
+  var hasShell = false;
+  try { hasShell = !!thEl('th-gal-shell-root'); } catch (eHS) {}
+  if (!hasShell) {
+    try {
+      var ta = _thNavDoc().querySelector('#send_textarea');
+      if (ta) {
+        var cur = String(ta.value || '').trim();
+        ta.value = (cur ? cur + ' ' : '') + '前往' + destName;
+        try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch (eI) {}
+        try { ta.focus(); } catch (eF) {}
+      }
+      try { thMapToast('→ ' + destName); } catch (eT0) {}
+      return;
+    } catch (eT) {}
+  }
+  try {
+    var ind = null;
+    try { ind = thMapIndoorJump(dest); } catch (eIJ) {}
+    if (ind && typeof setupInteractions !== 'undefined' && setupInteractions && setupInteractions.setSingleRoom) {
+      setupInteractions.setSingleRoom(ind.house, ind.room, { free: true });
+    } else {
+      var fn = (typeof setupInteractions !== 'undefined' && setupInteractions && setupInteractions.switchSceneLocation) || (typeof HOST !== 'undefined' && HOST && HOST.__thSwitchScene) || null;
+      if (fn) fn(dest, { free: true });
+    }
+  } catch (e1) {}
+  try { PixelAudio.playSelect(); } catch (e2) {}
+  try { thMapToast('→ ' + destName); } catch (e3) {}
+  try { thNavUpdateLabel(); } catch (e4) {}
+}
+function thNavUpdateLabel() { try { var el = _thNavDoc().getElementById("th-nav-loc"); if (!el) return; el.textContent = thNavHereLabel(); try { el.style.setProperty('color', '#f6e3b4', 'important'); el.style.setProperty('text-shadow', '0 1px 2px rgba(0,0,0,.65)', 'important'); } catch (eC) {} } catch (e) {} }
+function thNavInstall() {
+  var d = _thNavDoc();
+  var nav = d.getElementById('th-scene-nav-bar');
+  if (!nav) {
+    var vp = d.querySelector('.th-gal-shell-viewport');
+    var modal = d.getElementById('th-gal-mapmodal');
+    var foot = modal ? modal.querySelector('.th-map-foot') : null;
+    var host = vp || foot || d.getElementById('page-map') || modal;
+    if (!host) return;
+    nav = d.createElement('div');
+    nav.id = 'th-scene-nav-bar';
+    nav.innerHTML =
+      '<button type="button" class="th-nav-btn" id="th-nav-prev" title="上一个地点">◀</button>' +
+      '<span class="th-nav-loc" id="th-nav-loc">…</span>' +
+      '<button type="button" class="th-nav-btn" id="th-nav-next" title="下一个地点">▶</button>';
+    if (host !== vp) {
+      /* 文字版：塞进地图底栏左侧，不挡顶栏的片区/关闭按钮 */
+      nav.className = 'is-inline';
+      if (host === foot) {
+        var _cost = foot.querySelector('#th-map-cost');
+        if (_cost) _cost.style.display = 'none';
+        foot.insertBefore(nav, foot.firstChild);
+      } else {
+        host.appendChild(nav);
+      }
+    } else {
+      host.appendChild(nav);
+    }
+    try { nav.querySelector('#th-nav-prev').style.setProperty('color', '#e0b96f', 'important'); nav.querySelector('#th-nav-next').style.setProperty('color', '#e0b96f', 'important'); } catch (eNC) {}
+    nav.querySelector('#th-nav-prev').addEventListener('click', function (ev) { ev.stopPropagation(); ev.preventDefault(); thNavMove(-1); });
+    nav.querySelector('#th-nav-next').addEventListener('click', function (ev) { ev.stopPropagation(); ev.preventDefault(); thNavMove(1); });
+  }
+  thNavUpdateLabel();
+}
+try { if (!window.__thNavHeal) { window.__thNavHeal = setInterval(function () { try { thNavInstall(); } catch (eH) {} }, 2000); } } catch (eHT) {}
+/* ★ 2026-12-07：th-boot-mask 孤儿清扫 —— 加载提醒的 iframe 可能被酒馆回收，
+   它挂的遮罩和定时器一起死，遮罩就永远转圈。这里在常驻的核心里补一道清扫：
+   遮罩存在且（就绪信号已满足 / 超过 15 秒）就摘掉。只挂一份，挂在 top 上。 */
+try {
+  if (window.top && !window.top.__thBootMaskSweep) {
+    window.top.__thBootMaskSweep = setInterval(function () {
+      try {
+        var d = window.top.document || document;
+        var bm = d.getElementById('th-boot-mask');
+        if (!bm) return;
+        var _rd = false;
+        try { _rd = !!(d.getElementById('th-gal-shell-root') || d.querySelector('.hb-tabs')); } catch (eR0) {}
+        try { _rd = _rd || typeof window.top.thUiModeIs === 'function'; } catch (eR1) {}
+        var t0 = Number(bm.getAttribute('data-t0') || 0);
+        if (_rd || (t0 && Date.now() - t0 > 15000)) { if (bm.parentNode) bm.parentNode.removeChild(bm); }
+      } catch (eB) {}
+    }, 1500);
+  }
+} catch (eSweep) {}
 function thSceneCardGroups(area) {
   /* 2026-12-06：前/里成对的场所合并成一张卡 —— 小卖铺、林间庙宇、便利店。
      卡片只给一个动作：人在外面就“进去”，人在里面就“出来”。 */
@@ -3869,6 +3919,11 @@ function thSceneCardGroups(area) {
   ];
   else if (area === '公寓') PAIRS = [
     { name: '便利店', out: '便利店前', in: '便利店里' }
+  ];
+  /* ★ 2026-12-07 神社篇：外 / 里 成对的场所同样合成一张卡 */
+  else if (area === '神社') PAIRS = [
+    { name: '神龛佛堂', out: '神龛佛堂外', in: '神龛佛堂里' },
+    { name: '神社小铺', out: '神社小铺外', in: '神社小铺里' }
   ];
   var pairKeys = {};
   PAIRS.forEach(function (p) { pairKeys[p.out] = 1; pairKeys[p.in] = 1; });
@@ -3892,6 +3947,14 @@ function thSceneCardGroups(area) {
     if (TH_MAP_GRID[p.in]) pk.push(p.in);
     if (pk.length) groups.push({ name: p.name, keys: pk, pair: p });
   });
+  if (area === '神社') {
+    /* ★ 2026-12-07：神社篇卡片的阅读顺序：进门的路线 → 住处 → 小铺 → 后山 */
+    var SO = ['鸟居长廊', '神龛佛堂', '樱花巨树下', '神社主卧', '神社客房', '神社温泉', '神社小铺', '后山'];
+    groups.sort(function (x, y) {
+      var ix = SO.indexOf(x.name), iy = SO.indexOf(y.name);
+      return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy);
+    });
+  }
   return groups;
 }
 function thSceneCardIsHere(group, here) {
@@ -3916,10 +3979,25 @@ function thSceneCardPpl(group) {
 function thSceneCardRoomLabel(area, group, k) {
   if (area === '公寓' && group.name === k) return k;
   if (area === '神社' && group.name === '后山') return k;
+  /* ★ 2026-12-07 神社主卧组：凛音的主卧 / 澪的主卧 / 若叶的主卧 / 主卧外 */
+  if (area === '神社' && group.name === '神社主卧') {
+    var mr = /^神社主卧·(.+)$/.exec(k);
+    if (mr) return mr[1] + '的主卧';
+    return k === '神社主卧外' ? '主卧外' : k;
+  }
   if (k.indexOf(group.name) === 0 && k.length > group.name.length) {
     return k.slice(group.name.length + 1);
   }
   return k;
+}
+/* 卡片副标题：神社篇里只有「神社主卧·X」算房间，主卧外是檐廊，其余都是地点 */
+function thSceneCardSubLabel(area, k) {
+  if (area === '神社') {
+    if (/^神社主卧·/.test(k)) return '房间';
+    if (k === '神社主卧外') return '檐廊';
+    return '地点';
+  }
+  return k.indexOf('·') > 0 ? '房间' : '地点';
 }
 function thSceneCardJump(dest) {
   if (!dest) return false;
@@ -4021,7 +4099,7 @@ function thSceneCardsRender() {
         '<span class="thumb" style="display:block;position:relative;height:104px;background-color:#e9e9e9;border-bottom:2px solid #111;overflow:hidden;"><img class="th-scene-img" src="' + thSceneEsc(rurl) + '" data-fb="' + thSceneEsc(rurl2) + '" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;"></span>' +
         (rIsHere ? '<span class="here">现在位置</span>' : '') +
         '<span class="nm" style="color:#f6e3b4 !important;">' + thSceneEsc(thSceneCardRoomLabel(area, openGroup, rk)) + '</span>' +
-        '<span class="sub" style="color:#cbb98f !important;">' + thSceneEsc(rk.indexOf('·') > 0 ? '房间' : '地点') + '</span>' +
+        '<span class="sub" style="color:#cbb98f !important;">' + thSceneEsc(thSceneCardSubLabel(area, rk)) + '</span>' +
         '</button>';
     }
     html += '</div>';
@@ -7480,10 +7558,10 @@ var STYLE = `<style id="th-gal-shell-style">
     margin: 0 !important;
     padding: 0 !important;
     /* ★ 2026-11-26：樱粉 → 向日葵金（白→暖米→金黄），夏日感 */
-    background: linear-gradient(180deg, #fff7ed 0%, #fcd34d 40%, #f97316 100%) !important;
+    background: linear-gradient(180deg, #f6e3b4 0%, #e0b96f 34%, #b8923f 68%, #8a6a2f 100%) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 22px rgba(245, 158, 11, 0.55)) !important;
+    filter: drop-shadow(0 0 20px rgba(226, 184, 87, 0.6)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.9)) !important;
     line-height: 1.2 !important;
     font-family: "Noto Serif SC", "Songti SC", "SimSun", serif, sans-serif !important;
   }
@@ -9741,6 +9819,18 @@ var STYLE = `<style id="th-gal-shell-style">
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
   }
   .th-scene-switch-btn:hover { background: linear-gradient(160deg, #e0b96f, #c8a45c) !important; color: #1a1408 !important; }
+  /* 2026-12-07：切换场景四个字提亮（皮肤把 -webkit-text-fill-color 压暗了） */
+  #th-gal-shell-root .th-gal-shell-viewport #th-scene-switch.th-scene-switch-btn {
+    color: #fff6d8 !important;
+    -webkit-text-fill-color: #fff6d8 !important;
+    text-shadow: 0 0 10px rgba(255, 230, 160, 0.55), 0 1px 2px rgba(0, 0, 0, 0.9) !important;
+  }
+  #th-gal-shell-root .th-gal-shell-viewport #th-scene-switch.th-scene-switch-btn:hover {
+    color: #1a1408 !important;
+    -webkit-text-fill-color: #1a1408 !important;
+    text-shadow: none !important;
+  }
+
   #haru-status-host #th-gal-mapmodal .th-scene-card .nm,
   body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-scene-card .nm { color: #f6e3b4 !important; }
   #haru-status-host #th-gal-mapmodal .th-scene-card .sub,
@@ -9749,6 +9839,79 @@ var STYLE = `<style id="th-gal-shell-style">
   body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-scene-headline b { color: #f6e3b4 !important; }
   #haru-status-host #th-gal-mapmodal .th-scene-headline span,
   body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-scene-headline span { color: #cbb98f !important; }
+  /* 2026-12-07：标题菜单按钮统一圆角 + 提亮（旧版 6px/22px 斜角像被裁掉一半） */
+  #th-gal-title-menu-box .th-gal-title-btn {
+    border-radius: 12px !important;
+    color: #f6e3b4 !important;
+    -webkit-text-fill-color: #f6e3b4 !important;
+  }
+  #th-gal-title-menu-box .th-gal-title-btn:disabled {
+    color: #cbb98f !important;
+    -webkit-text-fill-color: #cbb98f !important;
+    opacity: 1 !important;
+  }
+  #th-gal-title-menu-box .th-gal-title-btn.is-sub { border-radius: 999px !important; }
+  /* ══════════ 2026-12-07：移动选项彻底下架（场景导航条接管） ══════════ */
+  .th-gal-choice-overlay, .th-gal-choice-recall, .th-gal-btn-toggle-options { display: none !important; }
+  /* ══════════ 2026-12-07：场景导航条（暗金胶囊，跟大地图互补） ══════════ */
+    /* 2026-12-07：三个主选项统一暗金（开始/继续/回到同一套底色，不再一个琥珀两个深褐） */
+  #th-gal-title-menu-box #th-title-btn-start,
+  #th-gal-title-menu-box #th-title-btn-load,
+  #th-gal-title-menu-box #th-title-btn-resume {
+    background: linear-gradient(160deg, #3a2c18 0%, #241a0d 52%, #17110a 100%) !important;
+    border: 1.5px solid rgba(226, 184, 87, 0.72) !important;
+    border-radius: 12px !important;
+    color: #fff6d8 !important;
+    -webkit-text-fill-color: #fff6d8 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(246, 227, 180, 0.12) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65) !important;
+  }
+  #th-gal-title-menu-box #th-title-btn-start:hover,
+  #th-gal-title-menu-box #th-title-btn-load:hover,
+  #th-gal-title-menu-box #th-title-btn-resume:hover {
+    background: linear-gradient(160deg, #4a3820 0%, #2e2212 52%, #1c150c 100%) !important;
+    border-color: rgba(255, 226, 150, 0.9) !important;
+    color: #fffdf2 !important;
+    -webkit-text-fill-color: #fffdf2 !important;
+  }
+  #th-gal-title-menu-box .th-gal-title-btn.is-sub {
+    background: linear-gradient(135deg, rgba(36, 29, 18, 0.95), rgba(20, 16, 10, 0.98)) !important;
+    border-color: rgba(200, 164, 92, 0.48) !important;
+    color: #e0b96f !important;
+    -webkit-text-fill-color: #e0b96f !important;
+  }
+#th-scene-nav-bar {
+    position: absolute !important; top: 12px !important; right: 148px !important; z-index: 62 !important;
+    display: flex !important; align-items: center !important; gap: 0 !important;
+    background: linear-gradient(160deg, #2a2116, #1a140c) !important;
+    border: 1.5px solid rgba(226, 184, 87, 0.55) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(246, 227, 180, 0.08) !important;
+    overflow: hidden !important; height: 42px !important;
+  }
+  #th-scene-nav-bar.is-inline {
+    position: static !important; top: auto !important; right: auto !important;
+    height: 34px !important; margin: 0 auto 0 0 !important; flex: 0 0 auto !important;
+  }
+  #th-scene-nav-bar.is-inline, #th-scene-nav-bar.is-inline * { pointer-events: auto !important; }
+  #th-scene-nav-bar .th-nav-btn {
+    height: 100% !important; width: 36px !important; min-width: 36px !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    background: transparent !important; color: #e0b96f !important;
+    border: none !important; font-size: 14px !important; cursor: pointer !important;
+    padding: 0 !important; margin: 0 !important; line-height: 1 !important;
+  }
+  #th-scene-nav-bar .th-nav-btn:hover { background: rgba(200, 164, 92, 0.25) !important; color: #fff3cf !important; }
+  #th-scene-nav-bar .th-nav-loc {
+    padding: 0 10px !important; font-size: 12px !important; font-weight: 800 !important;
+    color: #f6e3b4 !important; letter-spacing: .5px !important;
+    white-space: nowrap !important; text-align: center !important;
+    max-width: 140px !important; overflow: hidden !important; text-overflow: ellipsis !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+    border-left: 1px solid rgba(200, 164, 92, 0.25) !important;
+    border-right: 1px solid rgba(200, 164, 92, 0.25) !important;
+    height: 100% !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  }
   /* ══════════ v140：玩家信息屏重做 ══════════
      原来是四个并排黑框 + 亮黄粗标签，压在樱花背景上又糊又挤。
      现在改成一张玻璃卡片：细金边、内阴影、竖条标签、聚焦柔光，行距舒展。 */
@@ -13795,7 +13958,7 @@ var TH_MAP_MODAL_HTML =
 function buildShellDOM() {
   /* ★ v148：首帧就带 is-hud-fold —— 否则要等 setupHudFold 跑完才折，
      玩家会看到「顶栏底栏先闪一下再消失」。 */
-  return '<div class="th-gal-shell-root is-hud-fold" id="th-gal-shell-root" data-scene="开场白" data-current-house="bl" data-floor="1" data-room="">' +
+  return '<div class="th-gal-shell-root is-hud-fold" id="th-gal-shell-root" data-scene="春日大平家·前院" data-current-house="bl" data-floor="1" data-room="">' +
     '<div class="th-gal-shell-topbar is-hid">' +
       /* ★ v35：地点挪到场景图左上角去了，这里只留时间 */
       '<div class="th-gal-shell-title">' +
@@ -14007,7 +14170,7 @@ function buildShellDOM() {
             '<div class="th-gal-help-box" data-th-helpbox="season" hidden>' +
               '<div class="th-gal-help-line">春 / 夏 / 秋 / 冬各有景物、衣着、气味、光线与<b>一套场景图</b>；天气按季节概率每跨一天变化，也能在顶栏手动切。</div>' +
               '<div class="th-gal-help-line">原设定里的「盛夏 / 暑假 / 夏越祭 / 蝉鸣 / 三伏天」<b>只在夏季生效</b>，选了冬天就不许再写蝉鸣。</div>' +
-              '<div class="th-gal-help-line">季节与天气由外置脚本写入，AI 不许在变量补丁里改；神社后山 19 处已有春 / 夏 / 秋 / 冬 四季图（夏为原图），其余场景留空时自动回退到原图，不会白屏。</div>' +
+              '<div class="th-gal-help-line">季节与天气由外置脚本写入，AI 不许在变量补丁里改；神社后山 4 处已有春 / 夏 / 秋 / 冬 四季图（夏为原图），其余场景留空时自动回退到原图，不会白屏。</div>' +
               '<div class="th-gal-help-line"><b>进游戏后顶栏随时能换季 / 换天气</b>，不用重开聊天。</div>' +
             '</div>' +
             '<button type="button" class="th-gal-branch-back" id="th-season-btn-back">◀ 返回选模式</button>' +
@@ -15198,7 +15361,7 @@ function thImgUrlsEverything(opts) {
   try { push(ROAD_IMG); } catch (e11) {}
 
   /* 标题屏那张神社底图（固定写死的那张） */
-  try { push('https://a.imgckr.com/2026/10/10/XwSMu.jpg'); } catch (e12) {}
+  try { push('https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg'); } catch (e12) {}
 
   /* ── ② 立绘 ── */
   try { pushDeep(CHAR_STANDINGS_MULTI); } catch (e20) {}
@@ -15845,8 +16008,8 @@ function thImgReloadAll(silent) {
         tu = tbg.getAttribute('data-title-bg') === 'village'
           ? 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022588.jpg'
           : (tbg.getAttribute('data-title-bg') === 'shrine'
-            ? 'https://a.imgckr.com/2026/10/10/XwSMu.jpg'
-            : (seasonSceneUrl('开场白') || 'https://a.imgckr.com/2026/10/10/XwSMu.jpg'));
+            ? 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg'
+            : (seasonSceneUrl('开场白') || 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg'));
       } catch (eT) {}
       if (tu) { tbg.__thImgUrl = ''; thImgBind(tbg, tu, { silent: true, fresh: true }); }
     }
@@ -16552,8 +16715,8 @@ function thUpdateSeasonHud() {
       var want = tbg.getAttribute('data-title-bg') === 'village'
         ? 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022588.jpg'
         : (tbg.getAttribute('data-title-bg') === 'shrine'
-          ? 'https://a.imgckr.com/2026/10/10/XwSMu.jpg'
-          : (seasonSceneUrl('开场白') || 'https://a.imgckr.com/2026/10/10/XwSMu.jpg'));
+          ? 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg'
+          : (seasonSceneUrl('开场白') || 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg'));
       if (tbg.getAttribute('src') !== want) tbg.setAttribute('src', want);
     }
   } catch (e) {}
@@ -17088,7 +17251,7 @@ function placeAreaOf(loc) {
   /* ★ v157：后山是独立片区（小地图第四格），但地名判定仍归「神社」篇章 ——
      变量与推演里没有「后山篇」，只有神社篇的 28 个固值。 */
   if (/后山|山中·|神山|末社|遥拜|石佛|注连|云海|苔庭|溪谷|竹林|老杉|瀑布/.test(t)) return '神社';
-  if (/神社|鸟居|神龛|佛堂|檐廊|温泉|巫女|参道/.test(t)) return '神社';
+  if (/神社|鸟居|神龛|佛堂|檐廊|温泉|巫女|参道|樱花巨树/.test(t)) return '神社';
   if (/公寓|301|便利店|号门|号房|走廊|阳台|对面公园|小区/.test(t)) return '公寓';
   return '夏越村';
 }
@@ -21316,31 +21479,37 @@ function normalizeApartmentPlace(name) {
 
 /* ══ ★ v98：神社篇 8 个固值（与「地点总表 神社篇」一字不差一一对应） ══ */
 var SHRINE_PLACES = [
-  '鸟居长廊', '神龛佛堂外', '神龛佛堂里', '神社客房',
-  '神社温泉', '神社主卧', '神社主卧外', '神社小铺外', '神社小铺里',
-  /* ★ v157：神社后山 19 个新增正式地点（合计 28 个固值） */
-  '后山入口·夏樱',
-  '后山参道·石阶上行',
-  '后山·苔庭与石组',
-  '后山·溪谷小桥',
-  '后山·竹林深处',
-  '后山林道·苔石与老杉',
-  '后山回望·神社全景',
-  '后山·夕阳下的屋脊',
-  '后山·夜望灯火',
-  '山中·古老石段与鸟居',
-  '山中末社·苔覆小祠',
-  '山中·石佛群',
-  '山中·倒木与小径',
-  '山中·不动瀑布',
-  '神山·巨岩与注连绳',
-  '神山·风穴与雾',
-  '神山山脊·云海',
-  '神山·眺望台与远山',
-  '神山·山巅遥拜所'
+  /* ══ ★ 2026-12-07：神社篇地点整批重排 —— 只留有场景图的地点（共 16 个固值） ══
+     院内 12 个 + 后山 4 个（原 19 处削减约 80%）。
+     · 三位巫女各有一间主卧（神社主卧·凛音 / ·澪 / ·若叶），三间共用同一张场景图；
+       连同主卧门外的檐廊（神社主卧外）是一体，切换场景只在这四处之间转。
+     · 樱花巨树下：大院里那棵老樱树底下，这次新增。
+     · 后山只留 4 处：入口 → 苔庭 → 林道 → 山巅；其余 15 处下架，
+       旧档 / 旧正文里的旧地名由 SHRINE_BACK_RETIRED 自动迁到这 4 处（不会困在没有场景图的地方）。 */
+  '鸟居长廊', '神龛佛堂外', '神龛佛堂里', '樱花巨树下',
+  '神社主卧·凛音', '神社主卧·澪', '神社主卧·若叶', '神社主卧外',
+  '神社客房', '神社温泉', '神社小铺外', '神社小铺里',
+  '后山入口·夏樱', '后山·苔庭与石组', '后山林道·苔石与老杉', '神山·山巅遥拜所'
 ];
-/* ★ v157：后山 19 个正式地点名，供 normalizeShrinePlace 精确直通 */
-var SHRINE_BACK_NAMES = ['后山入口·夏樱', '后山参道·石阶上行', '后山·苔庭与石组', '后山·溪谷小桥', '后山·竹林深处', '后山林道·苔石与老杉', '后山回望·神社全景', '后山·夕阳下的屋脊', '后山·夜望灯火', '山中·古老石段与鸟居', '山中末社·苔覆小祠', '山中·石佛群', '山中·倒木与小径', '山中·不动瀑布', '神山·巨岩与注连绳', '神山·风穴与雾', '神山山脊·云海', '神山·眺望台与远山', '神山·山巅遥拜所'];
+/* 后山 4 个正式地点名，供 normalizeShrinePlace 精确直通 */
+var SHRINE_BACK_NAMES = ['后山入口·夏樱', '后山·苔庭与石组', '后山林道·苔石与老杉', '神山·山巅遥拜所'];
+/* ★ 2026-12-07：下架的 15 个后山地名 → 迁到保留的哪一处（老存档 / 旧正文兼容） */
+var SHRINE_BACK_RETIRED = {
+  '后山参道·石阶上行': '后山入口·夏樱',
+  '后山·溪谷小桥': '后山·苔庭与石组', '后山·竹林深处': '后山·苔庭与石组',
+  '后山回望·神社全景': '后山·苔庭与石组', '后山·夕阳下的屋脊': '后山·苔庭与石组', '后山·夜望灯火': '后山·苔庭与石组',
+  '山中·古老石段与鸟居': '后山林道·苔石与老杉', '山中末社·苔覆小祠': '后山林道·苔石与老杉',
+  '山中·石佛群': '后山林道·苔石与老杉', '山中·倒木与小径': '后山林道·苔石与老杉', '山中·不动瀑布': '后山林道·苔石与老杉',
+  '神山·巨岩与注连绳': '神山·山巅遥拜所', '神山·风穴与雾': '神山·山巅遥拜所',
+  '神山山脊·云海': '神山·山巅遥拜所', '神山·眺望台与远山': '神山·山巅遥拜所'
+};
+/* ★ 2026-12-07：三位巫女各有一间主卧 —— 谁的房间 → 哪一间。
+   光秃秃的「神社主卧」是旧存档写法，默认算凛音那间（三间本来就是同一张图）。 */
+var SHRINE_ROOM_OF = {
+  '凛音': '神社主卧·凛音', '澪': '神社主卧·澪', '若叶': '神社主卧·若叶',
+  '神代': '神社主卧·凛音', '月读': '神社主卧·澪', '斋宫': '神社主卧·若叶'
+};
+var SHRINE_ROOM_DEFAULT = '神社主卧·凛音';
 
 /* 同义词表：先长后短，小铺那两个单独判（因为要分外和外） */
 var SHRINE_SYNONYMS = [
@@ -21354,10 +21523,12 @@ var SHRINE_SYNONYMS = [
      ⚠ 必须排在「大院」之前判：屋里那道檐廊才是 '神社主卧外'。 */
   [/檐廊|廊下|木廊|外廊|走廊外|主卧外|主卧门外|寝室外|卧室外/, '神社主卧外'],
   [/大院|正庭|中庭|前庭|庭院|院子|佛堂外|境内|广场/, '神龛佛堂外'],
+  /* ★ 2026-12-07：院内新增「樱花巨树下」 */
+  [/樱花巨树|大樱树|老樱树|巨树下/, '樱花巨树下'],
   [/客房|和室|客间|留宿/, '神社客房'],
   [/温泉|汤池|浴场|汤屋|浴池/, '神社温泉'],
   /* ★ 「主卧外」必须在「主卧」之前判，否则会被主卧那条先吃掉 */
-  [/主卧|寝室|卧室|睡房|巫女的房间|自己住的房间/, '神社主卧'],
+  [/主卧|寝室|卧室|睡房|巫女的房间|自己住的房间/, SHRINE_ROOM_DEFAULT],
   [/山道|参道|鸟居|长廊|石阶|山路/, '鸟居长廊']
 ];
 
@@ -21368,7 +21539,7 @@ function isShrineScene(name) {
   for (var i = 0; i < SHRINE_PLACES.length; i++) { if (t.indexOf(SHRINE_PLACES[i]) !== -1) return true; }
   /* ★ v157：后山 19 个正式地点也要认。注意「山中·石佛群」这类名字
      不含「神社 / 鸟居」，不补这条会被判成非法地点，人卡在原地。 */
-  if (/鸟居|神龛|巫女|神代|后山|山中|神山|末社|遥拜|石佛|注连|云海|檐廊/.test(t)) return true;
+  if (/鸟居|神龛|巫女|神代|后山|山中|神山|末社|遥拜|石佛|注连|云海|檐廊|樱花巨树/.test(t)) return true;
   /* ② 同义词也要认（大院 / 参道 / 正殿 / 汤池 / 小灶…），否则 AI 写歪一点
         isKnownPlace 就会把地点判成非法，人卡在原地走不了。
         ★ 但得先排除“明明是别的篇章的地名”这种情况——
@@ -21379,7 +21550,8 @@ function isShrineScene(name) {
      「巫女的房间 / 巫女主卧 / 神社寝室」这类词本身带着神社身份，
      不该被「主卧」这个房间词排除掉；不先认它们的话，AI 写「巫女的房间」
      会变成空图（保持上一张背景），玩家会以为卡死了。 */
-  if (/巫女|神社|神代|神龛|斋宫|月读|鸟居/.test(t)) return true;
+  /* ★ 2026-12-07：樱花巨树下是院内固值；凛音 / 澪 / 若叶 + 房间词 = 她们各自主卧的歪写法 */
+  if (/巫女|神社|神龛|斋宫|月读|鸟居|樱花巨树|凛音|澪|若叶/.test(t)) return true;
   /* ★ v164：排除名单必须把「主卧 / 卧室 / 寝室 / 睡房」也列进来。
      v98 当时漏了这几个词 —— 名单里有「次卧」却没有「主卧」，
      于是「春日大平家·主卧」「山上左寻家·主卧」「吉川大田家·主卧」「西村太郎家·主卧」
@@ -21413,11 +21585,19 @@ function normalizeShrinePlace(name) {
   /* ★ v157：后山 19 个名字带「·」且不含任何同义词，必须原样直通，
      否则会被下面的 flat 替换 + 同义词表判成认不出，地点写不进变量。 */
   if (typeof SHRINE_BACK_NAMES !== 'undefined' && SHRINE_BACK_NAMES.indexOf(raw) !== -1) return raw;
+  /* ★ 2026-12-07：已下架的后山地名 → 迁到保留的那 4 处之一（老存档 / 旧正文） */
+  if (typeof SHRINE_BACK_RETIRED !== 'undefined' && SHRINE_BACK_RETIRED[raw]) return SHRINE_BACK_RETIRED[raw];
   var flat = raw.replace(/[\s\u3000]/g, '')
                 .replace(/[·．。・•▪\/\\|=＋+_]/g, '-')
                 .replace(/[—－–〜~]|的/g, '')
                 .replace(/-{2,}/g, '-');
   if (SHRINE_PLACES.indexOf(flat) !== -1) return flat;
+  /* ★ 2026-12-07：三位巫女各有一间主卧 —— 带「·」的新固值（flat 里 · 已变成 -），
+     以及「凛音主卧」「澪的房间」这类歪写法，都归到本人那一间。 */
+  var rm = /神社主卧[-\s]*(凛音|澪|若叶)/.exec(flat) || /(凛音|澪|若叶)[-\s]*(主卧|寝室|卧室|睡房|房间)/.exec(flat);
+  if (rm && SHRINE_ROOM_OF[rm[1]]) return SHRINE_ROOM_OF[rm[1]];
+  if (typeof SHRINE_BACK_RETIRED !== 'undefined' && SHRINE_BACK_RETIRED[flat]) return SHRINE_BACK_RETIRED[flat];
+  if (/樱花巨树|大樱树|老樱树|巨树下/.test(flat)) return '樱花巨树下';
   /* ★ v164：神社专属词先直通，别被下面的篇章排除挡掉 */
   if (/巫女|神社|神龛|斋宫|月读/.test(flat)) {
     /* ★ v165j：「主卧门外」必须排在「主卧」之前判。
@@ -21434,8 +21614,13 @@ function normalizeShrinePlace(name) {
        判据：走到这个分支说明已经带神社专属字眼（神社/巫女/神龛/斋宫/月读），
        所以这里的院子类词一律归 神龛佛堂外。 */
     if (/大院|正庭|中庭|前院|庭院|院子|境内|广场|佛堂外/.test(flat)) return '神龛佛堂外';
-    if (/主卧|寝室|卧室|睡房|房间/.test(flat)) return '神社主卧';
+    if (/主卧|寝室|卧室|睡房|房间/.test(flat)) return SHRINE_ROOM_DEFAULT;
   }
+  /* ★ 2026-12-07：主卧门外那道檐廊，「主卧门外 / 寝室外 / 卧室门外」这类写法
+     自带房间词，会被下面的宅邸排除名单打死、归一化返回空 ⇒ 地点写不进、场景图跟不到。
+     只要不带别人家的宅邸名 / 公寓房号，就归 神社主卧外（住处共用的玄关）。 */
+  if (/主卧门外|主卧外|寝室外|卧室门外|睡房门外|睡房外|屋外檐廊|檐廊|廊下|木廊|外廊/.test(flat)
+      && !/山上|左寻|吉川|大田|西村|太郎|春日|大平|公寓|\d{3}室/.test(flat)) return '神社主卧外';
   /* ★ v164：进同义词表之前，先把「别的篇章的地名」挡在门外。
      isShrineScene 修好之后这个分支理论上走不到（调用方都会先问 isShrineScene），
      但 normalizeShrinePlace 是独立函数，别处可能直接调；守着这一层，
@@ -27608,6 +27793,16 @@ function setupInteractions(shell) {
       if (!canonA) { try { popToast('不认得这个公寓地点，先留在原地：' + locName); } catch (eN) {} return; }
       locName = canonA;
     }
+    /* ══ 2026-12-07：神社篇兼容 —— 歪写法 / 已下架的后山地名 / 光秃秃的「神社主卧」
+       先拉回现行固值（16 个之一），拉不回就原样不动。老存档停在已下架的后山地名时，
+       靠这一步落到还有场景图的那 4 处上。 ══ */
+    try {
+      var _slName = String(locName == null ? '' : locName).trim();
+      if (_slName && SHRINE_PLACES.indexOf(_slName) < 0 && !isApartmentScene(_slName) && !/山上|左寻|吉川|大田|西村|太郎|春日|大平/.test(_slName)) {
+        var _canonS = normalizeShrinePlace(_slName);
+        if (_canonS && SHRINE_PLACES.indexOf(_canonS) >= 0) locName = _canonS;
+      }
+    } catch (eShrineCanon) {}
     /* ══ ★★ 09:1x：**门禁闸** —— 任何一条进屋的路都要过这里 ══════════════
        作者原话：「进别人家要敲门，不能直接进。」
        这一道管的是**所有绕开选项栏的路**：地图跳转、连携移动、正文地点标签、
@@ -28305,7 +28500,7 @@ var MvuSelfHealing = (function() {
     var one = {
       roles: "春日久美子、春日葵、春日静奈、吉川美穗、山上椿芽、香本千玲、白坂结奈、西村百花、神谷奈绪、桃崎千鹤、藤宫紫苑、水野千晴、松本美咲、神代凛音、月读澪、斋宫若叶",
       victims: "春日大平、吉川大田、山上左寻、西村太郎、香本拓也、吉川宏、山上和也、西村诚、香本悠、智本大和、神谷健太、冈坂日川、冈坂太郎、中村拓真、早川慎二、白石恭介",
-      places: "夏越村（春日大平家及各家宅邸、小卖铺、林间小路、林间庙宇、村口大门、乡村公园等）、幸福公寓（公寓楼下、各层走廊、301室、便利店、公寓对面公园）、神社（鸟居长廊、神龛佛堂、神社客房、神社温泉、神社主卧、神社小铺）"
+      places: "夏越村（春日大平家及各家宅邸、小卖铺、林间小路、林间庙宇、村口大门、乡村公园等）、幸福公寓（公寓楼下、各层走廊、301室、便利店、公寓对面公园）、神社（鸟居长廊、神龛佛堂、樱花巨树下、神社客房、神社温泉、神社主卧、神社小铺、后山 4 处）"
     };
     return { '夏越村': one, '公寓': one, '神社': one };   /* 三个键都指同一份，老调用点不用改 */
   })();
@@ -31181,7 +31376,6 @@ async function updateContainer(shell) {
     try {
       if (!titleScreen || !titleInner) return;
       if (titleScreen.hasAttribute('hidden') || titleScreen.style.display === 'none') return;
-      titleInner.style.transform = '';
       var boxW = titleScreen.clientWidth || 0;
       var boxH = titleScreen.clientHeight || 0;
       if (!boxW || !boxH) {
@@ -31268,7 +31462,6 @@ async function updateContainer(shell) {
     titleScreen.removeAttribute('hidden');
     /* ★ 手机 / 矮屏：整页量一下，装不下就整体缩小，绝不截掉按钮 */
     try { fitTitleScreen(); } catch (eFts) {}
-    setTimeout(function () { try { fitTitleScreen(); } catch (eFts2) {} }, 60);
     /* ★ 本聊天已经有进度时，主菜单多一个【▶ 回到游戏】，不必再走「开始游戏」 */
     if (btnTitleResume) {
       if (isGameStarted()) btnTitleResume.removeAttribute('hidden');
@@ -32799,6 +32992,7 @@ function mountInSlot() {
   try { setupHudFold(el); } catch (eHud) { try { console.warn('v148 setupHudFold 失败：', eHud); } catch (eW) {} }
   /* ★ v149：进游戏后后台预热素材缓存（30 秒后开始，不抢首屏带宽） */
   try { thImgWarmBoot(); } catch (eWarm) {}
+  try { thNavInstall(); } catch (eNav) {}
   updateContainer(el);
   restoreSavedPlace(el);
 }
