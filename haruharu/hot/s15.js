@@ -1,4 +1,5 @@
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=229;window.__SPR_CARD_VER="v2.07";window.__SPR_CARD_LABEL__="v2.07（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=230;window.__SPR_CARD_VER="v2.08";window.__SPR_CARD_LABEL__="v2.08（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+var __THIS_CORE_IS_SPRING__ = true;
 /* ★ 2026-11-24：装载标记 —— 20-heal 垫片用它判断 10-core 是否已在场，避免二次加载 */
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
 /* ============================================================
@@ -4001,7 +4002,7 @@ function thSceneCardsRender() {
 
   var _dispArea = area;
   try { if ((area === '夏日乡间' || area === '原作夏日') && String((function(){ try { return localStorage.getItem('SPR_OPEN_VER') || ''; } catch (e0) { return ''; } })()) === 'spring') _dispArea = '夏越村'; } catch (eDisp) {}
-  var html = '<div class="th-scene-headline"><b style="color:#111 !important;">移动 · ' + thSceneEsc(_dispArea === '公寓' ? '幸福公寓' : _dispArea) + '</b><span style="color:#555 !important;">点卡片直接前往，不再经过路段</span></div>';
+  var html = '<div class="th-scene-headline"><b style="color:#f6e3b4 !important;">移动 · ' + thSceneEsc(_dispArea === '公寓' ? '幸福公寓' : _dispArea) + '</b><span style="color:#cbb98f !important;">点卡片直接前往，不再经过路段</span></div>';
   var openName = String(TH_SCENE_CARD_OPEN || '');
   var openGroup = null;
   if (openName) {
@@ -4019,8 +4020,8 @@ function thSceneCardsRender() {
       html += '<button type="button" class="th-scene-card' + (rIsHere ? ' is-here' : '') + '" data-th-scene-go="' + thSceneEsc(rk) + '">' +
         '<span class="thumb" style="display:block;position:relative;height:104px;background-color:#e9e9e9;border-bottom:2px solid #111;overflow:hidden;"><img class="th-scene-img" src="' + thSceneEsc(rurl) + '" data-fb="' + thSceneEsc(rurl2) + '" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;"></span>' +
         (rIsHere ? '<span class="here">现在位置</span>' : '') +
-        '<span class="nm" style="color:#111 !important;">' + thSceneEsc(thSceneCardRoomLabel(area, openGroup, rk)) + '</span>' +
-        '<span class="sub" style="color:#555 !important;">' + thSceneEsc(rk.indexOf('·') > 0 ? '房间' : '地点') + '</span>' +
+        '<span class="nm" style="color:#f6e3b4 !important;">' + thSceneEsc(thSceneCardRoomLabel(area, openGroup, rk)) + '</span>' +
+        '<span class="sub" style="color:#cbb98f !important;">' + thSceneEsc(rk.indexOf('·') > 0 ? '房间' : '地点') + '</span>' +
         '</button>';
     }
     html += '</div>';
@@ -4046,8 +4047,8 @@ function thSceneCardsRender() {
         '<span class="thumb" style="display:block;position:relative;height:104px;background-color:#e9e9e9;border-bottom:2px solid #111;overflow:hidden;"><img class="th-scene-img" src="' + thSceneEsc(url) + '" data-fb="' + thSceneEsc(url2) + '" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;"></span>' +
         (isHere ? '<span class="here">现在位置</span>' : '') +
         (ppl ? '<span class="ppl">' + ppl + ' 人</span>' : '') +
-        '<span class="nm" style="color:#111 !important;">' + thSceneEsc(g.name) + '</span>' +
-        '<span class="sub" style="color:#555 !important;">' + thSceneEsc(sub) + '</span>' +
+        '<span class="nm" style="color:#f6e3b4 !important;">' + thSceneEsc(g.name) + '</span>' +
+        '<span class="sub" style="color:#cbb98f !important;">' + thSceneEsc(sub) + '</span>' +
         '</button>';
     }
     html += '</div>';
@@ -4412,7 +4413,7 @@ function thMapOpen(preselect) {
     var _m2 = thEl('th-gal-mapmodal');
     if (_m2) {
       _m2.classList.add('th-scene-mode');
-      var _c2 = _m2.querySelector('#th-map-cost'); if (_c2) { _c2.textContent = '点卡片直接前往 · 不经过路段'; _c2.style.setProperty('color', '#111', 'important'); _c2.style.setProperty('font-weight', '700', 'important'); }
+      var _c2 = _m2.querySelector('#th-map-cost'); if (_c2) { _c2.textContent = '点卡片直接前往 · 不经过路段'; _c2.style.setProperty('color', '#e6d7b4', 'important'); _c2.style.setProperty('font-weight', '700', 'important'); }
       var _g2 = _m2.querySelector('#th-map-btn-go'); if (_g2) _g2.style.display = 'none';
     }
   } catch (eSM) {}
@@ -9670,6 +9671,84 @@ var STYLE = `<style id="th-gal-shell-style">
   #haru-status-host #th-gal-mapmodal .th-scene-headline span,
   #haru-status-host #th-gal-mapmodal .th-scene-backrow b { color: #111111 !important; }
   #haru-status-host #th-gal-mapmodal .th-scene-card .sub { color: #555555 !important; }
+  /* ══════════ 2026-12-07：场景卡 / 地图 暗金浅金主题 ══════════ */
+  .th-gal-mapmodal {
+    background: radial-gradient(ellipse at 50% 0%, #2a2116 0%, #14100a 68%, #0a0805 100%) !important;
+    color: #f6e3b4 !important;
+  }
+  .th-scene-cards-layer { background: transparent !important; }
+  .th-scene-card {
+    background: linear-gradient(165deg, rgba(38, 31, 21, 0.97), rgba(20, 16, 11, 0.99)) !important;
+    border: 1.5px solid rgba(200, 164, 92, 0.55) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(246, 227, 180, 0.06) !important;
+  }
+  .th-scene-card:hover {
+    border-color: #e0b96f !important;
+    background: linear-gradient(165deg, rgba(58, 44, 24, 0.98), rgba(30, 24, 15, 0.99)) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.62), 0 0 16px rgba(200, 164, 92, 0.25) !important;
+  }
+  .th-scene-card .thumb { background-color: #1a1510 !important; border-bottom: 1px solid rgba(200, 164, 92, 0.55) !important; }
+  .th-scene-card .nm { color: #f6e3b4 !important; }
+  .th-scene-card .sub { color: #cbb98f !important; }
+  .th-scene-card.is-here {
+    border-color: #c8503c !important;
+    box-shadow: 0 0 0 2px rgba(200, 80, 60, 0.28), 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+  }
+  .th-scene-card .here {
+    background: #c8503c !important; color: #fff8e6 !important;
+    border: 1px solid #e0b96f !important; border-radius: 999px !important;
+  }
+  .th-scene-card .ppl {
+    background: rgba(20, 16, 11, 0.92) !important; color: #f6e3b4 !important;
+    border: 1px solid rgba(200, 164, 92, 0.55) !important; border-radius: 999px !important;
+  }
+  .th-scene-headline b { color: #f6e3b4 !important; }
+  .th-scene-headline span { color: #cbb98f !important; }
+  .th-scene-backrow b { color: #f6e3b4 !important; }
+  .th-scene-backrow .bk {
+    background: rgba(20, 16, 11, 0.9) !important; color: #f6e3b4 !important;
+    border: 1.5px solid rgba(200, 164, 92, 0.55) !important; border-radius: 999px !important;
+  }
+  .th-scene-empty { color: #cbb98f !important; border-color: rgba(200, 164, 92, 0.4) !important; }
+  .th-map-head { background: linear-gradient(180deg, rgba(12, 10, 7, 0.92) 0%, rgba(12, 10, 7, 0.5) 58%, rgba(12, 10, 7, 0) 100%) !important; }
+  .th-map-foot { background: linear-gradient(0deg, rgba(12, 10, 7, 0.95) 0%, rgba(12, 10, 7, 0.55) 55%, rgba(12, 10, 7, 0) 100%) !important; }
+  .th-map-title { color: #f6e3b4 !important; }
+  .th-map-sub { color: #cbb98f !important; }
+  .th-map-cost { color: #e6d7b4 !important; font-weight: 700 !important; }
+  .th-map-tab, .th-map-tbtn {
+    background: rgba(20, 16, 11, 0.9) !important; color: #e6d7b4 !important;
+    border: 1px solid rgba(200, 164, 92, 0.45) !important; border-radius: 999px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+  }
+  .th-map-tab:hover, .th-map-tbtn:hover { background: #3a2c18 !important; color: #fff3cf !important; }
+  .th-map-tab.is-on {
+    background: linear-gradient(160deg, #e0b96f, #c8a45c) !important;
+    color: #1a1408 !important; border-color: #e0b96f !important;
+  }
+  .th-map-help-card {
+    background: linear-gradient(165deg, #241d13, #14100b) !important;
+    border: 1px solid rgba(200, 164, 92, 0.45) !important; color: #e6d7b4 !important;
+  }
+  .th-map-help-hd { color: #f6e3b4 !important; border-bottom-color: rgba(200, 164, 92, 0.25) !important; }
+  .th-map-help-bd { color: #cbb98f !important; }
+  .th-scene-switch-btn {
+    background: linear-gradient(160deg, #3a2c18, #1c150c) !important;
+    color: #f6e3b4 !important;
+    border: 1.5px solid rgba(226, 184, 87, 0.75) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(246, 227, 180, 0.12), 0 0 14px rgba(200, 164, 92, 0.18) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+  }
+  .th-scene-switch-btn:hover { background: linear-gradient(160deg, #e0b96f, #c8a45c) !important; color: #1a1408 !important; }
+  #haru-status-host #th-gal-mapmodal .th-scene-card .nm,
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-scene-card .nm { color: #f6e3b4 !important; }
+  #haru-status-host #th-gal-mapmodal .th-scene-card .sub,
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-scene-card .sub { color: #cbb98f !important; }
+  #haru-status-host #th-gal-mapmodal .th-scene-headline b,
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-scene-headline b { color: #f6e3b4 !important; }
+  #haru-status-host #th-gal-mapmodal .th-scene-headline span,
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-scene-headline span { color: #cbb98f !important; }
   /* ══════════ v140：玩家信息屏重做 ══════════
      原来是四个并排黑框 + 亮黄粗标签，压在樱花背景上又糊又挤。
      现在改成一张玻璃卡片：细金边、内阴影、竖条标签、聚焦柔光，行距舒展。 */
@@ -15607,6 +15686,13 @@ function thImgWarmStart(arc, delay) {
 function thImgWarmRun(arc) {
   if (_thWarmBusy) return Promise.resolve({ skipped: true });
   if (!thCacheSupported()) return Promise.resolve({ skipped: true });
+  /* 2026-12-07：双核二合一——游戏版只让春日核心预热 */
+  try {
+    var _mm = '', _ovv = '';
+    try { _mm = localStorage.getItem('SPR_UNIFIED_MODE') || ''; } catch (eM0) {}
+    try { _ovv = localStorage.getItem('SPR_OPEN_VER') || ''; } catch (eM1) {}
+    if (_mm !== 'game' || _ovv === 'summer') return Promise.resolve({ skipped: true, reason: 'mode' });
+  } catch (eGate) {}
   /* 生成中不抢带宽 —— 正文流优先 */
   try {
     if (typeof isGenerating === 'function' && isGenerating()) return Promise.resolve({ skipped: true });
@@ -15632,6 +15718,7 @@ function thImgWarmRun(arc) {
     }
   } catch (eAll) {}
 
+  if (list.length > 120) list.length = 120;   /* 2026-12-07：只热当前篇章，封顶 120 */
   if (!list.length) return Promise.resolve({ total: 0, ok: 0 });
 
   _thWarmBusy = true;
