@@ -1,4 +1,4 @@
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=240;window.__SPR_CARD_VER="v2.10";window.__SPR_CARD_LABEL__="v2.10（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=241;window.__SPR_CARD_VER="v2.11";window.__SPR_CARD_LABEL__="v2.11（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = true;
 /* ★ 2026-11-24：装载标记 —— 20-heal 垫片用它判断 10-core 是否已在场，避免二次加载 */
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -7504,7 +7504,10 @@ var STYLE = `<style id="th-gal-shell-style">
   /* ⚠ 别把 .th-gal-title-inner 一起封顶 —— 它自己就是 max-width:520px 的设计宽度，
      写成 100% 会让内容摊到整个窗口宽（实测 1403px），卡片全散开。 */
   .th-gal-title-screen > *:not(.th-gal-title-inner) { max-width: 100% !important; box-sizing: border-box !important; }
-  .th-gal-title-inner { max-width: min(520px, 100%) !important; }
+  .th-gal-title-inner { max-width: min(520px, 100%) !important; transition: transform .18s ease !important; }
+  /* 2026-12-08：作品选择页贴上来之前先藏住原版标题内层，避免第二页先闪 */
+  .th-gal-title-screen.kxq-boot .th-gal-title-inner{visibility:hidden !important; animation:kxqBootReveal 0s linear 8s forwards !important;}
+  @keyframes kxqBootReveal{to{visibility:visible !important;}}
   .th-gal-title-screen[hidden] {
     display: none !important;
   }
@@ -14023,7 +14026,7 @@ function buildShellDOM() {
       /* ★ v148：右侧拉手。折叠时贴在画面右缘，移上去 / 点一下就展开三栏 */
       '<div class="th-gal-hud-grip is-on" data-th-hudgrip="1" title="展开顶栏与功能面板"></div>' +
       /* ══ Galgame 标题首页 (春日狂想曲) ══ */
-      '<div class="th-gal-title-screen" id="th-gal-title-screen">' +
+      '<div class="th-gal-title-screen kxq-boot" id="th-gal-title-screen">' +
         /* ★ v153：标题页固定用神社篇最漂亮那张（神龛佛堂外·前庭正殿）。
            以前这张会被 seasonSceneUrl('开场白') 覆盖成村里四季图，
            于是「开局图放错了」。现在写死神社，并且 thUpdateSeasonHud 不再动它。 */
@@ -14062,13 +14065,6 @@ function buildShellDOM() {
                 '<span class="btn-text">版本查看</span>' +
               '</button>' +
             '</div>' +
-            '<button type="button" class="th-gal-help-btn" data-th-help="menu">❓ 说明</button>' +
-            '<div class="th-gal-help-box" data-th-helpbox="menu" hidden>' +
-              '<div class="th-gal-help-line">《春日狂想曲》三线物语：夏越村、幸福公寓、山上神社三个片区<b>连成同一个世界</b>，随时能来回走。</div>' +
-              '<div class="th-gal-help-line">点「开始游戏」进入开局向导，一共八步：选篇章 → 选模式 → 选季节 → 选插图 → 选对话框 → 填玩家信息 → 选开局类型 → 汇总确认。</div>' +
-              '<div class="th-gal-help-line"><b>每一步都有各自的「说明」按钮</b>，默认收起，点开才展开；最后一步按下「确认开局」才真正进游戏。</div>' +
-              '<div class="th-gal-help-line">「继续游戏」读当前聊天存档；「回到游戏」不重写开场，直接回你上次的位置。</div>' +
-            '</div>' +
           '</div>' +
           /* ══ ★ v1.27：开局第一屏 —— 选「游戏版 / 文字版」══
              作者原话：「开始游戏的第一页就弄出来，选择玩游戏还是文字版，
@@ -14091,13 +14087,6 @@ function buildShellDOM() {
                 '<div class="th-gal-branch-name">文字版</div>' +
                 '<div class="th-gal-branch-desc">打字阅读 · 状态栏 · 手机上更省电</div>' +
               '</div>' +
-            '</div>' +
-            '<button type="button" class="th-gal-help-btn" data-th-help="play">❓ 说明</button>' +
-            '<div class="th-gal-help-box" data-th-helpbox="play" hidden>' +
-              '<div class="th-gal-help-line"><b>游戏版</b>：全屏壳，有立绘、对话框、点选移动、标题界面，画面感最强。</div>' +
-              '<div class="th-gal-help-line"><b>文字版</b>：回到酒馆原生的聊天界面，打字读剧情，底部有状态栏和小地图。手机、慢网更顺。</div>' +
-              '<div class="th-gal-help-line">选<b>文字版</b>会写入卡数据并<b>自动刷新网页</b>，刷新完就已经是文字版了，不用再点一次。</div>' +
-              '<div class="th-gal-help-line">选错了也没关系：游戏里右下角那颗悬浮球随时能换回来。</div>' +
             '</div>' +
             '<button type="button" class="th-gal-branch-back" id="th-play-btn-back">◀ 返回主菜单</button>' +
           '</div>' +
@@ -14131,13 +14120,6 @@ function buildShellDOM() {
                 '<div class="th-gal-branch-desc">走不出去的结界 · 五位</div>' +
               '</div>' +
             '</div>' +
-            '<button type="button" class="th-gal-help-btn" data-th-help="branch">❓ 说明</button>' +
-            '<div class="th-gal-help-box" data-th-helpbox="branch" hidden>' +
-              '<div class="th-gal-help-line">三个篇章<b>只决定开局站在哪，不锁人</b>：三处连通，所有角色条目常开，之后随时能走过去。</div>' +
-              '<div class="th-gal-help-line">夏越村：乡下老家，七位熟女与八位苦主；幸福公寓：都市公寓<b>五位</b>女主；山上神社：走不出去的结界，<b>三位巫女加两位非人，共五位</b>。</div>' +
-              '<div class="th-gal-help-line">神社那两位非人是白蔵主（温柔又妩媚的好妖）与御神木之灵（温柔带着母性），她们不进角色列表，也不设好感；<b>神社永远没有苦主</b>。</div>' +
-              '<div class="th-gal-help-line">《山裾の神社》那条夏天午后本殿后方多出来的小路，只供安静驻足，<b>绝对不能许愿</b>。</div>' +
-            '</div>' +
             '<button type="button" class="th-gal-branch-back" id="th-branch-btn-back">◀ 返回主菜单</button>' +
           '</div>' +
           /* ★ 2026-11-21：模式概念取消 —— 「选模式」这一屏整块删除，选完篇章直接进选季节。 */
@@ -14166,13 +14148,6 @@ function buildShellDOM() {
                 '<div class="th-gal-branch-desc">雪与暖炉 · 厚衣、白气、早暗</div>' +
               '</div>' +
             '</div>' +
-            '<button type="button" class="th-gal-help-btn" data-th-help="season">❓ 说明</button>' +
-            '<div class="th-gal-help-box" data-th-helpbox="season" hidden>' +
-              '<div class="th-gal-help-line">春 / 夏 / 秋 / 冬各有景物、衣着、气味、光线与<b>一套场景图</b>；天气按季节概率每跨一天变化，也能在顶栏手动切。</div>' +
-              '<div class="th-gal-help-line">原设定里的「盛夏 / 暑假 / 夏越祭 / 蝉鸣 / 三伏天」<b>只在夏季生效</b>，选了冬天就不许再写蝉鸣。</div>' +
-              '<div class="th-gal-help-line">季节与天气由外置脚本写入，AI 不许在变量补丁里改；神社后山 4 处已有春 / 夏 / 秋 / 冬 四季图（夏为原图），其余场景留空时自动回退到原图，不会白屏。</div>' +
-              '<div class="th-gal-help-line"><b>进游戏后顶栏随时能换季 / 换天气</b>，不用重开聊天。</div>' +
-            '</div>' +
             '<button type="button" class="th-gal-branch-back" id="th-season-btn-back">◀ 返回选模式</button>' +
           '</div>' +
           /* ══ ★ v136：选完季节还有一步「选插图」 ══ */
@@ -14197,14 +14172,6 @@ function buildShellDOM() {
                 '<div class="th-gal-branch-desc">新旧两套拼一条队列 · 一轮能翻到两套图</div>' +
               '</div>' +
             '</div>' +
-            '<button type="button" class="th-gal-help-btn" data-th-help="art">❓ 说明</button>' +
-            '<div class="th-gal-help-box" data-th-helpbox="art" hidden>' +
-              '<div class="th-gal-help-line"><b>旧插图</b>：原版全套 57 组动作图 / 立绘 / 场景图；<b>新插图</b>：只用新套图，缺的自动沿用旧图；<b>新旧融合</b>：两套拼一条队列，一轮能翻到两套。</div>' +
-              '<div class="th-gal-help-line"><b>角色没有任何新图时整套沿用旧插图</b>；角色有新图但某个动作缺图，只回退那个动作。融合态不拼空队列。</div>' +
-              '<div class="th-gal-help-line"><b>新插图是默认</b>：11 位角色立绘 + 近 400 张动作插图都已实装；某个角色新图缺某个动作时，只回退那一个动作，不会整套变旧。</div>' +
-              '<div class="th-gal-help-line">四季 / 天气场景图属于季节系统，两套插图版本共用，不随这里切换。</div>' +
-              '<div class="th-gal-help-line">版本写进存档；<b>进游戏后顶栏随时能在三套之间切换</b>，不用重开聊天。</div>' +
-            '</div>' +
             '<button type="button" class="th-gal-branch-back" id="th-art-btn-back">◀ 返回选季节</button>' +
           '</div>' +
           /* ══ ★ v139：第五屏 · 玩家信息（四项全部可空） ══ */
@@ -14215,13 +14182,6 @@ function buildShellDOM() {
               '<label class="th-gal-pi-row"><span class="th-gal-pi-key">外貌身材</span><input type="text" id="th-pi-body" maxlength="200" placeholder="可空" /></label>' +
               '<label class="th-gal-pi-row"><span class="th-gal-pi-key">玩家年龄</span><input type="text" id="th-pi-age" maxlength="24" placeholder="可空" /></label>' +
               '<label class="th-gal-pi-row"><span class="th-gal-pi-key">玩家性格</span><input type="text" id="th-pi-mind" maxlength="200" placeholder="可空" /></label>' +
-            '</div>' +
-            '<button type="button" class="th-gal-help-btn" data-th-help="playerinfo">❓ 说明</button>' +
-            '<div class="th-gal-help-box" data-th-helpbox="playerinfo" hidden>' +
-              '<div class="th-gal-help-line">★ <b>u 不可被定义</b>：四项全部可空，<b>留空＝不定义</b>。模型严禁替你补写长相、年纪、性格、身份，也不许自造名字，正文只用「你」。</div>' +
-              '<div class="th-gal-help-line">只有你亲手填的项才生效，且<b>只按填的原样用</b>：不许扩写、不许由一项引申出另一项（填了姓名不代表可以编年龄）。</div>' +
-              '<div class="th-gal-help-line">姓名留空时不许叫「少年 / 客人 / 旅人」；<b>开场白本身也不定义你</b>。</div>' +
-              '<div class="th-gal-help-line">这四项只影响称呼与描写，不影响任何女角色、好感度或剧情；写进存档，模型禁止修改。</div>' +
             '</div>' +
             '<div class="th-gal-pi-actions">' +
               '<button type="button" class="th-gal-branch-back" id="th-pi-btn-back">◀ 返回选插图</button>' +
@@ -14243,26 +14203,12 @@ function buildShellDOM() {
                 '<div class="th-gal-branch-desc">按原本好感起步 · 慢慢培养</div>' +
               '</div>' +
             '</div>' +
-            '<button type="button" class="th-gal-help-btn" data-th-help="starttype">❓ 说明</button>' +
-            '<div class="th-gal-help-box" data-th-helpbox="starttype" hidden>' +
-              '<div class="th-gal-help-line"><b>梦幻开局</b>：所有女角色好感度一律从 <b>100</b> 起，一开始就亲近、主动、不设防；<b>只改好感</b>，恶堕值 / 苦主 / 剧情线照原样。</div>' +
-              '<div class="th-gal-help-line">高好感不代替剧情推进，不会一开场就全都同意；神社两位非人不进列表，也不给她们加好感；好感不许被重算回 20。</div>' +
-              '<div class="th-gal-help-line"><b>正常开局</b>：好感按原本的开局数值起步（多数 20、白坂结奈 90），按变量规则正常增长。</div>' +
-              '<div class="th-gal-help-line">开局类型写进存档，模型禁止修改；与四季、插图互不影响。</div>' +
-            '</div>' +
             '<button type="button" class="th-gal-branch-back" id="th-st-btn-back">◀ 返回玩家信息</button>' +
           '</div>' +
           /* ══ ★ v139：第七屏 · 汇总确认（只读，按确认才开局） ══ */
           '<div class="th-gal-title-confirm-box" id="th-gal-title-confirm-box" hidden>' +
             '<div class="th-gal-branch-header">✦ 请确认你选的全部内容 ✦</div>' +
             '<div class="th-gal-confirm-list" id="th-confirm-list"></div>' +
-            '<button type="button" class="th-gal-help-btn" data-th-help="confirm">❓ 说明</button>' +
-            '<div class="th-gal-help-box" data-th-helpbox="confirm" hidden>' +
-              '<div class="th-gal-help-line">这一屏只做一件事：把前面七步选的<b>全部列出来给你核对</b>，只读、不改。</div>' +
-              '<div class="th-gal-help-line">想改哪一项，点「返回上一步」逐级退回对应环节重选；插图 / 季节 / 天气进游戏后还能在顶栏随时切。</div>' +
-              '<div class="th-gal-help-line">确认无误后点「✅ 确认开局」，才会写入存档、写开场、<b>正式进入游戏</b>。</div>' +
-              '<div class="th-gal-help-line">正文里不会出现任何界面词（说明 / 确认 / 选项 / 版本号），向导只是开局前的界面。</div>' +
-            '</div>' +
             '<div class="th-gal-pi-actions">' +
               '<button type="button" class="th-gal-branch-back" id="th-confirm-btn-back">◀ 返回上一步</button>' +
               '<button type="button" class="th-gal-confirm-go" id="th-confirm-btn-go">✅ 确认开局</button>' +
@@ -31357,6 +31303,7 @@ async function updateContainer(shell) {
     }
   } catch (eRB) {}
   var titleInner = shell.querySelector('.th-gal-title-inner');
+  var _fitSig = '', _fitLastSt = '', _fitInnerRef = null;
 
   /* ★ 18:00：设备模式二选一已按作者要求整个撤掉。
      全屏仍由原来的悬浮球触发；窄屏该显示几个立绘由渲染代码按屏幕宽度决定。 */
@@ -31396,6 +31343,9 @@ async function updateContainer(shell) {
       var needH = Math.max(titleInner.scrollHeight || 0, titleInner.offsetHeight || 0);
       if (!needW || !needH) return;
       var k = Math.min(1, availW / needW, availH / needH);
+      var _fsig = Math.round(boxW) + 'x' + Math.round(boxH) + ':' + Math.round(needW) + 'x' + Math.round(needH) + ':' + k.toFixed(3);
+      if (_fsig === _fitSig) return;
+      _fitSig = _fsig;
       if (k < 0.995) {
         titleInner.style.transformOrigin = 'top center';
         titleInner.style.transform = 'scale(' + k.toFixed(3) + ')';
@@ -31460,8 +31410,18 @@ async function updateContainer(shell) {
     }
     titleScreen.style.display = 'flex';
     titleScreen.removeAttribute('hidden');
-    /* ★ 手机 / 矮屏：整页量一下，装不下就整体缩小，绝不截掉按钮 */
-    try { fitTitleScreen(); } catch (eFts) {}
+    /* ★ 2026-12-08：只在步骤真的变了才重新量；量之前先清旧缩放，放到 rAF（首帧绘制前）
+       再算，避免「先按旧尺寸画一帧、下一拍才缩」；200ms 再兜一次，接晚到的字体/图片。 */
+    try {
+      if (titleInner !== _fitInnerRef) { _fitInnerRef = titleInner; _fitSig = ''; _fitLastSt = ''; }
+      if (_fitLastSt !== st) {
+        _fitLastSt = st;
+        _fitSig = '';
+        var _fitNow = function () { try { fitTitleScreen(); } catch (eF) {} };
+        try { requestAnimationFrame(_fitNow); } catch (eR0) { _fitNow(); }
+        try { setTimeout(_fitNow, 200); } catch (eT1) {}
+      }
+    } catch (eFts) {}
     /* ★ 本聊天已经有进度时，主菜单多一个【▶ 回到游戏】，不必再走「开始游戏」 */
     if (btnTitleResume) {
       if (isGameStarted()) btnTitleResume.removeAttribute('hidden');

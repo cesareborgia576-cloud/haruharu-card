@@ -23,6 +23,9 @@
     return window;
   })();
   function getDoc() { try { return HOST.document || document; } catch (e) { return document; } }
+  /* 2026-12-08：开局先藏住原版标题内层，等作品选择页贴上来再露，避免第二页先闪 */
+  try { var _bootD = getDoc(); if (_bootD && _bootD.body) _bootD.body.classList.add('kxq-boot'); } catch (eBoot0) {}
+  setTimeout(function () { try { var _bootD2 = getDoc(); if (_bootD2 && _bootD2.body) _bootD2.body.classList.remove('kxq-boot'); } catch (eBoot1) {} }, 2500);
 
   function setMode(v) {
     try {
@@ -52,6 +55,7 @@
     var st = d.createElement('style');
     st.id = STYLE_ID;
     st.textContent = `
+body.kxq-boot .th-gal-title-screen .th-gal-title-inner{visibility:hidden !important;}
 .${OVERLAY_CLASS}{
   position:absolute;inset:0;z-index:2147483000;display:flex;flex-direction:column;
   overflow:hidden;color:#f6e3b4;
@@ -331,6 +335,8 @@
 
   function removeOverlay(sel) {
     try { if (sel && sel.parentNode) sel.parentNode.removeChild(sel); } catch (e) {}
+    try { var _tsB = getDoc().getElementById('th-gal-title-screen'); if (_tsB) { _tsB.classList.remove('kxq-wait'); _tsB.classList.remove('kxq-boot'); } } catch (eB4) {}
+    try { getDoc().body.classList.remove('kxq-boot'); } catch (eB5) {}
   }
 
   function choose(sel, k) {
@@ -387,18 +393,27 @@
       if (window.__kxqGameChosen) return;
       if (window.__kxqGameSelectDismissed) return;
       var _sb = d.getElementById('th-title-btn-start');
-      if (!(_sb && _sb.offsetParent !== null) && !window.__kxqForceSelect) return;
-      if (d.body.classList.contains('haru-txt-mode')) return;
+      if (!(_sb && _sb.offsetParent !== null) && !window.__kxqForceSelect) {
+        try { d.body.classList.remove('kxq-boot'); } catch (eB2) {}
+        return;
+      }
+      if (d.body.classList.contains('haru-txt-mode')) { try { d.body.classList.remove('kxq-boot'); } catch (eB6) {} return; }
       var ts = d.getElementById('th-gal-title-screen');
-      if (!ts || ts.hasAttribute('hidden')) return;
-      if (ts.style && ts.style.display === 'none') return;
-      if (ts.querySelector('.' + OVERLAY_CLASS)) return;
+      if (!ts || ts.hasAttribute('hidden') || (ts.style && ts.style.display === 'none')) {
+        /* 标题关掉（进游戏）时把遮罩摘掉，别压着游戏 */
+        try { var _old = d.querySelector('.' + OVERLAY_CLASS); if (_old) _old.remove(); } catch (eOld) {}
+        return;
+      }
+      /* 遮罩挂壳根，不挂标题屏：标题重画不会把它洗掉，避免「盖上去→被洗→再盖上」的闪 */
+      if (d.querySelector('.' + OVERLAY_CLASS)) return;
       ensureStyle(d);
       var sel = d.createElement('div');
       sel.className = OVERLAY_CLASS;
       paint(sel, 'A');
       bind(sel);
-      ts.appendChild(sel);
+      (ts.parentNode || ts).appendChild(sel);
+      try { ts.classList.remove('kxq-boot'); } catch (eB3a) {}
+      try { d.body.classList.remove('kxq-boot'); } catch (eB3) {}
       window.__kxqForceSelect = false;
     } catch (e) {}
   }
@@ -427,5 +442,9 @@
 
   try { if (window.__kxqGameSelectTimer) clearInterval(window.__kxqGameSelectTimer); } catch (e) {}
   window.__kxqGameSelectTimer = setInterval(tick, 900);
-  setTimeout(tick, 800);
+  /* ★ 2026-12-08：头 3 秒 150ms 快拍，标题一建出来就贴遮罩，不再先露原版再盖。 */
+  try { tick(); } catch (eK0) {}
+  try { setTimeout(tick, 0); setTimeout(tick, 150); setTimeout(tick, 400); } catch (eK1) {}
+  var __kxqFastTimer = setInterval(function () { try { tick(); } catch (eK2) {} }, 150);
+  setTimeout(function () { try { clearInterval(__kxqFastTimer); } catch (eK3) {} }, 3000);
 })();

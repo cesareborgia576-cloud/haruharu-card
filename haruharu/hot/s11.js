@@ -25,7 +25,7 @@
     } catch (eGH0) {}
     if (!_sprGM) { try { var _sprGL = _sprGW.localStorage.getItem('SPR_UI_MODE'); if (_sprGL === 'text' || _sprGL === 'game') _sprGM = _sprGL; } catch (eGL0) {} }
     if (!_sprGM) { try { var _sprGL2 = _sprGW.localStorage.getItem('SPR_UNIFIED_MODE'); if (_sprGL2 === 'text' || _sprGL2 === 'game') _sprGM = _sprGL2; } catch (eGL2) {} }
-    if (_sprGM !== 'text') return;
+    /* ★ 2026-12-08：旧版·春日状态栏已删除；本脚本同时服务游戏版与文字版，不再按模式退出。 */
   } catch (eGG0) {}
 
 
@@ -39,7 +39,7 @@
   var HOST_ID = 'haru-status-host';
   var STYLE_ID = 'haru-status-style';
   var MARK = 'data-haru-sb';
-  var TABS = ['主角', '人物', '背包', '地点', '推演', '版本', '功能'];
+  var TABS = ['主角', '人物', '地点', '推演', '版本', '功能'];
   var state = { tab: 0, lastSig: '', busyUntil: 0 };
 
   var CSS = [
@@ -49,14 +49,14 @@
     '  position:relative; margin:10px 0 6px; padding:0; border-radius:14px;',
     '  width:100%; box-sizing:border-box;',
     '  background:linear-gradient(170deg,#1d1912,#15120d);',
-    '  border:1px solid rgba(200,164,92,.28);',
-    '  box-shadow:0 6px 20px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.02);',
+    '  border:1px solid rgba(200,164,92,.62);',
+    '  box-shadow:none;',
     '  font-family:system-ui,-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;',
     '  color:var(--hb-text); overflow:hidden; height:420px;',
     '}',
     '#' + HOST_ID + ' .hb-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;',
-    '  background:linear-gradient(180deg,rgba(200,164,92,.08),rgba(200,164,92,.02));',
-    '  border-bottom:1px solid var(--hb-line2);}',
+    '  background:transparent;',
+    '  border-bottom:0;}',
     '#' + HOST_ID + ' .hb-tab{flex:0 0 auto;padding:5px 11px;border-radius:999px;cursor:pointer;',
     '  font-size:11.5px;font-weight:700;letter-spacing:.5px;color:var(--hb-muted);',
     '  border:1px solid transparent;user-select:none;line-height:1.4;}',
@@ -171,6 +171,8 @@
     '#' + HOST_ID + ' .hb-cell[data-hb-act]:hover{background:rgba(200,164,92,.14);}',
     '#' + HOST_ID + ' .hb-cell[data-hb-act]:active{transform:scale(.97);}',
     '#' + HOST_ID + ' .hb-cell[data-hb-act].is-off{opacity:.55;}',
+    'body.haru-skin-gold #' + HOST_ID + ' .hb-cell[data-hb-act].is-on{background:linear-gradient(165deg,rgba(200,164,92,.22),rgba(200,164,92,.08)) !important;border-color:rgba(200,164,92,.55) !important;color:#f6e3b4 !important;}',
+    'body.haru-skin-gold #' + HOST_ID + ' .hb-cell[data-hb-act].is-on .hb-cell-st{background:rgba(125,220,154,.28);color:#9ff0b8;}',
     '#' + HOST_ID + ' .hb-cell[data-hb-act] .hb-cell-st{margin-left:4px;font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:999px;background:rgba(125,220,154,.2);color:#7ddc9a;}',
     '#' + HOST_ID + ' .hb-cell[data-hb-act].is-off .hb-cell-st{background:rgba(200,120,120,.2);color:#d08b8b;}',
     /* ★ 2026-11-26（作者：气泡头像关闭后没关）：关气泡美化 = 去头像去气泡框，名字+话内联成普通正文 */
@@ -347,6 +349,13 @@
   function inkApply() {
     var d = doc();
     if (!d || !d.body) return;
+    /* ★ 2026-12-08（作者：流式出字时正文美化疯狂闪烁）：生成中酒馆每个 token 都会重写 .mes_text，
+       这时候往上贴墨水框就是「贴了被冲掉再贴」的死循环。生成中直接不碰，出字完毕下一拍一次成型。 */
+    try {
+      var _gI = (typeof isGenerating === 'function') ? isGenerating
+        : ((typeof TOP !== 'undefined' && TOP && typeof TOP.isGenerating === 'function') ? TOP.isGenerating : null);
+      if (_gI && _gI()) return;
+    } catch (eGenI) {}
     var on = inkOn();
     /* 游戏版不装卷轴（body 没有 haru-txt-mode）—— 壳里那套界面不用正文美化 */
     try { if (!d.body.classList.contains('haru-txt-mode')) on = false; } catch (eMode) {}
@@ -528,7 +537,7 @@
     '#' + HOST_ID + ' .hb-mi-lab{position:absolute;left:50%;top:7px;transform:translateX(-50%);white-space:nowrap;font-size:9px;line-height:1.1;color:#e8d6b0;text-shadow:0 1px 2px #000,0 0 4px #000;letter-spacing:.2px;}',
   ].join('\n');
 
-  var GOLD_PIXEL_CSS = "\n/* ══════════ 2026-12-07：暗金像素状态栏（只作用于暗金卷轴皮肤） ══════════ */\nbody.haru-skin-gold #chat .mes #haru-status-host{\n  background:\n    repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 3px),\n    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 2px, transparent 2px 4px),\n    linear-gradient(170deg,#1b160f,#0d0a07 72%) !important;\n  border:2px solid #c8a45c !important;\n  border-radius:0 !important;\n  box-shadow:0 0 0 2px #000, 4px 4px 0 #000, inset 0 1px 0 rgba(246,227,180,.08) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host::before{\n  content:\"\"; position:absolute; left:0; right:0; top:0; height:3px; z-index:5;\n  background:repeating-linear-gradient(90deg,#e0b96f 0 6px,#8a6a2a 6px 12px);\n  pointer-events:none;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tabs{\n  background:#15110c !important;\n  border-bottom:2px solid #4a3a22 !important;\n  gap:5px !important; padding:8px 9px 7px !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab{\n  border-radius:0 !important;\n  border:2px solid #4a3a22 !important;\n  background:#1a1510 !important;\n  color:#cbb98f !important;\n  text-shadow:1px 1px 0 #000 !important;\n  box-shadow:2px 2px 0 #000 !important;\n  padding:5px 11px !important;\n  transition:transform .08s steps(1), background .12s, border-color .12s;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab:hover{\n  color:#f6e3b4 !important; border-color:#c8a45c !important; background:#241c11 !important;\n  transform:translate(-1px,-1px); box-shadow:3px 3px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab:active{\n  transform:translate(1px,1px); box-shadow:1px 1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab.on{\n  background:linear-gradient(180deg,#f0d79a,#c8a45c) !important;\n  color:#1a1408 !important; border-color:#f6e3b4 !important;\n  box-shadow:2px 2px 0 #000, inset 0 -2px 0 rgba(138,106,42,.65) !important;\n  text-shadow:none !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body{ padding:10px 11px 12px !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-title{\n  color:#f6e3b4 !important; letter-spacing:2px !important;\n  text-shadow:1px 1px 0 #000 !important;\n  border-bottom:2px solid #4a3a22 !important; padding-bottom:4px !important;\n  display:flex; align-items:center; gap:6px;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-title::before{\n  content:\"\"; width:6px; height:6px; flex:0 0 auto;\n  background:#e0b96f; box-shadow:2px 2px 0 #000;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cell,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-id,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc{\n  border-radius:0 !important;\n  border:2px solid #4a3a22 !important;\n  background:linear-gradient(180deg,#221b12,#1a140d) !important;\n  box-shadow:2px 2px 0 #000, inset 0 1px 0 rgba(246,227,180,.06) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cell[data-hb-act],\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-btn{\n  border-color:#c8a45c !important; color:#f6e3b4 !important;\n  box-shadow:2px 2px 0 #000, inset 0 1px 0 rgba(246,227,180,.08) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cell[data-hb-act]:hover,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-btn:hover{\n  background:#2a2116 !important; border-color:#f0d79a !important; color:#fff6d8 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-k{ color:#cbb98f !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-v{ color:#f6e3b4 !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-id-n,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-n,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-n{\n  color:#f6e3b4 !important; text-shadow:1px 1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-q,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-q{ color:#e8c884 !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-foot,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-foot{ color:#b3a68c !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar{\n  height:14px !important; border-radius:0 !important;\n  border:2px solid #000 !important; background:#0f0c08 !important;\n  box-shadow:inset 0 0 0 2px #3a2c18 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar i{\n  border-radius:0 !important;\n  background:linear-gradient(90deg,#8a6a20,#e6c884) !important;\n  box-shadow:inset 0 -2px 0 rgba(0,0,0,.25) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar i::after{\n  content:\"\"; position:absolute; inset:0; pointer-events:none;\n  background:repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 6px);\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar.is-green i{ background:linear-gradient(90deg,#8a6a20,#e6c884) !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar.is-pink i{ background:linear-gradient(90deg,#6a2038,#e88aa8) !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar.is-red i{ background:linear-gradient(90deg,#3a2060,#a88ce0) !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar span{\n  color:#fff8e6 !important; font-size:9.5px !important; letter-spacing:.5px !important;\n  text-shadow:1px 1px 0 #000, -1px 0 0 #000, 0 -1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tag,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-chip,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-pill{\n  border-radius:0 !important; border:1px solid #4a3a22 !important;\n  background:#17120c !important; color:#e0b96f !important;\n  box-shadow:1px 1px 0 #000 !important; text-shadow:none !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-pill{ color:#c8dba8 !important; border-color:#4a5a2a !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-pill.off{ color:#8c8069 !important; border-color:#3a3020 !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tag i{ color:#cbb98f !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-id-ava,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-ava,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-ava,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-ava-sq{\n  border-radius:0 !important; border:2px solid #4a3a22 !important;\n  box-shadow:2px 2px 0 #000 !important; background:#0f0c08 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body::-webkit-scrollbar{ width:8px; height:8px; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body::-webkit-scrollbar-track{ background:#0f0c08; border-left:2px solid #3a2c18; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body::-webkit-scrollbar-thumb{ background:#c8a45c; border:2px solid #000; }\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tab,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tbtn,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-btn{\n  border-radius:0 !important; border:2px solid #4a3a22 !important;\n  background:#1a1510 !important; color:#e0b96f !important;\n  box-shadow:2px 2px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tab.is-on,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tab.on{\n  background:linear-gradient(180deg,#f0d79a,#c8a45c) !important; color:#1a1408 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-title{\n  color:#f6e3b4 !important; text-shadow:1px 1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-sub,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-foot{ color:#cbb98f !important; }\n";
+  var GOLD_PIXEL_CSS = "\n/* ══════════ 2026-12-07：暗金像素状态栏（只作用于暗金卷轴皮肤） ══════════ */\nbody.haru-skin-gold #chat .mes #haru-status-host{\n  background:\n    repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 3px),\n    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 2px, transparent 2px 4px),\n    linear-gradient(170deg,#1b160f,#0d0a07 72%) !important;\n  border:2px solid #c8a45c !important;\n  border-radius:0 !important;\n  box-shadow:none !important;\n}\n\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tabs{\n  background:#15110c !important;\n  border-bottom:2px solid #4a3a22 !important;\n  gap:5px !important; padding:8px 9px 7px !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab{\n  border-radius:0 !important;\n  border:2px solid #4a3a22 !important;\n  background:#1a1510 !important;\n  color:#cbb98f !important;\n  text-shadow:1px 1px 0 #000 !important;\n  box-shadow:2px 2px 0 #000 !important;\n  padding:5px 11px !important;\n  transition:transform .08s steps(1), background .12s, border-color .12s;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab:hover{\n  color:#f6e3b4 !important; border-color:#c8a45c !important; background:#241c11 !important;\n  transform:translate(-1px,-1px); box-shadow:3px 3px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab:active{\n  transform:translate(1px,1px); box-shadow:1px 1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab.on{\n  background:linear-gradient(180deg,#f0d79a,#c8a45c) !important;\n  color:#1a1408 !important; border-color:#f6e3b4 !important;\n  box-shadow:2px 2px 0 #000, inset 0 -2px 0 rgba(138,106,42,.65) !important;\n  text-shadow:none !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body{ padding:10px 11px 12px !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-title{\n  color:#f6e3b4 !important; letter-spacing:2px !important;\n  text-shadow:1px 1px 0 #000 !important;\n  border-bottom:2px solid #4a3a22 !important; padding-bottom:4px !important;\n  display:flex; align-items:center; gap:6px;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-title::before{\n  content:\"\"; width:6px; height:6px; flex:0 0 auto;\n  background:#e0b96f; box-shadow:2px 2px 0 #000;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cell,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-id,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc{\n  border-radius:0 !important;\n  border:2px solid #4a3a22 !important;\n  background:linear-gradient(180deg,#221b12,#1a140d) !important;\n  box-shadow:2px 2px 0 #000, inset 0 1px 0 rgba(246,227,180,.06) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cell[data-hb-act],\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-btn{\n  border-color:#c8a45c !important; color:#f6e3b4 !important;\n  box-shadow:2px 2px 0 #000, inset 0 1px 0 rgba(246,227,180,.08) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cell[data-hb-act]:hover,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-btn:hover{\n  background:#2a2116 !important; border-color:#f0d79a !important; color:#fff6d8 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-k{ color:#cbb98f !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-v{ color:#f6e3b4 !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-id-n,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-n,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-n{\n  color:#f6e3b4 !important; text-shadow:1px 1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-q,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-q{ color:#e8c884 !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-foot,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-foot{ color:#b3a68c !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar{\n  height:14px !important; border-radius:0 !important;\n  border:2px solid #000 !important; background:#0f0c08 !important;\n  box-shadow:inset 0 0 0 2px #3a2c18 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar i{\n  border-radius:0 !important;\n  background:linear-gradient(90deg,#8a6a20,#e6c884) !important;\n  box-shadow:inset 0 -2px 0 rgba(0,0,0,.25) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar i::after{\n  content:\"\"; position:absolute; inset:0; pointer-events:none;\n  background:repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 6px);\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar.is-green i{ background:linear-gradient(90deg,#8a6a20,#e6c884) !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar.is-pink i{ background:linear-gradient(90deg,#6a2038,#e88aa8) !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar.is-red i{ background:linear-gradient(90deg,#3a2060,#a88ce0) !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar span{\n  color:#fff8e6 !important; font-size:9.5px !important; letter-spacing:.5px !important;\n  text-shadow:1px 1px 0 #000, -1px 0 0 #000, 0 -1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tag,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-chip,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-pill{\n  border-radius:0 !important; border:1px solid #4a3a22 !important;\n  background:#17120c !important; color:#e0b96f !important;\n  box-shadow:1px 1px 0 #000 !important; text-shadow:none !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-pill{ color:#c8dba8 !important; border-color:#4a5a2a !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-pill.off{ color:#8c8069 !important; border-color:#3a3020 !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tag i{ color:#cbb98f !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-id-ava,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-ava,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-ava,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-ava-sq{\n  border-radius:0 !important; border:2px solid #4a3a22 !important;\n  box-shadow:2px 2px 0 #000 !important; background:#0f0c08 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body::-webkit-scrollbar{ width:8px; height:8px; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body::-webkit-scrollbar-track{ background:#0f0c08; border-left:2px solid #3a2c18; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body::-webkit-scrollbar-thumb{ background:#c8a45c; border:2px solid #000; }\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tab,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tbtn,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-btn{\n  border-radius:0 !important; border:2px solid #4a3a22 !important;\n  background:#1a1510 !important; color:#e0b96f !important;\n  box-shadow:2px 2px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tab.is-on,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tab.on{\n  background:linear-gradient(180deg,#f0d79a,#c8a45c) !important; color:#1a1408 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-title{\n  color:#f6e3b4 !important; text-shadow:1px 1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-sub,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-foot{ color:#cbb98f !important; }\n";
 function ensureStyle() {
     var d = doc();
     /* ★★ 2026-11-26（作者：美化全部掉完、头像铺满整个界面）★★
@@ -667,6 +676,7 @@ function ensureStyle() {
     h += '<div class="hb-cell"><div class="hb-k">📍 当前地点</div><div class="hb-v">' + esc(loc || '—') + '</div></div>';
     h += '<div class="hb-cell"><div class="hb-k">💰 零花钱</div><div class="hb-v">¥' + esc(p['零花钱'] == null ? 0 : p['零花钱']) + '</div></div>';
     h += '</div>';
+    h += '<div style="height:10px"></div>' + pageBag(sd);
     return h;
   }
 
@@ -1015,6 +1025,11 @@ function ensureStyle() {
     if (LIVE.text) live = LIVE.text;
     else if (!live) live = String(winGet('__SPR_HOT_LABEL__') || '');
     var h = '<div class="hb-title">版本与变量</div>';
+    /* ★ 2026-12-07：版本类型标识 —— 热更卡由加载器拉脚本（__TH_LOADER_PRESENT__），
+       内嵌本地卡没有加载器 = 本地版（非热更），和 stable 区分开。 */
+    var _isHot = false;
+    try { _isHot = !!(window.__TH_LOADER_PRESENT__ || (window.top && window.top.__TH_LOADER_PRESENT__)); } catch (eHT) {}
+    h += '<div class="hb-row"><b>版本类型</b><span style="' + (_isHot ? 'color:#8fb7e8' : 'color:#ffd98a') + ' !important;font-weight:900;">' + (_isHot ? '热更版（stable）' : '本地版（非热更）') + '</span></div>';
     h += '<div class="hb-row"><b>卡版本</b><span>' + esc(card || '—') + '</span></div>';
     h += '<div class="hb-row"><b>世界书</b><span>' + esc(wb || '—') + '</span></div>';
     h += '<div class="hb-row"><b>运行中</b><span>' + esc(run || '—') + '</span></div>';
@@ -1047,12 +1062,6 @@ function ensureStyle() {
       h += '<button type="button" class="' + cls + '" data-hb-act="' + act + '">' + items[i][0] + (st ? '<i class="hb-cell-st">' + st + '</i>' : '') + '</button>';
     }
     h += '</div>';
-    var _cm = '原作';
-    try { _cm = String((readSD().全局 || {}).作品模式 || '原作'); } catch (eCm) { _cm = '原作'; }
-    h += '<div class="hb-title" style="margin-top:10px;">作品模式</div><div class="hb-grid">';
-    h += '<button type="button" class="hb-cell' + (_cm === '原作' ? ' is-on' : ' is-off') + '" data-hb-act="cm:原作">原作·夏日</button>';
-    h += '<button type="button" class="hb-cell' + (_cm === '原创' ? ' is-on' : ' is-off') + '" data-hb-act="cm:原创">原创·春日</button>';
-    h += '</div><div class="hb-empty">原作＝夏日狂想曲；原创＝春日狂想曲（本卡）。两个作品的角色/场景/插图不混用。</div>';
     var _as = getScale('th_ava_scale'), _is = getScale('th_illu_scale');
     h += '<div class="hb-title" style="margin-top:10px;">显示比例</div><div class="hb-grid">';
     h += '<button type="button" class="hb-cell" data-hb-act="ava-">头像 －</button>';
@@ -1144,11 +1153,10 @@ function ensureStyle() {
       switch (state.tab) {
         case 0: return pageMain(sd);
         case 1: return pageChars(sd);
-        case 2: return pageBag(sd);
-        case 3: return pagePlace(sd);
-        case 4: return pageDeduce(sd);
-        case 5: return pageVersion();
-        case 6: return pageFunc();
+        case 2: return pagePlace(sd);
+        case 3: return pageDeduce(sd);
+        case 4: return pageVersion();
+        case 5: return pageFunc();
         default: return pageMain(sd);
       }
     } catch (e) { return '<div class="hb-empty">渲染出错：' + esc(e && e.message) + '</div>'; }
@@ -1545,7 +1553,7 @@ function ensureStyle() {
       if (a === 'illu+') { bumpScale('th_illu_scale', 0.1); return; }
       if (a === 'deduce') {
         /* ★ 2026-12-04：功能页这颗只负责跳到「推演」分页，不再开悬浮面板。 */
-        state.tab = 4;
+        state.tab = 3;
         state.lastSig = '';
         try { render(true); } catch (eDeduceJump) {}
         return;
@@ -1679,6 +1687,9 @@ function ensureStyle() {
       var sd = readSD();
       var host = ensureHost();
       if (!host) return;
+      /* ★ 2026-12-08：酒馆重画楼层会把 host 清空/换节点，签名没变就不重绘 ⇒ 状态栏永远空白。
+         空壳一律强制重绘。 */
+      if (!host.firstChild) state.lastSig = '';
       var isNew = readVerNew();
       var _chatN = 0; try { var _st0 = (TOP && TOP.SillyTavern) || window.SillyTavern; var _ctx0 = _st0 && _st0.getContext ? _st0.getContext() : null; _chatN = _ctx0 && _ctx0.chat ? _ctx0.chat.length : 0; } catch (eCn) {}
       var sig = JSON.stringify([state.tab, isNew, sd['主角信息'], sd['主要角色列表'], sd['背包'], sd['时间'], sd['全局'], _chatN, LIVE.text, LIVE.seq]);
@@ -1690,7 +1701,7 @@ function ensureStyle() {
       for (var i = 0; i < TABS.length; i++) {
         var cls = 'hb-tab';
         if (i === state.tab) cls += ' on';
-        if (i === 5 && isNew) cls += ' hb-new';
+        if (i === 4 && isNew) cls += ' hb-new';
         tabs += '<span class="' + cls + '" data-hb-tab="' + i + '"'
           + (i === 4 && isNew ? ' title="有新版本可用"' : '') + '>' + TABS[i] + '</span>';
       }
@@ -1706,9 +1717,9 @@ function ensureStyle() {
         if (_mp0 && host.contains(_mp0)) mapHolder().appendChild(_mp0);
       } catch (eMapHold) {}
       host.innerHTML = tabs + '<div class="hb-body">' + renderTab(sd) + '</div>';
-      try { host.classList.toggle('hb-map-tall', state.tab === 3); } catch (eMapTall) {}
-      try { if (state.tab === 3) mountSpringMap(host); } catch (eMapMount) {}
-      try { if (state.tab === 4) mountDeducePanel(host); } catch (eDeduceMount) {}
+      try { host.classList.toggle('hb-map-tall', state.tab === 2); } catch (eMapTall) {}
+      try { if (state.tab === 2) mountSpringMap(host); } catch (eMapMount) {}
+      try { if (state.tab === 3) mountDeducePanel(host); } catch (eDeduceMount) {}
       if (keepTop) {
         var nb = host.querySelector('.hb-body');
         if (nb) nb.scrollTop = keepTop;
@@ -1724,9 +1735,29 @@ function ensureStyle() {
   try { setInterval(tick, 1500); } catch (e1) {}
   try {
     var d0 = doc();
-    if (d0 && d0.body && typeof MutationObserver === 'function') {
-      var mo = new MutationObserver(function () { try { render(false); } catch (e) {} });
-      mo.observe(d0.body, { childList: true, subtree: true });
+    /* ★ 2026-12-08 性能：只盯聊天区；260ms 合并；生成中/后台不抢 CPU。
+       旧版盯 document.body + 每个 token 同步 readSD()+JSON.stringify ⇒ 长回复必卡。 */
+    var _moRoot = d0 && (d0.getElementById('chat') || d0.body);
+    if (_moRoot && typeof MutationObserver === 'function') {
+      var _moTimer = 0, _moBusy = false;
+      var _moRun = function () {
+        _moTimer = 0;
+        if (_moBusy) return;
+        try { if (d0.hidden) return; } catch (eH) {}
+        try {
+          var _gfn = (typeof isGenerating === 'function') ? isGenerating
+            : ((typeof TOP !== 'undefined' && TOP && typeof TOP.isGenerating === 'function') ? TOP.isGenerating : null);
+          if (_gfn && _gfn()) return;
+        } catch (eG) {}
+        _moBusy = true;
+        try { render(false); } catch (eR) {}
+        _moBusy = false;
+      };
+      var mo = new MutationObserver(function () {
+        if (_moTimer) return;
+        _moTimer = setTimeout(_moRun, 260);
+      });
+      mo.observe(_moRoot, { childList: true, subtree: true });
     }
   } catch (e2) {}
 })();

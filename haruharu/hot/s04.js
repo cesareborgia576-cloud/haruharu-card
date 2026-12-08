@@ -95,17 +95,8 @@
     return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function toast(msg) {
-    try {
-      if (typeof toastr !== 'undefined' && toastr && toastr.info) { toastr.info(msg); return; }
-    } catch (e) {}
-    try {
-      var d = doc();
-      var n = d.createElement('div');
-      n.textContent = msg;
-      n.style.cssText = 'position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:2147483000;background:rgba(15,23,42,.92);color:#e2e8f0;padding:6px 12px;border-radius:8px;font-size:13px;border:1px solid rgba(148,163,184,.4)';
-      d.body.appendChild(n);
-      setTimeout(function () { try { n.remove(); } catch (e2) {} }, 2200);
-    } catch (e3) {}
+    /* ★ 2026-12-08（作者：后台脚本别再弹酒馆原生提示，卡）：只写控制台，不再 toastr / DOM 弹层。 */
+    try { if (typeof console !== 'undefined' && console.log) console.log('[后台推演] ' + msg); } catch (e) {}
   }
   function getContext() {
     try { if (window.SillyTavern && typeof window.SillyTavern.getContext === 'function') return window.SillyTavern.getContext(); } catch (e) {}

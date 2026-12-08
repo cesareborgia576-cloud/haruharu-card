@@ -1,18 +1,22 @@
-/* ══════════════════════════════════════════════════════════════════════════
-   24-statusbar.js —— 文字版状态栏
-   ★ 2026-11-25（作者：「状态栏直接全部删掉，把天元录的完全移植照抄过来」）
+/* ══ 关系网（独立脚本 · 两种模式都加载）═══════════════════════════════
+   作者：「是他妈的文字版的那个关系网的按钮点不了」。
+   ── 真凶 ──
+   关系网模块原来住在《[同层] 核心v88》里，而文字版**不加载同层脚本** ⇒
+   __TH_RELNET__ 根本不存在 ⇒ 点「查看」没有任何反应（连报错都没有）。
+   ⇒ 把模块整段搬出来做成 [共用] 脚本：游戏版、文字版都跑，一份代码两处用。
+   模块内容与 10-core 里那份逐字相同，只补两个宿主函数（getDoc / showToast）。 */
 
-   完全照抄天元录《05-界面脚本》CORE-5 的**架构**：
-     · 原生 DOM（#haru-status-host），**不用 iframe**
-     · 挂在**最新 AI 楼的 .mes_text 里**（锚点后 / 否则最末端）
-     · 1.5 秒 tick + **脏检查签名**（数据没变不重绘，绝不闪）
-     · 事件**委托**在 host 上（节点重建也不丢点击）
-     · 页签只渲染、不隐藏；切页签只改 state.tab，靠签名触发重绘
-     · 数据源只读 MVU（Mvu.getMvuData）
-   旧的那套（SB_HTML iframe + dock + 各种补丁）整份删除。
-   ══════════════════════════════════════════════════════════════════════════ */
+function getDoc() {
+  try { if (window.top && window.top.document && window.top.document.body) return window.top.document; } catch (e) {}
+  try { if (window.parent && window.parent.document && window.parent.document.body) return window.parent.document; } catch (e2) {}
+  return document;
+}
+function showToast(m) {
+  try { if (typeof toastr !== "undefined" && toastr.info) { toastr.info(String(m)); return; } } catch (e) {}
+  try { if (window.top && window.top.toastr && window.top.toastr.info) { window.top.toastr.info(String(m)); return; } } catch (e3) {}
+  try { console.log("[关系网] " + m); } catch (e4) {}
+}
 (function () {
-  'use strict';
   /* SPR_HARD_GATE 2026-12-04：先读 hash/localStorage，00 还没跑也能判；不再依赖脚本开关 */
   try {
     var _sprGW = window;
@@ -28,944 +32,1099 @@
     if (_sprGM === 'text') return;
   } catch (eGG0) {}
 
+  var REL_VER = 'v2-3d-20261116';
 
-  var TOP = (function () {
-    try { if (window.top && window.top.document && window.top.document.body) return window.top; } catch (e0) {}
-    try { if (window.parent && window.parent.document && window.parent.document.body) return window.parent; } catch (e1) {}
-    return window;
-  })();
-  function doc() { try { return TOP.document || document; } catch (e) { return document; } }
-
-  var HOST_ID = 'haru-status-host';
-  var STYLE_ID = 'haru-status-style';
-  var MARK = 'data-haru-sb';
-  var TABS = ['主角', '人物', '背包', '地点', '版本', '功能'];
-  var state = { tab: 0, lastSig: '', busyUntil: 0 };
-
-  var CSS = [
-    '#' + HOST_ID + '{',
-    '  --hb-bg:#171410; --hb-card:#211d16; --hb-line2:rgba(200,164,92,.22);',
-    '  --hb-gold:#c8a45c; --hb-gold2:#e8cd96; --hb-text:#f0e6d2; --hb-muted:#b3a68c; --hb-dim:#8c8069;',
-    '  position:relative; margin:10px 0 6px; padding:0; border-radius:14px;',
-    '  width:100%; box-sizing:border-box;',
-    '  background:linear-gradient(170deg,#1d1912,#15120d);',
-    '  border:1px solid rgba(200,164,92,.28);',
-    '  box-shadow:0 6px 20px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.02);',
-    '  font-family:system-ui,-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;',
-    '  color:var(--hb-text); overflow:hidden; height:420px;',
-    '}',
-    '#' + HOST_ID + ' .hb-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;',
-    '  background:linear-gradient(180deg,rgba(200,164,92,.08),rgba(200,164,92,.02));',
-    '  border-bottom:1px solid var(--hb-line2);}',
-    '#' + HOST_ID + ' .hb-tab{flex:0 0 auto;padding:5px 11px;border-radius:999px;cursor:pointer;',
-    '  font-size:11.5px;font-weight:700;letter-spacing:.5px;color:var(--hb-muted);',
-    '  border:1px solid transparent;user-select:none;line-height:1.4;}',
-    '#' + HOST_ID + ' .hb-tab:hover{color:var(--hb-text);background:rgba(200,164,92,.08);}',
-    '#' + HOST_ID + ' .hb-tab.on{color:#1a1610;background:linear-gradient(160deg,#e0b96f,#c8a45c);',
-    '  border-color:#c8a45c;box-shadow:0 2px 8px rgba(200,164,92,.3);}',
-    /* ★ 2026-11-25（作者）：有新版本时「版本」两个字必须发红光 */
-    '#' + HOST_ID + ' .hb-tab.hb-new{color:#ff5f5f !important;',
-    '  text-shadow:0 0 7px rgba(255,70,70,.95),0 0 14px rgba(255,40,40,.55);',
-    '  animation:hbNewGlow 1.5s ease-in-out infinite;}',
-    '@keyframes hbNewGlow{0%,100%{filter:drop-shadow(0 0 1px rgba(255,60,60,.5));}',
-    '  50%{filter:drop-shadow(0 0 7px rgba(255,60,60,1));}}',
-    '#' + HOST_ID + ' .hb-body{padding:8px 10px 9px;height:calc(420px - 44px);overflow-y:auto;box-sizing:border-box;}',
-    '#' + HOST_ID + ' .hb-title{font-size:10.5px;font-weight:700;letter-spacing:1px;color:var(--hb-gold2);',
-    '  margin:0 0 6px;}',
-    '#' + HOST_ID + ' .hb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;}',
-    '#' + HOST_ID + ' .hb-cell{padding:6px 9px;border-radius:9px;background:linear-gradient(165deg,#221d15,#1a1610);',
-    '  border:1px solid rgba(200,164,92,.22);}',
-    '#' + HOST_ID + ' .hb-k{font-size:10.5px;color:var(--hb-muted);letter-spacing:.4px;}',
-    '#' + HOST_ID + ' .hb-v{font-size:12.5px;font-weight:700;color:var(--hb-text);margin-top:1px;word-break:break-all;}',
-    '#' + HOST_ID + ' .hb-row{display:flex;align-items:center;gap:7px;padding:5px 2px;font-size:11.5px;',
-    '  border-bottom:1px dashed rgba(200,164,92,.14);}',
-    '#' + HOST_ID + ' .hb-row:last-child{border-bottom:0;}',
-    '#' + HOST_ID + ' .hb-row b{flex:0 0 auto;color:var(--hb-muted);font-weight:600;min-width:62px;}',
-    '#' + HOST_ID + ' .hb-row span{flex:1 1 auto;color:var(--hb-text);word-break:break-all;}',
-    '#' + HOST_ID + ' .hb-btn{margin-left:auto;padding:4px 11px;border-radius:999px;cursor:pointer;',
-    '  font-size:11px;font-weight:700;color:var(--hb-gold2);background:rgba(200,164,92,.14);',
-    '  border:1px solid rgba(200,164,92,.45);}',
-    '#' + HOST_ID + ' .hb-btn:hover{background:rgba(200,164,92,.26);color:#fff2d6;}',
-    '#' + HOST_ID + ' .hb-char{padding:8px 10px;border-radius:10px;margin-bottom:7px;',
-    '  background:linear-gradient(165deg,#221d15,#1a1610);border:1px solid rgba(200,164,92,.22);}',
-    '#' + HOST_ID + ' .hb-char-h{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;}',
-    '#' + HOST_ID + ' .hb-char-n{font-size:12.5px;font-weight:800;color:var(--hb-gold2);}',
-    '#' + HOST_ID + ' .hb-pill{font-size:10px;padding:1px 7px;border-radius:999px;',
-    '  background:rgba(159,192,138,.14);color:#b9d3a8;border:1px solid rgba(159,192,138,.35);}',
-    '#' + HOST_ID + ' .hb-pill.off{background:rgba(255,255,255,.05);color:var(--hb-dim);border-color:rgba(255,255,255,.12);}',
-    '#' + HOST_ID + ' .hb-mini{font-size:11px;color:var(--hb-muted);line-height:1.6;}',
-    '#' + HOST_ID + ' .hb-empty{padding:18px 6px;text-align:center;font-size:11.5px;color:var(--hb-dim);}',
-    '@media (max-width:480px){#' + HOST_ID + '{margin-top:9px;border-radius:12px;}',
-    '  #' + HOST_ID + ' .hb-body{padding:8px 9px 10px;}',
-    '  #' + HOST_ID + ' .hb-tab{padding:4px 9px;font-size:11px;}}',
-    /* ★ 2026-11-26（作者：功能页要一个个格子，不要一条条） */
-    '#' + HOST_ID + ' .hb-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 2px;}',
-    '#' + HOST_ID + ' .hb-cell{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(200,164,92,.25);color:#f0e6d2;font-size:12.5px;cursor:pointer;text-align:center;line-height:1.3;}',
-    '#' + HOST_ID + ' .hb-cell:hover{background:rgba(200,164,92,.14);}',
-    '#' + HOST_ID + ' .hb-cell:active{transform:scale(.97);}',
-    '#' + HOST_ID + ' .hb-cell.is-off{opacity:.55;}',
-    '#' + HOST_ID + ' .hb-cell-st{margin-left:4px;font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:999px;background:rgba(125,220,154,.2);color:#7ddc9a;}',
-    '#' + HOST_ID + ' .hb-cell.is-off .hb-cell-st{background:rgba(200,120,120,.2);color:#d08b8b;}',
-    /* ★ 2026-11-26（作者：气泡头像关闭后没关）：关气泡美化 = 去头像去气泡框，名字+话内联成普通正文 */
-    'body.haru-no-bubble .thdl-wrap{display:block !important;margin:2px 0 !important;}',
-    'body.haru-no-bubble .thdl-ava{display:none !important;}',
-    'body.haru-no-bubble .thdl-main{display:inline !important;}',
-    'body.haru-no-bubble .thdl-name{display:inline !important;font-size:inherit !important;font-weight:600 !important;color:inherit !important;margin:0 2px 0 0 !important;}',
-    'body.haru-no-bubble .thdl-bubble{display:inline !important;background:none !important;border:0 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;border-radius:0 !important;color:inherit !important;}'
-  ].join('\n');
-
-  /* ══════════ 正文美化：**完全照抄天元录《05-界面脚本》的卷轴美化** ══════════
-     作者 2026-11-25：「正文美化只能照抄天元录的显现方式，别又自己造」。
-     ── 天元录的做法（结构一个字节不改，只把配色换成本卡的暗金）──
-       · 纸 = `.mes_text` 自己：加一个类，CSS 直接给 padding / 圆角 / 纸纹
-       · 宿主楼层 `.mes` 也加类：清掉 padding / 圆角 / 底色 / 边框，隐藏头像占位列
-       · 上下沿是**零高度装饰件**：插两个空 div，用绝对定位画细线与菱花结
-       · 状态栏不塞进纸里（作者点名），挂纸外，铺满楼层宽度
-     ⚠ 禁令（天元录原文）：① 不给纸加不对称 padding；② 不搬 .mes_text 子节点；
-       ③ 不抢 .mes_text 的 ::before/::after。 */
-  var INK_CLS = 'haru-ink-scroll';
-  var INK_MES = 'haru-ink-mes';
-  var INK_MARK = 'data-haru-ink';
-  var TEXT_SKIN_CSS = [
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + '{',
-    '  position:relative; box-sizing:border-box !important; max-width:100% !important;',
-    '  padding:18px 20px 16px !important;',
-    '  margin:0 !important;',
-    '  border-radius:16px !important;',
-    '  color:#f0dfb8 !important;',
-    '  border:0 !important; border-image:none !important;',
-    '  background-color:#1a150c !important;',
-    '  background-image:',
-    '    linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 9%,rgba(0,0,0,0) 91%,rgba(0,0,0,.45) 100%),',
-    '    repeating-linear-gradient(0deg,rgba(255,215,120,.016) 0 1px,rgba(0,0,0,0) 1px 3px),',
-    '    repeating-linear-gradient(90deg,rgba(255,215,120,.016) 0 1px,rgba(0,0,0,0) 1px 5px),',
-    '    radial-gradient(130% 100% at 50% -10%,#241d10 0%,#1a150c 52%,#14100a 100%) !important;',
-    '  background-repeat:no-repeat,repeat,repeat,no-repeat !important;',
-    '  background-size:100% 100%,100% 3px,5px 100%,100% 100% !important;',
-    '  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 0 1.5px rgba(212,175,55,.26),inset 0 0 30px rgba(0,0,0,.34) !important;',
-    '}',
-    'body.haru-txt-mode .mes.' + INK_MES + '{',
-    '  padding:0 !important; margin:10px 0 !important; border-radius:0 !important;',
-    '  background:transparent !important; border-color:transparent !important; box-shadow:none !important;',
-    '}',
-    'body.haru-txt-mode .mes.' + INK_MES + ' .mes_block{padding:0 !important; margin:0 !important;}',
-    'body.haru-txt-mode .mes.' + INK_MES + ' .mesAvatarWrapper{display:none !important;}',
-    /* ★ 2026-12-04：第 0 楼不套纸（作者要求），但布局要和套纸时一样铺满 */
-    'body.haru-txt-mode .mes.haru-start-mes{padding:0 !important;margin:10px 0 !important;border-radius:0 !important;background:transparent !important;border-color:transparent !important;box-shadow:none !important;}',
-    'body.haru-txt-mode .mes.haru-start-mes .mes_block{padding:0 !important;margin:0 !important;}',
-    'body.haru-txt-mode .mes.haru-start-mes .mesAvatarWrapper{display:none !important;}',
-    'body.haru-txt-mode .mes.haru-start-mes .mes_text{padding:0 !important;margin:0 !important;max-width:100% !important;}',
-    'body.haru-txt-mode .mes.haru-start-mes #th-start-host{max-width:100% !important;margin:10px 0 4px !important;}',
-    'body.haru-txt-mode .mes.haru-start-mes #haru-status-host{max-width:100% !important;}',
-    '.haru-ink-scroll q,.haru-ink-scroll q *{color:inherit !important;font-style:normal;}',
-    '.haru-ink-top,.haru-ink-bot{position:relative;height:0;margin:0;}',
-    '.haru-ink-top::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;',
-    '  background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(212,175,55,.55) 16px,rgba(212,175,55,.55) calc(100% - 16px),rgba(0,0,0,0) 100%);}',
-    '.haru-ink-top::after{content:"";position:absolute;left:12%;right:12%;top:7px;height:1px;',
-    '  background:linear-gradient(90deg,rgba(0,0,0,0),rgba(212,175,55,.22) 24%,rgba(212,175,55,.22) 76%,rgba(0,0,0,0));}',
-    '.haru-ink-bot::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;',
-    '  background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(212,175,55,.55) 16px,rgba(212,175,55,.55) calc(100% - 16px),rgba(0,0,0,0) 100%);}',
-    '.haru-ink-bot::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;',
-    '  margin:0 0 0 -3.5px;transform:rotate(45deg);background:rgba(212,175,55,.55);',
-    '  box-shadow:0 0 12px rgba(212,175,55,.3);}',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' b,',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' strong{color:#ffe9a8 !important;}',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' em,',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' i{color:#e8c884 !important;}',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' hr{border:0;border-top:1px solid rgba(212,175,55,.22);}',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' .bubble,',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' .dialogue,',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' .chat-bubble,',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' blockquote{',
-    '  background:rgba(212,175,55,.10) !important; border:1px solid rgba(212,175,55,.5) !important;',
-    '  border-left:3px solid rgba(255,215,120,.75) !important; border-radius:12px !important;',
-    '  padding:8px 12px !important; margin:8px 0 !important; color:#f6e7c2 !important;',
-    '  box-shadow:0 2px 10px rgba(0,0,0,.45) !important;',
-    '}',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' img,',
-    'body.haru-txt-mode #chat .mes:not([is_user="true"]) .mes_text.' + INK_CLS + ' video{',
-    '  max-width:100% !important; height:auto !important;',
-    '  border:1px solid rgba(212,175,55,.45) !important; border-radius:12px !important; background:#14100a !important;',
-    '}',
-    'body.haru-no-skin #chat .mes .mes_text.' + INK_CLS + '{',
-    '  padding:0 !important; margin:0 !important; border:0 !important; border-image:none !important;',
-    '  border-radius:0 !important; background:none !important; box-shadow:none !important;',
-    '  color:inherit !important;',
-    '}',
-    'body.haru-no-skin .haru-ink-top,body.haru-no-skin .haru-ink-bot{display:none !important;}'
-  ].join('\n');
-
-  function inkOn() {
-    try { return localStorage.getItem('haru_no_skin') !== '1'; } catch (e) { return true; }
-  }
-  function inkHasBody(t) {
+  /* ══ ★ 2026-11-16 22:29：关系网必须在 **UI 真正所在的 document** 里建 ════
+     ⛔ 这是「点击没反应」的最后一个真凶，也是本项目最容易反复栽的坑：
+        脚本跑在酒馆的 iframe 里，裸 `document` = **iframe 自己的文档**；
+        而游戏壳 / 按钮全部渲染在 `window.top`（HOST 优先取 top）。
+        旧代码到处写裸 document ⇒ 弹层被塞进 iframe 那个空文档里
+        （玩家看不见），委托挂在 iframe 上 ⇒ top 里的按钮点击收不到。
+        项目统一约定是 `getDoc()` = `HOST.document || document`，
+        版本弹层 thOpenChangelog 早就这么写了，只有关系网漏了。
+     ⇒ 这里统一走 RDOC()，不再出现裸 document。 */
+  function RDOC() {
     try {
-      if (!t) return false;
-      if (String(t.textContent || '').trim()) return true;
-      return !!(t.querySelector('img,iframe,video,canvas,table'));
-    } catch (e) { return false; }
+      if (typeof HOST !== 'undefined' && HOST && HOST.document && HOST.document.body) return HOST.document;
+    } catch (eH) {}
+    try { if (window.top && window.top.document && window.top.document.body) return window.top.document; } catch (eT0) {}
+    try { if (window.parent && window.parent.document && window.parent.document.body) return window.parent.document; } catch (eP) {}
+    return document;
   }
-  function inkStrip(mes, t) {
-    try { mes.classList.remove(INK_MES); } catch (e0) {}
-    try { t.classList.remove(INK_CLS); } catch (e1) {}
+
+  /* id / 名字 / 篇章 / 家族 / 身份 / 对 user 是什么人 / 关键经历 */
+  /* ══ ★★★ 2026-11-18 16:05：关系网必须分两套（作者强制命令）════════════════
+     作者原话：「关系网有没有分两套显示，纯爱就别显示苦主，牛头就显示，然后点击后
+     查看的信息也不一样，纯爱就显示纯爱那套，牛头就显示牛头那套。检查好。」
+
+     ── 两条互不相同的维度，别混成一件事 ─────────────────────────────────
+     ① **苦主节点本身**（丈夫 / 男友 / 儿子辈）：
+        纯爱模式下这些人**根本不存在**，不是"存在但不显示"。
+        判据来自《纯爱模式女角色现状》：久美子丧夫、美穗离异、椿芽丧夫、百花离异，
+        结奈没恋人、五位公寓女主全都没有配偶 —— 所以这些男性在纯爱局里就是不存在。
+        ⇒ 节点带 `niuOnly: true`，纯爱模式下**整个节点不出现**（球、边、侧栏全没有）。
+     ② **同一个人的两套文案**（女角色自己）：
+        她两种模式都在，只是身份/旧事不一样。
+        ⇒ 节点带 `roleNiu / toUserNiu / storyNiu`，纯爱取基础字段，牛头取 *Niu。
+
+     ⛔ 一个节点不许用两套算法判断可见性：只认 `niuOnly` 一个字段，
+        `visibleNodes()` 是**唯一**的筛法，layout / buildHTML / sideFor / findNode 全走它。 */
+  var NODES = [
+    { id: 'user', name: '你（{{user}}）', arc: 'all', fam: '主角', role: '主角',
+      toUser: '你自己', story: '夏越村：寄住在春日大平家的远房外甥；幸福公寓：301 室的普通上班族；神社：顺着鸟居误闯、发现自己出不去了。' },
+
+    /* ── 夏越村 ── */
+    /* ⚠ 春日大平 = 久美子的丈夫。纯爱模式下久美子是丧夫的寡妇（见《纯爱模式女角色现状》），
+       所以他在纯爱局**不存在** ⇒ niuOnly。 */
+    { id: '春日大平', name: '春日大平', arc: '村', fam: '春日家', role: '户主 · 长途货车司机',
+      niuOnly: true,
+      toUser: '妻弟家的孩子，寄住在他家的外甥', story: '常年在外跑车，家里的事全交给久美子。你寄住在他家，他把你当自家小辈，不多话。' },
+    { id: '春日久美子', name: '春日久美子', arc: '村', fam: '春日家', role: '当家人 · 妇女会干事',
+      toUser: '远房表姨（外婆妹妹的女儿）', story: '你管这一家叫「姨家」。她才是春日家真正当家的那个，你小时候起就常在她眼皮底下长大。' },
+    { id: '春日静奈', name: '春日静奈', arc: '村', fam: '春日家', role: '长女 · 东京读大学',
+      toUser: '表姐', story: '只有暑假回家。把你当弟弟看，见你回来会觉得家里一下子热闹了。' },
+    { id: '春日葵', name: '春日葵', arc: '村', fam: '春日家', role: '次女 · 镇立高三',
+      toUser: '表姐', story: '镇立高中三年级，跟你熟，但总爱端一点姐姐的架子。' },
+    /* ⚠ 山上和也 = 椿芽的丈夫。纯爱模式椿芽丧夫 ⇒ 他不在场 ⇒ niuOnly。
+       （儿子 山上左寻 两种模式都在，不加标记。） */
+    { id: '山上和也', name: '山上和也', arc: '村', fam: '山上家', role: '木匠',
+      niuOnly: true,
+      toUser: '邻家叔叔', story: '常年在外做木工，家里是椿芽一个人带着左寻。' },
+    { id: '山上椿芽', name: '山上椿芽', arc: '村', fam: '山上家', role: '主妇',
+      toUser: '邻家婶子', story: '山上左寻的妈妈，跟村里其余人一样：不熟也不生，见面点头搭两句话。' },
+    { id: '山上左寻', name: '山上左寻', arc: '村', fam: '山上家', role: '小学三年级',
+      toUser: '儿时玩伴', story: '你不在的这些年他一直在村里长大，见你回来最新奇，跟西村太郎一样把你当大哥哥。' },
+    /* ⚠ 西村诚 = 百花的丈夫。纯爱模式百花已离异（对方先有了别人，她带着太郎搬来）
+       ⇒ 他不在村里 ⇒ niuOnly。（儿子 西村太郎 两种模式都在。） */
+    { id: '西村诚', name: '西村诚', arc: '村', fam: '西村家', role: '村公所职员',
+      niuOnly: true,
+      toUser: '邻家叔叔', story: '西村家的户主，在村公所上班。家里在村里算大家族，房子最大。' },
+    { id: '西村百花', name: '西村百花', arc: '村', fam: '西村家', role: '主妇',
+      toUser: '邻家婶子', story: '西村太郎的母亲，跟其他村人一样认得你，但谈不上多深的交情。' },
+    { id: '西村太郎', name: '西村太郎', arc: '村', fam: '西村家', role: '小学三年级',
+      toUser: '儿时玩伴', story: '和你、左寻小时候一起玩大的。你回村这件事，在孩子堆里是件新鲜事。' },
+    /* ⚠ 吉川宏 = 美穗的丈夫。纯爱模式美穗早已协议离婚、对方去了外地
+       ⇒ 他不在村里 ⇒ niuOnly。（儿子 吉川大田 两种模式都在。） */
+    { id: '吉川宏', name: '吉川宏', arc: '村', fam: '吉川家', role: '建材公司营业员',
+      niuOnly: true,
+      toUser: '远房姻亲的丈夫', story: '吉川美穗的丈夫、大田的爸爸。他知道你小时候吃过美穗奶那件旧事，却从没跟你计较。' },
+    { id: '吉川美穗', name: '吉川美穗', arc: '村', fam: '吉川家', role: '主妇',
+      toUser: '远房婶子——「吃她奶长大的小辈」', story: '★旧事：你小时候在她怀里吃过奶，还撞见过她洗澡，她一点没怪你。在她眼里你不是外人口里的「城里回来的孩子」，而是她亲手带过、吃过她奶的自家小辈；这份亲密连她丈夫吉川宏都默认。大田却一直为这件事吃你的醋。' },
+    { id: '吉川大田', name: '吉川大田', arc: '村', fam: '吉川家', role: '小学六年级',
+      toUser: '同村哥哥／一直吃醋的那个人', story: '吉川美穗的儿子。因为母亲「给你吃过奶、还撞见洗澡没生气」这件旧事，他一直把你当情敌似的记着。' },
+    { id: '香本千玲', name: '香本千玲', arc: '村', fam: '香本家', role: '小卖铺看店人',
+      toUser: '同村姐姐', story: '住在「三上商店」后面，一个人看店养家，还要带弟弟悠。你回来会跟她打声招呼、买点东西。' },
+    { id: '香本悠', name: '香本悠', arc: '村', fam: '香本家', role: '小学六年级',
+      toUser: '同村弟弟', story: '千玲的弟弟，跟大田同级。对「从城里回来的你」好奇得很。' },
+    /* ⛔ 2026-11-18 15:51：志藤理惠 / 志藤上林 **已整家删除**，这两条从 NODES 里拿掉。
+       上面 v165L 的注释早就写着「志藤一家三口已删」，但只删了 VILLAGE_EXTRA / ROSTER，
+       NODES 与 EDGES 里这两条一直留着 ⇒ 关系网照画、人物总览照列，
+       作者原话「没开启的人你他妈丢进来人物总览干你妈逼呢」。 */
+    /* ★★ 2026-11-18：作者「关系网里有两个白坂结奈」——以前 arc 写 '村,公寓'，
+       layout() 的 copies 规则会把她画两份（白坂结奈 + 白坂结奈#公寓）。
+       现在只归**公寓**一篇：她是公寓篇亲姐 / 301 同住，是主要角色；
+       村篇她只是白坂家的一员，不单列节点。角色设定没删，只是关系网不重复画。 */
+    { id: '白坂结奈', name: '白坂结奈', arc: '公寓', fam: '白坂家', role: '上班族',
+      toUser: '亲姐姐／在公寓篇与你同住 301', story: '从小把你带大，说话直、爱逗你。夏越村篇她是白坂家的人；幸福公寓篇她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家，不是串门子。她男朋友是智本大和，但他没有搬进这栋楼。',
+      roleNiu: '上班族 · 智本大和的女朋友',
+      toUserNiu: '亲姐姐／在公寓篇与你同住 301 · 苦主智本大和的女朋友',
+      storyNiu: '从小把你带大，说话直、爱逗你。她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家。男朋友智本大和**没有搬进这栋楼**，201 一直空置，他随剧情过来找她。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+    /* ⚠ 智本大和 = 结奈的男朋友。纯爱模式结奈没有恋人（「她不是没人要，是懒得将就」）
+       ⇒ 他不在场 ⇒ niuOnly。 */
+    { id: '智本大和', name: '智本大和', arc: '村', fam: '白坂家', role: '结奈的男朋友',
+      niuOnly: true,
+      toUser: '姐姐的男朋友', story: '只跟结奈交往，**没有搬进公寓**。别把他写成 201 的住户——201 一直是空房。' },
+
+    /* ── 幸福公寓 ── */
+    { id: '管理员小姐', name: '管理员小姐', arc: '公寓', fam: '公寓', role: '管理员 · 四十来岁',
+      toUser: '收租的房东管理员', story: '收租、修东西都是她的事，不爱闲聊。你租住在 301，跟她只是公事上的来往。' },
+    { id: '神谷奈绪', name: '神谷奈绪', arc: '公寓', fam: '公寓', role: '203 住户',
+      toUser: '隔壁住户', story: '一个人住，三无、面无表情、话极少。她嘴里的「丈夫」是她认错人时演出来的，不是设定——别当成真有老公。',
+      roleNiu: '203 住户 · 神谷健太之妻',
+      toUserNiu: '隔壁住户 · 苦主神谷健太的妻子',
+      storyNiu: '一个人住 203，三无、面无表情、话极少。丈夫神谷健太是 IT 工程师，每天早出晚归、把工资卡交给她就算尽到了爱。她清冷外表下是快要烧干了的、对肉体的极度渴求，而他完全不知道。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+    { id: '桃崎千鹤', name: '桃崎千鹤', arc: '公寓', fam: '公寓', role: '303 住户',
+      toUser: '隔壁邻居', story: '住你隔壁，温柔大姐姐，说话慢、尾音软，会主动搭话，也会调侃你两句。',
+      roleNiu: '303 住户 · 早川慎二之妻',
+      toUserNiu: '隔壁邻居 · 苦主早川慎二的妻子',
+      storyNiu: '住你隔壁 303，温柔大姐姐，说话慢、尾音软，会主动搭话也会调侃你两句。丈夫早川慎二是商社营业课长，常年出差，回家就把行程表往桌上一放、等着她熨衬衫收行李——把「被照顾」当成了家的定义。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+    /* ★★ 2026-11-18：作者「我牛头模式，水野千晴还显示一个人住的温柔阿姨，没做区分」。
+       纯爱模式她单身独居；牛头模式她有丈夫冈坂日川 + 儿子冈坂太郎（也是苦主），
+       305 是一家三口。详情面板按当前模式取下面 *Niu 字段，不写死纯爱那套。 */
+    { id: '水野千晴', name: '水野千晴', arc: '公寓', fam: '公寓', role: '305 住户 · 单身',
+      toUser: '同楼邻居', story: '三十后半、一个人住的温柔阿姨，白天在家，声音轻、手很稳，习惯性多煮一份饭。楼里的小孩都叫她千晴阿姨。',
+      roleNiu: '305 住户 · 冈坂日川之妻 / 太郎之母',
+      toUserNiu: '同楼邻居 · 苦主冈坂日川的妻子',
+      storyNiu: '三十后半，幸福公寓 305 住户，和丈夫冈坂日川、儿子冈坂太郎（幼儿园生）一家三口同住。丈夫是温和懦弱的老好人职员，常加班；她持家、体贴到像在演戏，越被夸「完美妻子」越觉得那句夸的是摆设。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+    { id: '藤宫紫苑', name: '藤宫紫苑', arc: '公寓', fam: '公寓', role: '407 住户 · 调香师',
+      toUser: '同楼邻居', story: '在家调香，寡言、眼睛厉害，看人像在试香。她对你的观察比别人更细。',
+      roleNiu: '407 住户 · 调香师 · 白石恭介之妻',
+      toUserNiu: '同楼邻居 · 苦主白石恭介的妻子',
+      storyNiu: '在家调香，寡言、眼睛厉害，看人像在试香。丈夫白石恭介替几家香水品牌跑原料，能一口报出任何一批新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出一点别人的味道——他坚信自己最懂她，这份自信正是他最看不见东西的地方。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+
+    /* ══ ★★ 2026-11-18 16:05：补上公寓五位苦主节点（作者「关系网有没有分两套显示」）══
+       《苦主阶段》里写着公寓 6 位苦主，但关系网原来只有「智本大和」一个 ——
+       神谷健太 / 早川慎二 / 白石恭介 / 冈坂日川 / 冈坂太郎 五个**根本不在网上**，
+       牛头模式点开女角色的关系栏只有「夫妻」两个字指向不存在的节点。
+       全部 niuOnly：纯爱模式这些人不存在，球、边、侧栏一律不出现。 */
+    { id: '神谷健太', name: '神谷健太', arc: '公寓', fam: '公寓', role: '203 住户 · IT 工程师',
+      niuOnly: true,
+      toUser: '203 的丈夫 · 苦主',
+      story: '神谷奈绪的丈夫，32 岁，IT 工程师。戴黑框眼镜，长期熬夜显得疲态，头发乱糟糟。老实、工作狂、生活技能几乎为零，习惯用逻辑和代码理解世界，情感感知极低。他很爱妻子，表达方式就是把工资卡交给她，以为妻子和他一样是不需要情感滋润也能运转的「程序」——完全不知道她清冷外表下快烧干了。' },
+    { id: '早川慎二', name: '早川慎二', arc: '公寓', fam: '公寓', role: '303 住户 · 商社营业课长',
+      niuOnly: true,
+      toUser: '303 的丈夫 · 苦主',
+      story: '桃崎千鹤的丈夫，38 岁，商社营业课长。待人客气、做事按流程，把家里的事也当成「安排好了就没问题」。常年出差，回家把行程表往桌上一放，等着千鹤熨衬衫收行李。他不擅长察觉别人的情绪，尤其察觉不到妻子话尾那半句没说完的——最后一个才明白那句「又是这个点？」并不是对他说的。' },
+    { id: '白石恭介', name: '白石恭介', arc: '公寓', fam: '公寓', role: '407 住户 · 香料贸易业务',
+      niuOnly: true,
+      toUser: '407 的丈夫 · 苦主',
+      story: '藤宫紫苑的丈夫，36 岁，香料贸易公司业务。精明，谈生意时鼻子很灵，报价里每一分让利都闻得出来；回到家就把这套本事关掉，对妻子的话只听字面。紫苑最初是他的客户，后来成了妻子。他能一口报出新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出别人的味道——在他看来「家里的味道」本来就该是固定的。' },
+    { id: '冈坂日川', name: '冈坂日川', arc: '公寓', fam: '冈坂家', role: '305 住户 · 小职员',
+      niuOnly: true,
+      toUser: '305 的丈夫 · 苦主',
+      story: '水野千晴的丈夫、冈坂太郎的父亲，29 岁。穿万年不变的廉价西装，领带总是歪的，头发疏于打理，但总努力维持表面体面，眼下有加班留下的黑眼圈。标准「老好人」，温和甚至有些懦弱；他的迟钝是一种自我保护机制，下意识拒绝接收任何可能破坏「幸福家庭」幻想的负面信息。他把娶到千晴当成这辈子最大的成就，像炫耀战利品一样向所有人夸耀她，完全没察觉她内心的空虚。' },
+    { id: '冈坂太郎', name: '冈坂太郎', arc: '公寓', fam: '冈坂家', role: '幼儿园学生',
+      niuOnly: true,
+      toUser: '305 的孩子 · 小孩苦主',
+      story: '水野千晴与冈坂日川的儿子，幼儿园学生，住 305。儿童身材的矮小，短发，纯真可爱。**小孩也算苦主**：与大人一样按《苦主阶段》四阶段推进，有心理阶段与苦主心声，也能进「孩子就在隔壁」的遮掩线；只是他的心声更懵、更慢、猜不到全貌，别写成大人式摊牌。绝不写任何涉及他的性化 / 暧昧内容。' },
+
+    /* ── 神社 ── */
+    { id: '神代凛音', name: '神代凛音', arc: '神社', fam: '神社', role: '巫女长',
+      toUser: '留在神社里的外来者', story: '黑发赤瞳，三无＋大姐姐。面无表情、语调平得像念账，开口就是结论；什么事都替你安排好，不说软话。管着这座神社的一切。' },
+    { id: '月读澪', name: '月读澪', arc: '神社', fam: '神社', role: '巫女 · 30 岁',
+      toUser: '留在神社里的外来者', story: '银发赤瞳，三无＋妈妈类型。一样面无表情，但照顾人是妈妈式的：添饭、掖被、收衣服，做完脸上什么也没有。管着大家的日子。' },
+    { id: '斋宫若叶', name: '斋宫若叶', arc: '神社', fam: '神社', role: '巫女',
+      toUser: '留在神社里的外来者', story: '绿发绿眼，温柔母性，说话慢，先照顾别人的感受。习惯体贴照顾来客，后来只照顾你一个。三人里最先把你当「自己人」。' },
+    { id: '白蔵主', name: '白蔵主', arc: '神社', fam: '神域', role: '古狐 · 白狐',
+      toUser: '闯进神域的外来人', story: '后山古狐，知道这座神社的旧事。注意名字里的字是「蔵」不是「藏」。它对误闯者的态度是观察，不是迎接。' },
+    { id: '御神木之灵', name: '御神木之灵', arc: '神社', fam: '神域', role: '神木之灵',
+      toUser: '闯进神域的外来人', story: '守着神社神木的灵。它不说话，只让某些「不该有的静」先你知道——神域的奇幻不靠特效，靠身体先反应过来。' }
+  ];
+
+  /* a — label — b；label 是「谁对谁」，不写方向含糊的「关系」二字 */
+  var EDGES = [
+    ['user', '春日久美子', '远房表姨'], ['user', '春日大平', '寄住他家'],
+    ['user', '春日静奈', '表姐'], ['user', '春日葵', '表姐'],
+    ['user', '山上左寻', '儿时玩伴'],     ['user', '西村太郎', '儿时玩伴'],
+    ['user', '吉川美穗', '吃过她的奶'],
+    ['user', '吉川大田', '他一直吃醋'], ['user', '白坂结奈', '亲姐姐'],
+    ['user', '香本千玲', '同村姐姐'], ['user', '香本悠', '同村弟弟'],
+    ['user', '神谷奈绪', '203 邻居'], ['user', '桃崎千鹤', '303 隔壁'],
+    ['user', '水野千晴', '305 邻居'], ['user', '藤宫紫苑', '407 邻居'],
+    ['user', '管理员小姐', '租客'],
+    /* ★ 2026-11-18 16:05：公寓五位苦主对 {{user}} 是什么人（只在牛头模式显示） */
+    ['user', '神谷健太', '203 的丈夫'],
+    ['user', '早川慎二', '303 的丈夫'],
+    ['user', '白石恭介', '407 的丈夫'],
+    ['user', '冈坂日川', '305 的丈夫'],
+    ['user', '冈坂太郎', '305 的孩子'],
+    ['user', '神代凛音', '外来者'],
+    ['user', '月读澪', '外来者'], ['user', '斋宫若叶', '外来者'],
+    ['user', '白蔵主', '被它观察'], ['user', '御神木之灵', '被它察觉'],
+    ['春日大平', '春日久美子', '夫妻'], ['春日久美子', '春日静奈', '母女'],
+    ['春日久美子', '春日葵', '母女'], ['春日大平', '春日静奈', '父女'],
+    ['春日大平', '春日葵', '父女'],
+    ['山上和也', '山上椿芽', '夫妻'], ['山上椿芽', '山上左寻', '母子'],
+    ['山上和也', '山上左寻', '父子'],
+    ['西村诚', '西村百花', '夫妻'], ['西村百花', '西村太郎', '母子'],
+    ['西村诚', '西村太郎', '父子'],
+    ['吉川宏', '吉川美穗', '夫妻'], ['吉川美穗', '吉川大田', '母子'],
+    ['吉川宏', '吉川大田', '父子'],
+    ['香本千玲', '香本悠', '姐弟'],
+    ['白坂结奈', '智本大和', '恋人'],
+    /* ★ 2026-11-18 16:05：公寓五位女主的夫妻/母子线（牛头模式才显示，边本身恒在）。
+       ⚠ 边不需要 niuOnly 标记 —— 端点节点在纯爱模式下不渲染，
+         buildHTML 的「p/q 取不到就 skip」自然把它一起吃掉，不会留悬空线。 */
+    ['神谷健太', '神谷奈绪', '夫妻'],
+    ['早川慎二', '桃崎千鹤', '夫妻'],
+    ['白石恭介', '藤宫紫苑', '夫妻'],
+    ['冈坂日川', '水野千晴', '夫妻'],
+    ['冈坂日川', '冈坂太郎', '父子'],
+    ['水野千晴', '冈坂太郎', '母子'],
+    ['神代凛音', '月读澪', '同住'], ['神代凛音', '斋宫若叶', '同住'],
+    ['月读澪', '斋宫若叶', '同住']
+  ];
+
+  /* ══ ★★★ 2026-11-18 16:05：关系网的两套显示，唯一判据在这里 ═══════════════
+     作者强制命令：「纯爱就别显示苦主，牛头就显示，然后点击后查看的信息也不一样」。
+
+     ⛔ 这是**全模块唯一**的模式判据。layout / buildHTML / sideFor / open(focus) /
+        nearSet / 公开 API 全部走 relNiu() 与 visNodes()，绝不各写一份。
+        「同一个量两套算法」在本项目已经复发过多次（苦主闸门、世界书开关），
+        那类 bug 从不报错，只表现为「某个入口还是旧的一套」。
+
+     ⚠ 读不到模式 ⇒ 纯爱（与 v132 定下的规矩一致：开新聊天默认不是牛头）。
+        绝不猜成牛头 —— 猜错的后果是纯爱局里冒出五个不存在的丈夫。 */
+  function relNiu() {
     try {
-      var a = t.querySelectorAll('.haru-ink-top,.haru-ink-bot');
-      for (var i = 0; i < a.length; i++) a[i].remove();
-    } catch (e2) {}
-    try { t.removeAttribute(INK_MARK); } catch (e3) {}
-  }
-  function inkApply() {
-    var d = doc();
-    if (!d || !d.body) return;
-    var on = inkOn();
-    /* 游戏版不装卷轴（body 没有 haru-txt-mode）—— 壳里那套界面不用正文美化 */
-    try { if (!d.body.classList.contains('haru-txt-mode')) on = false; } catch (eMode) {}
-    var list;
-    try { list = d.querySelectorAll('#chat .mes'); } catch (e) { return; }
-    for (var i = 0; i < list.length; i++) {
-      var mes = list[i];
-      try {
-        if (mes.classList && mes.classList.contains('is_user')) continue;
-        if (mes.getAttribute && mes.getAttribute('is_user') === 'true') continue;
-      } catch (eU) {}
-      var t = null;
-      try { t = mes.querySelector('.mes_text'); } catch (eT) {}
-      if (!t) continue;
-      /* ★ 2026-12-03（作者：开场白0不能渲染正文美化）：AI 第 0 楼永远不套纸。 */
-      var _mid = '';
-      try { _mid = mes.getAttribute('mesid'); if (_mid == null) _mid = mes.getAttribute('data-mesid'); if (_mid == null && mes.dataset) _mid = mes.dataset.mesid; } catch (eMid) {}
-      if (String(_mid) === '0') {
-        /* ★ 2026-12-04：开局面板/空楼不套纸；真正的开场正文出来以后，照常套纸。 */
-        var _hasPanel0 = false;
-        try { _hasPanel0 = !!t.querySelector('#th-start-host'); } catch (eP0) {}
-        var _txt0 = String(t.textContent || '').trim();
-        if (_hasPanel0 || !_txt0 || /【开局[^】]*】/.test(_txt0)) {
-          inkStrip(mes, t);
-          try { mes.classList.add('haru-start-mes'); } catch (eSm) {}
-          continue;
-        }
-        try { mes.classList.remove('haru-start-mes'); } catch (eSm2) {}
+      var gm = (typeof window !== 'undefined' && window.__thGameModeNow)
+        ? window.__thGameModeNow
+        : ((typeof HOST !== 'undefined' && HOST && HOST.__thGameModeNow) ? HOST.__thGameModeNow : null);
+      if (typeof gm === 'function') return String(gm() || '').indexOf('牛头') >= 0;
+    } catch (eN) {}
+    /* 兜底：直接看内存里那个已归一化的模式值（thSetGameMode 写的那份） */
+    try {
+      if (typeof window !== 'undefined' && window.__thGameMode) {
+        return String(window.__thGameMode).indexOf('牛头') >= 0;
       }
-      if (!on || !inkHasBody(t)) { inkStrip(mes, t); continue; }
-      try {
-        mes.classList.add(INK_MES);
-        t.classList.add(INK_CLS);
-        t.setAttribute(INK_MARK, '1');
-        if (!t.querySelector('.haru-ink-top')) {
-          var top = d.createElement('div');
-          top.className = 'haru-ink-top';
-          var first = null;
-          for (var k = 0; k < t.childNodes.length; k++) {
-            var nd = t.childNodes[k];
-            if (nd.nodeType === 1) {
-              var tn = String(nd.tagName || '').toLowerCase();
-              if (tn === 'script' || tn === 'style' || tn === 'link') continue;
-              first = nd; break;
-            } else if (nd.nodeType === 3 && String(nd.nodeValue || '').trim()) { first = nd; break; }
-          }
-          if (first) t.insertBefore(top, first); else t.appendChild(top);
-        }
-        if (!t.querySelector('.haru-ink-bot')) {
-          var bot = d.createElement('div');
-          bot.className = 'haru-ink-bot';
-          t.appendChild(bot);
-        }
-      } catch (eS) {}
-    }
+    } catch (eN2) {}
+    return false;
+  }
+  /* 纯爱模式下该节点存不存在：只在 niuOnly 一个字段上说事 */
+  function nodeVisible(n) {
+    if (!n) return false;
+    if (n.niuOnly && !relNiu()) return false;
+    return true;
+  }
+  /* 当前模式下的可见节点表。**每次现算**，不缓存 ——
+     缓存会让「切完模式再打开还是旧的那套」，这是本模块最容易踩的坑。 */
+  function visNodes() {
+    return NODES.filter(nodeVisible);
+  }
+  /* 当前模式下这条边的两端是否都还在（端点没了 ⇒ 边也不该画） */
+  function edgeVisible(e) {
+    return !!findNode(e[0]) && !!findNode(e[1]);
   }
 
-  function injectTextSkin() {
-    try {
-      var d = doc();
-      if (!d || !d.head || !d.body) return;
-      if (!d.getElementById('haru-txt-skin')) {
-        var st = d.createElement('style');
-        st.id = 'haru-txt-skin';
-        st.textContent = TEXT_SKIN_CSS;
-        d.head.appendChild(st);
-      }
-      var hasGal = false;
-      try { hasGal = !!d.getElementById('th-gal-shell-root'); } catch (eG) {}
-      if (!hasGal) d.body.classList.add('haru-txt-mode');
-      else d.body.classList.remove('haru-txt-mode');
-      /* ★ 2026-11-25（作者：我原来的暗金正文美化呢）：默认就是暗金。
-         樱花纸那套只有显式选了 haru_skin_variant=paper 才生效。 */
-      var variant = 'gold';
-      try { variant = localStorage.getItem('haru_skin_variant') || 'gold'; } catch (eV) {}
-      d.body.classList.toggle('haru-skin-gold', variant !== 'paper');
-      d.body.classList.toggle('haru-skin-paper', variant === 'paper');
-      d.body.classList.toggle('haru-no-skin', localStorage.getItem('haru_no_skin') === '1');
-      d.body.classList.toggle('haru-no-bubble', localStorage.getItem('haru_no_bubble') === '1');
-    } catch (e) {}
-  }
-
-  /* ★ 2026-11-25（作者：状态栏为什么全是红字）：
-     状态栏挂在 .mes_text 里，正文美化把 .mes_text 及所有 p/span/div 全刷成深红（#7a1f2b），
-     而且 .mes_text 那条带 !important —— 状态栏自己的配色被整片压掉。
-     这里给状态栏子树一套同样带 !important、但选择器更长（特异性更高）的色板，
-     把「纸的红字」隔离在状态栏之外。 */
-  var SKIN_FIX = [
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ',',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' *{color:#f0e6d2 !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-k,',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-mini,',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-row b{color:#b3a68c !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-empty{color:#8c8069 !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-title{color:#e8cd96 !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-tab{color:#b3a68c !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-tab.on{color:#1a1610 !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-tab.hb-new{color:#ff5f5f !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-char-n{color:#e8cd96 !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-pill{color:#b9d3a8 !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-pill.off{color:#8c8069 !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-btn{color:#e8cd96 !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-btn:hover{color:#fff2d6 !important;}',
-    'body.haru-txt-mode #chat .mes #' + HOST_ID + ' .hb-toast{color:#fff2d6 !important;}'
-,    '#' + HOST_ID + ' .hb-map-page{margin:-8px -10px;height:calc(100% + 17px);}',
-    '#' + HOST_ID + ' .hb-map-inline{position:relative;width:100%;height:100%;min-height:300px;overflow:hidden;background:#ffffff;border:2px solid #111111;border-radius:10px;box-sizing:border-box;}',
-    '#' + HOST_ID + ' .hb-mi-svg{position:absolute;left:0;top:0;pointer-events:none;}',
-    '#' + HOST_ID + ' .hb-mi-node{position:absolute;width:0;height:0;transform:translate(-50%,-50%);z-index:2;}',
-    '#' + HOST_ID + ' .hb-mi-dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;background:#111111;border:1.5px solid #111111;box-shadow:none;}',
-    '#' + HOST_ID + ' .hb-mi-lab{position:absolute;left:50%;top:7px;transform:translateX(-50%);white-space:nowrap;font-size:9px;line-height:1.1;color:#111111;text-shadow:none;font-weight:700;letter-spacing:.2px;}',
-  ].join('\n');
-
-  var GOLD_PIXEL_CSS = "\n/* ══════════ 2026-12-07：暗金像素状态栏（只作用于暗金卷轴皮肤） ══════════ */\nbody.haru-skin-gold #chat .mes #haru-status-host{\n  background:\n    repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 3px),\n    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 2px, transparent 2px 4px),\n    linear-gradient(170deg,#1b160f,#0d0a07 72%) !important;\n  border:2px solid #c8a45c !important;\n  border-radius:0 !important;\n  box-shadow:0 0 0 2px #000, 4px 4px 0 #000, inset 0 1px 0 rgba(246,227,180,.08) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host::before{\n  content:\"\"; position:absolute; left:0; right:0; top:0; height:3px; z-index:5;\n  background:repeating-linear-gradient(90deg,#e0b96f 0 6px,#8a6a2a 6px 12px);\n  pointer-events:none;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tabs{\n  background:#15110c !important;\n  border-bottom:2px solid #4a3a22 !important;\n  gap:5px !important; padding:8px 9px 7px !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab{\n  border-radius:0 !important;\n  border:2px solid #4a3a22 !important;\n  background:#1a1510 !important;\n  color:#cbb98f !important;\n  text-shadow:1px 1px 0 #000 !important;\n  box-shadow:2px 2px 0 #000 !important;\n  padding:5px 11px !important;\n  transition:transform .08s steps(1), background .12s, border-color .12s;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab:hover{\n  color:#f6e3b4 !important; border-color:#c8a45c !important; background:#241c11 !important;\n  transform:translate(-1px,-1px); box-shadow:3px 3px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab:active{\n  transform:translate(1px,1px); box-shadow:1px 1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tab.on{\n  background:linear-gradient(180deg,#f0d79a,#c8a45c) !important;\n  color:#1a1408 !important; border-color:#f6e3b4 !important;\n  box-shadow:2px 2px 0 #000, inset 0 -2px 0 rgba(138,106,42,.65) !important;\n  text-shadow:none !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body{ padding:10px 11px 12px !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-title{\n  color:#f6e3b4 !important; letter-spacing:2px !important;\n  text-shadow:1px 1px 0 #000 !important;\n  border-bottom:2px solid #4a3a22 !important; padding-bottom:4px !important;\n  display:flex; align-items:center; gap:6px;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-title::before{\n  content:\"\"; width:6px; height:6px; flex:0 0 auto;\n  background:#e0b96f; box-shadow:2px 2px 0 #000;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cell,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-id,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc{\n  border-radius:0 !important;\n  border:2px solid #4a3a22 !important;\n  background:linear-gradient(180deg,#221b12,#1a140d) !important;\n  box-shadow:2px 2px 0 #000, inset 0 1px 0 rgba(246,227,180,.06) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cell[data-hb-act],\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-btn{\n  border-color:#c8a45c !important; color:#f6e3b4 !important;\n  box-shadow:2px 2px 0 #000, inset 0 1px 0 rgba(246,227,180,.08) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cell[data-hb-act]:hover,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-btn:hover{\n  background:#2a2116 !important; border-color:#f0d79a !important; color:#fff6d8 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-k{ color:#cbb98f !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-v{ color:#f6e3b4 !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-id-n,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-n,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-n{\n  color:#f6e3b4 !important; text-shadow:1px 1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-q,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-q{ color:#e8c884 !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-foot,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-foot{ color:#b3a68c !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar{\n  height:14px !important; border-radius:0 !important;\n  border:2px solid #000 !important; background:#0f0c08 !important;\n  box-shadow:inset 0 0 0 2px #3a2c18 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar i{\n  border-radius:0 !important;\n  background:linear-gradient(90deg,#8a6a20,#e6c884) !important;\n  box-shadow:inset 0 -2px 0 rgba(0,0,0,.25) !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar i::after{\n  content:\"\"; position:absolute; inset:0; pointer-events:none;\n  background:repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 6px);\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar.is-green i{ background:linear-gradient(90deg,#8a6a20,#e6c884) !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar.is-pink i{ background:linear-gradient(90deg,#6a2038,#e88aa8) !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar.is-red i{ background:linear-gradient(90deg,#3a2060,#a88ce0) !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-bar span{\n  color:#fff8e6 !important; font-size:9.5px !important; letter-spacing:.5px !important;\n  text-shadow:1px 1px 0 #000, -1px 0 0 #000, 0 -1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tag,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-chip,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-pill{\n  border-radius:0 !important; border:1px solid #4a3a22 !important;\n  background:#17120c !important; color:#e0b96f !important;\n  box-shadow:1px 1px 0 #000 !important; text-shadow:none !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-pill{ color:#c8dba8 !important; border-color:#4a5a2a !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-pill.off{ color:#8c8069 !important; border-color:#3a3020 !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-tag i{ color:#cbb98f !important; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-id-ava,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-doc-ava,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-cc-ava,\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-ava-sq{\n  border-radius:0 !important; border:2px solid #4a3a22 !important;\n  box-shadow:2px 2px 0 #000 !important; background:#0f0c08 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body::-webkit-scrollbar{ width:8px; height:8px; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body::-webkit-scrollbar-track{ background:#0f0c08; border-left:2px solid #3a2c18; }\nbody.haru-skin-gold #chat .mes #haru-status-host .hb-body::-webkit-scrollbar-thumb{ background:#c8a45c; border:2px solid #000; }\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tab,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tbtn,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-btn{\n  border-radius:0 !important; border:2px solid #4a3a22 !important;\n  background:#1a1510 !important; color:#e0b96f !important;\n  box-shadow:2px 2px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tab.is-on,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-tab.on{\n  background:linear-gradient(180deg,#f0d79a,#c8a45c) !important; color:#1a1408 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-title{\n  color:#f6e3b4 !important; text-shadow:1px 1px 0 #000 !important;\n}\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-sub,\nbody.haru-skin-gold #chat .mes #haru-status-host #th-gal-mapmodal .th-map-foot{ color:#cbb98f !important; }\n";
-function ensureStyle() {
-    var d = doc();
-    var old = d.getElementById(STYLE_ID);
-    if (old && old.getAttribute && old.getAttribute('data-ver') === 'sb4') return;
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-    var st = d.createElement('style');
-    st.id = STYLE_ID;
-    st.setAttribute('data-ver', 'sb4');
-    st.textContent = CSS + '\n' + SKIN_FIX;
-    (d.head || d.documentElement).appendChild(st);
-    try {
-      var _gp = d.getElementById('haru-status-gold-pixel');
-      if (!_gp) {
-        _gp = d.createElement('style');
-        _gp.id = 'haru-status-gold-pixel';
-        _gp.textContent = GOLD_PIXEL_CSS;
-        (d.head || d.documentElement).appendChild(_gp);
-      }
-    } catch (eGP) {}
-  }
-
-  function pickMvu() {
-    var cands = [];
-    try { cands.push(TOP); } catch (e0) {}
-    cands.push(window);
-    try { if (window.parent) cands.push(window.parent); } catch (e1) {}
-    for (var i = 0; i < cands.length; i++) {
-      try { if (cands[i] && cands[i].Mvu && typeof cands[i].Mvu.getMvuData === 'function') return cands[i].Mvu; } catch (e2) {}
-    }
-    try {
-      var d = doc();
-      var ifr = d.querySelectorAll('iframe');
-      for (var j = 0; j < ifr.length; j++) {
-        try {
-          var w = ifr[j].contentWindow;
-          if (w && w.Mvu && typeof w.Mvu.getMvuData === 'function') return w.Mvu;
-        } catch (e3) {}
-      }
-    } catch (e4) {}
-    return null;
-  }
-  function readSD() {
-    try {
-      var Mvu = pickMvu();
-      if (!Mvu) return {};
-      var d = null;
-      try { d = Mvu.getMvuData({ type: 'message', message_id: 'latest' }); } catch (e1) {}
-      if (!d) { try { d = Mvu.getMvuData({ type: 'chat' }); } catch (e2) {} }
-      return (d && (d.stat_data || d.sata_data)) || {};
-    } catch (e) { return {}; }
-  }
-  function pickFn(name) {
-    var scopes = [];
-    try { scopes.push(TOP); } catch (e0) {}
-    scopes.push(window);
-    try { if (window.parent) scopes.push(window.parent); } catch (e1) {}
-    for (var i = 0; i < scopes.length; i++) {
-      try { if (scopes[i] && scopes[i][name]) return scopes[i][name]; } catch (e2) {}
-    }
-    try {
-      var d = doc();
-      var ifr = d.querySelectorAll('iframe');
-      for (var j = 0; j < ifr.length; j++) {
-        try { var w = ifr[j].contentWindow; if (w && w[name]) return w[name]; } catch (e3) {}
-      }
-    } catch (e4) {}
+  function findNode(id) {
+    for (var i = 0; i < NODES.length; i++) if (NODES[i].id === id) return NODES[i];
     return null;
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  function arcText(a) { return a === 'all' ? '三篇共通' : a === '村' ? '夏越村' : a === '公寓' ? '幸福公寓' : '神社'; }
+  function inArc(node, arc) {
+    return node.arc === 'all' || node.arc === arc || String(node.arc).indexOf(arc) >= 0;
+  }
 
-  function pageMain(sd) {
-    var p = sd['主角信息'] || {};
-    var g = sd['全局'] || {};
-    var t = sd['时间'] || {};
-    var loc = String(p['地点'] || '');
-    var h = '<div class="hb-title">主角信息</div>';
-    h += '<div class="hb-grid">';
-    h += '<div class="hb-cell"><div class="hb-k">📍 当前地点</div><div class="hb-v">' + esc(loc || '—') + '</div></div>';
-    h += '<div class="hb-cell"><div class="hb-k">💰 零花钱</div><div class="hb-v">¥' + esc(p['零花钱'] == null ? 0 : p['零花钱']) + '</div></div>';
-    h += '<div class="hb-cell"><div class="hb-k">🔋 精力值</div><div class="hb-v">' + esc(p['精力值'] == null ? 0 : p['精力值']) + ' / 100</div></div>';
-    h += '</div><div style="height:8px"></div>';
-    var rows = [
-      ['📅 第几天', t['第几天']],
-      ['🌸 季节', g['季节']],
-      ['🌤 天气', g['天气']],
-      ['🕰 时间', (t['月份'] != null ? (t['月份'] + '/' + t['日期'] + ' ') : '') + (t['精确时间'] || '')],
-      ['🗾 篇章', g['当前篇章']],
-      ['🎭 模式', g['游戏模式']]
-    ];
-    for (var i = 0; i < rows.length; i++) {
-      h += '<div class="hb-row"><b>' + rows[i][0] + '</b><span>' + esc(rows[i][1] == null || rows[i][1] === '' ? '—' : rows[i][1]) + '</span></div>';
-    }
-    /* ★ 2026-11-25（作者：信息也没展示完）：开局设置里填的玩家信息，之前一条都不显示。
-       填了才出现，空着不占位。 */
-    var player = [
-      ['👤 姓名', p['玩家姓名']],
-      ['🎂 年龄', p['玩家年龄']],
-      ['🎭 性格', p['玩家性格']],
-      ['👗 外貌', p['玩家外貌身材']]
-    ];
-    var hasP = false;
-    for (var k = 0; k < player.length; k++) {
-      if (player[k][1] != null && String(player[k][1]).trim() !== '') hasP = true;
-    }
-    if (hasP) {
-      h += '<div class="hb-title" style="margin-top:9px;">玩家</div>';
-      for (var j = 0; j < player.length; j++) {
-        if (player[j][1] == null || String(player[j][1]).trim() === '') continue;
-        h += '<div class="hb-row"><b>' + player[j][0] + '</b><span>' + esc(player[j][1]) + '</span></div>';
+  /* ══════════════════════════════════════════════════════════════════════
+     ★★★ 2026-11-17：布局改成 **四面八方散开**（作者原话）
+       「不是这么弄啊，是散开啊，四面八方啊，我草」
+     ──────────────────────────────────────────────────────────────────────
+     上一版是三列矩形 + 家族逐行排，出来的效果：所有球挤在左边竖着叠成一堆，
+     名字互相盖住，只有「你」孤零零在顶上。**根因是布局本身**：
+       · 一列只有 322px 宽，塞 8 个 38px 的节点 ⇒ 间距 38px，而球是 54px ⇒ 必然重叠；
+       · 家族逐行排 ⇒ 一家人挤在同一行，行与行之间只差 34px ⇒ 垂直也压在一起。
+     ──────────────────────────────────────────────────────────────────────
+     现在换成**以「你」为中心的放射环，三个篇章各占一段圆周**：
+       · 「你」在环心；其余 30 个人按篇章切成三段连续圆周（村 228° / 公寓 72° / 神社 60°，
+         按人数比例分），所以整圈都有人 = 四面八方；
+       · 每段圆周上的人分在**两圈**里（内圈半径 R0、外圈 R0+RSTEP），
+         角度在各自弧段里用 (i+0.5)/k 均分 —— 半格偏移让相邻两段不会在边界上撞在一起；
+       · **每圈能放几个是算出来的，不是拍的**：
+           cap(R) = ⌊2π · sy · R / D⌋
+         含义：一圈的周长（纵向压扁后按较短的那条算）除以「最小球心距 D」。
+         R=210 得 14 个、R=310 得 21 个，再按弧段占比分配。
+         这样「放得下几个」和「画多大圈」是同一套算法，不可能出现算少了重叠、算多了空旷。
+       · D（最小球心距）= 78 = 球径 54 + 名字行 24，这是硬约束，测试也按它验。
+     ⚠ 上一版错在哪：三个 104° 的楔形扇区，村那 19 个人要挤进 104° ——
+       R=96 时 104° 的弧长只有 174px，按 D=78 只能放 2 个，19 个人要 10 圈，
+       第 10 圈半径 900+ ⇒ 直接画到画布外，实际渲染就是「全叠在左边」。
+       **弧长容量不算，怎么调参数都是重叠。**
+     ⚠ 为什么不用力导向（force layout）：节点只有 30 个、每次打开都要重算，
+       力导向不收敛就抖，而且它保证不了「绝不重叠」——
+       作者骂的就是重叠。确定性布局才能一次画对。
+     ⚠ 横竖比：屏幕是横的，所以横向不压、纵向压到 0.86，看起来更匀。 */
+  var STAGE_W = 980, STAGE_H = 640;
+  /* 极坐标中心 */
+  /* ★ CY 从 330 挪到 322：纵轴被 SY 压过之后，最下面那一圈离画布底只剩 44px，
+     而一个球（半径 27）加名字行（约 25）要 52px —— 实测「吉川宏」的名字被切掉半行。
+     上方同距离只占 27px，所以整张网往下挪 8px 比缩半径更划算（缩半径会把球挤到一起）。 */
+  var CX = 490, CY = 322;
+  /* 内圈半径 / 圈间距 / 纵向压扁 / 最小球心距 */
+  var R0 = 210, RSTEP = 100, SY = 0.86, MIN_D = 78;
+  /* 三段圆周：从正上方（-90°）起顺时针分给 神社 → 公寓 → 村。
+     角度用「0 = 正右、90 = 正下」（跟屏幕坐标一致）。
+     跨度按**人数比例**分：村 19/30、公寓 6/30、神社 5/30 —— 人多的篇章占的弧就长，
+     这样每个人的弧长间距才一致，不会出现「人少的那段稀稀拉拉、人多的那段挤爆」。 */
+  var ARC_ORDER = ['神社', '公寓', '村'];
+  /* 扇区由 nodeCounts 动态算，这里只留「起点」给测试与铭牌用 */
+  var ARC_START = -90;
+
+  /* 一圈放得下几个：周长（纵向压扁后按较短边算）÷ 最小球心距。
+     这是布局的核心公式 —— 容量与半径绑在一起，改半径自动改容量。 */
+  function ringCap(radius) {
+    return Math.max(1, Math.floor((2 * Math.PI * SY * radius) / MIN_D));
+  }
+  /* 极坐标 → 舞台坐标。**唯一**的一处换算，铭牌和节点都走它，
+     免得「两套算法」又一次让铭牌飘到别处。 */
+  function polarToXY(deg, r) {
+    var rad = deg * Math.PI / 180;
+    return {
+      x: Math.round(CX + Math.cos(rad) * r),
+      y: Math.round(CY + Math.sin(rad) * r * SY)
+    };
+  }
+
+  /* 算三段圆周的 { from, span }。span 按人数比例，
+     保证「弧长 / 人数」在三段上尽量相同 ⇒ 间距均匀。 */
+  function arcSectors() {
+    var cnt = {}, total = 0;
+    var vis = visNodes();
+    ARC_ORDER.forEach(function (a) {
+      cnt[a] = vis.filter(function (n) { return n.id !== 'user' && inArc(n, a); }).length;
+      total += cnt[a];
+    });
+    var out = {}, cursor = ARC_START;
+    ARC_ORDER.forEach(function (a) {
+      var span = total ? (cnt[a] / total) * 360 : 360 / ARC_ORDER.length;
+      out[a] = { from: cursor, span: span, count: cnt[a] };
+      cursor += span;
+    });
+    return out;
+  }
+
+  function layout() {
+    var pos = {};
+    var SECT = arcSectors();
+    /* 「你」在环心 */
+    pos.user = { x: CX, y: CY };
+    /* ★ 先按篇章分桶算坐标，最后再统一决定「哪个副本拿裸 id」。
+       ⚠ 为什么要分两步：`白坂结奈` 的 arc 是 '村,公寓'，两篇都要画一份。
+         如果边算边写 pos（先到先得），裸 id 落在哪一篇就取决于 ARC_ORDER 的顺序 ——
+         那就是「同一个量两套算法」：换个遍历顺序，这个人就跑到另一篇的位置上。
+         现在规则是死的：**裸 id 永远给 arc 字段里的第一篇**（split(',')[0]），
+         其余篇章一律 'id#篇章'。 */
+    var byArc = {};
+    ARC_ORDER.forEach(function (a) { byArc[a] = {}; });
+    ARC_ORDER.forEach(function (arc) {
+      var sec = SECT[arc];
+      if (!sec || !sec.count) return;
+      /* 该弧段在每一圈上分到几个位置：整圈容量 × 弧段占比。
+         ⚠ 至少 1 —— 否则小弧段在 0.55 环上算成 0，人就永远排不上。 */
+      var frac = sec.span / 360;
+      var cap0 = Math.max(1, Math.floor(ringCap(R0) * frac));
+      var cap1 = Math.max(1, Math.floor(ringCap(R0 + RSTEP) * frac));
+      /* 名单按家族排序：同一家人角度相邻，但每人占自己的位置（不再逐行挤压）
+         ⚠ 用 visNodes() 而不是 NODES：纯爱模式要把苦主整段剔掉，
+           否则那段圆周白白空出一块（arcSectors 的 count 也是按可见节点算的）。 */
+      var vr = visNodes();
+      var list = vr.filter(function (nd) { return nd.id !== 'user' && inArc(nd, arc); });
+      var famIdx = {}, famN = 0;
+      list.forEach(function (nd) {
+        if (!(nd.fam in famIdx)) { famIdx[nd.fam] = famN++; }
+      });
+      list.sort(function (x, y) {
+        var d = famIdx[x.fam] - famIdx[y.fam];
+        if (d) return d;
+        return vr.indexOf(x) - vr.indexOf(y);
+      });
+
+      var i, ring, slot, slotTotal, t, deg;
+      for (i = 0; i < list.length; i++) {
+        var node = list[i];
+        /* 前 cap0 个进内圈，剩下的进外圈；外圈若还放不下就再往外（理论上不会） */
+        if (i < cap0) { ring = 0; slot = i; slotTotal = Math.min(cap0, list.length); }
+        else { ring = 1 + Math.floor((i - cap0) / cap1); slot = (i - cap0) % cap1;
+          slotTotal = Math.min(cap1, list.length - cap0); }
+        /* ★ (slot + 0.5) / slotTotal：两端各留半格，
+           相邻弧段在边界上因此错开半格，不会撞在同一点。 */
+        t = slotTotal <= 1 ? 0.5 : (slot + 0.5) / slotTotal;
+        deg = sec.from + sec.span * t;
+        byArc[arc][node.id] = polarToXY(deg, R0 + ring * RSTEP);
       }
+    });
+
+    /* ★ 落盘规则：裸 id 给「arc 字段里的第一篇」，其余篇章一律带 '#篇章' */
+    NODES.forEach(function (node) {
+      if (node.id === 'user') return;
+      var primary = String(node.arc || '').split(',')[0];
+      var copies = [];
+      ARC_ORDER.forEach(function (a) {
+        if (byArc[a] && byArc[a][node.id]) copies.push({ arc: a, at: byArc[a][node.id] });
+      });
+      if (!copies.length) return;
+      var main = null;
+      copies.forEach(function (c) { if (c.arc === primary) main = c; });
+      if (!main) main = copies[0];
+      pos[node.id] = main.at;
+      copies.forEach(function (c) {
+        if (c === main) return;
+        pos[node.id + '#' + c.arc] = c.at;
+      });
+    });
+    return pos;
+  }
+
+  function ensureStyle(doc) {
+    var id = 'th-relnet-style-' + REL_VER;
+    if (doc.getElementById(id)) return;
+    var st = doc.createElement('style');
+    st.id = id;
+    st.textContent = [
+      /* ⛔ 关系网**只许在游戏界面内**（作者原话「又违反了我的只在游戏界面内显示」）。
+         以前：position:fixed + inset:0 + 挂在 body 上 ⇒ 它铺的是整个浏览器视口，
+         手机竖屏下宽高都按 vw/vh 算，比游戏壳大一圈 ⇒ 球和侧栏一起跑到屏幕外，
+         全屏弹窗时还会被 1000000 的容器压在下面（看得见、点不到）。
+         现在：absolute + inset:0 ⇒ 相对**壳**铺满，壳多大它就多大；
+         它被 append 进 #th-gal-shell-root，跟着壳进全屏 / 出全屏，永远不出界面。
+         没有壳时才退回 fixed（文字版兜底），这一条不删。 */
+      '.th-relnet-mask{position:absolute;inset:0;z-index:2147483200;background:rgba(7,6,10,.88);display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box;overflow:hidden;}',
+      '.th-relnet-mask.is-fixed{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;}',
+      /* 宽高一律 100%：跟着 mask 走，mask 跟着壳走 ⇒ 三层同一个基准，不可能越界。 */
+      '.th-relnet-box{width:100%;max-width:1180px;height:100%;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(160deg,#191620,#100e15);border:1px solid rgba(217,187,122,.45);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.6);color:#e8dfd1;font-family:inherit;overflow:hidden;box-sizing:border-box;}',
+      '.th-relnet-head{display:flex;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid rgba(217,187,122,.22);}',
+      '.th-relnet-head b{color:#e6c884;font-size:15px;letter-spacing:.5px;}',
+      '.th-relnet-head span{color:#8f867a;font-size:11px;flex:1;}',
+      '.th-relnet-x{border:1px solid rgba(217,187,122,.35);background:transparent;color:#e8dfd1;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:15px;}',
+      '.th-relnet-body{display:flex;min-height:0;flex:1 1 auto;}',
+      /* ── 3D 舞台：perspective 造景深，内部 layer 做整体倾斜 ── */
+      '.th-relnet-canvas{flex:1 1 auto;overflow:hidden;min-width:0;position:relative;',
+      '  background:radial-gradient(ellipse at 50% 12%,rgba(90,70,40,.30),rgba(10,8,14,0) 62%),#0d0b11;}',
+      '.rn-stage{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 46%;overflow:hidden;',
+      '  cursor:grab;touch-action:none;}',
+      '.rn-stage.is-drag{cursor:grabbing;}',
+      '.rn-layer{position:absolute;left:0;top:0;width:100%;height:100%;transform-style:preserve-3d;',
+      '  transform:rotateX(16deg) rotateZ(0deg) scale(1);transition:transform .18s ease-out;}',
+      '.rn-stage.is-drag .rn-layer{transition:none;}',
+      /* ── 连线（SVG 铺满舞台，位于球体之下）── */
+      '.rn-wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;}',
+      '.rn-wire{stroke:rgba(217,187,122,.26);stroke-width:1.3;fill:none;}',
+      '.rn-wire.is-near{stroke:#c9a961;stroke-width:2.1;}',
+      '.rn-wire.is-focus{stroke:#ffd98a;stroke-width:2.8;}',
+      /* 关系名标签：贴在线段**靠上一端**（作者原话：线的上端就写关系） */
+      '.rn-rel{position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;',
+      '  font-size:10.5px;line-height:1;padding:2px 6px;border-radius:9px;color:#e3d4b6;',
+      '  background:rgba(14,12,18,.86);border:1px solid rgba(217,187,122,.30);',
+      '  box-shadow:0 2px 8px rgba(0,0,0,.5);letter-spacing:.2px;}',
+      '.rn-rel.is-focus{color:#ffe6a8;border-color:rgba(255,217,138,.75);background:rgba(30,22,12,.94);}',
+      '.rn-rel.is-near{color:#d8e8d8;border-color:rgba(159,208,181,.55);}',
+      /* ── 头像球 ── */
+      '.rn-sphere{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;',
+      '  align-items:center;cursor:pointer;user-select:none;}',
+      '.rn-orb{width:54px;height:54px;border-radius:50%;overflow:hidden;position:relative;',
+      '  background:#241f2b;border:2px solid rgba(217,187,122,.55);',
+      '  box-shadow:0 6px 16px rgba(0,0,0,.55),inset 0 0 12px rgba(0,0,0,.6);',
+      '  transition:transform .16s ease-out,border-color .16s,box-shadow .16s;}',
+      /* 球面高光：让它看起来是圆的而不是扁圆片 */
+      '.rn-orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;',
+      '  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.34),rgba(255,255,255,0) 44%),',
+      '  radial-gradient(circle at 70% 82%,rgba(0,0,0,.5),rgba(0,0,0,0) 52%);}',
+      '.rn-orb img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;}',
+      '.rn-orb .rn-ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;',
+      '  font-size:20px;font-weight:700;color:#e6c884;letter-spacing:1px;}',
+      '.rn-cap{margin-top:4px;font-size:10.5px;color:#cfc3ae;text-shadow:0 1px 3px #000;',
+      '  max-width:86px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+      '.rn-sphere:hover .rn-orb{transform:scale(1.13);border-color:#f0d79a;}',
+      '.rn-sphere.is-focus .rn-orb{border-color:#ffd98a;box-shadow:0 0 0 3px rgba(255,217,138,.28),0 8px 22px rgba(0,0,0,.6);}',
+      '.rn-sphere.is-near .rn-orb{border-color:#9fd0b5;}',
+      '.rn-sphere.is-user .rn-orb{width:70px;height:70px;border-width:2.5px;}',
+      '.rn-sphere.is-user .rn-cap{font-size:11.5px;color:#f0d79a;}',
+      '.rn-sphere.is-dim{opacity:.34;}',
+      /* ── 片区铭牌 ── */
+      '.rn-zone{position:absolute;transform:translate(-50%,-50%);font-size:11px;letter-spacing:2px;',
+      '  color:rgba(200,171,108,.72);pointer-events:none;white-space:nowrap;font-weight:700;}',
+      '.rn-zone::before,.rn-zone::after{content:"";display:inline-block;width:22px;height:1px;',
+      '  background:rgba(200,171,108,.42);vertical-align:middle;margin:0 7px;}',
+      /* ── 侧栏 / 底栏 ── */
+      '.th-relnet-side{width:284px;flex:0 0 284px;border-left:1px solid rgba(217,187,122,.2);padding:13px 14px;overflow-y:auto;background:rgba(0,0,0,.16);}',
+      '.th-relnet-side h4{margin:0 0 6px;color:#e6c884;font-size:14px;}',
+      '.th-relnet-side .rn-k{color:#9a9184;font-size:11px;margin:9px 0 3px;letter-spacing:.5px;}',
+      '.th-relnet-side .rn-v{color:#e8dfd1;font-size:12.5px;line-height:1.8;}',
+      '.th-relnet-side .rn-story{color:#cfc5b6;font-size:12px;line-height:1.85;border-left:2px solid rgba(217,187,122,.5);padding-left:9px;margin-top:4px;}',
+      /* 该人的全部关系：一条一行，「关系名 → 对方」*/
+      '.th-relnet-side .rn-links{margin-top:2px;}',
+      '.th-relnet-side .rn-link{display:flex;align-items:baseline;gap:6px;padding:3px 0;',
+      '  border-bottom:1px dashed rgba(217,187,122,.14);font-size:12px;line-height:1.6;}',
+      '.th-relnet-side .rn-link:last-child{border-bottom:0;}',
+      '.th-relnet-side .rn-link b{color:#e6c884;font-weight:400;flex:0 0 auto;}',
+      '.th-relnet-side .rn-link-to{color:#cfc5b6;overflow-wrap:anywhere;}',
+      '.th-relnet-side .rn-thumb{width:100%;max-height:180px;object-fit:cover;object-position:50% 12%;',
+      '  border-radius:8px;border:1px solid rgba(217,187,122,.3);margin-bottom:8px;display:block;}',
+      '.th-relnet-hint{padding:7px 15px;border-top:1px solid rgba(217,187,122,.18);color:#877e72;font-size:11px;',
+      '  display:flex;align-items:center;gap:12px;flex-wrap:wrap;}',
+      '.th-relnet-hint b{color:#b9a888;font-weight:400;}',
+      '.rn-acts{display:flex;gap:7px;margin-left:auto;}',
+      '.rn-act{border:1px solid rgba(217,187,122,.35);background:rgba(255,255,255,.03);color:#cfc3ae;',
+      '  border-radius:6px;font-size:11px;padding:3px 9px;cursor:pointer;font-family:inherit;}',
+      '.rn-act:hover{border-color:#e6c884;color:#f0d79a;}',
+      /* 窄屏：侧栏折到下方，头部与底栏都收紧，画布吃掉剩下的全部高度。
+         ⚠ 手机竖屏只有 360~430px 宽，原来 284px 固定侧栏 + 97vw 的盒子
+           必然把画布挤成一条缝、侧栏顶出屏幕 —— 现在侧栏改成「可滚动的一小段」。 */
+      '@media (max-width:820px){' +
+      '.th-relnet-mask{padding:4px;}' +
+      '.th-relnet-box{border-radius:9px;}' +
+      '.th-relnet-head{padding:7px 9px;gap:6px;}' +
+      '.th-relnet-head b{font-size:13px;}' +
+      '.th-relnet-head span{display:none;}' +
+      '.th-relnet-body{flex-direction:column;}' +
+      '.th-relnet-canvas{flex:1 1 auto;min-height:0;}' +
+      '.th-relnet-side{width:auto;flex:0 0 auto;max-height:32%;border-left:0;border-top:1px solid rgba(217,187,122,.2);padding:8px 10px;}' +
+      '.th-relnet-hint{padding:5px 9px;font-size:10px;gap:6px;}' +
+      '.th-relnet-hint .rn-acts{margin-left:auto;}' +
+      '}' +
+      /* 超窄（≤430）：名字与球再缩一档，保证 30 个球也能挤在屏幕里 */
+      '@media (max-width:430px){' +
+      '.rn-orb{width:42px;height:42px;}' +
+      '.rn-sphere.is-user .rn-orb{width:54px;height:54px;}' +
+      '.rn-cap{font-size:9px;max-width:64px;}' +
+      '.rn-zone{font-size:9px;letter-spacing:1px;}' +
+      '}'
+    ].join('\n');
+    var host = doc.head || doc.documentElement || doc.body;
+    if (host && host.appendChild) host.appendChild(st);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     ★★★ 2026-11-16 23:5x：关系网改成 **3D 平面**（作者原话）
+       「我要你做成3d的那种啊，就是两个头像，连在一起，线的上端就写关系啊。
+         任何可以拖拽，移动」「3d平面的」
+     ──────────────────────────────────────────────────────────────────────
+     做法（刻意**不引 three.js**：热更只有 13 个脚本、没有构建管线，
+     为了一个弹层加 600KB 的库并不可取）：
+       · CSS `perspective` + `rotateX` 做出俯视倾斜的「桌面」观感 ⇒ 是 3D 平面，不是假透视；
+       · 节点 = **头像球**（圆形裁切 + 球面高光 + 地面投影），有立绘的用立绘，没有的用首字；
+       · 连线在球体下层（SVG），**关系名贴在连线靠上的一端** —— 这是作者点名的要求；
+       · 整个舞台可拖动平移、滚轮缩放；**单个头像球可拖拽移动**，连线与标签实时跟随。
+     ──────────────────────────────────────────────────────────────────────
+     ⚠ 拖拽必须用 pointer 事件 + setPointerCapture：
+       鼠标、触屏、触控笔一套代码；否则手机上拖不动（touch-action:none 已加）。
+     ⚠ 坐标系统一用「设计坐标」980×640，再由 stage 尺寸缩放换算成像素 ——
+       这样窗口大小变化、缩放、拖拽都不会错位，且与 `_layout()` 的自检坐标一致。
+     ⚠ 绝对不许写裸 document（见上面 RDOC 的注释）。 */
+  /* ══════════════════════════════════════════════════════════════════════
+     ★★★ 2026-11-16 23:5x：关系网改成 **3D 平面**（作者原话）
+       「我要你做成3d的那种啊，就是两个头像，连在一起，线的上端就写关系啊。
+         任何可以拖拽，移动」「3d平面的」
+     ──────────────────────────────────────────────────────────────────────
+     做法（刻意**不引 three.js**：热更只有 13 个脚本、没有构建管线，
+     为了一个弹层加 600KB 的库不可取）：
+       · CSS perspective + rotateX  做出俯视倾斜的「桌面」⇒ 是 3D 平面，不是贴图透视；
+       · 节点 = **头像球**（圆形裁切 + 球面高光 + 投影），有立绘用立绘，没有的用首字；
+       · 连线画在球体下层（SVG，带一点弧度），**关系名贴在连线靠上的一端**；
+       · 整个舞台可拖动平移、滚轮缩放；**单个头像球可拖拽**，连线与标签实时跟随。
+     ──────────────────────────────────────────────────────────────────────
+     ⚠ 拖拽用 pointer 事件 + setPointerCapture：鼠标/触屏/触控笔一套代码。
+     ⚠ 坐标一律用「设计坐标 980×640」，渲染时换算成百分比 ⇒
+       窗口缩放、拖拽、3D 倾斜都不会错位，且与 _layout() 的自检坐标一致。
+     ⚠ 绝对不许写裸 document。
+     ⚠ **渲染只有一份实现**：buildHTML() 产出字符串（测试钩子 _svgFor 直接用它），
+       mountScene() 把它变成 DOM 并挂拖拽。两条路不允许各写一套。 */
+  /* ⚠ STAGE_W / STAGE_H 已在上面（放射布局那一段）声明，这里不许再声明一次 ——
+     同一个量两份声明，谁读到哪份就看声明顺序，迟早出事。 */
+
+  /* 拖拽后的位置：首次打开从 layout() 拷一份，之后只改这里。
+     key = 'id' 或 'id#篇章'（跨篇副本）。 */
+  var DRAG_POS = null;
+  /* ★★ 2026-11-18 16:05：缓存必须带**模式指纹**。
+     ⛔ 这是「切完模式再打开关系网还是旧的那一套」的根因：
+        DRAG_POS 一旦生成就不再重算，纯爱局里开过一次，切到牛头再开，
+        坐标表里还是那 28 个（五个苦主没有位置，balls 渲染时被 nodeVisible 挡掉，
+        等于少画了人却还占着弧段）。反过来牛头→纯爱更糟：苦主位置残留。
+     ⇒ 记住生成时是哪个模式，模式一变就整份重算。 */
+  var DRAG_POS_MODE = null;
+  function basePos() {
+    var _nowMode = relNiu() ? 'niu' : 'jun';
+    if (DRAG_POS && DRAG_POS_MODE !== _nowMode) { DRAG_POS = null; }
+    if (!DRAG_POS) {
+      DRAG_POS_MODE = _nowMode;
+      DRAG_POS = {};
+      var src0 = layout();
+      Object.keys(src0).forEach(function (k) { DRAG_POS[k] = { x: src0[k].x, y: src0[k].y }; });
     }
-    return h;
+    return DRAG_POS;
   }
+  function resetPos() { DRAG_POS = null; DRAG_POS_MODE = null; }
 
-  function pageChars(sd) {
-    var tbl = sd['主要角色列表'] || {};
-    var names = Object.keys(tbl);
-    var h = '<div class="hb-title">人物列表（' + names.length + '）</div>';
-    if (!names.length) return h + '<div class="hb-empty">还没有角色</div>';
-    var stFn = pickFn('__thStandingUrl');
-    for (var i = 0; i < names.length; i++) {
-      var n = names[i], c = tbl[n] || {};
-      var on = c['在场状态'] === true;
-      var pic = '';
-      try { if (typeof stFn === 'function') pic = String(stFn(n) || ''); } catch (eP) {}
-      h += '<div class="hb-char" style="display:flex;gap:9px;align-items:flex-start;">';
-      if (pic) {
-        h += '<div style="flex:0 0 auto;width:54px;height:66px;border-radius:9px;overflow:hidden;'
-          + 'background:rgba(255,255,255,.04);border:1px solid rgba(200,164,92,.3);">'
-          + '<img src="' + esc(pic) + '" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" loading="lazy" referrerpolicy="no-referrer">'
-          + '</div>';
-      }
-      h += '<div style="flex:1 1 auto;min-width:0;">';
-      h += '<div class="hb-char-h" style="margin-bottom:3px;"><span class="hb-char-n">' + esc(n) + '</span>'
-        + '<span class="hb-pill' + (on ? '' : ' off') + '">' + (on ? '在场' : '不在场') + '</span></div>';
-      h += '<div class="hb-mini">❤ 好感 ' + esc(c['好感度'] == null ? 0 : c['好感度'])
-        + '　💀 恶堕 ' + esc(c['恶堕值'] == null ? 0 : c['恶堕值'])
-        + '　⚠ 警惕 ' + esc(c['警惕值'] == null ? 0 : c['警惕值']) + '</div>';
-      /* ★ 2026-11-25（作者：人物资料的心里话呢）：心里话是角色此刻的内心独白，展示完整 */
-      if (c['心里话'] != null && String(c['心里话']).trim()) {
-        h += '<div class="hb-mini" style="color:#e8c884;">💭 心里话：' + esc(c['心里话']) + '</div>';
-      }
-      h += '<div class="hb-mini">📍 ' + esc(c['地点'] || '—') + '　' + esc(c['正在做'] || '')
-        + (c['具体正在做'] ? '：' + esc(c['具体正在做']) : '') + '</div>';
-      h += '</div></div>';
-    }
-    return h;
+  /* 关系名标签的位置。
+     ★★ 作者原话：「这个关系不能写在线的中间吗，贴这么近主角的球」
+     —— 原来是 t=0.30（从上端往中点收 30%），视觉上紧贴「你」那颗球。
+     现在放**线正中**。以这一版为准（早先「写在线上端」那版已作废）。
+     ⚠ 线是弯的（二次贝塞尔），不能简单取 p/q 的中点，否则标签飘在线旁边：
+       二次贝塞尔 B(0.5) = 0.25·P0 + 0.5·C + 0.25·P1，C 由 arcCtl 统一给。 */
+  function labelAt(p, q) {
+    var c = arcCtl(p, q);
+    return { x: 0.25 * p.x + 0.5 * c.x + 0.25 * q.x,
+             y: 0.25 * p.y + 0.5 * c.y + 0.25 * q.y };
   }
-
-  function pageBag(sd) {
-    var p = sd['主角信息'] || {};
-    var bag = p['背包'] || {};
-    var keys = Object.keys(bag);
-    var h = '<div class="hb-title">背包（' + keys.length + '）</div>';
-    if (!keys.length) return h + '<div class="hb-empty">背包是空的</div>';
-    for (var i = 0; i < keys.length; i++) {
-      var it = bag[keys[i]] || {};
-      h += '<div class="hb-row"><b>' + esc(keys[i]) + '</b><span>'
-        + esc(typeof it === 'object' ? (it['用途'] || it['物品名'] || '') : it) + '</span>'
-        + '<span class="hb-btn" style="cursor:default">×' + esc(typeof it === 'object' ? (it['数量'] || 1) : 1) + '</span></div>';
-    }
-    return h;
+  function pxX(v) { return (v / STAGE_W) * 100; }
+  function pxY(v) { return (v / STAGE_H) * 100; }
+  function nearSet(sel) {
+    var near = {};
+    if (!sel) return near;
+    near[sel] = 1;
+    EDGES.forEach(function (e) {
+      if (!edgeVisible(e)) return;
+      if (e[0] === sel) near[e[1]] = 1;
+      if (e[1] === sel) near[e[0]] = 1;
+    });
+    return near;
   }
-
-  function mapShortLabel(n) {
-    n = String(n || '');
-    var m = /^(.+?)·(.+)$/.exec(n);
-    if (m) return m[2] === '前院' ? m[1].replace(/家$/, '') + '前院' : m[2];
-    if (n === '结衣的房间') return '结衣';
-    if (n === '莉音的房间') return '莉音';
-    return n;
-  }
-
-  /* 2026-12-06：文字版地点页装核心「场景卡」面板（和游戏版同一套）。
-     把 #th-gal-mapmodal 从 body 挪进分页，改成相对定位铺满。 */
-  function mountSpringMap(host) {
-    var page = host && host.querySelector('#page-map');
-    if (!page) return;
-    var d = doc();
-    var open = pickFn('__thMapOpen');
-    if (typeof open !== 'function') { page.innerHTML = '<div class="hb-empty">地图模块未就绪</div>'; return; }
-    var modal = d.getElementById('th-gal-mapmodal');
-    if (!modal) { try { open(); } catch (e0) {} modal = d.getElementById('th-gal-mapmodal'); }
-    if (!modal) { page.innerHTML = '<div class="hb-empty">地图模块未就绪</div>'; return; }
-    if (modal.parentNode !== page) { try { page.appendChild(modal); } catch (e1) {} }
+  function arcCN(arc) { return arc === '村' ? '夏越村' : arc === '公寓' ? '幸福公寓' : '神社 · 神域'; }
+  /* 头像 URL：优先走 10-core 自己的统一入口 thStandingUrl（立绘池 → 覆盖 → 新图 → 旧图）。
+     ⚠ 不读 21-avatar 的 CHAR_IMAGES —— 那是另一个文件的私有表，在 iframe 里才有。
+     ⚠ 必须有三级兜底：thStandingUrl 不存在（单独切片跑测试时就是这样）/ 抛异常 /
+       返回空串时，退回 CHAR_STANDINGS，再退回 NEW_ART_STANDINGS。
+       少了兜底 ⇒ 整个关系网一个头像都没有（就是「退回首字」那种退化）。 */
+  function avatarOf(id, name) {
+    if (id === 'user') return '';
+    var u = '';
+    try { if (typeof thStandingUrl === 'function') u = String(thStandingUrl(name) || ''); } catch (e0) { u = ''; }
+    if (u) return u;
+    try { if (typeof CHAR_STANDINGS === 'object' && CHAR_STANDINGS && CHAR_STANDINGS[name]) return String(CHAR_STANDINGS[name]); } catch (e1) {}
+    try { if (typeof NEW_ART_STANDINGS === 'object' && NEW_ART_STANDINGS && NEW_ART_STANDINGS[name]) return String(NEW_ART_STANDINGS[name]); } catch (e2) {}
     try {
-      modal.hidden = false;
-      modal.removeAttribute('hidden');
-      modal.style.setProperty('display', 'flex', 'important');
-      modal.style.setProperty('position', 'relative', 'important');
-      modal.style.setProperty('top', 'auto', 'important');
-      modal.style.setProperty('left', 'auto', 'important');
-      modal.style.setProperty('right', 'auto', 'important');
-      modal.style.setProperty('bottom', 'auto', 'important');
-      modal.style.setProperty('width', '100%', 'important');
-      modal.style.setProperty('height', '100%', 'important');
-      modal.style.setProperty('z-index', 'auto', 'important');
-      modal.style.setProperty('background', 'transparent', 'important');
-    } catch (e2) {}
-    try { open(); } catch (e3) {}
-  }
-  function mountSpringMap(host) {
-    var box = host && host.querySelector('.hb-map-inline');
-    if (!box) return;
-    var get = null;
-    try { get = pickFn('__thMapGetData'); } catch (e0) {}
-    var D = null;
-    try { D = get ? get() : null; } catch (e1) {}
-    if (!D || !D.grid || !D.areas || !D.areas.length) {
-      box.innerHTML = '<div class="hb-empty">地图数据未就绪</div>';
-      return;
-    }
-    var here = '';
-    try { var sd0 = readSD(); here = String((sd0['主角信息'] || {})['地点'] || ''); } catch (e2) {}
-    var mode = 'text';
-    try { var wm = pickFn('sprUiModeNow'); if (typeof wm === 'function') mode = String(wm() || 'text'); } catch (e3) {}
-    var area = null, i, k, p;
-    if (mode === 'text') {
-      for (i = 0; i < D.areas.length; i++) if (D.areas[i].key === '原作夏日') { area = D.areas[i]; break; }
-    }
-    if (!area && here && D.grid[here]) {
-      p = D.grid[here];
-      for (i = 0; i < D.areas.length; i++) {
-        var a0 = D.areas[i];
-        if (p[0] >= a0.x0 && p[0] <= a0.x1 && p[1] >= a0.y0 && p[1] <= a0.y1) { area = a0; break; }
-      }
-    }
-    if (!area) area = D.areas[0];
-    var W = box.clientWidth || 640, H = box.clientHeight || 420;
-    if (W < 40 || H < 40) { W = 640; H = 420; }
-    var pad = 18;
-    var cols = Math.max(1, area.x1 - area.x0 + 1), rows = Math.max(1, area.y1 - area.y0 + 1);
-    var cell = Math.min((W - pad * 2) / cols, (H - pad * 2) / rows);
-    if (!isFinite(cell) || cell <= 0) cell = 12;
-    var ox = pad + ((W - pad * 2) - cell * cols) / 2;
-    var oy = pad + ((H - pad * 2) - cell * rows) / 2;
-    var nodes = [], byKey = {};
-    for (k in D.grid) {
-      if (!Object.prototype.hasOwnProperty.call(D.grid, k)) continue;
-      p = D.grid[k];
-      if (!p || p.length < 2) continue;
-      if (p[0] < area.x0 || p[0] > area.x1 || p[1] < area.y0 || p[1] > area.y1) continue;
-      nodes.push({ k: k, p: p });
-      byKey[k] = p;
-    }
-    var svg = '<svg class="hb-mi-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">';
-    svg += '<rect x="' + ox + '" y="' + oy + '" width="' + (cell * cols) + '" height="' + (cell * rows) + '" fill="none" stroke="#111111" stroke-width="2"/>';
-    var seen = {};
-    var edgePairs = [];
-    if (area.key === '原作夏日') {
-      /* ★ 2026-12-04：夏日图只画这 15 条真实通路（16 个点的最小连通树）。
-         之前误把春日拓扑也遍历进来，画了近百条线，一开地图就卡。 */
-      edgePairs = [
-        ['姑姑家·玄关','姑姑家·客厅'],
-        ['姑姑家·客厅','姑姑家·厨房'],
-        ['姑姑家·客厅','结衣的房间'],
-        ['姑姑家·客厅','莉音的房间'],
-        ['姑姑家·客厅','姑姑家·主卧'],
-        ['姑姑家·客厅','姑姑家·更衣室'],
-        ['姑姑家·客厅','姑姑家·厕所'],
-        ['姑姑家·客厅','姑姑家·浴室'],
-        ['姑姑家·玄关','村口'],
-        ['村口','山上'],
-        ['村口','河边'],
-        ['村口','公园'],
-        ['村口','学校'],
-        ['村口','商店'],
-        ['村口','海边']
-      ];
-    } else {
-      for (i = 0; i < nodes.length; i++) {
-        var a = nodes[i], rs = (D.topology && D.topology[a.k]) || [];
-        for (var j = 0; j < rs.length; j++) {
-          var tg = String((rs[j] && rs[j].target) || '');
-          if (!byKey[tg]) continue;
-          var ekey = a.k < tg ? a.k + '|' + tg : tg + '|' + a.k;
-          if (seen[ekey]) continue;
-          seen[ekey] = 1;
-          edgePairs.push([a.k, tg]);
-        }
-      }
-    }
-    for (var _ei = 0; _ei < edgePairs.length; _ei++) {
-      var _ea = byKey[edgePairs[_ei][0]], _eb = byKey[edgePairs[_ei][1]];
-      if (!_ea || !_eb) continue;
-      var x1 = ox + (_ea[0] - area.x0 + 0.5) * cell, y1 = oy + (_ea[1] - area.y0 + 0.5) * cell;
-      var x2 = ox + (_eb[0] - area.x0 + 0.5) * cell, y2 = oy + (_eb[1] - area.y0 + 0.5) * cell;
-      svg += '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="1.8" stroke-linejoin="round"/>';
-    }
-    svg += '</svg>';
-    var html = svg;
-    for (i = 0; i < nodes.length; i++) {
-      var nd = nodes[i];
-      var nx = ox + (nd.p[0] - area.x0 + 0.5) * cell, ny = oy + (nd.p[1] - area.y0 + 0.5) * cell;
-      html += '<div class="hb-mi-node" style="left:' + nx + 'px;top:' + ny + 'px;"><span class="hb-mi-dot"></span><span class="hb-mi-lab">' + esc(mapShortLabel(nd.k)) + '</span></div>';
-    }
-    box.innerHTML = html;
-  }
-  function pagePlace(sd) {
-    /* 2026-12-06：地点页直接装核心的场景卡移动面板 */
-    return '<div class="hb-map-page" id="page-map"></div>';
-  }
-
-  var LIVE = { text: '', seq: 0, at: 0 };
-  function liveFetch() {
-    try {
-      var u = 'https://raw.githubusercontent.com/cesareborgia576-cloud/haruharu-card/main/haruharu/version.json?t=' + Date.now();
-      fetch(u, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-        if (!j) return;
-        var t = String(j.label || j.version || '');
-        if (t === LIVE.text) return;
-        LIVE.text = t;
-        LIVE.seq = Number(j.seq || 0) || 0;
-        LIVE.at = Date.now();
-        try { render(false); } catch (e) {}
-      }).catch(function () {});
-    } catch (e) {}
-  }
-  function winGet(name) {
-    var ws = [];
-    try { ws.push(TOP); } catch (e0) {}
-    ws.push(window);
-    try { if (window.parent) ws.push(window.parent); } catch (e1) {}
-    try {
-      var d = doc();
-      var ifr = d.querySelectorAll('iframe');
-      for (var i = 0; i < ifr.length; i++) { try { ws.push(ifr[i].contentWindow); } catch (e2) {} }
+      var pool = (typeof CHAR_STANDINGS_MULTI === 'object' && CHAR_STANDINGS_MULTI) ? CHAR_STANDINGS_MULTI[name] : null;
+      if (pool && pool.length) return String(pool[0]);
     } catch (e3) {}
-    for (var j = 0; j < ws.length; j++) {
-      try { if (ws[j] && ws[j][name]) return ws[j][name]; } catch (e4) {}
-    }
     return '';
   }
-  function pageVersion() {
-    /* ★ 2026-11-25：核心（10-core）在它自己的 iframe 里算好四项，广播到 top；
-       状态栏只负责画。以前这里直接读 __SPR_*，作用域不同 ⇒ 卡版本/世界书全空。 */
-    var snap = null;
-    try {
-      var fn = pickFn('__thStatusVer');
-      if (typeof fn === 'function') snap = fn();
-    } catch (e0) { snap = null; }
-    var card = '', wb = '', run = '', live = '';
-    if (snap) {
-      card = String(snap.card || '');
-      wb = String(snap.wb || '');
-      run = String(snap.run || '');
-      live = String(snap.live || '');
-    }
-    if (!card) card = String(winGet('__SPR_CARD_VER') || winGet('__SPR_CARD_VER__') || winGet('__TH_WB_EXPECT_VER__') || '');
-    if (!wb) {
-      var wbWant = String(winGet('__TH_WB_EXPECT_VER__') || '');
-      wb = wbWant || '—';
-    }
-    if (!run) {
-      var fx = Number(winGet('__SPR_HOT_FIXNO__') || 0) || Number(winGet('__SPR_LOCAL_FIXNO__') || 0) || 0;
-      var ver = String(winGet('__SPR_HOT_VER__') || '');
-      run = ver ? (ver + (fx ? '（第 ' + fx + ' 次更新）' : '')) : String(winGet('__SPR_CARD_LABEL__') || '');
-    }
-    if (!live) live = LIVE.text || String(winGet('__SPR_HOT_LABEL__') || '');
-    var h = '<div class="hb-title">版本与变量</div>';
-    h += '<div class="hb-row"><b>卡版本</b><span>' + esc(card || '—') + '</span></div>';
-    h += '<div class="hb-row"><b>世界书</b><span>' + esc(wb || '—') + '</span></div>';
-    h += '<div class="hb-row"><b>运行中</b><span>' + esc(run || '—') + '</span></div>';
-    h += '<div class="hb-row"><b>线上版本</b><span>' + esc(live || '（读取中…）') + '</span></div>';
-    return h;
-  }
 
-  function pageFunc() {
-    var items = [
-      ['🩺 变量自愈', 'heal'],
-      ['🕘 历史楼层', 'floors'],
-      ['🔧 修改器', 'cheat'],
-      ['🕸 关系网', 'relnet'],
-      ['📜 回忆', 'recall'],
-      ['🚫 插图屏蔽', 'illblk'],
-      ['🎨 正文美化', 'skin'],
-      ['💬 气泡头像美化', 'bubble'],
-      ['🎵 音乐', 'music']
-    ];
-    var h = '<div class="hb-title">功能</div><div class="hb-grid">';
-    for (var i = 0; i < items.length; i++) {
-      var act = items[i][1], cls = 'hb-cell', st = '';
-      /* 美化开关显示「开/关」状态；其余是「打开面板」 */
-      if (act === 'skin') { var off = false; try { off = localStorage.getItem('haru_no_skin') === '1'; } catch (e) {} cls += off ? ' is-off' : ' is-on'; st = off ? '关' : '开'; }
-      else if (act === 'bubble') { var off2 = false; try { off2 = localStorage.getItem('haru_no_bubble') === '1'; } catch (e) {} cls += off2 ? ' is-off' : ' is-on'; st = off2 ? '关' : '开'; }
-      else if (act === 'illblk') { var bi = false; try { bi = localStorage.getItem('SPR_ILLUST_BLOCK') === '1'; } catch (e) {} cls += bi ? ' is-off' : ' is-on'; st = bi ? '屏蔽' : '显示'; }
-      h += '<button type="button" class="' + cls + '" data-hb-act="' + act + '">' + items[i][0] + (st ? '<i class="hb-cell-st">' + st + '</i>' : '') + '</button>';
-    }
-    h += '</div>';
-    return h;
-  }
+  /* ── 唯一的渲染实现：产出整块 innerHTML ── */
+  function buildHTML(sel) {
+    var pos = basePos();
+    var near = nearSet(sel);
+    var h = [];
 
-  function renderTab(sd) {
-    try {
-      switch (state.tab) {
-        case 0: return pageMain(sd);
-        case 1: return pageChars(sd);
-        case 2: return pageBag(sd);
-        case 3: return pagePlace(sd);
-        case 4: return pageVersion();
-        case 5: return pageFunc();
-        default: return pageMain(sd);
+    /* 篇章铭牌：放在各自弧段的**中段外侧**，别压在球上。
+       半径比最外圈再远一点；铭牌跟着弧段走，所以「哪一片是谁」一眼就看得出。 */
+    var _SECT = arcSectors();
+    ARC_ORDER.forEach(function (arc) {
+      var sec = _SECT[arc];
+      if (!sec || !sec.count) return;
+      var midDeg = sec.from + sec.span / 2;
+      var frac = sec.span / 360;
+      var cap0 = Math.max(1, Math.floor(ringCap(R0) * frac));
+      var cap1 = Math.max(1, Math.floor(ringCap(R0 + RSTEP) * frac));
+      var need = Math.max(0, sec.count - cap0);
+      var rings = 1 + (need > 0 ? Math.ceil(need / cap1) : 0);
+      var zAt = polarToXY(midDeg, R0 + (rings - 1) * RSTEP + 62);
+      h.push('<div class="rn-zone" style="left:' + pxX(zAt.x) + '%;top:' + pxY(zAt.y) + '%">'
+        + esc(arcCN(arc)) + '</div>');
+    });
+
+    /* 连线先出（在球体下层），关系名单独一层 */
+    h.push('<svg class="rn-wires" viewBox="0 0 ' + STAGE_W + ' ' + STAGE_H + '" preserveAspectRatio="none">');
+    EDGES.forEach(function (e) {
+      if (!edgeVisible(e)) return;
+      var p = pos[e[0]], q = pos[e[1]];
+      if (!p || !q) return;
+      /* ★★ 选中某人 ⇒ 只画「他和『你』」这一条线。
+         因为他以外的人**都没渲染**（球没了），连到空处的线毫无意义 ——
+         上一版就是这样：只剩两个球，却有一根线从「她」伸到画布外的空气里。
+         他本人的其他关系不丢，全在右侧栏逐条列着（含关系名和对谁）。 */
+      if (sel && !(e[0] === 'user' && e[1] === sel) && !(e[1] === 'user' && e[0] === sel)) return;
+      var on = !!sel;
+      h.push('<path data-rnwire="' + esc(e[0]) + '|' + esc(e[1]) + '" class="rn-wire'
+        + (on ? ' is-focus' : '') + '" d="' + curveD(p, q) + '"/>');
+    });
+    h.push('</svg>');
+
+    /* ★★ 关系名：不选中 ⇒ 一个都不画；选中 ⇒ 只画「他和『你』」这一条。
+       作者原话：「就只要一个关系显示就行了，多余的显示在右边」。
+       以前这里是 EDGES 全量画，三十来个名字糊在中间、层层叠在一起，谁也看不清。
+       同一个人的其余关系（夫妻 / 母子 …）全在右侧栏列出来，一条都不丢。 */
+    if (sel) {
+      EDGES.forEach(function (e) {
+        if (!edgeVisible(e)) return;
+        if (!(e[0] === 'user' && e[1] === sel) && !(e[1] === 'user' && e[0] === sel)) return;
+        var p = pos[e[0]], q = pos[e[1]];
+        if (!p || !q) return;
+        var lp = labelAt(p, q);
+        /* 标签宽度按字数估，再夹回画布内 —— 不然「夫妻」这种两字标签会右半截出界 */
+        var half = Math.min(9, (String(e[2]).length * 0.62 + 1.6)) / 2;
+        var cx = Math.max(half * 2, Math.min(100 - half * 2, pxX(lp.x)));
+        h.push('<div data-rnrel="' + esc(e[0]) + '|' + esc(e[1]) + '" class="rn-rel is-focus"'
+          + ' style="left:' + cx + '%;top:' + pxY(lp.y) + '%">' + esc(e[2]) + '</div>');
+      });
+    }
+
+    Object.keys(pos).forEach(function (key) {
+      var id = key.split('#')[0];
+      var n = findNode(id);
+      if (!n) return;
+      /* ★ 2026-11-18：模式过滤。纯爱模式下苦主连球都不出 ——
+         pos 由 layout() 按可见节点算，正常不会有它们的 key；
+         这一句是**双保险**（DRAG_POS 缓存里可能残留旧坐标）。 */
+      if (!nodeVisible(n)) return;
+      /* ★★ 选中某人 ⇒ 别人**不渲染**（不是 is-dim 半透明）。
+         作者原话：「选择了某人之后其他人会消失，这样子清晰明朗，不然太多了看不清」。
+         只留被选中的人和「你」——「你」永远在，因为所有关系都是相对你而言的。 */
+      if (sel && id !== sel && id !== 'user') return;
+      var url = avatarOf(id, n.name);
+      var cls = 'rn-sphere' + (id === 'user' ? ' is-user' : '')
+        + (sel === id ? ' is-focus' : (sel && near[id] ? ' is-near' : ''));
+      h.push('<div class="' + cls + '" data-rn="' + esc(id) + '" data-rnkey="' + esc(key) + '"'
+        + ' style="left:' + pxX(pos[key].x) + '%;top:' + pxY(pos[key].y) + '%">');
+      h.push('<div class="rn-orb">');
+      if (url) {
+        h.push('<img src="' + esc(url) + '" alt="' + esc(n.name) + '" draggable="false"'
+          + ' onerror="(function(t){t.style.display=\'none\';var p=t.parentNode;'
+          /* ★ 用 p.ownerDocument 而不是裸 document：这段字符串最终插进 RDOC()（顶层）里，
+             但写在源码里的裸 document 谁读都得猜一次是哪个窗口 —— 明确写出来。 */
+          + 'var d=p.querySelector(\'.rn-ini\');if(!d){d=p.ownerDocument.createElement(\'div\');d.className=\'rn-ini\';'
+          + 'd.textContent=\'' + esc(id === 'user' ? '你' : String(n.name).slice(0, 1)).replace(/'/g, "\\'") + '\';p.appendChild(d);}})(this)">');
+      } else {
+        h.push('<div class="rn-ini">' + esc(id === 'user' ? '你' : String(n.name).slice(0, 1)) + '</div>');
       }
-    } catch (e) { return '<div class="hb-empty">渲染出错：' + esc(e && e.message) + '</div>'; }
+      h.push('</div>');
+      /* ★★ 「你」不画名字行：球心里已经写着一个「你」了，下面再挂一行就是同一个字
+         叠两层（作者原话：「球里已经是你了，为什么还要写个你在下面挡着」）。
+         其他人照旧画名字。 */
+      if (id !== 'user') h.push('<div class="rn-cap">' + esc(n.name) + '</div>');
+      h.push('</div>');
+    });
+
+    return h.join('');
   }
 
-  function lastAiMes() {
+  /* 带一点弧度的连线：直线太硬，两球之间弯一点更像立体空间里的缆线 */
+  /* 连线 + 标签的唯一几何来源。
+     弯度控制点只在这里算一次：curveD（画线）和 labelAt（放关系名）都调它。
+     分成两份写 = 同一个量两套算法，改一处必漏一处（标签会飘到线外）。 */
+  function arcCtl(p, q) {
+    var mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+    var dx = q.x - p.x, dy = q.y - p.y;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var bow = Math.min(22, len * 0.10);
+    return { x: mx - dy / len * bow, y: my + dx / len * bow };
+  }
+  function curveD(p, q) {
+    var c = arcCtl(p, q);
+    return 'M' + p.x + ',' + p.y + ' Q' + c.x + ',' + c.y + ' ' + q.x + ',' + q.y;
+  }
+
+  /* ── 把字符串挂成 DOM，并接上拖拽 / 点选 / 舞台平移缩放 ── */
+  function mountScene(stage, sel, onPick, onRepaint) {
+    var doc = stage.ownerDocument;
+    stage.innerHTML = '<div class="rn-layer">' + buildHTML(sel) + '</div>';
+    var layer = stage.querySelector('.rn-layer');
+    var pos = basePos();
+
+    /* 重画连线与标签（拖动时只改 style / d，不重建 DOM） */
+    function sync(id) {
+      var near = nearSet(sel);
+      EDGES.forEach(function (e) {
+        if (!edgeVisible(e)) return;
+        var p = pos[e[0]], q = pos[e[1]];
+        if (!p || !q) return;
+        var k = e[0] + '|' + e[1];
+        var path = layer.querySelector('[data-rnwire="' + k.replace(/"/g, '\\"') + '"]');
+        if (path) path.setAttribute('d', curveD(p, q));
+        var lab = layer.querySelector('[data-rnrel="' + k.replace(/"/g, '\\"') + '"]');
+        if (lab) {
+          var lp = labelAt(p, q);
+          lab.style.left = pxX(lp.x) + '%';
+          lab.style.top = pxY(lp.y) + '%';
+        }
+      });
+    }
+
+    Array.prototype.forEach.call(layer.querySelectorAll('[data-rn]'), function (el) {
+      var key = el.getAttribute('data-rnkey');
+      var id = el.getAttribute('data-rn');
+      el.addEventListener('pointerdown', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var r = stage.getBoundingClientRect();
+        if (!r || !r.width) r = { left: 0, top: 0, width: STAGE_W, height: STAGE_H };
+        var cur = pos[key] || { x: STAGE_W / 2, y: STAGE_H / 2 };
+        var sx = ev.clientX, sy = ev.clientY, ox = cur.x, oy = cur.y, moved = false;
+        try { el.setPointerCapture(ev.pointerId); } catch (eC) {}
+        function onMove(e2) {
+          var dx = (e2.clientX - sx) / r.width * STAGE_W;
+          var dy = (e2.clientY - sy) / r.height * STAGE_H;
+          if (!moved && Math.abs(dx) + Math.abs(dy) < 3) return;   /* 手抖不算拖 */
+          moved = true;
+          pos[key] = {
+            x: Math.max(16, Math.min(STAGE_W - 16, ox + dx)),
+            y: Math.max(16, Math.min(STAGE_H - 16, oy + dy))
+          };
+          el.style.left = pxX(pos[key].x) + '%';
+          el.style.top = pxY(pos[key].y) + '%';
+          sync();
+        }
+        function onUp(e3) {
+          try { el.releasePointerCapture(e3.pointerId); } catch (eR) {}
+          el.removeEventListener('pointermove', onMove);
+          el.removeEventListener('pointerup', onUp);
+          el.removeEventListener('pointercancel', onUp);
+          if (!moved) { try { onPick(id); } catch (eP) {} }   /* 没拖 = 单击看详情 */
+        }
+        el.addEventListener('pointermove', onMove);
+        el.addEventListener('pointerup', onUp);
+        el.addEventListener('pointercancel', onUp);
+      });
+    });
+
+    /* 舞台级：空白处拖动 = 平移；滚轮 = 缩放。两者都只改 .rn-layer 的 transform。 */
+    var panX = 0, panY = 0, zoom = 1, tilt = 16;
+    function applyTf() {
+      layer.style.transform = 'rotateX(' + tilt + 'deg) translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
+    }
+    applyTf();
+    var dragging = false, dsx = 0, dsy = 0, dpx = 0, dpy = 0;
+    stage.addEventListener('pointerdown', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-rn]')) return;  /* 球自己处理 */
+      dragging = true; dsx = ev.clientX; dsy = ev.clientY; dpx = panX; dpy = panY;
+      stage.classList.add('is-drag');
+      try { stage.setPointerCapture(ev.pointerId); } catch (eC) {}
+    });
+    stage.addEventListener('pointermove', function (ev) {
+      if (!dragging) return;
+      /* 倾斜状态下竖直拖动会被 cos 压缩，用 1/cos 补回来，手感才跟手 */
+      var k = 1 / Math.max(0.35, Math.cos(tilt * Math.PI / 180));
+      panX = dpx + (ev.clientX - dsx);
+      panY = dpy + (ev.clientY - dsy) * k;
+      applyTf();
+    });
+    function endPan(ev) {
+      if (!dragging) return;
+      dragging = false;
+      stage.classList.remove('is-drag');
+      try { stage.releasePointerCapture(ev.pointerId); } catch (eR) {}
+    }
+    stage.addEventListener('pointerup', endPan);
+    stage.addEventListener('pointercancel', endPan);
+    stage.addEventListener('wheel', function (ev) {
+      ev.preventDefault();
+      var step = (ev.deltaY > 0 ? -1 : 1) * 0.09;
+      zoom = Math.max(0.55, Math.min(2.1, zoom + step));
+      applyTf();
+    }, { passive: false });
+
+    return { sync: sync, applyTf: applyTf };
+  }
+
+
+  function sideFor(id) {
+    if (!id) {
+      return '<h4>关系网</h4><div class="rn-v">全部三篇章的人物与 {{user}} 都画在左边，每个人下面是他的关系。' +
+        '<b>点一个头像球</b>：只留他和「你」，其余人的关系名全部收进这一栏。</div>' +
+        '<div class="rn-k">再点同一个人</div><div class="rn-v">退回总图，所有人重新回来。</div>' +
+        '<div class="rn-k">user 也是角色</div><div class="rn-v">「你」是正式节点：' +
+        '村里寄住春日家、公寓住 301、神社是误闯进来的外来者。每个人的「对你」栏都单独写了。</div>' +
+        '<div class="rn-k">当前设定</div><div class="rn-v">关系、房号与经历只按这张网和脚本来，' +
+        '不要自己编新亲戚、新住户或新对象。</div>';
+    }
+    var n = findNode(id);
+    if (!n) return '<h4>未找到</h4>';
+    /* ★ 2026-11-18：当前模式下不存在的节点（纯爱局的苦主）不给详情 ——
+       否则从角色菜单带 focus 打开时，会显示一个「本局根本没有的人」。 */
+    if (!nodeVisible(n)) {
+      return '<h4>' + esc(n.name) + '</h4><div class="rn-v">这个人在当前模式下不存在。' +
+        '（纯爱局没有苦主，切到牛头模式才会出现。）</div>';
+    }
+    /* ★ 这里就是作者说的「多余的显示在右边」：
+       图上只留该人自己的关系名，**其余全部逐条列在这一栏**，一条都不丢。
+       每条写成「关系名：对方」，并且把对方的名字点得出来 —— 侧栏是唯一能看全的地方。 */
+    var rows = [];
+    EDGES.forEach(function (e) {
+      if (!edgeVisible(e)) return;
+      if (e[0] !== id && e[1] !== id) return;
+      var other = (e[0] === id ? e[1] : e[0]);
+      var otherNode = findNode(other);
+      var label = other === 'user' ? '你' : (otherNode ? otherNode.name : other);
+      rows.push('<div class="rn-link"><b>' + esc(e[2]) + '</b>'
+        + '<span class="rn-link-to">→ ' + esc(label) + '</span></div>');
+    });
+    /* ★ 2026-11-18 16:05：详情文案按当前「纯爱 / 牛头」模式取。
+       ⛔ 模式判据走 relNiu()（全模块唯一一份），不再就地重写一遍 ——
+          原来这里自己读了一次 __thGameModeNow，和别处各写一套，
+          正是「同一个量两套算法」的典型；切模式后只改一处，另一处还是旧的。 */
+    var _niu = relNiu();
+    var _role = (_niu && n.roleNiu) ? n.roleNiu : n.role;
+    var _toUser = (_niu && n.toUserNiu) ? n.toUserNiu : n.toUser;
+    var _story = (_niu && n.storyNiu) ? n.storyNiu : n.story;
+    /* 苦主节点额外标一行，让玩家一眼看出这是「谁的老公 / 谁的儿子」 */
+    var _peerTag = n.niuOnly
+      ? '<div class=rn-k>本局身份</div><div class=rn-v style="color:#e0a86a">牛头模式专属 · 苦主（纯爱局里不存在这个人）</div>'
+      : '';
+    return '<h4>' + esc(n.name) + '</h4>' +
+      '<div class="rn-k">篇章 / 家族</div><div class="rn-v">' + esc(arcText(n.arc)) + ' · ' + esc(n.fam) + '</div>' +
+      _peerTag +
+      '<div class="rn-k">身份</div><div class="rn-v">' + esc(_role) + '</div>' +
+      '<div class="rn-k">对 {{user}} 来说是什么人</div><div class="rn-v">' + esc(_toUser) + '</div>' +
+      '<div class="rn-k">经历 / 旧事</div><div class="rn-story">' + esc(_story) + '</div>' +
+      (rows.length
+        ? '<div class="rn-k">他的全部关系（' + rows.length + ' 条）</div><div class="rn-links">' + rows.join('') + '</div>'
+        : '<div class="rn-k">关系</div><div class="rn-v">这个人没有登记任何关系线。</div>');
+  }
+
+  function closeRelNet() {
     try {
-      var d = doc();
-      var list = d.querySelectorAll('#chat .mes');
-      for (var i = list.length - 1; i >= 0; i--) {
-        var el = list[i];
-        if (el.classList && el.classList.contains('is_user')) continue;
-        if (el.getAttribute && el.getAttribute('is_user') === 'true') continue;
-        return el;
-      }
+      var m = RDOC().getElementById('th-relnet-mask');
+      if (m && m.parentNode) m.parentNode.removeChild(m);
     } catch (e) {}
-    return null;
   }
 
-  function ensureHost() {
-    var d = doc();
-    var mes = lastAiMes();
-    if (!mes) return null;
-    /* ★ 2026-11-25（作者：正文美化把状态栏套进去了 / 别把状态栏弄窄）：
-       以前挂在 .mes_text 里 ⇒ 纸的 padding(18px 22px) 把它挤窄，还整块被纸边框包住。
-       现在挂到 .mes_text 的**兄弟位置**（.mes_block 末尾）：正文照旧是暗金纸，
-       状态栏在纸外、占满整条消息宽度。
-       ⚠ 已就位就绝不重排 —— 每 1.5 秒 tick 都把节点搬一次，聊天就会闪/回弹。 */
-    var textEl = mes.querySelector('.mes_text') || null;
-    var box = (textEl && textEl.parentNode) ? textEl.parentNode : mes;
-    var host = d.getElementById(HOST_ID);
-    if (!host) {
-      host = d.createElement('div');
-      host.id = HOST_ID;
-      host.setAttribute(MARK, '1');
-      if (textEl && textEl.parentNode === box) box.insertBefore(host, textEl.nextSibling);
-      else box.appendChild(host);
-      bindEvents(host);
-    } else if (host.parentNode !== box) {
-      /* 换楼/重建：搬一次就够，之后位置判定为「已就位」直接跳过 */
-      try {
-        if (textEl && textEl.parentNode === box) box.insertBefore(host, textEl.nextSibling);
-        else box.appendChild(host);
-      } catch (eM) {}
-    } else if (textEl && textEl.nextElementSibling !== host) {
-      /* 正文后面插进了别的东西（开局面板等）→ 只在真的不在原位时挪一次 */
-      try { box.insertBefore(host, textEl.nextSibling); } catch (eOrd) {}
-    }
-    try {
-      var all = d.querySelectorAll('#' + HOST_ID);
-      for (var i = 0; i < all.length; i++) if (all[i] !== host) all[i].remove();
-    } catch (eR) {}
-    return host;
-  }
-
-  function bindEvents(host) {
-    try {
-      host.addEventListener('click', function (ev) {
-        var t = ev.target;
-        if (!t || !t.getAttribute) return;
-        var tab = t.closest ? t.closest('.hb-tab') : null;
-        if (tab) {
-          var idx = Number(tab.getAttribute('data-hb-tab'));
-          if (isFinite(idx) && idx !== state.tab) {
-            state.tab = idx;
-            state.lastSig = '';
-            render(true);
+  function open(opt) {
+    opt = opt || {};
+    var focus = '';
+    if (opt.focus) {
+      var f = String(opt.focus);
+      var hit = findNode(f);
+      if (!hit) {
+        /* 角色立绘传过来的可能是「春日 久美子」这类带空格的写法，容错只做去空格 */
+        var compact = f.replace(/\s+/g, '');
+        for (var i = 0; i < NODES.length; i++) {
+          if (NODES[i].id.replace(/\s+/g, '') === compact || NODES[i].name.replace(/\s+/g, '') === compact) {
+            hit = NODES[i]; break;
           }
-          return;
         }
-        var act = t.closest ? t.closest('[data-hb-act]') : null;
-        if (act) {
-          state.busyUntil = Date.now() + 700;
-          runAct(act.getAttribute('data-hb-act'));
-        }
-      }, true);
-    } catch (e) {}
-  }
-
-  function toast(msg) {
-    try { if (typeof TOP.popToast === 'function') { TOP.popToast(msg); return; } } catch (e0) {}
-    try { if (typeof TOP.showToast === 'function') { TOP.showToast(msg, 2400); return; } } catch (e1) {}
-    try { console.log('[状态栏] ' + msg); } catch (e2) {}
-  }
-
-  function runAct(a) {
-    try {
-      if (a === 'heal') {
-        var f = pickFn('__openMvuPanel');
-        if (typeof f === 'function') { f(); return; }
-        toast('变量自愈模块未就绪'); return;
       }
-      if (a === 'relnet') {
-        var r = pickFn('__TH_RELNET__');
-        if (r && typeof r.open === 'function') { r.open(); return; }
-        toast('关系网模块未就绪'); return;
-      }
-      if (a === 'floors' || a === 'recall') {
-        /* ★ 2026-11-25（作者：查看历史楼层调用的是回忆的）：
-           两条路彻底分开。floors = 游戏版 10-core 的 openHistorySheet（可看 / 改 / 删）；
-           recall = 27-recall 的回忆播放。绝不再用 || 混着抓。 */
-        var rc = (a === 'floors')
-          ? pickFn('__TH_FLOORS__')
-          : pickFn('__TH_RECALL__');
-        if (rc && typeof rc.open === 'function') { rc.open(a === 'recall' ? 'recall' : 'history'); return; }
-        toast((a === 'floors' ? '历史楼层' : '回忆') + '模块未就绪'); return;
-      }
-      if (a === 'reloadimg') {
-        var d = doc();
-        var imgs = d.querySelectorAll('#chat .mes_text img');
-        for (var i = 0; i < imgs.length; i++) {
-          var im = imgs[i], s = im.getAttribute('src');
-          if (s) { im.removeAttribute('src'); (function (n, u) { setTimeout(function () { n.setAttribute('src', u); }, 30); })(im, s); }
-        }
-        toast('已重载 ' + imgs.length + ' 张图片'); return;
-      }
-      if (a === 'cheat') {
-        var ch = pickFn('__TH_CHEAT__');
-        if (ch && typeof ch.open === 'function') { ch.open(); return; }
-        toast('修改器模块未就绪'); return;
-      }
-      if (a === 'map') {
-        var mf = pickFn('__thMapOpen');
-        if (typeof mf === 'function') { mf(); return; }
-        toast('地图模块未就绪'); return;
-      }
-      if (a === 'illblk' || a === 'sprblk') {
-        var isIll = (a === 'illblk');
-        var on = pickFn(isIll ? 'thIllustBlockOn' : 'thSpriteBlockOn');
-        var ap = pickFn('thApplyIllustBlock');
-        var cur = false;
-        try { cur = !!(on && on()); } catch (e2) {}
-        try { localStorage.setItem(isIll ? 'SPR_ILLUST_BLOCK' : 'SPR_SPRITE_BLOCK', cur ? '0' : '1'); } catch (e3) {}
-        try { if (typeof ap === 'function') ap(); } catch (e4) {}
-        toast((isIll ? '插图屏蔽' : '立绘屏蔽') + '：' + (cur ? '已关闭' : '已开启'));
-        try { render(true); } catch (eILR) {}
-        return;
-      }
-      if (a === 'skin') {
-        /* 正文美化（暗金卷轴）开关：关掉就撤纸，开回来就装纸 */
-        var offSkin = false;
-        try { offSkin = localStorage.getItem('haru_no_skin') === '1'; } catch (eS0) {}
-        try { localStorage.setItem('haru_no_skin', offSkin ? '0' : '1'); } catch (eS1) {}
-        try { injectTextSkin(); } catch (eS2) {}
-        try { inkApply(); } catch (eS3) {}
-        toast('正文美化：' + (offSkin ? '已开启' : '已关闭'));
-        try { render(true); } catch (eSR) {}
-        return;
-      }
-      if (a === 'bubble') {
-        /* 气泡头像美化开关：切换 body.haru-no-bubble，并重渲染一遍 21-avatar 气泡 */
-        var offBub = false;
-        try { offBub = localStorage.getItem('haru_no_bubble') === '1'; } catch (eB0) {}
-        try { localStorage.setItem('haru_no_bubble', offBub ? '0' : '1'); } catch (eB1) {}
-        try { injectTextSkin(); } catch (eB2) {}
-        try { var rr = pickFn('__thAvatarRerender'); if (typeof rr === 'function') rr(); } catch (eB3) {}
-        toast('气泡头像美化：' + (offBub ? '已开启' : '已关闭'));
-        try { render(true); } catch (eBR) {}
-        return;
-      }
-      if (a === 'music') {
-        var bc = pickFn('__thBgmCtrl');
-        var on = null; try { on = (bc && bc.toggle) ? bc.toggle() : null; } catch (eM0) {}
-        if (on === null) { toast('音乐模块未就绪'); return; }
-        var inf = {}; try { inf = bc.info ? bc.info() : {}; } catch (eM1) {}
-        toast((on ? '▶ 播放' : '⏸ 暂停') + (inf.name ? '：' + inf.name : ''));
-        try { render(true); } catch (eM2) {}
-        return;
-      }
-    } catch (e) {}
-  }
-
-  /* ★ 2026-11-25：有没有新版本（「版本」两个字发红光用）。
-     8 秒缓存 —— 快照会读世界书条目，不能每 1.5 秒都跑一遍。 */
-  var verNew = { at: 0, has: false };
-  function readVerNew() {
-    var now = Date.now();
-    if (verNew.at && (now - verNew.at) < 8000) return verNew.has;
-    var has = false;
-    try {
-      var fn = pickFn('__thStatusVer');
-      if (typeof fn === 'function') {
-        var snap = fn();
-        has = !!(snap && snap.newer);
-      }
-    } catch (e0) {}
-    verNew.at = now; verNew.has = has;
-    return has;
-  }
-
-  function render(force) {
-    try {
-      ensureStyle();
-      injectTextSkin();
-      if (!force && Date.now() < state.busyUntil) return;
-      var sd = readSD();
-      var host = ensureHost();
-      if (!host) return;
-      var isNew = readVerNew();
-      var sig = JSON.stringify([state.tab, isNew, sd['主角信息'], sd['主要角色列表'], sd['背包'], sd['时间'], sd['全局']]);
-      if (!force && sig === state.lastSig) return;
-      state.lastSig = sig;
-      var oldBody = host.querySelector('.hb-body');
-      var keepTop = oldBody ? oldBody.scrollTop : 0;
-      var tabs = '<div class="hb-tabs">';
-      for (var i = 0; i < TABS.length; i++) {
-        var cls = 'hb-tab';
-        if (i === state.tab) cls += ' on';
-        if (i === 4 && isNew) cls += ' hb-new';
-        tabs += '<span class="' + cls + '" data-hb-tab="' + i + '"'
-          + (i === 4 && isNew ? ' title="有新版本可用"' : '') + '>' + TABS[i] + '</span>';
-      }
-      tabs += '</div>';
-      host.innerHTML = tabs + '<div class="hb-body">' + renderTab(sd) + '</div>';
-      try { if (state.tab === 3) mountSpringMap(host); } catch (eMapMount) {}
-      if (keepTop) {
-        var nb = host.querySelector('.hb-body');
-        if (nb) nb.scrollTop = keepTop;
-      }
-    } catch (e) {}
-  }
-
-  function tick() { try { inkApply(); } catch (e0) {} try { render(false); } catch (e) {} }
-
-  try { render(true); } catch (e0) {}
-  try { liveFetch(); setInterval(liveFetch, 60000); } catch (eLF) {}
-  try { setInterval(tick, 1500); } catch (e1) {}
-  try {
-    var d0 = doc();
-    if (d0 && d0.body && typeof MutationObserver === 'function') {
-      var mo = new MutationObserver(function () { try { render(false); } catch (e) {} });
-      mo.observe(d0.body, { childList: true, subtree: true });
+      /* ★ 2026-11-18：纯爱局里点一个苦主（角色菜单带过来的 focus）⇒ 不定位，
+         退回总图。否则会定位到一个不存在的球，界面空一半。 */
+      focus = (hit && nodeVisible(hit)) ? hit.id : '';
     }
-  } catch (e2) {}
+    closeRelNet();
+    var _rd = RDOC();
+    ensureStyle(_rd);
+    var mask = _rd.createElement('div');
+    mask.id = 'th-relnet-mask';
+    mask.className = 'th-relnet-mask';
+    mask.innerHTML = '<div class="th-relnet-box" role="dialog" aria-label="人物关系网">' +
+      '<div class="th-relnet-head"><b>🕸 人物关系网</b>' +
+      '<span>三篇章连通 · 点头像球只看他一个 · 再点一下退回总图 · 可拖 · 滚轮缩放</span>' +
+      '<button type="button" class="th-relnet-x" title="关闭">✕</button></div>' +
+      '<div class="th-relnet-body"><div class="th-relnet-canvas" id="th-relnet-canvas">' +
+      '<div class="rn-stage" id="th-relnet-stage"></div></div>' +
+      '<div class="th-relnet-side" id="th-relnet-side"></div></div>' +
+      '<div class="th-relnet-hint"><b>拖头像球可移动</b>·<b>拖空白处平移</b>·<b>滚轮缩放</b>' +
+      '<span class="rn-acts"><button type="button" class="rn-act" data-rnact="reset">复位</button>' +
+      '<button type="button" class="rn-act" data-rnact="flat">摆平</button></span></div></div>';
+    /* ⛔ 挂载点 = **游戏壳**，不是 body。
+       作者的硬要求：「只在游戏界面内显示」。挂 body 时它铺的是浏览器视口，
+       手机端比壳宽一圈 ⇒ 球和侧栏超出屏幕；全屏弹窗时还会被容器压住。
+       壳在就挂壳（absolute + inset:0 跟壳同生共死）；壳不在才退回 body（文字版兜底，
+       那时加 is-fixed 让 position:fixed 生效，否则 absolute 会缩成 0 高）。 */
+    var _shell0 = null;
+    try { _shell0 = _rd.querySelector('#th-gal-shell-root'); } catch (eSh0) { _shell0 = null; }
+    /* ★ 2026-11-25（作者：关系网依旧在屏幕外）：
+       文字版会把游戏壳删掉，但别的 document / 隐藏节点里可能还留着一个壳。
+       旧代码只要 querySelector 抓到壳就 absolute 挂进去 —— 那个壳 0 宽 0 高 / hidden，
+       mask absolute inset:0 就等于铺在屏幕外。判据改成「壳必须真的看得见」。 */
+    var _shellOk = false;
+    if (_shell0) {
+      try {
+        var _cs = HOST.getComputedStyle(_shell0);
+        _shellOk = (_cs && _cs.display !== 'none' && _cs.visibility !== 'hidden'
+          && (_shell0.offsetWidth > 0 || _shell0.offsetHeight > 0)
+          && !_shell0.hasAttribute('hidden'));
+      } catch (eVis0) { _shellOk = false; }
+    }
+    if (_shellOk) {
+      try {
+        var _sp0 = HOST.getComputedStyle(_shell0).position;
+        if (!_sp0 || _sp0 === 'static') _shell0.style.setProperty('position', 'relative', 'important');
+      } catch (ePos0) {}
+      mask.classList.remove('is-fixed');
+    } else {
+      mask.classList.add('is-fixed');
+      _shell0 = null;
+    }
+    var _body = (_shellOk && _shell0 && _shell0.appendChild) ? _shell0 : (_rd.body || _rd.documentElement);
+    if (!_body || !_body.appendChild) { throw new Error('找不到可挂载的页面主体'); }
+    _body.appendChild(mask);
+    var canvas = mask.querySelector('#th-relnet-canvas');
+    var side = mask.querySelector('#th-relnet-side');
+    var stage = mask.querySelector('#th-relnet-stage');
+    if (!canvas || !side || !stage) { throw new Error('关系网面板结构没建起来'); }
+    var cur = focus;
+    var scene = null;
+    function paint(id) {
+      cur = id;
+      side.innerHTML = sideFor(id);
+      /* 换选中的人：只重建场景（结构变了），但保留已拖动过的位置 */
+      scene = mountScene(stage, id, pick);
+    }
+    /* ★★ 点球 = 选中；再点同一个人 = 退回总图。
+       作者原话：「选择了某人之后其他人会消失……然后再点击一下这个人就退出到总图」。
+       这个判断放在**外面**：mountScene 只负责把 id 传回来，
+       它不该知道「同一个 id 算不算取消」这种业务规则。 */
+    function pick(id) {
+      paint(id && id === cur ? '' : id);
+    }
+    paint(focus);
+    /* 底栏按钮：复位 = 位置回默认；摆平 = 切 3D 倾角（0° 与 16° 之间） */
+    Array.prototype.forEach.call(mask.querySelectorAll('[data-rnact]'), function (b) {
+      b.onclick = function (e) {
+        e.stopPropagation();
+        var act = b.getAttribute('data-rnact');
+        if (act === 'reset') { resetPos(); paint(cur); }
+        else if (act === 'flat') {
+          try {
+            var layer = stage.querySelector('.rn-layer');
+            if (layer) {
+              var tf = String(layer.style.transform || '');
+              var isFlat = /rotateX\(0deg\)/.test(tf);
+              layer.style.transform = isFlat ? 'rotateX(16deg)' : 'rotateX(0deg)';
+              b.textContent = isFlat ? '摆平' : '斜看';
+            }
+          } catch (eF) {}
+        }
+      };
+    });
+    var x = mask.querySelector('.th-relnet-x');
+    if (x) x.onclick = function (e) { e.stopPropagation(); closeRelNet(); };
+    mask.onclick = function (e) { if (e.target === mask) closeRelNet(); };
+    try {
+      var key = function (e) { if (e.key === 'Escape' || e.keyCode === 27) { closeRelNet(); _rd.removeEventListener('keydown', key, true); } };
+      _rd.addEventListener('keydown', key, true);
+    } catch (eK) {}
+  }
+
+  var API = { open: open, close: closeRelNet, nodes: NODES, edges: EDGES, ver: REL_VER,
+      /* ★ 2026-11-18：把模式判据也导出去，测试与外部入口用同一份，不许各写一套 */
+      isNiu: relNiu, nodeVisible: nodeVisible, visNodes: visNodes,
+    /* 自检钩子：给 _t_relnet.mjs 验布局/详情用，界面本身不读它们。
+       ⚠ _svgFor 名字保留（老测试在用），但现在返回的是 **HTML 片段**（3D 版），
+         不再是 SVG —— 断言要按 data-rn / rn-sphere / rn-rel 来认。 */
+    _svgFor: function (sel) { return buildHTML(sel || ''); },
+    _sideFor: sideFor, _layout: layout, _reset: resetPos,
+    /* 给截图/自检用：把整份 CSS 交给调用方（它会往传进来的 doc 上挂一个 <style>）。
+       外面自己从源码抠样式字符串迟早对不上（改一个换行就散架）。 */
+    _injectStyle: ensureStyle,
+    /* ★ 放射布局的自检钩子：测试要验「真的是四面八方」「真的不重叠」，
+       就必须能拿到中心、半径、容量公式、弧段 —— 不许测试自己抄一份常量。 */
+    _geo: function () {
+      return { cx: CX, cy: CY, r0: R0, rStep: RSTEP, sy: SY, minD: MIN_D,
+        w: STAGE_W, h: STAGE_H, sectors: arcSectors(), order: ARC_ORDER.slice(),
+        ringCap: ringCap };
+    } };
+  try { window.__TH_RELNET__ = API; } catch (eW) {}
+  try { if (window.top) window.top.__TH_RELNET__ = API; } catch (eT) {}
+
+  /* ══ ★ 2026-11-16 22:29：「点击没反应」的最终修法 —— RDOC 委托 ════════
+     ⛔ 真凶是 document 用错：脚本跑在 iframe，UI 和按钮在 window.top（HOST）。
+        · open() 拿裸 document 建弹层 ⇒ 塞进 iframe 那个空文档，玩家看不见；
+        · 委托挂 iframe 的 document ⇒ top 里的按钮点击永远收不到。
+        上面已把 open/close/ensureStyle 全改走 RDOC()，这里委托也挂 RDOC()。
+
+     委托只负责**功能页那颗按钮**（data-th-relnet）：它的绑定写在
+     thBuildHudPanel() 里，受 `host.__thBuilt` 一次性构建守卫影响，
+     老页面热更新后拿不到绑定，所以必须用委托兜住。
+     角色菜单那颗（data-cm="relnet"）**故意不进委托** —— 它每次打开菜单都
+     重新 innerHTML + 重新绑 onclick（能正确取到 self.current.name 做焦点定位），
+     本来就不会失效；交给委托反而拿不到当前角色（那是闭包值，全局读不到）。 */
+  try {
+    (function bindRelnetDelegation() {
+      function onClick(e) {
+        var t = e.target, btn = null;
+        try { btn = t && t.closest ? t.closest('[data-th-relnet]') : null; } catch (eC) {}
+        if (!btn) return;
+        e.preventDefault(); e.stopPropagation();
+        try { API.open(); }
+        catch (eOpen) {
+          try { if (typeof showToast === 'function') showToast('关系网打不开：' + ((eOpen && eOpen.message) || '未知'), 3200); } catch (eT2) {}
+        }
+      }
+      /* ⛔ 委托必须挂在 **UI 所在的 document**（RDOC），不是脚本自己的 document。
+         iframe 场景下按钮在 top 文档里，挂在 iframe 文档上永远收不到点击 ——
+         这正是「脚本明明更新了、按钮点了没反应」的最后一层原因。
+         三个候选全挂（去重），任一成功即可。 */
+      var seenDocs = [];
+      function addTo(d) {
+        if (!d || !d.addEventListener) return;
+        for (var i = 0; i < seenDocs.length; i++) if (seenDocs[i] === d) return;
+        seenDocs.push(d);
+        try { d.addEventListener('click', onClick, true); } catch (eA) {}
+      }
+      addTo(RDOC());
+      try { addTo(document); } catch (eD1) {}
+      try { if (window.top && window.top.document) addTo(window.top.document); } catch (eD2) {}
+      try { if (window.parent && window.parent.document) addTo(window.parent.document); } catch (eD3) {}
+    })();
+  } catch (eDeleg) {}
 })();
