@@ -1279,7 +1279,79 @@ function ensureStyle() {
     stopStandTimers();
     try { var rd = (TOP && TOP.document && TOP.document.body) ? TOP.document : doc(); var m = rd.getElementById('kxq-standings-mask'); if (m) m.remove(); } catch (e) {}
   }
-  function openIlluManager() {
+  function openIlluManagerSpring() {
+    /* ★ 2026-12-09：春日的插图管理器 —— 数据=春 10 自带静态池（__thIlluRender.pools），
+       角色/动作全按春日；不再吃文字版会话残留的夏日 __KXQ_POOLS。 */
+    var d = doc();
+    var rd = (TOP && TOP.document && TOP.document.body) ? TOP.document : d;
+    var old = rd.getElementById('kxq-illumgr-mask'); if (old) old.remove();
+    var _render = pickFn('__thIlluRender') || {};
+    var pools = _render.pools || {};
+    var ORDER = ['白坂结奈','藤宫紫苑','西村百花','山上椿芽','春日久美子','春日葵','神代凛音','朝仓茜野','水野千晴','神谷奈绪','桃崎千鹤','吉川美穗','春日静奈','香本千玲','月读澪','斋宫若叶'];
+    var have = [];
+    for (var _oi = 0; _oi < ORDER.length; _oi++) {
+      var _w0 = ORDER[_oi], _pre = _w0 + '|', _c0 = 0;
+      for (var _kk in pools) { if (_kk.indexOf(_pre) === 0 && pools[_kk] && pools[_kk].length) _c0++; }
+      if (_c0 > 0) have.push(_w0);
+    }
+    var mask = d.createElement('div');
+    mask.id = 'kxq-illumgr-mask';
+    mask.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:rgba(4,3,2,.82);display:flex;align-items:center;justify-content:center;padding:12px;';
+    mask.innerHTML = '<div class="kxq-st-panel"><div class="kxq-st-head"><b>插图管理器 · 春日</b><button type="button" class="kxq-st-x">✕</button></div><div class="kxq-st-tabs"></div><div class="kxq-im-body"></div></div>';
+    (rd.documentElement || rd.body).appendChild(mask);
+    var _imcss2 = d.createElement('style');
+    _imcss2.textContent = '#kxq-illumgr-mask .kxq-st-panel{width:min(980px,96vw);max-height:90vh;overflow:auto;background:#15110c;border:2px solid #c8a45c;box-shadow:6px 6px 0 #000;padding:10px;font-family:"KXQPix","Microsoft YaHei",sans-serif;}' + '#kxq-illumgr-mask .kxq-st-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}' + '#kxq-illumgr-mask .kxq-st-head b{font-size:16px;color:#e8cd96;letter-spacing:2px;}' + '#kxq-illumgr-mask .kxq-st-x{width:30px;height:30px;border:2px solid #c8a45c;background:#2a2116;color:#f0e6d2;cursor:pointer;font-size:14px;}' + '#kxq-illumgr-mask .kxq-st-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}' + '#kxq-illumgr-mask .kxq-st-tab{padding:4px 10px;border:2px solid #4a3a22;background:#1a1510;color:#c9b892;cursor:pointer;font-size:12px;}' + '#kxq-illumgr-mask .kxq-st-tab.on{background:#c8a45c;color:#1a1510;border-color:#f0d79a;}' + '#kxq-illumgr-mask .kxq-st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}' + '#kxq-illumgr-mask .kxq-st-tile{background:#1f1912;border:2px solid #4a3a22;padding:4px;text-align:center;}' + '#kxq-illumgr-mask .kxq-st-spr{height:190px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;}' + '#kxq-illumgr-mask .kxq-st-spr.kxq-spring{height:auto !important;max-height:190px;overflow:visible !important;align-items:flex-start;}' + '#kxq-illumgr-mask .kxq-st-spr.kxq-spring img{max-height:185px;max-width:100%;width:auto;display:block;margin:0 auto;}' + '#kxq-illumgr-mask .kxq-st-lab{font-size:11px;color:#c9b892;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' + '#kxq-illumgr-mask .kxq-im-body{display:block;}' + '#kxq-illumgr-mask .kxq-im-body .hb-title{margin:10px 0 6px;}';
+    mask.appendChild(_imcss2);
+    mask.addEventListener('click', function (e) { if (e.target === mask) mask.remove(); });
+    mask.querySelector('.kxq-st-x').onclick = function () { mask.remove(); };
+    var tabs = mask.querySelector('.kxq-st-tabs');
+    var body = mask.querySelector('.kxq-im-body');
+    function paintSpring(w) {
+      var ts = tabs.querySelectorAll('.kxq-st-tab');
+      for (var i = 0; i < ts.length; i++) ts[i].className = 'kxq-st-tab' + (ts[i].getAttribute('data-st') === w ? ' on' : '');
+      body.innerHTML = '';
+      var pre = w + '|', acts = [];
+      for (var kk in pools) {
+        if (kk.indexOf(pre) !== 0) continue;
+        if (!pools[kk] || !pools[kk].length) continue;
+        acts.push({ act: kk.slice(pre.length), urls: pools[kk] });
+      }
+      if (!acts.length) { body.innerHTML = '<div class="hb-empty">这个人还没有插图</div>'; return; }
+      var g = d.createElement('div'); g.className = 'kxq-st-grid'; body.appendChild(g);
+      for (var ai = 0; ai < acts.length; ai++) {
+        (function (it) {
+          var tile = d.createElement('div'); tile.className = 'kxq-st-tile';
+          var spr = d.createElement('div'); spr.className = 'kxq-st-spr kxq-spring';
+          var img = d.createElement('img'); img.src = it.urls[0]; img.alt = it.act; img.loading = 'lazy';
+          spr.appendChild(img);
+          var lab = d.createElement('div'); lab.className = 'kxq-st-lab'; lab.textContent = it.act + (it.urls.length > 1 ? '（' + it.urls.length + '）' : '');
+          tile.appendChild(spr); tile.appendChild(lab); g.appendChild(tile);
+          if (it.urls.length > 1) {
+            tile.style.cursor = 'pointer';
+            tile.title = '点击换一张';
+            tile.addEventListener('click', function () {
+              tile.__si = ((tile.__si || 0) + 1) % it.urls.length;
+              img.src = it.urls[tile.__si];
+            });
+          }
+        })(acts[ai]);
+      }
+    }
+    for (var hi = 0; hi < have.length; hi++) {
+      (function (w) {
+        var b = d.createElement('button'); b.type = 'button'; b.className = 'kxq-st-tab'; b.setAttribute('data-st', w); b.textContent = w;
+        b.onclick = function () { try { paintSpring(w); } catch (eP) {} };
+        tabs.appendChild(b);
+      })(have[hi]);
+    }
+    if (have.length) { try { paintSpring(have[0]); } catch (eP2) {} }
+    else body.innerHTML = '<div class="hb-empty">还没有春日插图数据</div>';
+  }
+
+function openIlluManager() {
+    var _wmi = '';
+    try { var _wmq = pickFn('sprWorkModeNow'); if (typeof _wmq === 'function') _wmi = String(_wmq() || ''); } catch (eWMQ) {}
+    if (_wmi === 'spring') { openIlluManagerSpring(); return; }
     var d = doc();
     var rd = (TOP && TOP.document && TOP.document.body) ? TOP.document : d;
     var old = rd.getElementById('kxq-illumgr-mask'); if (old) old.remove();
@@ -1466,6 +1538,13 @@ function ensureStyle() {
     mask.innerHTML = '<div class="kxq-st-panel"><div class="kxq-st-head"><b>立绘图鉴</b><button type="button" class="kxq-st-x">✕</button></div><div class="kxq-st-tabs"></div><div class="kxq-st-grid"></div></div>';
         (rd.documentElement || rd.body).appendChild(mask);
     mask.addEventListener('click', function (e) { if (e.target === mask) closeStandings(); });
+    try {
+      var _stcss = d.createElement('style');
+      _stcss.id = 'kxq-standings-spring-css';
+      _stcss.textContent = '#kxq-standings-mask .kxq-st-spr.kxq-spring{height:auto !important;max-height:190px;overflow:visible !important;align-items:flex-start;}'
+        + '#kxq-standings-mask .kxq-st-spr.kxq-spring img{max-height:185px;max-width:100%;width:auto;display:block;margin:0 auto;}';
+      (rd.head || rd.documentElement).appendChild(_stcss);
+    } catch (eStcss) {}
     mask.querySelector('.kxq-st-x').onclick = closeStandings;
     var tabs = mask.querySelector('.kxq-st-tabs');
     var grid = mask.querySelector('.kxq-st-grid');
@@ -1489,6 +1568,16 @@ function ensureStyle() {
           var cols = Math.max(1, Number(it.cols) || 1), rows = Math.max(1, Number(it.rows) || 1);
           var frames = Math.max(1, Number(it.frames) || cols * rows);
           var sc = Math.min(140 / fw, 185 / fh);
+          /* ★ 2026-12-09（作者：立绘看不到头/只显示一段/下面空）：春日立绘是完整一张图，
+             之前塞进固定 190/150px 高、overflow:hidden 的背景盒里，手机端头被裁。
+             改成 <img> 自适应：上限内按原比例完整显示，不裁头、不留空。 */
+          if (it.contain) {
+            spr.className = 'kxq-st-spr kxq-spring';
+            var _sim = d.createElement('img');
+            _sim.src = it.url; _sim.alt = standLabel(it.name);
+            _sim.loading = 'lazy';
+            spr.appendChild(_sim);
+          } else {
           var box = d.createElement('div');
           box.style.width = Math.round(fw * sc) + 'px';
           box.style.height = Math.round(fh * sc) + 'px';
@@ -1500,11 +1589,8 @@ function ensureStyle() {
             box.style.backgroundPosition = 'center';
           }
           box.style.imageRendering = 'pixelated';
-          if (it.contain) {
-            box.style.backgroundSize = 'contain';
-            box.style.backgroundPosition = 'center';
-          }
           spr.appendChild(box);
+          }
           var lab = d.createElement('div'); lab.className = 'kxq-st-lab'; lab.textContent = standLabel(it.name);
           tile.appendChild(spr); tile.appendChild(lab); grid.appendChild(tile);
           var fi = 0;

@@ -1,4 +1,4 @@
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=242;window.__SPR_CARD_VER="v2.12";window.__SPR_CARD_LABEL__="v2.12（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=243;window.__SPR_CARD_VER="v2.13";window.__SPR_CARD_LABEL__="v2.13（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = true;
 /* ★ 2026-11-24：装载标记 —— 20-heal 垫片用它判断 10-core 是否已在场，避免二次加载 */
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -37507,5 +37507,28 @@ try {
     } catch (e2) {}
   }, 3200);
 } catch (e1) {}
+
+
+  /* ══ ★ 2026-12-09：春日立绘图鉴数据 —— 本核心（游戏版）也必须导出 ══
+     2026-12-04 那段导出只写在夏日核心里；游戏版从头到尾没有
+     __SPR_GALLERY_URLS ⇒ 13 的立绘图鉴在春日开局下永远拿不到数据，
+     只能吃到文字版会话残留的旧全局。这里照抄同一份口径补上。 */
+  try {
+    var _sprOrder2 = ['白坂结奈','藤宫紫苑','西村百花','山上椿芽','春日久美子','春日葵','神代凛音','朝仓茜野','水野千晴','神谷奈绪','桃崎千鹤','吉川美穗','春日静奈','香本千玲','月读澪','斋宫若叶'];
+    var _sprGallery2 = {};
+    for (var _sgi2 = 0; _sgi2 < _sprOrder2.length; _sgi2++) {
+      var _sgn2 = _sprOrder2[_sgi2];
+      var _sga2 = CHAR_STANDINGS_MULTI[_sgn2];
+      if (_sga2 && _sga2.length) {
+        _sprGallery2[_sgn2] = { '便服': _sga2[0] };
+        if (_sga2[1]) _sprGallery2[_sgn2]['泳装'] = _sga2[1];
+      } else if (CHAR_STANDINGS[_sgn2]) {
+        _sprGallery2[_sgn2] = { '便服': CHAR_STANDINGS[_sgn2] };
+      }
+    }
+    window.__SPR_GALLERY_URLS = _sprGallery2;
+    if (window.top && window.top !== window) window.top.__SPR_GALLERY_URLS = _sprGallery2;
+    if (window.parent && window.parent !== window) window.parent.__SPR_GALLERY_URLS = _sprGallery2;
+  } catch (eSprGallery2) {}
 
 })();
