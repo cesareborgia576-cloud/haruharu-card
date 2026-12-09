@@ -30,7 +30,13 @@
     } catch (eGH0) {}
     if (!_sprGM) { try { var _sprGL = _sprGW.localStorage.getItem('SPR_UI_MODE'); if (_sprGL === 'text' || _sprGL === 'game') _sprGM = _sprGL; } catch (eGL0) {} }
     if (!_sprGM) { try { var _sprGL2 = _sprGW.localStorage.getItem('SPR_UNIFIED_MODE'); if (_sprGL2 === 'text' || _sprGL2 === 'game') _sprGM = _sprGL2; } catch (eGL2) {} }
-    if (_sprGM === 'text') return;
+    /* ★ 2026-12-08（玩家：春日文字版人物插图全无）：本脚本用的是自带静态 GALLERY_POOLS，
+       不依赖核心的 __KXQ_POOLS；春日文字版（开局版本=spring）必须放行。 */
+    if (_sprGM === 'text') {
+      var _sprOpen = '';
+      try { _sprOpen = String(_sprGW.localStorage.getItem('SPR_OPEN_VER') || ''); } catch (eOpen) {}
+      if (_sprOpen !== 'spring') return;
+    }
   } catch (eGG0) {}
 
   /* ★ 2026-11-26（作者：文字版正文插图不显示了）：原来这里按 thUiModeIs('text') 加了门禁，

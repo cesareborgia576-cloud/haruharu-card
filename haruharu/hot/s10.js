@@ -561,6 +561,18 @@
       if (!sarr.some(function (op) { return String(op.path || '') === '/全局/插图版本'; })) {
         sarr.push({ op: 'insert', path: '/全局/插图版本', value: '旧插图' });
       }
+      /* ★ 2026-12-08（玩家：文字版梦幻开局还是 20）：spring 分支原来在这里直接 return，
+         漏掉了下面③的梦幻校正。补上：种子里所有带「好感度」的建档一律 100。 */
+      if (st === '梦幻开局') {
+        sarr.forEach(function (op) {
+          var _p = String(op.path || '');
+          if (_p.indexOf('/主要角色列表/') === 0 &&
+              op.value && typeof op.value === 'object' &&
+              Object.prototype.hasOwnProperty.call(op.value, '好感度')) {
+            op.value['好感度'] = 100;
+          }
+        });
+      }
       return sarr;
     }
 
@@ -1087,7 +1099,7 @@
         }
       } catch (e3) {}
       if (!txt) txt = String(coverGet('__TH_WB_EXPECT_VER__') || '');
-      txt = 'v2.11';
+      txt = 'v2.12';
       el.textContent = txt;
     } catch (e4) {}
   }
