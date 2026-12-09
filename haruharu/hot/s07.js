@@ -152,7 +152,7 @@
         "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_2口交_002.png"],
         '春日久美子|手交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__手交_21.png",
         "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳+手交_22.png"],
-        '春日久美子|喂奶手交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_4喂奶手交_002.png', 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_4喂奶手交_104.png'],
+        '春日久美子|喂奶手交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳_23.png", "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳_24.png"],
         '春日久美子|乳交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__乳交_02.png",
         "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__乳交_03.png"],
         '春日久美子|做爱': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_04.png",
@@ -168,7 +168,7 @@
     /* ── 桃崎千鹤 ── */
         '桃崎千鹤|口交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_2口交_001.png', 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_2口交_002.png'],
         '桃崎千鹤|手交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_3手交_001.png'],
-        '桃崎千鹤|喂奶手交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_4喂奶手交_001.png'],
+        '桃崎千鹤|喂奶手交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__授乳_15.png"],
         '桃崎千鹤|乳交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_5乳交_001.png', 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_5乳交_002.png'],
         '桃崎千鹤|做爱': [
           'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_6女上男躺_002.png',
@@ -179,7 +179,7 @@
 
     /* ── 春日葵 ── */
 '春日葵|口交': [], /* imgckr 已死，待补图（原 1 张） */
-        '春日葵|喂奶手交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/葵/葵_4喂奶手交_104.png', 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/葵/葵_4喂奶手交_204.png'],
+        '春日葵|喂奶手交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__授乳_23.png"],
         '春日葵|乳交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__乳交_03.png"],
         '春日葵|做爱': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_04.png",
         "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_05.png",
@@ -193,7 +193,7 @@
         '春日静奈|口交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/静奈/静奈_2口交_001.png', 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/静奈/静奈_2口交_002.png'],
         '春日静奈|手交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__手交_19.png",
         "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__授乳+手交_20.png"],
-        '春日静奈|喂奶手交': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/静奈/静奈_4喂奶手交_002.png'],
+        '春日静奈|喂奶手交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__授乳_21.png"],
         '春日静奈|乳交': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__乳交_01.png",
         "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__乳交_02.png"],
         '春日静奈|做爱': ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_03.png",
