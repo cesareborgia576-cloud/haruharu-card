@@ -1198,6 +1198,15 @@
       pools: GALLERY_POOLS
     });
   } catch (eX) {}
+  /* ★ 2026-12-09（作者：插图管理器显示「还没有春日插图数据」）：
+     __thIlluRender 这个名字夏日 10 也在写，模式切换后会残留夏日池。
+     春日池另用专用名 __SPR_ILLU_POOLS 导出，夏日 10 永远不碰它。 */
+  try {
+    window.__SPR_ILLU_POOLS = GALLERY_POOLS;
+    if (window.top && window.top !== window) window.top.__SPR_ILLU_POOLS = GALLERY_POOLS;
+    if (window.parent && window.parent !== window) window.parent.__SPR_ILLU_POOLS = GALLERY_POOLS;
+    try { if (typeof HOST !== 'undefined' && HOST) HOST.__SPR_ILLU_POOLS = GALLERY_POOLS; } catch (eH2) {}
+  } catch (eSIP) {}
 
   init();
 })();

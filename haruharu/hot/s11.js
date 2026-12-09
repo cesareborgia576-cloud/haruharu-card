@@ -1285,8 +1285,15 @@ function ensureStyle() {
     var d = doc();
     var rd = (TOP && TOP.document && TOP.document.body) ? TOP.document : d;
     var old = rd.getElementById('kxq-illumgr-mask'); if (old) old.remove();
-    var _render = pickFn('__thIlluRender') || {};
-    var pools = _render.pools || {};
+    /* ★ 2026-12-09：数据源用专用名 __SPR_ILLU_POOLS（春 10 独占导出），
+       不再读 __thIlluRender —— 那个名字夏日 10 也写，模式切换后会残留夏日池。 */
+    var pools = pickFn('__SPR_ILLU_POOLS') || {};
+    if (!pools || !Object.keys(pools).length) {
+      try {
+        var _r2 = pickFn('__thIlluRender') || {};
+        if (_r2.pools && _r2.pools['春日久美子']) pools = _r2.pools;
+      } catch (eR2) {}
+    }
     var ORDER = ['白坂结奈','藤宫紫苑','西村百花','山上椿芽','春日久美子','春日葵','神代凛音','朝仓茜野','水野千晴','神谷奈绪','桃崎千鹤','吉川美穗','春日静奈','香本千玲','月读澪','斋宫若叶'];
     var have = [];
     for (var _oi = 0; _oi < ORDER.length; _oi++) {
