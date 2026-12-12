@@ -32,6 +32,8 @@ var THILLU_SHEETS = {"https://gh-proxy.com/https://raw.githubusercontent.com/ces
     if (!_sprGM) { try { var _sprGL = _sprGW.localStorage.getItem('SPR_UI_MODE'); if (_sprGL === 'text' || _sprGL === 'game') _sprGM = _sprGL; } catch (eGL0) {} }
     if (!_sprGM) { try { var _sprGL2 = _sprGW.localStorage.getItem('SPR_UNIFIED_MODE'); if (_sprGL2 === 'text' || _sprGL2 === 'game') _sprGM = _sprGL2; } catch (eGL2) {} }
     if (_sprGM !== 'text') return;
+    var _sprOpenS = ''; try { _sprOpenS = String(_sprGW.localStorage.getItem('SPR_OPEN_VER') || ''); } catch (eOS) {}
+    if (_sprOpenS === 'spring') return;
   } catch (eGG0) {}
 
   /* ★ 2026-11-26（作者：文字版正文插图不显示了）：原来这里按 thUiModeIs('text') 加了门禁，
@@ -39,7 +41,7 @@ var THILLU_SHEETS = {"https://gh-proxy.com/https://raw.githubusercontent.com/ces
      22 只处理正文里的 <插图>，游戏版壳里没有这种正文，天然不会误伤 ⇒ 取消门禁，始终运行。 */
 
 
-  var VER = 'v26-20261201';
+  var VER = 'v27-20261212';
   var STYLE_ID = 'th-illu-styles';
   var POLL_MS = 1000;
   /* 自动轮播间隔：一张图停 2 秒 */
@@ -165,7 +167,9 @@ var THILLU_SHEETS = {"https://gh-proxy.com/https://raw.githubusercontent.com/ces
        绝不再退回旧春日 GALLERY_POOLS —— 那套里有大量错图（镜|口交 实际是乳交）。 */
     if (_kxp) {
       if (_kxp[n + '|' + a0]) return _kxp[n + '|' + a0];
-      var _bare = a0.replace(/s*d+$/, '');
+      if (a0 === '喂奶' && _kxp[n + '|授乳']) return _kxp[n + '|授乳'];
+      if (a0 === '吸奶' && _kxp[n + '|授乳']) return _kxp[n + '|授乳'];
+      var _bare = a0.replace(/\s*\d+$/, '');
       if (_kxp[n + '|' + _bare]) return _kxp[n + '|' + _bare];
       var _pre = n + '|';
       for (var _kk in _kxp) {
@@ -245,7 +249,7 @@ var THILLU_SHEETS = {"https://gh-proxy.com/https://raw.githubusercontent.com/ces
     '.thillu-broken{font-size:12px;opacity:.7;padding:10px;border-radius:8px;',
     'border:1px dashed rgba(255,255,255,.25);display:inline-block;}'
   ,
-    '.thillu-far-frame{width:calc(88% * var(--th-illu-scale,1)) !important;max-width:100% !important;margin-left:auto !important;margin-right:auto !important;}'
+    '.thillu-frame,.thillu-sheet-frame,.thillu-far-frame{width:calc(88% * var(--th-illu-scale,1)) !important;max-width:100% !important;margin-left:auto !important;margin-right:auto !important;}'
   ].join('');
 
   var HOST = (function () {
@@ -642,7 +646,6 @@ var THILLU_SHEETS = {"https://gh-proxy.com/https://raw.githubusercontent.com/ces
     }
 
     var frame = mk('div', 'thillu-frame');
-    try { frame.style.width = Math.round(88 * illuScale()) + '%'; } catch (eFw) {}
     var img = mk('img');
     img.referrerPolicy = 'no-referrer';
     img.alt = item.who + '｜' + item.act;
@@ -760,11 +763,10 @@ var THILLU_SHEETS = {"https://gh-proxy.com/https://raw.githubusercontent.com/ces
     var btnP = mk('button', 'thillu-btn'); btnP.type = 'button'; btnP.textContent = '⏸ 暂停';
     var fms = 2000;
     var btnS = mk('button', 'thillu-btn'); btnS.type = 'button'; btnS.textContent = '速度 ' + fms + 'ms';
-    var numA = mk('input', 'thillu-num'); numA.type = 'number'; numA.min = 1; numA.max = urls.length; numA.value = 1;
-    var numB = mk('input', 'thillu-num'); numB.type = 'number'; numB.min = 1; numB.max = urls.length; numB.value = urls.length;
-    numA.value = lo + 1; numB.value = hi + 1;
-    var labA = mk('span', 'thillu-cap'); labA.textContent = '循环';
     var _rg = loadRange(item, 'n', urls.length), lo = _rg[0], hi = _rg[1];
+    var numA = mk('input', 'thillu-num'); numA.type = 'number'; numA.min = 1; numA.max = urls.length; numA.value = lo + 1;
+    var numB = mk('input', 'thillu-num'); numB.type = 'number'; numB.min = 1; numB.max = urls.length; numB.value = hi + 1;
+    var labA = mk('span', 'thillu-cap'); labA.textContent = '循环';
     bar.appendChild(btnP); bar.appendChild(btnS); bar.appendChild(labA); bar.appendChild(numA); bar.appendChild(document.createTextNode('-')); bar.appendChild(numB); bar.appendChild(cap);
     wrap.appendChild(bar);
 
@@ -1083,22 +1085,37 @@ var THILLU_SHEETS = {"https://gh-proxy.com/https://raw.githubusercontent.com/ces
 
   /* ★ v13：同 09 —— 别只认 `#chat .mes`。容器 id 一变就静默全不工作，
      而且看起来就像「脚本坏了」，实际只是选择器落空。 */
-  function allMes() {
+  function allAiMes() {
     var doc = getDoc();
     var list = doc.querySelectorAll('#chat .mes');
     if (!list.length) list = doc.querySelectorAll('.mes[mesid], .mes[data-mesid], .mes');
     var out = [];
-    for (var i = list.length - 1; i >= 0 && out.length < 2; i--) {
+    for (var i = 0; i < list.length; i++) {
       var m = list[i];
       try {
         if (m.classList && m.classList.contains('is_user')) continue;
         if (m.getAttribute && m.getAttribute('is_user') === 'true') continue;
       } catch (e) {}
-      out.unshift(m);
+      out.push(m);
     }
     return out;
   }
-function scanAll() {
+  function allMes() {
+    var all = allAiMes();
+    return all.slice(Math.max(0, all.length - 2));
+  }
+  function stripOlder() {
+    try {
+      var all = allAiMes(), cut = Math.max(0, all.length - 2);
+      for (var i = 0; i < cut; i++) {
+        var olds = all[i].querySelectorAll('.thillu');
+        for (var j = 0; j < olds.length; j++) olds[j].remove();
+        all[i].removeAttribute('data-thillu-sig');
+      }
+    } catch (e) {}
+  }
+  function scanAll() {
+    stripOlder();
     var list = allMes();
     var total = 0;
     for (var i = 0; i < list.length; i++) {
@@ -1109,46 +1126,68 @@ function scanAll() {
 
   function isBusy() {
     try {
-      if (HOST.__thilluBusy) return true;
       var doc = getDoc();
-      if (doc.querySelector('#stop_generating:not([style*="display: none"])')) return true;
+      var stop = doc && doc.getElementById('mes_stop');
+      if (stop && doc.defaultView && doc.defaultView.getComputedStyle(stop).display !== 'none') return true;
+      var st = (HOST && HOST.SillyTavern) || window.SillyTavern;
+      var ctx = st && st.getContext ? st.getContext() : null;
+      if (ctx && ctx.streamingProcessor) return true;
     } catch (e) {}
     return false;
   }
 
-  var _lastIlluScale = null;
   function beat() {
     try {
-      var _scNow = illuScale();
-      if (_lastIlluScale === null) _lastIlluScale = _scNow;
-      else if (_scNow !== _lastIlluScale) {
-        _lastIlluScale = _scNow;
-        var _d = getDoc();
-        var _ms = _d.querySelectorAll('#chat .mes, .mes[mesid]');
-        for (var _mi = 0; _mi < _ms.length; _mi++) { try { _ms[_mi].removeAttribute('data-thillu-sig'); } catch (e0) {} }
-        scanAll();
-        return;
-      }
-      if (isBusy()) return; scanAll();
+      if (isBusy()) return;
+      scanAll();
     } catch (e) {}
   }
 
   function init() {
     try { ensureStyles(); } catch (eS) {}
     try {
+      var sc = illuScale(), d0 = getDoc();
+      if (d0 && d0.body) d0.body.style.setProperty('--th-illu-scale', String(sc));
+    } catch (eSc) {}
+    var _onDone = function () { setTimeout(beat, 100); setTimeout(beat, 380); };
+    try {
       var w = HOST;
       if (w.eventOn) {
-        w.eventOn('generation_started', function () { HOST.__thilluBusy = true; });
-        w.eventOn('generation_stopped', function () { HOST.__thilluBusy = false; setTimeout(beat, 100); });
-        w.eventOn('message_received', function () { HOST.__thilluBusy = false; setTimeout(beat, 100); });
-        w.eventOn('chat_changed', function () { setTimeout(beat, 140); });
+        w.eventOn('generation_ended', _onDone);
+        w.eventOn('generation_stopped', _onDone);
+        w.eventOn('character_message_rendered', _onDone);
+        w.eventOn('message_received', _onDone);
+        w.eventOn('message_edited', _onDone);
+        w.eventOn('message_swiped', _onDone);
+        w.eventOn('chat_changed', _onDone);
+      }
+      var st = (w.SillyTavern && w.SillyTavern.getContext) ? w.SillyTavern.getContext() : null;
+      if (st && st.eventSource && st.event_types) {
+        var et = st.event_types;
+        if (et.GENERATION_ENDED) st.eventSource.on(et.GENERATION_ENDED, _onDone);
+        if (et.GENERATION_STOPPED) st.eventSource.on(et.GENERATION_STOPPED, _onDone);
+        if (et.CHARACTER_MESSAGE_RENDERED) st.eventSource.on(et.CHARACTER_MESSAGE_RENDERED, _onDone);
+        if (et.MESSAGE_EDITED) st.eventSource.on(et.MESSAGE_EDITED, _onDone);
+        if (et.MESSAGE_SWIPED) st.eventSource.on(et.MESSAGE_SWIPED, _onDone);
+        if (et.CHAT_CHANGED) st.eventSource.on(et.CHAT_CHANGED, _onDone);
       }
     } catch (eE) {}
     try {
       if (HOST.__thilluTimer) clearInterval(HOST.__thilluTimer);
       HOST.__thilluTimer = setInterval(beat, POLL_MS);
     } catch (eT) {}
-    setTimeout(beat, 500);
+    try {
+      if (HOST.__thilluObs) HOST.__thilluObs.disconnect();
+      var doc = getDoc(), target = doc.getElementById('chat') || doc.body, _moT = 0;
+      var ob = new MutationObserver(function () {
+        if (isBusy()) return;
+        if (_moT) clearTimeout(_moT);
+        _moT = setTimeout(function () { _moT = 0; beat(); }, 240);
+      });
+      ob.observe(target, { childList: true, subtree: true });
+      HOST.__thilluObs = ob;
+    } catch (eO) {}
+    setTimeout(beat, 350);
   }
 
   try {

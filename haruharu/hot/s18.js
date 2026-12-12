@@ -44,7 +44,7 @@
      22 只处理正文里的 <插图>，游戏版壳里没有这种正文，天然不会误伤 ⇒ 取消门禁，始终运行。 */
 
 
-  var VER = 'v13-20261028';
+  var VER = 'v20-20261212';
   var STYLE_ID = 'th-illu-styles';
   var POLL_MS = 1000;
   /* 自动轮播间隔：一张图停 2 秒 */
@@ -54,616 +54,7 @@
      图组库：键「人物|动作」→ 有序 URL 数组（顺序 = 播放顺序）
      由 07-图床同步.js 从同层版提取，勿手改；要改先改同层版再重跑。
      ══════════════════════════════════════════════════════════ */
-  var GALLERY_POOLS = {
-/* imgckr 已死，待补图（原 1 张） */
-  "春日久美子|口交": ["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_2口交_001.png",
-        "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_2口交_002.png"],
-  "春日久美子|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__手交_21.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳+手交_22.png"
-  ],
-  "春日久美子|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳+手交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳_23.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳_24.png"
-  ],
-  "春日久美子|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__乳交_02.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__乳交_03.png"
-  ],
-  "春日久美子|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱尾声_14.png"
-  ],
-  "桃崎千鹤|口交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_2口交_001.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_2口交_002.png"
-  ],
-  "桃崎千鹤|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__手交_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__授乳+手交_14.png"
-  ],
-  "桃崎千鹤|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__授乳+手交_14.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__授乳_15.png"
-  ],
-  "桃崎千鹤|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__乳交_01.png"
-  ],
-  "桃崎千鹤|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_02.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_03.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱尾声_12.png"
-  ],
-  "春日葵|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱前夕+足交前夕_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱前夕_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱前夕_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__足交_24.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__足交前夕+做爱前夕_25.png"
-  ],'春日葵|口交': [], /* imgckr 已死，待补图（原 1 张） */
-  "春日葵|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__授乳+手交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__授乳_23.png"
-  ],
-  "春日葵|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__乳交_03.png"
-  ],
-  "春日葵|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱尾声_13.png"
-  ],
-  "春日静奈|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕+足交前夕_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕+足交前夕_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__足交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__足交_23.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__足交_24.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__足交_25.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__足交_26.png"
-  ],
-  "春日静奈|口交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/静奈/静奈_2口交_001.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/静奈/静奈_2口交_002.png"
-  ],
-  "春日静奈|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__手交_19.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__授乳+手交_20.png"
-  ],
-  "春日静奈|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__授乳+手交_20.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__授乳_21.png"
-  ],
-  "春日静奈|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__乳交_01.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__乳交_02.png"
-  ],
-  "春日静奈|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_03.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱尾声_14.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱尾声_15.png"
-  ],
-  /* ★ 2026-12-07：作者给的月读澪做爱图只有这一张；手交 / 乳交没有图，不列。
-     吉川美穗 / 香本千玲 的旧插图已删（只剩新图）。 */
-  '月读澪|做爱': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mio@main/mio__做爱_01.png'],
-  "神代凛音|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__手交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__手交_23.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳+手交_24.png"
-  ],
-  "神代凛音|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__乳交_04.png"
-  ],
-  "神代凛音|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱尾声_18.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱结尾_19.png"
-  ],'斋宫若叶|口交': [], /* imgckr 已死，待补图（原 3 张） */
-  "斋宫若叶|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__手交_16.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__授乳+手交_18.png"
-  ],
-  "斋宫若叶|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__乳交_01.png"
-  ],
-  "斋宫若叶|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_02.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_03.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱尾声_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱尾声_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__授乳+做爱_17.png"
-  ],'西村百花|口交': [], /* imgckr 已死，待补图（原 1 张） */
-  "西村百花|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__乳交_02.png"
-  ],
-  "西村百花|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_03.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱尾声_11.png"
-  ],
-  "春日久美子|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱前夕_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱前夕_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__足交_25.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__足交_26.png"
-  ],
-  "春日久美子|偷窥完全脱光": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__偷窥完全脱光_19.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__偷窥完全脱光_20.png"
-  ],
-  "春日久美子|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__偷窥刚脱内裤_16.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__偷窥刚脱内裤_17.png"
-  ],
-  "春日久美子|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__偷窥-刚脱衣服_15.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__偷窥刚脱衣服_18.png"
-  ],
-  "神谷奈绪|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱前夕_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱前夕_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱前夕_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__足交_18.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__足交_19.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__足交_20.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__足交前夕+做爱前夕_21.png"
-  ],
-  "神谷奈绪|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__手交+授乳_15.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__手交_16.png"
-  ],
-  "神谷奈绪|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__手交+授乳_15.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__授乳_17.png"
-  ],
-  "神谷奈绪|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__乳交_01.png"
-  ],
-  "神谷奈绪|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_02.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_03.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱尾声_11.png"
-  ],
-  "神谷奈绪|偷窥完全脱光": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__偷窥完全脱光_14.png"
-  ],
-  "神谷奈绪|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__偷窥刚脱内裤_12.png"
-  ],
-  "神谷奈绪|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__偷窥刚脱衣服_13.png"
-  ],
-  "山上椿芽|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_14.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_15.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_16.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__足交_24.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__足交_25.png"
-  ],
-  "山上椿芽|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__手交_21.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__授乳+手交_22.png"
-  ],
-  "山上椿芽|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__授乳+手交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__授乳_23.png"
-  ],
-  "山上椿芽|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__乳交_03.png"
-  ],
-  "山上椿芽|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱尾声_17.png"
-  ],
-  "山上椿芽|偷窥完全脱光": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__偷窥完全脱光_20.png"
-  ],
-  "山上椿芽|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__偷窥刚脱内裤_18.png"
-  ],
-  "山上椿芽|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__偷窥刚脱衣服_19.png"
-  ],
-  "朝仓茜野|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕+足交前夕_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕_14.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕_15.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕+足交前夕_16.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕_17.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_28.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_29.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_30.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_31.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_32.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_33.png"
-  ],
-  "朝仓茜野|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__手交_21.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__手交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__手交_23.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__手交_24.png"
-  ],
-  "朝仓茜野|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__授乳_25.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__授乳_26.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__授乳_27.png"
-  ],
-  "朝仓茜野|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__乳交_02.png"
-  ],
-  "朝仓茜野|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_03.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱尾声_18.png"
-  ],
-  "朝仓茜野|偷窥完全脱光": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__偷窥完全脱光_20.png"
-  ],
-  "朝仓茜野|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__偷窥刚脱内裤_19.png"
-  ],
-  "御神木之灵|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕+手交_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕+足交前夕_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__足交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__足交_23.png"
-  ],
-  "御神木之灵|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕+手交_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__手交_18.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__授乳+手交_19.png"
-  ],
-  "御神木之灵|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__授乳+手交_19.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__授乳_20.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__授乳_21.png"
-  ],
-  "御神木之灵|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__乳交_02.png"
-  ],
-  "御神木之灵|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_03.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱尾声_14.png"
-  ],
-  "御神木之灵|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__偷窥刚脱内裤_15.png"
-  ],
-  "御神木之灵|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__偷窥刚脱衣服_16.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__偷窥刚脱衣服_17.png"
-  ],
-  "桃崎千鹤|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱前夕_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱前夕_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱前夕_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__足交_16.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__足交_17.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__足交前夕+做爱前夕_18.png"
-  ],
-  "水野千晴|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕+足交前夕_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_14.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__足交_21.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__足交_22.png"
-  ],
-  "水野千晴|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__手交_18.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__授乳+手交_19.png"
-  ],
-  "水野千晴|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__授乳+手交_19.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__授乳_20.png"
-  ],
-  "水野千晴|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__乳交_02.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__乳交_03.png"
-  ],
-  "水野千晴|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱尾声_15.png"
-  ],
-  "水野千晴|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__偷窥刚脱内裤_16.png"
-  ],
-  "水野千晴|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__偷窥刚脱衣服_17.png"
-  ],
-  "白坂结奈|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_14.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_15.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_16.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_17.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前戏_18.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_28.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_29.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_30.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_31.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_32.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_33.png"
-  ],
-  "白坂结奈|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__手交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__手交_23.png"
-  ],
-  "白坂结奈|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__授乳_24.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__授乳_25.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__授乳_26.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__授乳_27.png"
-  ],
-  "白坂结奈|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__乳交_02.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__乳交_03.png"
-  ],
-  "白坂结奈|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱尾声_19.png"
-  ],
-  "白坂结奈|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__偷窥刚脱内裤_20.png"
-  ],
-  "白坂结奈|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__偷窥刚脱衣服_21.png"
-  ],
-  "白蔵主|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱前夕_12.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱前夕_13.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱前夕_14.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交_21.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交_23.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交_24.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交前夕+做爱前夕_25.png"
-  ],
-  "白蔵主|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__手交_18.png"
-  ],
-  "白蔵主|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__授乳_19.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__授乳_20.png"
-  ],
-  "白蔵主|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__乳交_02.png"
-  ],
-  "白蔵主|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_03.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_04.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱尾声_15.png"
-  ],
-  "白蔵主|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__偷窥洗澡刚脱内裤_16.png"
-  ],
-  "白蔵主|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__偷窥洗澡刚脱衣服_17.png"
-  ],
-  "神代凛音|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕+足交前夕_14.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕_15.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕_16.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕_17.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__足交_29.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__足交_30.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__足交_31.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__足交_32.png"
-  ],
-  "神代凛音|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳+手交_24.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳_25.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳_26.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳_27.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳_28.png"
-  ],
-  "神代凛音|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__偷窥刚脱内裤_20.png"
-  ],
-  "神代凛音|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__偷窥刚脱衣服_21.png"
-  ],
-  "斋宫若叶|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱前夕+足交前夕_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱前夕_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱前夕_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__足交_20.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__足交_21.png"
-  ],
-  "斋宫若叶|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__授乳+做爱_17.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__授乳+手交_18.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__授乳_19.png"
-  ],
-  "斋宫若叶|偷窥完全脱光": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__偷窥完全脱光_15.png"
-  ],
-  "斋宫若叶|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__偷窥刚脱内裤_13.png"
-  ],
-  "斋宫若叶|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__偷窥刚脱衣服_14.png"
-  ],
-  "春日葵|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__手交_21.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__授乳+手交_22.png"
-  ],
-  "春日葵|偷窥完全脱光": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__偷窥完全脱光_18.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__偷窥完全脱光_19.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__偷窥完全脱光_20.png"
-  ],
-  "春日葵|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__偷窥刚脱内裤_14.png"
-  ],
-  "春日葵|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__偷窥刚脱衣服_15.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__偷窥刚脱衣服_16.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__偷窥刚脱衣服_17.png"
-  ],
-  "西村百花|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱前夕_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱前夕_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__足交_21.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__足交_22.png"
-  ],
-  "西村百花|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__手交_16.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__授乳+手交_17.png"
-  ],
-  "西村百花|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__授乳+手交_17.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__授乳_18.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__授乳_19.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__授乳_20.png"
-  ],
-  "西村百花|偷窥完全脱光": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__偷窥完全脱光_14.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__偷窥完全脱光_15.png"
-  ],
-  "西村百花|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__偷窥刚脱内裤_12.png"
-  ],
-  "西村百花|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__偷窥刚脱衣服_13.png"
-  ],
-  "春日静奈|偷窥完全脱光": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__偷窥完全脱光_18.png"
-  ],
-  "春日静奈|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__偷窥刚脱内裤_16.png"
-  ],
-  "春日静奈|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__偷窥刚脱衣服_17.png"
-  ],
-  "藤宫紫苑|手势前戏": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__手势前戏_18.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__手势前戏_19.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__足交_22.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__足交_23.png"
-  ],
-  "藤宫紫苑|手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__手交_17.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__授乳手交+手交_20.png"
-  ],
-  "藤宫紫苑|授乳手交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__授乳手交+手交_20.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__授乳手交_21.png"
-  ],
-  "藤宫紫苑|乳交": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__乳交_04.png"
-  ],
-  "藤宫紫苑|做爱": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_05.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_06.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_07.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_08.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_09.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_10.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_11.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_12.png"
-  ],
-  "藤宫紫苑|偷窥完全脱光": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__偷窥完全脱光_15.png",
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__偷窥完全脱光_16.png"
-  ],
-  "藤宫紫苑|偷窥刚脱内裤": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__偷窥刚脱内裤_13.png"
-  ],
-  "藤宫紫苑|偷窥刚脱衣服": [
-    "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__偷窥刚脱衣服_14.png"
-  ]
-};
+  var GALLERY_POOLS = {"吉川美穗|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱前夕+足交前夕_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱前夕_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱前夕_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_02.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_03.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱尾声_09.png"],"吉川美穗|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱前夕_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱前夕_08.png"],"吉川美穗|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__授乳+手交_11.png"],"吉川美穗|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__授乳+手交_11.png"],"吉川美穗|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__做爱前夕+足交前夕_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__足交_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__足交_13.png"],"吉川美穗|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-miho@main/miho__乳交_01.png"],"藤宫紫苑|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__手势前戏_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__手势前戏_19.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__做爱_08.png"],"藤宫紫苑|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__手势前戏_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__手势前戏_19.png"],"藤宫紫苑|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__喂奶手交+手交_20.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__喂奶手交_21.png"],"藤宫紫苑|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__手交_17.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__喂奶手交+手交_20.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__喂奶手交_21.png"],"藤宫紫苑|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__足交_22.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__足交_23.png"],"藤宫紫苑|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__乳交_04.png"],"春日久美子|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱尾声_14.png"],"春日久美子|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__做爱前夕_13.png"],"春日久美子|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳+手交_22.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳_23.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳_24.png"],"春日久美子|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__手交_21.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__授乳+手交_22.png"],"春日久美子|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__足交_25.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__足交_26.png"],"春日久美子|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__乳交_02.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__乳交_03.png"],"春日久美子|口交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_2口交_001.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/久美子/久美子_2口交_002.png"],"桃崎千鹤|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱前夕_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__足交前夕+做爱前夕_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_02.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_03.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱尾声_12.png"],"桃崎千鹤|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱前夕_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__做爱前夕_11.png"],"桃崎千鹤|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__授乳+手交_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__授乳_15.png"],"桃崎千鹤|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__手交_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__授乳+手交_14.png"],"桃崎千鹤|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__足交前夕+做爱前夕_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__足交_16.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__足交_17.png"],"桃崎千鹤|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chizuru@main/chizuru__乳交_01.png"],"桃崎千鹤|口交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_2口交_001.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/桃崎/桃崎_2口交_002.png"],"春日葵|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱前夕+足交前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__足交前夕+做爱前夕_25.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱尾声_13.png"],"春日葵|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱前夕_12.png"],"春日葵|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__授乳+手交_22.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__授乳_23.png"],"春日葵|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__手交_21.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__授乳+手交_22.png"],"春日葵|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__做爱前夕+足交前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__足交前夕+做爱前夕_25.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__足交_24.png"],"春日葵|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__乳交_03.png"],"春日静奈|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕+足交前夕_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕+足交前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_03.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱尾声_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱尾声_15.png"],"春日静奈|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕_13.png"],"春日静奈|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__授乳+手交_20.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__授乳_21.png"],"春日静奈|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__手交_19.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__授乳+手交_20.png"],"春日静奈|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕+足交前夕_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__做爱前夕+足交前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__足交_22.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__足交_23.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__足交_24.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__足交_25.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__足交_26.png"],"春日静奈|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__乳交_01.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shizuna@main/shizuna__乳交_02.png"],"春日静奈|口交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/静奈/静奈_2口交_001.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@main/静奈/静奈_2口交_002.png"],"香本千玲|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__足交前夕+做爱前夕_23.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_02.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_03.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱尾声_14.png"],"香本千玲|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__做爱前夕_13.png"],"香本千玲|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__授乳+手交_19.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__授乳_20.png"],"香本千玲|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__手交_17.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__手交_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__授乳+手交_19.png"],"香本千玲|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__足交前夕+做爱前夕_23.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__足交_21.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__足交_22.png"],"香本千玲|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-chirei@main/chirei__乳交_01.png"],"神谷奈绪|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱前夕_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱前夕_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__足交前夕+做爱前夕_21.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_02.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_03.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱尾声_11.png"],"神谷奈绪|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱前夕_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱前夕_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__做爱前夕_10.png"],"神谷奈绪|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__手交+授乳_15.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__授乳_17.png"],"神谷奈绪|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__手交+授乳_15.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__手交_16.png"],"神谷奈绪|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__足交前夕+做爱前夕_21.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__足交_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__足交_19.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__足交_20.png"],"神谷奈绪|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-nao@main/nao__乳交_01.png"],"山上椿芽|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_15.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_16.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱尾声_17.png"],"山上椿芽|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_15.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__做爱前夕_16.png"],"山上椿芽|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__授乳+手交_22.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__授乳_23.png"],"山上椿芽|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__手交_21.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__授乳+手交_22.png"],"山上椿芽|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__足交_24.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__足交_25.png"],"山上椿芽|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__乳交_03.png"],"朝仓茜野|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕+足交前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕_15.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕+足交前夕_16.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕_17.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_03.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱尾声_18.png"],"朝仓茜野|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕_15.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕_17.png"],"朝仓茜野|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__授乳_25.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__授乳_26.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__授乳_27.png"],"朝仓茜野|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__手交_21.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__手交_22.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__手交_23.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__手交_24.png"],"朝仓茜野|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕+足交前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__做爱前夕+足交前夕_16.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_28.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_29.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_30.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_31.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_32.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__足交_33.png"],"朝仓茜野|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__乳交_02.png"],"御神木之灵|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕+手交_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕+足交前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_03.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱尾声_14.png"],"御神木之灵|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕+手交_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕_13.png"],"御神木之灵|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__授乳+手交_19.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__授乳_20.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__授乳_21.png"],"御神木之灵|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕+手交_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__手交_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__授乳+手交_19.png"],"御神木之灵|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__做爱前夕+足交前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__足交_22.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__足交_23.png"],"御神木之灵|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__乳交_02.png"],"水野千晴|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕+足交前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱尾声_15.png"],"水野千晴|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕_14.png"],"水野千晴|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__授乳+手交_19.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__授乳_20.png"],"水野千晴|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__手交_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__授乳+手交_19.png"],"水野千晴|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__做爱前夕+足交前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__足交_21.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__足交_22.png"],"水野千晴|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__乳交_02.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__乳交_03.png"],"白坂结奈|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_15.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_16.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_17.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前戏_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱尾声_19.png"],"白坂结奈|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_15.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_16.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前夕_17.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__做爱前戏_18.png"],"白坂结奈|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__授乳_24.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__授乳_25.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__授乳_26.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__授乳_27.png"],"白坂结奈|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__手交_22.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__手交_23.png"],"白坂结奈|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_28.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_29.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_30.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_31.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_32.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__足交_33.png"],"白坂结奈|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__乳交_02.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-yuna@main/yuna__乳交_03.png"],"白蔵主|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱前夕_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交前夕+做爱前夕_25.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_03.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱尾声_15.png"],"白蔵主|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱前夕_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱前夕_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__做爱前夕_14.png"],"白蔵主|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__授乳_19.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__授乳_20.png"],"白蔵主|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__手交_18.png"],"白蔵主|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交前夕+做爱前夕_25.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交_21.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交_22.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交_23.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__足交_24.png"],"白蔵主|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__乳交_02.png"],"神代凛音|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕+足交前夕_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕_15.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕_16.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕_17.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_12.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱_13.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱尾声_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱结尾_19.png"],"神代凛音|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕_15.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕_16.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕_17.png"],"神代凛音|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳+手交_24.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳_25.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳_26.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳_27.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳_28.png"],"神代凛音|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__手交_22.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__手交_23.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__授乳+手交_24.png"],"神代凛音|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__做爱前夕+足交前夕_14.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__足交_29.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__足交_30.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__足交_31.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__足交_32.png"],"神代凛音|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__乳交_04.png"],"斋宫若叶|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱前夕+足交前夕_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱前夕_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_02.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_03.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__授乳+做爱_17.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱尾声_11.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱尾声_12.png"],"斋宫若叶|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱前夕_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱前夕_10.png"],"斋宫若叶|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__授乳+手交_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__授乳_19.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__授乳+做爱_17.png"],"斋宫若叶|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__手交_16.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__授乳+手交_18.png"],"斋宫若叶|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__做爱前夕+足交前夕_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__足交_20.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__足交_21.png"],"斋宫若叶|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-wakaba@main/wakaba__乳交_01.png"],"西村百花|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱前夕_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱前夕_10.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_03.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_04.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_05.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_06.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_07.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱_08.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱尾声_11.png"],"西村百花|被吃逼":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱前夕_09.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__做爱前夕_10.png"],"西村百花|喂奶":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__授乳+手交_17.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__授乳_18.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__授乳_19.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__授乳_20.png"],"西村百花|手交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__手交_16.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__授乳+手交_17.png"],"西村百花|足交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__足交_21.png","https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__足交_22.png"],"西村百花|乳交":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__乳交_02.png"],"月读澪|做爱":["https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mio@main/mio__做爱_01.png"]};
 
   /* ══════════════════════════════════════════════════════════
      ★★★ v13：闭合标签必须是**可选的** ★★★
@@ -725,21 +116,42 @@
 
   /* 查表。动作名容错：「口交2」「口交3」这类序号先剥掉；
      再退一步按前缀匹配，让「做爱」也能吃到「做爱女上位」的图组。 */
+  function actionKeyOf(actionText) {
+    var a = String(actionText || '').trim();
+    if (a.indexOf('被吃逼') !== -1 || a.indexOf('吃逼') !== -1 || a.indexOf('舔逼') !== -1 ||
+        a.indexOf('舔阴') !== -1 || a.indexOf('闻阴') !== -1 || a.indexOf('坐脸') !== -1 ||
+        a.indexOf('骑脸') !== -1 || a.indexOf('颜面骑乘') !== -1) return '被吃逼';
+    if (a.indexOf('足交') !== -1) return '足交';
+    if (a.indexOf('喂奶') !== -1 || a.indexOf('授乳') !== -1 || a.indexOf('哺乳') !== -1 ||
+        a.indexOf('喂乳') !== -1 || a.indexOf('吃奶') !== -1 || a.indexOf('吸奶') !== -1 ||
+        a.indexOf('奶头') !== -1 || a.indexOf('含乳') !== -1) return '喂奶';
+    if (a.indexOf('乳交') !== -1) return '乳交';
+    if (a.indexOf('口交') !== -1 || a.indexOf('舔') !== -1 || a.indexOf('吹') !== -1) return '口交';
+    if (a.indexOf('手交') !== -1 || a.indexOf('手活') !== -1) return '手交';
+    if (a.indexOf('做爱') !== -1 || a.indexOf('插入') !== -1 || a.indexOf('后入') !== -1 ||
+        a.indexOf('背后') !== -1 || a.indexOf('女上位') !== -1 || a.indexOf('骑乘') !== -1 ||
+        a.indexOf('骑在') !== -1 || a.indexOf('前夕') !== -1 || a.indexOf('前戏') !== -1 ||
+        a.indexOf('掀裙') !== -1 || a.indexOf('掀') !== -1 || a.indexOf('尾声') !== -1 ||
+        a.indexOf('结尾') !== -1 || a.indexOf('留精') !== -1 || a.indexOf('比耶') !== -1 ||
+        a.indexOf('事后') !== -1 || a.indexOf('余韵') !== -1 || a.indexOf('做完') !== -1 ||
+        a.indexOf('手势') !== -1 || a.indexOf('O圈') !== -1 || a.indexOf('o圈') !== -1 ||
+        a.indexOf('Ｏ圈') !== -1 || a.indexOf('吐舌') !== -1 || a.indexOf('圈口') !== -1) return '做爱';
+    return a;
+  }
   var _aliasCache = {};
   function poolOf(who, act) {
     var n = String(who || '').trim();
-    var a = String(act || '').trim();
-    if (!n || !a) return [];
-    var key = n + '|' + a;
+    var a0 = String(act || '').trim();
+    if (!n || !a0) return [];
+    var key = n + '|' + a0;
     if (Object.prototype.hasOwnProperty.call(_aliasCache, key)) return _aliasCache[key];
-
-    var hit = GALLERY_POOLS[key];
+    var a = actionKeyOf(a0);
+    var hit = GALLERY_POOLS[n + '|' + a] || GALLERY_POOLS[key];
     if (!hit) {
       var bare = a.replace(/\s*\d+$/, '');
       hit = GALLERY_POOLS[n + '|' + bare];
     }
     if (!hit) {
-      /* 前缀匹配：同一个人、动作名以此开头 */
       var pre = n + '|';
       for (var k in GALLERY_POOLS) {
         if (k.indexOf(pre) !== 0) continue;
@@ -753,7 +165,7 @@
 
   var CSS = [
     '.thillu{margin:12px 0;text-align:center;}',
-    '.thillu-frame{position:relative;display:inline-block;max-width:88%;border-radius:10px;overflow:hidden;',
+    '.thillu-frame{position:relative;display:inline-block;width:calc(88% * var(--th-illu-scale,1));max-width:100%;border-radius:10px;overflow:hidden;',
     'box-shadow:0 4px 14px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);',
     'background:rgba(0,0,0,.2);line-height:0;}',
     '.thillu-frame img{max-width:100%;height:auto;display:block;}',
@@ -795,11 +207,9 @@
 
   function ensureStyles() {
     var doc = getDoc();
-    if (doc.getElementById(STYLE_ID)) return;
-    var st = doc.createElement('style');
-    st.id = STYLE_ID;
-    st.textContent = CSS;
-    (doc.head || doc.documentElement).appendChild(st);
+    var st = doc.getElementById(STYLE_ID);
+    if (!st) { st = doc.createElement('style'); st.id = STYLE_ID; (doc.head || doc.documentElement).appendChild(st); }
+    if (st.getAttribute('data-ver') !== VER) { st.textContent = CSS; st.setAttribute('data-ver', VER); }
   }
 
   function mk(tag, cls) { var n = getDoc().createElement(tag); if (cls) n.className = cls; return n; }
@@ -816,7 +226,7 @@
 
     /* ★ 2026-11-24（作者）：插图屏蔽模式 —— 一张图都不加载，只留一行说明 */
     try {
-      if (window.thIllustBlockOn && window.thIllustBlockOn()) {
+      if (blockOn()) {
         var bk0 = mk('div', 'thillu-broken');
         bk0.textContent = '🚫 已开启插图屏蔽模式，插图不显示（' + item.who + '｜' + item.act + '）';
         wrap.appendChild(bk0);
@@ -835,7 +245,7 @@
     var img = mk('img');
     img.referrerPolicy = 'no-referrer';
     img.alt = item.who + '｜' + item.act;
-    img.loading = 'lazy';
+    img.loading = 'eager';
 
     var idx = 0;
     var one = urls.length <= 1;   /* 只有一张图就没什么可轮的 */
@@ -1071,22 +481,118 @@
     return { text: text, nodes: nodes };
   }
 
+  function blockOn() {
+    try {
+      var ws = [HOST, window];
+      try { if (window.parent) ws.push(window.parent); } catch (e0) {}
+      try { if (window.top) ws.push(window.top); } catch (e1) {}
+      for (var i = 0; i < ws.length; i++) { try { if (ws[i] && typeof ws[i].thIllustBlockOn === 'function') return !!ws[i].thIllustBlockOn(); } catch (e2) {} }
+      var v = (HOST.localStorage || localStorage).getItem('SPR_ILLUST_BLOCK');
+      return v === '1';
+    } catch (e) { return false; }
+  }
+  function applyBlockNow() {
+    try {
+      var doc = getDoc(), bs = doc.querySelectorAll('.thillu');
+      for (var i = bs.length - 1; i >= 0; i--) bs[i].remove();
+      var ms = doc.querySelectorAll('#chat .mes, .mes[mesid]');
+      for (var j = 0; j < ms.length; j++) ms[j].removeAttribute('data-thillu-sig');
+      setTimeout(function () { try { scanAll(); } catch (e) {} }, 30);
+      return true;
+    } catch (e) { return false; }
+  }
+  try { HOST.__thIlluApplyBlock = window.__thIlluApplyBlock = applyBlockNow; } catch (eAB) {}
+
+  function rawTextOf(mesEl) {
+    try {
+      var st = (HOST.SillyTavern && HOST.SillyTavern.getContext) ? HOST.SillyTavern.getContext()
+        : ((window.SillyTavern && window.SillyTavern.getContext) ? window.SillyTavern.getContext() : null);
+      if (!st || !st.chat) return '';
+      var id = parseInt(mesEl.getAttribute('mesid'), 10);
+      var m = st.chat[id];
+      if (!m) return '';
+      if (Array.isArray(m.swipes) && m.swipes.length) {
+        var i = (typeof m.swipe_id === 'number') ? m.swipe_id : 0;
+        if (typeof m.swipes[i] === 'string') return m.swipes[i];
+      }
+      return typeof m.mes === 'string' ? m.mes : '';
+    } catch (e) { return ''; }
+  }
+  function bodyKids(box) {
+    var out = [];
+    for (var i = 0; i < box.childNodes.length; i++) {
+      var n = box.childNodes[i];
+      if (n.nodeType !== 1) continue;
+      var tn = String(n.tagName || '').toLowerCase();
+      if (tn === 'script' || tn === 'style' || tn === 'link') continue;
+      if (tn === 'div' && /(^|\s)haru-ink-(top|bot)(\s|$)/.test(String(n.className || ''))) continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function anchorFor(blocks, b) {
+    var same = String(blocks[b] || '').split('<插图>')[0].trim();
+    if (same) return same.slice(-14);
+    for (var k = b - 1; k >= 0; k--) {
+      var t = String(blocks[k] || '').replace(/<插图>[^<]*/g, '').trim();
+      if (t) return t.slice(-14);
+    }
+    return '';
+  }
+  function renderRawFallback(mesEl, box) {
+    try {
+      var raw = rawTextOf(mesEl);
+      if (!raw || raw.indexOf('<插图>') < 0) {
+        var old0 = box.querySelectorAll('.thillu');
+        for (var oi = 0; oi < old0.length; oi++) old0[oi].remove();
+        mesEl.removeAttribute('data-thillu-sig');
+        return 0;
+      }
+      var total = (raw.match(/<插图>/g) || []).length;
+      var h = 0; for (var ci = 0; ci < raw.length; ci++) h = ((h << 5) - h + raw.charCodeAt(ci)) | 0;
+      var sig = raw.length + ':' + total + ':' + h;
+      if (mesEl.getAttribute('data-thillu-sig') === sig) {
+        if (box.querySelector('.thillu')) return 0;
+        mesEl.removeAttribute('data-thillu-sig');
+      }
+      var rb = box.querySelectorAll('.thillu');
+      for (var rbi = 0; rbi < rb.length; rbi++) rb[rbi].remove();
+      var blocks = String(raw).split(/\n\s*\n/), kids = bodyKids(box), count = 0, seen = {};
+      for (var b = 0; b < blocks.length; b++) {
+        var re = new RegExp(ILLU_BODY_PATTERN, 'g'), mm, hits = [];
+        while ((mm = re.exec(blocks[b])) !== null) hits.push(mm[0]);
+        if (!hits.length) continue;
+        var at = anchorFor(blocks, b), target = null;
+        if (at) { for (var z = 0; z < kids.length; z++) if (String(kids[z].textContent || '').indexOf(at) >= 0) { target = kids[z]; break; } }
+        var ins = target;
+        for (var q = 0; q < hits.length; q++) {
+          var one = parseIllus(hits[q]);
+          if (!one || !one.length) continue;
+          var pk = one[0].who + '|' + actionKeyOf(one[0].act);
+          if (seen[pk]) continue;
+          seen[pk] = 1;
+          var node = buildIllu(one[0]);
+          if (ins && ins.parentNode) { ins.parentNode.insertBefore(node, ins.nextSibling); ins = node; }
+          else if (kids[b] && kids[b].parentNode) { kids[b].parentNode.insertBefore(node, kids[b]); ins = node; }
+          else { box.appendChild(node); ins = node; }
+          count++;
+        }
+      }
+      if (count) mesEl.setAttribute('data-thillu-sig', sig);
+      return count;
+    } catch (e) { return 0; }
+  }
+
   function renderOne(mesEl) {
     if (!mesEl) return 0;
     var box = mesEl.querySelector('.mes_text');
     if (!box) return 0;
     var doc = getDoc();
     if (!doc.createTreeWalker) return 0;
-
-    /* 直接在 DOM 里找 <插图> 文本节点 —— 不看原始消息 */
-    var count = 0;
-    var walker = doc.createTreeWalker(box, 4 /* SHOW_TEXT */, null, false);
-    var targets = [];
-    var tn;
+    var count = 0, walker = doc.createTreeWalker(box, 4, null, false), targets = [], tn;
     while ((tn = walker.nextNode())) {
       var nv = tn.nodeValue;
-      if (!nv || nv.indexOf('<插图>') === -1) continue;   /* indexOf('插图') 太松，会白扫一堆 */
-      /* 祖先落在跳过名单里就别碰（已经渲染好的插图块、对话框） */
+      if (!nv || nv.indexOf('<插图>') === -1) continue;
       var p = tn.parentNode, skip = false;
       while (p && p !== box) {
         try { if (p.matches && p.matches(SKIP_SEL)) { skip = true; break; } } catch (e0) {}
@@ -1094,96 +600,130 @@
       }
       if (!skip) targets.push(tn);
     }
-    if (!targets.length) return 0;
-
+    if (!targets.length) return renderRawFallback(mesEl, box);
+    var ob = box.querySelectorAll('.thillu');
+    for (var obi = 0; obi < ob.length; obi++) ob[obi].remove();
+    var seen = {};
     for (var i = 0; i < targets.length; i++) {
       var node = targets[i];
-      if (!node.parentNode) continue;          /* 上一轮可能已经把它带走了 */
-      if (!box.contains(node)) continue;       /* 被别的楼层替换掉的就别管了 */
-
+      if (!node.parentNode || !box.contains(node)) continue;
       var sp = spliceIllust(doc, node);
       if (!sp) continue;
-
-      var txt = sp.text;
-      /* ★ v13：闭合标签可选。真实酒馆里 DOMPurify 删掉了注释，
-         只剩裸的 "<插图>春日久美子｜手交"，写死 </插图> 就是全灭。
-         每次匹配前重置副本，避免全局正则的 lastIndex 在多个节点间串味。 */
-      var re = new RegExp(ILLU_BODY_PATTERN, 'g');
-      var m2, last = 0, frag = doc.createDocumentFragment(), any = false;
+      var txt = sp.text, re = new RegExp(ILLU_BODY_PATTERN, 'g'), m2, last = 0, frag = doc.createDocumentFragment(), any = false;
       while ((m2 = re.exec(txt)) !== null) {
         any = true;
         if (m2.index > last) frag.appendChild(doc.createTextNode(txt.slice(last, m2.index)));
         var one = parseIllus(m2[0]);
-        if (one.length) { frag.appendChild(buildIllu(one[0])); count++; }
+        if (one.length) {
+          var pk = one[0].who + '|' + actionKeyOf(one[0].act);
+          if (!seen[pk]) { seen[pk] = 1; frag.appendChild(buildIllu(one[0])); count++; }
+        }
         last = m2.index + m2[0].length;
-        if (re.lastIndex === m2.index) re.lastIndex++;   /* 空匹配保护，防死循环 */
+        if (re.lastIndex === m2.index) re.lastIndex++;
       }
       if (!any) continue;
       if (last < txt.length) frag.appendChild(doc.createTextNode(txt.slice(last)));
-
-      /* 整串节点一起换掉：先插到第一个节点前面，再逐个删 —— 这样不会中途断链 */
-      var first = sp.nodes[0];
-      var parent = first.parentNode;
+      var first = sp.nodes[0], parent = first.parentNode;
       if (!parent) continue;
       try {
         parent.insertBefore(frag, first);
-        for (var k = 0; k < sp.nodes.length; k++) {
-          var dead = sp.nodes[k];
-          if (dead.parentNode) dead.parentNode.removeChild(dead);
-        }
+        for (var k = 0; k < sp.nodes.length; k++) { if (sp.nodes[k].parentNode) sp.nodes[k].parentNode.removeChild(sp.nodes[k]); }
       } catch (e1) {}
     }
-
     return count;
   }
 
-  /* ★ v13：同 09 —— 别只认 `#chat .mes`。容器 id 一变就静默全不工作，
-     而且看起来就像「脚本坏了」，实际只是选择器落空。 */
-  function allMes() {
-    var doc = getDoc();
-    var list = doc.querySelectorAll('#chat .mes');
-    if (list.length) return list;
-    return doc.querySelectorAll('.mes[mesid], .mes[data-mesid], .mes');
-  }
-
-  function scanAll() {
-    var list = allMes();
-    var total = 0;
+  function allAiMes() {
+    var doc = getDoc(), list = doc.querySelectorAll('#chat .mes');
+    if (!list.length) list = doc.querySelectorAll('.mes[mesid], .mes[data-mesid], .mes');
+    var out = [];
     for (var i = 0; i < list.length; i++) {
-      try { total += renderOne(list[i]); } catch (e) {}
+      var m = list[i];
+      try {
+        if (m.classList && m.classList.contains('is_user')) continue;
+        if (m.getAttribute && m.getAttribute('is_user') === 'true') continue;
+      } catch (e) {}
+      out.push(m);
     }
+    return out;
+  }
+  function allMes() {
+    var all = allAiMes();
+    return all.slice(Math.max(0, all.length - 2));
+  }
+  function stripOlder() {
+    try {
+      var all = allAiMes(), cut = Math.max(0, all.length - 2);
+      for (var i = 0; i < cut; i++) {
+        var olds = all[i].querySelectorAll('.thillu');
+        for (var j = 0; j < olds.length; j++) olds[j].remove();
+        all[i].removeAttribute('data-thillu-sig');
+      }
+    } catch (e) {}
+  }
+  function scanAll() {
+    stripOlder();
+    var list = allMes(), total = 0;
+    for (var i = 0; i < list.length; i++) { try { total += renderOne(list[i]); } catch (e) {} }
     return total;
   }
 
   function isBusy() {
     try {
-      if (HOST.__thilluBusy) return true;
       var doc = getDoc();
-      if (doc.querySelector('#stop_generating:not([style*="display: none"])')) return true;
+      var stop = doc && doc.getElementById('mes_stop');
+      if (stop && doc.defaultView && doc.defaultView.getComputedStyle(stop).display !== 'none') return true;
+      var st = (HOST && HOST.SillyTavern) || window.SillyTavern;
+      var ctx = st && st.getContext ? st.getContext() : null;
+      if (ctx && ctx.streamingProcessor) return true;
     } catch (e) {}
     return false;
   }
-
-  function beat() {
-    try { if (isBusy()) return; scanAll(); } catch (e) {}
-  }
+  function beat() { try { if (isBusy()) return; scanAll(); } catch (e) {} }
 
   function init() {
     try { ensureStyles(); } catch (eS) {}
     try {
+      var ls = (HOST && HOST.localStorage) || localStorage;
+      var sc = parseFloat(ls.getItem('th_illu_scale'));
+      if (isFinite(sc) && sc > 0) { var d0 = getDoc(); if (d0 && d0.body) d0.body.style.setProperty('--th-illu-scale', String(sc)); }
+    } catch (eSc) {}
+    var _onDone = function () { setTimeout(beat, 100); setTimeout(beat, 380); };
+    try {
       var w = HOST;
       if (w.eventOn) {
-        w.eventOn('generation_started', function () { HOST.__thilluBusy = true; });
-        w.eventOn('generation_stopped', function () { HOST.__thilluBusy = false; setTimeout(beat, 100); });
-        w.eventOn('message_received', function () { HOST.__thilluBusy = false; setTimeout(beat, 100); });
-        w.eventOn('chat_changed', function () { setTimeout(beat, 140); });
+        w.eventOn('generation_ended', _onDone);
+        w.eventOn('generation_stopped', _onDone);
+        w.eventOn('character_message_rendered', _onDone);
+        w.eventOn('message_received', _onDone);
+        w.eventOn('message_edited', _onDone);
+        w.eventOn('message_swiped', _onDone);
+        w.eventOn('chat_changed', _onDone);
+      }
+      var st = (w.SillyTavern && w.SillyTavern.getContext) ? w.SillyTavern.getContext() : null;
+      if (st && st.eventSource && st.event_types) {
+        var et = st.event_types;
+        if (et.GENERATION_ENDED) st.eventSource.on(et.GENERATION_ENDED, _onDone);
+        if (et.GENERATION_STOPPED) st.eventSource.on(et.GENERATION_STOPPED, _onDone);
+        if (et.CHARACTER_MESSAGE_RENDERED) st.eventSource.on(et.CHARACTER_MESSAGE_RENDERED, _onDone);
+        if (et.MESSAGE_EDITED) st.eventSource.on(et.MESSAGE_EDITED, _onDone);
+        if (et.MESSAGE_SWIPED) st.eventSource.on(et.MESSAGE_SWIPED, _onDone);
+        if (et.CHAT_CHANGED) st.eventSource.on(et.CHAT_CHANGED, _onDone);
       }
     } catch (eE) {}
+    try { if (HOST.__thilluTimer) clearInterval(HOST.__thilluTimer); HOST.__thilluTimer = setInterval(beat, POLL_MS); } catch (eT) {}
     try {
-      if (HOST.__thilluTimer) clearInterval(HOST.__thilluTimer);
-      HOST.__thilluTimer = setInterval(beat, POLL_MS);
-    } catch (eT) {}
-    setTimeout(beat, 500);
+      if (HOST.__thilluObs) HOST.__thilluObs.disconnect();
+      var doc = getDoc(), target = doc.getElementById('chat') || doc.body, _moT = 0;
+      var ob = new MutationObserver(function () {
+        if (isBusy()) return;
+        if (_moT) clearTimeout(_moT);
+        _moT = setTimeout(function () { _moT = 0; beat(); }, 240);
+      });
+      ob.observe(target, { childList: true, subtree: true });
+      HOST.__thilluObs = ob;
+    } catch (eO) {}
+    setTimeout(beat, 350);
   }
 
   try {

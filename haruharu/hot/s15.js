@@ -1,4 +1,4 @@
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=245;window.__SPR_CARD_VER="v2.15";window.__SPR_CARD_LABEL__="v2.15（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=246;window.__SPR_CARD_VER="v2.20";window.__SPR_CARD_LABEL__="v2.20（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = true;
 /* ★ 2026-11-24：装载标记 —— 20-heal 垫片用它判断 10-core 是否已在场，避免二次加载 */
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -660,6 +660,7 @@ var TH_PX_SCENE = {};;
 function getSceneBgUrl(sceneName) {
   var name = String(sceneName || '').trim();
   if (!name) return '';
+  if (name === '自定义开局') return 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%2250%25%22%20cy%3D%2238%25%22%20r%3D%2268%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23362814%22%2F%3E%3Cstop%20offset%3D%2248%25%22%20stop-color%3D%22%23161008%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23070503%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%221232%22%20height%3D%22672%22%20rx%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23c8a45c%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E';
   /* 2026-12-06：代码绘制的像素场景已全部删除，只走玩家自己的场景图。 */
   /* ★ v135：四季 / 天气图池优先；没填的键自动回退到下面的原图逻辑 */
   var seasonUrl = seasonSceneUrl(name);
@@ -3682,7 +3683,7 @@ function thSceneCardKeys(area) {
     if (!Object.prototype.hasOwnProperty.call(TH_MAP_GRID, k)) continue;
     if (k.indexOf('通往') >= 0) continue;          /* 过渡路段正式下架 */
     if (/^(林间小路|村口大门|乡村小路)$/.test(k)) continue;   /* 纯过渡点：不进移动卡 */
-    if (k === '开场白') continue;
+    if (k === '开场白' || k === '自定义开局') continue;
     var ka = '夏越村';
     try { ka = thMapAreaOf(k); } catch (e1) { ka = '夏越村'; }
     if (ka !== area) continue;
@@ -3733,6 +3734,10 @@ function thNavHereRaw() {
 }
 function thNavHere() { try { return thMapHere(); } catch (e0) { return ''; } }
 function thNavHereLabel() {
+  try {
+    var _shC = thEl('th-gal-shell-root');
+    if (_shC && _shC.getAttribute('data-scene') === '自定义开局') return '自定义开局';
+  } catch (eCu) {}
   var raw = thNavHereRaw();
   if (raw) return raw;
   try {
@@ -3900,11 +3905,19 @@ try {
         var d = window.top.document || document;
         var bm = d.getElementById('th-boot-mask');
         if (!bm) return;
+        var now = Date.now();
+        var owner = String(bm.getAttribute('data-owner') || '');
+        var hb = Number(bm.getAttribute('data-hb') || 0);
+        /* ★ 只要遮罩持有者仍在活跃心跳（10s 内刷过 data-hb），绝不提前误杀！ */
+        if (hb && (now - hb) < 10000) return;
+        if (owner === 'hot-loader' && window.top.__TH_LOADER_STATE__ === 'loading' && (!hb || (now - hb) < 12000)) return;
+        /* 心跳停跳 >= 10s（iframe 被回收）或无心跳的老遮罩超时 15s ⇒ 孤儿清扫 */
+        var t0 = Number(bm.getAttribute('data-t0') || 0);
         var _rd = false;
         try { _rd = !!(d.getElementById('th-gal-shell-root') || d.querySelector('.hb-tabs')); } catch (eR0) {}
-        try { _rd = _rd || typeof window.top.thUiModeIs === 'function'; } catch (eR1) {}
-        var t0 = Number(bm.getAttribute('data-t0') || 0);
-        if (_rd || (t0 && Date.now() - t0 > 15000)) { if (bm.parentNode) bm.parentNode.removeChild(bm); }
+        if ((hb && (now - hb) >= 10000) || (!hb && (_rd || (t0 && now - t0 > 15000)))) {
+          if (bm.parentNode) bm.parentNode.removeChild(bm);
+        }
       } catch (eB) {}
     }, 1500);
   }
@@ -4044,6 +4057,7 @@ function thSceneCardThumbPair(k) {
   return { a: a, b: b };
 }
 try { window.__thSpringSceneThumb = thSceneCardThumbPair; } catch (eExpThumb) {}
+try { if (HOST && HOST !== window) HOST.__thSpringSceneThumb = thSceneCardThumbPair; } catch (eExpThumbH) {}
 try { if (window.top && window.top !== window) window.top.__thSpringSceneThumb = thSceneCardThumbPair; } catch (eExpThumb2) {}
 try { if (window.parent && window.parent !== window) window.parent.__thSpringSceneThumb = thSceneCardThumbPair; } catch (eExpThumb3) {}
 
@@ -4088,15 +4102,31 @@ function thSceneCardsRender() {
     if (!openGroup) { openName = ''; TH_SCENE_CARD_OPEN = ''; }
   }
 
+  /* ★ 兜底：若弹层所在 document 还没注入核心样式（TT酒馆跨文档/先开弹层时），立即补注 */
+  try {
+    var _md = m.ownerDocument || document;
+    if (_md && _md.head && !_md.getElementById('th-gal-shell-style') && typeof STYLE === 'string') {
+      _md.head.insertAdjacentHTML('beforeend', STYLE);
+    }
+  } catch (eSty) {}
+  var _cardSty = 'display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;width:100% !important;box-sizing:border-box !important;padding:0 !important;';
+  var _thumbSty = 'display:block !important;position:relative !important;width:100% !important;min-width:100% !important;flex-shrink:0 !important;height:104px;background-color:#1a1510;background-size:cover;background-position:center;background-repeat:no-repeat;border-bottom:1px solid rgba(200,164,92,0.55);overflow:hidden !important;box-sizing:border-box !important;';
+  var _imgSty = 'position:absolute !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:100% !important;height:100% !important;min-width:100% !important;min-height:100% !important;max-width:none !important;max-height:none !important;object-fit:cover !important;object-position:center !important;display:block !important;opacity:1 !important;visibility:visible !important;margin:0 !important;padding:0 !important;border:0 !important;z-index:1 !important;pointer-events:none !important;';
+  function _thumbHtml(u1, u2) {
+    var _s1 = String(u1 || '').trim(), _s2 = String(u2 || '').trim();
+    if (!_s1 && _s2) { _s1 = _s2; _s2 = ''; }
+    if (!_s1) return '<span class="thumb noimg" style="' + _thumbSty + '"></span>';
+    return '<span class="thumb" style="' + _thumbSty + '"><img class="th-scene-img" data-src="' + thSceneEsc(_s1) + '" data-fb="' + thSceneEsc(_s2) + '" referrerpolicy="no-referrer" decoding="async" alt="" style="' + _imgSty + '"></span>';
+  }
   if (openGroup) {
-    html += '<div class="th-scene-backrow"><button type="button" class="bk" data-th-scene-back="1">← 返回</button><b style="color:#111 !important;">' + thSceneEsc(openName) + '</b></div>';
+    html += '<div class="th-scene-backrow"><button type="button" class="bk" data-th-scene-back="1">← 返回</button><b style="color:#f6e3b4 !important;">' + thSceneEsc(openName) + '</b></div>';
     html += '<div class="th-scene-grid">';
     for (var ri = 0; ri < openGroup.keys.length; ri++) {
       var rk = openGroup.keys[ri];
       var _rp = thSceneCardThumbPair(rk); var rurl = _rp.a; var rurl2 = _rp.b;
       var rIsHere = (rk === here);
-      html += '<button type="button" class="th-scene-card' + (rIsHere ? ' is-here' : '') + '" data-th-scene-go="' + thSceneEsc(rk) + '">' +
-        '<span class="thumb" style="display:block;position:relative;height:104px;background-color:#e9e9e9;border-bottom:2px solid #111;overflow:hidden;"><img class="th-scene-img" src="' + thSceneEsc(rurl) + '" data-fb="' + thSceneEsc(rurl2) + '" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;"></span>' +
+      html += '<button type="button" class="th-scene-card' + (rIsHere ? ' is-here' : '') + '" style="' + _cardSty + '" data-th-scene-go="' + thSceneEsc(rk) + '">' +
+        _thumbHtml(rurl, rurl2) +
         (rIsHere ? '<span class="here">现在位置</span>' : '') +
         '<span class="nm" style="color:#f6e3b4 !important;">' + thSceneEsc(thSceneCardRoomLabel(area, openGroup, rk)) + '</span>' +
         '<span class="sub" style="color:#cbb98f !important;">' + thSceneEsc(thSceneCardSubLabel(area, rk)) + '</span>' +
@@ -4121,8 +4151,8 @@ function thSceneCardsRender() {
       if (ppl) sub += (sub ? ' · ' : '') + ppl + ' 人';
       if (!sub) sub = '可前往';
       var attr = g.pair ? (' data-th-scene-go="' + thSceneEsc(pairDest) + '"') : (g.keys.length > 1 ? ' data-th-scene-group="' + thSceneEsc(g.name) + '"' : ' data-th-scene-go="' + thSceneEsc(g.keys[0]) + '"');
-      html += '<button type="button" class="th-scene-card' + (isHere ? ' is-here' : '') + '"' + attr + '>' +
-        '<span class="thumb" style="display:block;position:relative;height:104px;background-color:#e9e9e9;border-bottom:2px solid #111;overflow:hidden;"><img class="th-scene-img" src="' + thSceneEsc(url) + '" data-fb="' + thSceneEsc(url2) + '" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;"></span>' +
+      html += '<button type="button" class="th-scene-card' + (isHere ? ' is-here' : '') + '" style="' + _cardSty + '"' + attr + '>' +
+        _thumbHtml(url, url2) +
         (isHere ? '<span class="here">现在位置</span>' : '') +
         (ppl ? '<span class="ppl">' + ppl + ' 人</span>' : '') +
         '<span class="nm" style="color:#f6e3b4 !important;">' + thSceneEsc(g.name) + '</span>' +
@@ -4135,10 +4165,55 @@ function thSceneCardsRender() {
   host.innerHTML = html;
   try {
     host.querySelectorAll('img.th-scene-img').forEach(function (im) {
-      im.addEventListener('error', function () {
-        var fb = im.getAttribute('data-fb');
-        if (fb && im.getAttribute('src') !== fb) im.setAttribute('src', fb);
-      });
+      try {
+        im.referrerPolicy = 'no-referrer';
+        im.setAttribute('referrerpolicy', 'no-referrer');
+      } catch (eRp0) {}
+      var src = String(im.getAttribute('data-src') || im.getAttribute('src') || '').trim();
+      var fb = String(im.getAttribute('data-fb') || '').trim();
+      var thumb = im.parentNode;
+      function _applyBg(el) {
+        try {
+          var u = (el && (el.currentSrc || el.src)) || '';
+          if (thumb && u && u.indexOf('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAE') !== 0) {
+            thumb.style.setProperty('background-image', 'url("' + u.replace(/["\\]/g, '\\$&') + '")', 'important');
+            thumb.style.setProperty('background-size', 'cover', 'important');
+            thumb.style.setProperty('background-position', 'center', 'important');
+            thumb.style.setProperty('background-repeat', 'no-repeat', 'important');
+          }
+        } catch (eBg) {}
+      }
+      if (!src && fb) { src = fb; fb = ''; }
+      if (!src) {
+        try { if (thumb && thumb.classList) thumb.classList.add('noimg'); im.style.display = 'none'; } catch (eNo) {}
+        return;
+      }
+      if (/^data:/i.test(src)) {
+        im.setAttribute('src', src);
+        return;
+      }
+      /* ★ 统一走 thImgBind(cache:false)：带 no-referrer + 5镜像自动切换 + 5秒卡住看门狗，
+         且避免 TT酒馆 iframe/跨文档下 blob: URL 无法解码。加载成功后双写 background-image 兜底。 */
+      if (typeof thImgBind === 'function') {
+        thImgBind(im, src, {
+          silent: true,
+          cache: false,
+          onReady: _applyBg,
+          onFail: function () {
+            if (fb && fb !== src && !/^data:/i.test(fb)) {
+              thImgBind(im, fb, { silent: true, cache: false, onReady: _applyBg });
+            } else if (fb && /^data:/i.test(fb)) {
+              im.setAttribute('src', fb);
+            }
+          }
+        });
+      } else {
+        im.onload = function () { _applyBg(im); };
+        im.onerror = function () {
+          if (fb && im.getAttribute('src') !== fb) { im.setAttribute('src', fb); fb = ''; }
+        };
+        im.setAttribute('src', src);
+      }
     });
   } catch (eImg) {}
 
@@ -7528,10 +7603,10 @@ var STYLE = `<style id="th-gal-shell-style">
   .th-gal-title-mask {
     position: absolute !important;
     inset: 0 !important;
-    /* ★ 2026-11-26：樱色紫雾 → 夏日田野的暖绿+金光，压暗但不发紫 */
+    /* ★ 2026-12-13：暗金主题压幕，让神社佛堂外背景与高亮金字层次分明 */
     background:
-      radial-gradient(circle at 50% 36%, rgba(255, 168, 72, 0.22) 0%, rgba(255, 150, 60, 0.07) 34%, rgba(0, 0, 0, 0) 58%),
-      linear-gradient(180deg, rgba(46, 22, 6, 0.30) 0%, rgba(34, 16, 5, 0.48) 62%, rgba(16, 8, 3, 0.84) 100%) !important;
+      radial-gradient(circle at 50% 34%, rgba(240, 192, 92, 0.16) 0%, rgba(180, 128, 42, 0.06) 36%, rgba(0, 0, 0, 0) 60%),
+      linear-gradient(180deg, rgba(16, 11, 5, 0.50) 0%, rgba(14, 10, 5, 0.46) 52%, rgba(8, 6, 3, 0.86) 100%) !important;
     pointer-events: none !important;
   }
   /* ★ 2026-11-26（作者：开始游戏的向日葵去掉）：四角向日葵整块删除。 */
@@ -7555,27 +7630,28 @@ var STYLE = `<style id="th-gal-shell-style">
     align-items: center !important;
   }
   .th-gal-title-main-text {
-    font-size: calc(34px * var(--ui-scale, 1)) !important;
+    font-size: calc(38px * var(--ui-scale, 1)) !important;
     font-weight: 900 !important;
-    letter-spacing: 6px !important;
+    letter-spacing: 7px !important;
     margin: 0 !important;
     padding: 0 !important;
-    /* ★ 2026-11-26：樱粉 → 向日葵金（白→暖米→金黄），夏日感 */
-    background: linear-gradient(180deg, #f6e3b4 0%, #e0b96f 34%, #b8923f 68%, #8a6a2f 100%) !important;
+    /* ★ 2026-12-13：高对比亮金属暗金色大字，契合暗金主题且不再暗淡 */
+    background: linear-gradient(180deg, #fffef4 0%, #ffebb0 28%, #f0c154 62%, #c98d26 88%, #f6d884 100%) !important;
     -webkit-background-clip: text !important;
+    background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 0 20px rgba(226, 184, 87, 0.6)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.9)) !important;
+    filter: drop-shadow(0 1px 0 rgba(52, 28, 4, 0.98)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 22px rgba(245, 198, 90, 0.75)) !important;
     line-height: 1.2 !important;
     font-family: "Noto Serif SC", "Songti SC", "SimSun", serif, sans-serif !important;
   }
   .th-gal-title-sub-text {
-    font-size: calc(11px * var(--ui-scale, 1)) !important;
-    color: #fde68a !important;
+    font-size: calc(11.5px * var(--ui-scale, 1)) !important;
+    color: #fff0bf !important;
     letter-spacing: 4px !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     margin-top: 6px !important;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8) !important;
-    opacity: 0.9 !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.96), 0 0 14px rgba(226, 184, 87, 0.45) !important;
+    opacity: 0.98 !important;
   }
   .th-gal-title-menu-box {
     display: flex;
@@ -9711,25 +9787,26 @@ var STYLE = `<style id="th-gal-shell-style">
   .th-scene-grid { max-width: 1180px !important; margin: 0 auto !important; display: grid !important; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important; gap: 14px !important; }
   .th-scene-card {
     position: relative !important; display: flex !important; flex-direction: column !important;
+    align-items: stretch !important; justify-content: flex-start !important; width: 100% !important; box-sizing: border-box !important;
     min-height: 152px !important; padding: 0 !important; text-align: left !important;
     background: #ffffff !important; border: 2.5px solid #111 !important; border-radius: 6px !important;
     overflow: hidden !important; cursor: pointer !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
     transition: transform .12s, box-shadow .12s, background .12s !important;
   }
   .th-scene-card:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28) !important; background: #f7f7f7 !important; }
-  .th-scene-card .thumb { position: relative !important; display: block !important; height: 104px !important; background-color: #e9e9e9 !important; background-position: center !important; background-size: cover !important; background-repeat: no-repeat !important; border-bottom: 2px solid #111 !important; overflow: hidden !important; }
+  .th-scene-card .thumb { position: relative !important; display: block !important; width: 100% !important; min-width: 100% !important; flex: 0 0 104px !important; height: 104px !important; box-sizing: border-box !important; background-color: #e9e9e9 !important; background-position: center !important; background-size: cover !important; background-repeat: no-repeat !important; border-bottom: 2px solid #111 !important; overflow: hidden !important; }
   .th-scene-card .thumb.noimg { background: linear-gradient(150deg, #f4f4f4, #dcdcdc) !important; }
-  .th-scene-card .thumb img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important; }
-  .th-scene-card .nm { display: block !important; padding: 7px 10px 2px !important; font-size: 14px !important; font-weight: 900 !important; color: #111 !important; letter-spacing: .5px !important; }
-  .th-scene-card .sub { display: block !important; padding: 0 10px 9px !important; font-size: 10.5px !important; color: #666 !important; }
-  .th-scene-card .here { position: absolute !important; top: 7px !important; left: 7px !important; padding: 2px 8px !important; background: #c0392b !important; color: #ffffff !important; border: 2px solid #111 !important; border-radius: 3px !important; font-size: 10px !important; font-weight: 900 !important; }
+  .th-scene-card .thumb img, .th-scene-card .thumb img.th-scene-img { position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-width: 100% !important; min-height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover !important; object-position: center !important; display: block !important; opacity: 1 !important; visibility: visible !important; margin: 0 !important; padding: 0 !important; border: 0 !important; z-index: 1 !important; pointer-events: none !important; }
+  .th-scene-card .nm { display: block !important; width: 100% !important; box-sizing: border-box !important; padding: 7px 10px 2px !important; font-size: 14px !important; font-weight: 900 !important; color: #111 !important; letter-spacing: .5px !important; }
+  .th-scene-card .sub { display: block !important; width: 100% !important; box-sizing: border-box !important; padding: 0 10px 9px !important; font-size: 10.5px !important; color: #666 !important; }
+  .th-scene-card .here { position: absolute !important; top: 7px !important; left: 7px !important; z-index: 2 !important; padding: 2px 8px !important; background: #c0392b !important; color: #ffffff !important; border: 2px solid #111 !important; border-radius: 3px !important; font-size: 10px !important; font-weight: 900 !important; }
   .th-scene-card.is-here { border-color: #c0392b !important; box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.22), 0 4px 12px rgba(0, 0, 0, 0.2) !important; }
-  .th-scene-card .ppl { position: absolute !important; top: 7px !important; right: 7px !important; padding: 2px 8px !important; background: #ffffff !important; color: #111 !important; border: 2px solid #111 !important; border-radius: 999px !important; font-size: 10px !important; font-weight: 900 !important; }
+  .th-scene-card .ppl { position: absolute !important; top: 7px !important; right: 7px !important; z-index: 2 !important; padding: 2px 8px !important; background: #ffffff !important; color: #111 !important; border: 2px solid #111 !important; border-radius: 999px !important; font-size: 10px !important; font-weight: 900 !important; }
   .th-scene-empty { max-width: 1180px !important; margin: 30px auto !important; padding: 24px !important; border: 2px dashed #999 !important; color: #555 !important; text-align: center !important; font-size: 13px !important; }
   @media (max-width: 560px) {
     .th-scene-cards-layer { padding: 78px 12px 88px !important; }
     .th-scene-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; gap: 10px !important; }
-    .th-scene-card .thumb { height: 84px !important; }
+    .th-scene-card .thumb { flex: 0 0 84px !important; height: 84px !important; }
   }
   /* ══════════ 2026-12-06：小地图下架，改成「切换场景」按钮 ══════════ */
   #th-gal-minimap { display: none !important; }
@@ -9858,9 +9935,109 @@ var STYLE = `<style id="th-gal-shell-style">
   .th-gal-choice-overlay, .th-gal-choice-recall, .th-gal-btn-toggle-options { display: none !important; }
   /* ══════════ 2026-12-07：场景导航条（暗金胶囊，跟大地图互补） ══════════ */
     /* 2026-12-07：三个主选项统一暗金（开始/继续/回到同一套底色，不再一个琥珀两个深褐） */
+
+  /* ══ 2026-12-13：游玩模式确认弹层 + 开局方式（默认/自定义）+ 暗金色暗幕 ══ */
+  .th-play-confirm-backdrop {
+    position: absolute !important; inset: 0 !important; z-index: 360 !important;
+    background: rgba(6, 4, 2, 0.78) !important; backdrop-filter: blur(5px) !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    padding: 16px !important; box-sizing: border-box !important;
+    animation: th-gal-fadein 0.18s ease-out !important;
+  }
+  .th-play-confirm-backdrop[hidden] { display: none !important; }
+  .th-play-confirm-card {
+    width: min(380px, 92%) !important; padding: 20px 22px !important; border-radius: 14px !important;
+    background: linear-gradient(165deg, rgba(38, 29, 17, 0.98), rgba(16, 12, 7, 0.99)) !important;
+    border: 1.5px solid rgba(235, 192, 96, 0.72) !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.8), 0 0 26px rgba(226, 184, 87, 0.18), inset 0 1px 0 rgba(255, 240, 195, 0.14) !important;
+    text-align: center !important; color: #f6e3b4 !important;
+  }
+  .th-play-confirm-title { font-size: 16px !important; font-weight: 900 !important; letter-spacing: 1px !important; color: #ffebb3 !important; margin-bottom: 8px !important; }
+  .th-play-confirm-desc { font-size: 12.5px !important; line-height: 1.65 !important; color: #dfd0ac !important; margin-bottom: 16px !important; }
+  .th-play-confirm-btns { display: flex !important; gap: 10px !important; justify-content: center !important; }
+  .th-play-confirm-cancel {
+    flex: 1 1 0 !important; padding: 8px 12px !important; border-radius: 999px !important; cursor: pointer !important;
+    border: 1px solid rgba(214, 180, 104, 0.45) !important; background: rgba(24, 18, 11, 0.9) !important;
+    color: #dfcda2 !important; font-size: 12.5px !important; font-weight: 700 !important;
+  }
+  .th-play-confirm-cancel:hover { border-color: #f3cf7a !important; color: #fff6d8 !important; }
+  .th-play-confirm-ok {
+    flex: 1 1 0 !important; padding: 8px 12px !important; border-radius: 999px !important; cursor: pointer !important;
+    border: 1px solid #ffe49c !important; background: linear-gradient(160deg, #f3cf7a, #c89232) !important;
+    color: #1a1206 !important; font-size: 12.5px !important; font-weight: 900 !important;
+    box-shadow: 0 4px 14px rgba(214, 160, 56, 0.35) !important;
+  }
+  .th-play-confirm-ok:hover { filter: brightness(1.08) !important; }
+
+  .th-gal-title-openmode-box {
+    display: flex !important; flex-direction: column !important; align-items: center !important;
+    gap: 10px !important; width: 100% !important; animation: th-gal-fadein 0.22s ease-out !important;
+  }
+  .th-gal-title-openmode-box[hidden] { display: none !important; }
+  .th-om-custom-panel {
+    width: 100% !important; max-width: 480px !important; box-sizing: border-box !important;
+    padding: 12px 14px !important; border-radius: 12px !important; text-align: left !important;
+    background: linear-gradient(165deg, rgba(28, 22, 14, 0.95), rgba(14, 11, 7, 0.97)) !important;
+    border: 1px solid rgba(226, 184, 87, 0.55) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+  }
+  .th-om-label { font-size: 11.5px !important; font-weight: 800 !important; color: #f6df9d !important; margin: 0 0 6px !important; letter-spacing: 0.6px !important; }
+  .th-om-loc-grid {
+    display: flex !important; flex-wrap: wrap !important; gap: 6px !important;
+    max-height: 92px !important; overflow-y: auto !important; margin-bottom: 10px !important; padding-right: 2px !important;
+  }
+  .th-om-loc-chip {
+    padding: 4px 10px !important; border-radius: 999px !important; cursor: pointer !important;
+    border: 1px solid rgba(214, 178, 98, 0.4) !important; background: rgba(24, 18, 10, 0.88) !important;
+    color: #e6d3a7 !important; font-size: 11px !important; font-weight: 600 !important;
+    transition: all 0.15s ease !important;
+  }
+  .th-om-loc-chip:hover { border-color: #f6cf73 !important; color: #fff7dc !important; }
+  .th-om-loc-chip.is-on {
+    background: linear-gradient(160deg, #f3cf7a, #c79030) !important;
+    color: #181105 !important; border-color: #ffe8a3 !important; font-weight: 900 !important;
+    box-shadow: 0 2px 10px rgba(226, 184, 87, 0.38) !important;
+  }
+  .th-om-textarea {
+    width: 100% !important; min-height: 76px !important; max-height: 130px !important; resize: vertical !important;
+    box-sizing: border-box !important; padding: 8px 10px !important; border-radius: 8px !important;
+    border: 1px solid rgba(214, 178, 98, 0.48) !important; background: rgba(10, 8, 5, 0.88) !important;
+    color: #fff6dc !important; font-size: 12px !important; line-height: 1.55 !important; font-family: inherit !important;
+    outline: none !important;
+  }
+  .th-om-textarea:focus { border-color: #ffe08a !important; box-shadow: 0 0 0 2px rgba(226, 184, 87, 0.22) !important; }
+  .th-om-textarea::placeholder { color: rgba(203, 185, 143, 0.52) !important; }
+
+  /* ══ 自定义开局 · 暗金色过渡暗幕 ══ */
+  #th-gal-title-menu-box #th-title-btn-load { height: calc(46px * var(--ui-scale, 1)) !important; min-height: calc(46px * var(--ui-scale, 1)) !important; }
+  #th-gal-title-menu-box .th-gal-title-subrow { justify-content: center !important; }
+  #th-gal-title-menu-box .th-gal-title-btn.is-sub { flex: 0 1 180px !important; height: calc(36px * var(--ui-scale, 1)) !important; min-height: calc(36px * var(--ui-scale, 1)) !important; }
+  .th-custom-curtain {
+    position: absolute !important; inset: 0 !important; z-index: 42 !important;
+    display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important;
+    padding-top: 64px !important; pointer-events: none !important;
+    background:
+      radial-gradient(ellipse at 50% 34%, rgba(226, 178, 76, 0.22) 0%, rgba(120, 82, 24, 0.12) 34%, rgba(14, 10, 5, 0.94) 76%, #070503 100%) !important;
+  }
+  .th-custom-curtain[hidden] { display: none !important; }
+  .th-custom-curtain-badge {
+    padding: 12px 24px !important; border-radius: 12px !important; text-align: center !important;
+    background: linear-gradient(165deg, rgba(34, 26, 15, 0.92), rgba(14, 10, 6, 0.95)) !important;
+    border: 1px solid rgba(235, 192, 96, 0.58) !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(226, 184, 87, 0.2) !important;
+  }
+  .th-custom-curtain-title {
+    font-family: "Noto Serif SC", "Songti SC", serif !important; font-size: 16px !important; font-weight: 900 !important;
+    letter-spacing: 3px !important; color: #ffebb3 !important; text-shadow: 0 2px 10px rgba(226, 184, 87, 0.45) !important;
+  }
+  .th-custom-curtain-sub {
+    margin-top: 6px !important; font-size: 11.5px !important; color: #d8c393 !important; letter-spacing: 1px !important;
+  }
+  #th-gal-shell-root.is-custom-curtain .th-gal-shell-single-room-layer,
+  #th-gal-shell-root.is-custom-curtain .th-gal-dlg-char-layer { display: none !important; }
+
   #th-gal-title-menu-box #th-title-btn-start,
-  #th-gal-title-menu-box #th-title-btn-load,
-  #th-gal-title-menu-box #th-title-btn-resume {
+  #th-gal-title-menu-box #th-title-btn-load {
     background: linear-gradient(160deg, #3a2c18 0%, #241a0d 52%, #17110a 100%) !important;
     border: 1.5px solid rgba(226, 184, 87, 0.72) !important;
     border-radius: 12px !important;
@@ -9870,8 +10047,7 @@ var STYLE = `<style id="th-gal-shell-style">
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65) !important;
   }
   #th-gal-title-menu-box #th-title-btn-start:hover,
-  #th-gal-title-menu-box #th-title-btn-load:hover,
-  #th-gal-title-menu-box #th-title-btn-resume:hover {
+  #th-gal-title-menu-box #th-title-btn-load:hover {
     background: linear-gradient(160deg, #4a3820 0%, #2e2212 52%, #1c150c 100%) !important;
     border-color: rgba(255, 226, 150, 0.9) !important;
     color: #fffdf2 !important;
@@ -14032,7 +14208,7 @@ function buildShellDOM() {
            于是「开局图放错了」。现在写死神社，并且 thUpdateSeasonHud 不再动它。 */
         /* ★ 2026-11-26（作者：开始游戏界面用乡村篇的图 + 夏日向日葵调）：
            换成乡村小路（夏越村·夏日稻田），不再是神社樱色。 */
-        '<img class="th-gal-title-bg-img" src="https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022588.jpg" alt="夏越村·夏日乡路" data-title-bg="village" />' +
+        '<img class="th-gal-title-bg-img" src="https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg" referrerpolicy="no-referrer" alt="神社篇·神龛佛堂外" data-title-bg="shrine" />' +
         '<div class="th-gal-title-mask"></div>' +
         '<div class="th-gal-title-inner">' +
           '<div class="th-gal-title-logo-wrap">' +
@@ -14048,18 +14224,7 @@ function buildShellDOM() {
               '<span class="btn-icon">💾</span>' +
               '<span class="btn-text">继续游戏</span>' +
             '</button>' +
-            '<button type="button" class="th-gal-title-btn" id="th-title-btn-resume" hidden>' +
-              '<span class="btn-icon">▶</span>' +
-              '<span class="btn-text">回到游戏</span>' +
-            '</button>' +
-            /* ★★ 2026-11-18 作者要求：「开始游戏界面新增公告查看和版本查看在首页，点击后可打开查看」
-               两颗都放主菜单里（不是向导里的子页），不占开局流程；
-               公告走 thOpenNotice()，版本直接复用 thOpenChangelog()（就是「📜 版本」那个弹层）。 */
             '<div class="th-gal-title-subrow">' +
-              '<button type="button" class="th-gal-title-btn is-sub" id="th-title-btn-notice">' +
-                '<span class="btn-icon">📢</span>' +
-                '<span class="btn-text">玩法查看</span>' +
-              '</button>' +
               '<button type="button" class="th-gal-title-btn is-sub" id="th-title-btn-version">' +
                 '<span class="btn-icon">📜</span>' +
                 '<span class="btn-text">版本查看</span>' +
@@ -14150,30 +14315,7 @@ function buildShellDOM() {
             '</div>' +
             '<button type="button" class="th-gal-branch-back" id="th-season-btn-back">◀ 返回选模式</button>' +
           '</div>' +
-          /* ══ ★ v136：选完季节还有一步「选插图」 ══ */
-          '<div class="th-gal-title-art-box" id="th-gal-title-art-box" hidden>' +
-            '<div class="th-gal-branch-header">✦ 起点【<span id="th-art-arc-name">夏越村篇</span>】· 请选择插图 ✦</div>' +
-            '<div class="th-gal-branch-cards th-gal-art-cards">' +
-              '<div class="th-gal-branch-card is-oldart" id="th-art-card-old">' +
-                '<div class="th-gal-branch-tag">🖼️ 旧插图 · 原版</div>' +
-                '<div class="th-gal-branch-name">旧插图</div>' +
-                '<div class="th-gal-branch-desc">原版全套 · 57 组动作图 / 立绘 / 场景图</div>' +
-              '</div>' +
-              /* ★ v165g：「默认」标签从旧插图挪到新插图 —— 默认值在 thNormArt() 里
-                 本来就落在新插图，标签却写着旧插图是默认，玩家照标签选就选反了。 */
-              '<div class="th-gal-branch-card is-newart" id="th-art-card-new">' +
-                '<div class="th-gal-branch-tag">✨ 新插图 · 默认</div>' +
-                '<div class="th-gal-branch-name">新插图</div>' +
-                '<div class="th-gal-branch-desc">只用新套图 · 缺的自动沿用旧图</div>' +
-              '</div>' +
-              '<div class="th-gal-branch-card is-mixart" id="th-art-card-mix">' +
-                '<div class="th-gal-branch-tag">🔀 新旧融合 · 混着出</div>' +
-                '<div class="th-gal-branch-name">新旧融合</div>' +
-                '<div class="th-gal-branch-desc">新旧两套拼一条队列 · 一轮能翻到两套图</div>' +
-              '</div>' +
-            '</div>' +
-            '<button type="button" class="th-gal-branch-back" id="th-art-btn-back">◀ 返回选季节</button>' +
-          '</div>' +
+          /* ★ 2026-12-13：插图选择环节已移除，默认使用新插图 */
           /* ══ ★ v139：第五屏 · 玩家信息（四项全部可空） ══ */
           '<div class="th-gal-title-playerinfo-box" id="th-gal-title-playerinfo-box" hidden>' +
             '<div class="th-gal-branch-header">✦ 起点【<span id="th-pi-arc-name">夏越村篇</span>】· 玩家信息（可全部留空）✦</div>' +
@@ -14184,7 +14326,7 @@ function buildShellDOM() {
               '<label class="th-gal-pi-row"><span class="th-gal-pi-key">玩家性格</span><input type="text" id="th-pi-mind" maxlength="200" placeholder="可空" /></label>' +
             '</div>' +
             '<div class="th-gal-pi-actions">' +
-              '<button type="button" class="th-gal-branch-back" id="th-pi-btn-back">◀ 返回选插图</button>' +
+              '<button type="button" class="th-gal-branch-back" id="th-pi-btn-back">◀ 返回选季节</button>' +
               '<button type="button" class="th-gal-pi-next" id="th-pi-btn-next">下一步 ▶</button>' +
             '</div>' +
           '</div>' +
@@ -14205,6 +14347,36 @@ function buildShellDOM() {
             '</div>' +
             '<button type="button" class="th-gal-branch-back" id="th-st-btn-back">◀ 返回玩家信息</button>' +
           '</div>' +
+          /* ══ ★ 2026-12-13：开局方式选择（默认开局 / 自定义开局） ══ */
+          '<div class="th-gal-title-openmode-box" id="th-gal-title-openmode-box" hidden>' +
+            '<div class="th-gal-branch-header">✦ 起点【<span id="th-om-arc-name">夏越村篇</span>】· 请选择开局方式 ✦</div>' +
+            '<div class="th-gal-branch-cards">' +
+              '<div class="th-gal-branch-card is-default-open" id="th-om-card-default">' +
+                '<div class="th-gal-branch-tag">📜 预设剧情 · 默认</div>' +
+                '<div class="th-gal-branch-name">默认开局</div>' +
+                '<div class="th-gal-branch-desc">使用本篇章默认开场白与默认落点</div>' +
+              '</div>' +
+              '<div class="th-gal-branch-card is-custom-open" id="th-om-card-custom">' +
+                '<div class="th-gal-branch-tag">✍️ 自选落点 · 自写开场</div>' +
+                '<div class="th-gal-branch-name">自定义开局</div>' +
+                '<div class="th-gal-branch-desc">从选项挑选起始落点并填写开场白，AI 回复后自动切场景</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="th-gal-branch-back" id="th-om-btn-back">◀ 返回开局类型</button>' +
+          '</div>' +
+          '<div class="th-gal-title-openmode-box" id="th-gal-title-customopen-box" hidden>' +
+            '<div class="th-gal-branch-header">✦ 自定义开局 · <span id="th-om-custom-arc"></span> ✦</div>' +
+            '<div class="th-om-custom-panel" id="th-om-custom-panel">' +
+              '<div class="th-om-label">① 请选择目标落点（点选）：</div>' +
+              '<div class="th-om-loc-grid" id="th-om-loc-grid"></div>' +
+              '<div class="th-om-label">② 请填写自定义开场白内容：</div>' +
+              '<textarea class="th-om-textarea" id="th-om-custom-text" maxlength="3000" placeholder="输入你想要的开场白剧情或情境设定（确认开局后将进入暗金色过渡幕，等待 AI 回复后自动切到所选落点）…"></textarea>' +
+              '<div class="th-gal-pi-actions" style="margin-top:8px;">' +
+                '<button type="button" class="th-gal-branch-back" id="th-om-custom-cancel">◀ 返回开局方式</button>' +
+                '<button type="button" class="th-gal-pi-next" id="th-om-custom-next">下一步：确认开局 ▶</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
           /* ══ ★ v139：第七屏 · 汇总确认（只读，按确认才开局） ══ */
           '<div class="th-gal-title-confirm-box" id="th-gal-title-confirm-box" hidden>' +
             '<div class="th-gal-branch-header">✦ 请确认你选的全部内容 ✦</div>' +
@@ -14212,6 +14384,16 @@ function buildShellDOM() {
             '<div class="th-gal-pi-actions">' +
               '<button type="button" class="th-gal-branch-back" id="th-confirm-btn-back">◀ 返回上一步</button>' +
               '<button type="button" class="th-gal-confirm-go" id="th-confirm-btn-go">✅ 确认开局</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="th-play-confirm-backdrop" id="th-play-confirm-modal" hidden>' +
+          '<div class="th-play-confirm-card">' +
+            '<div class="th-play-confirm-title" id="th-play-confirm-title">确认选择</div>' +
+            '<div class="th-play-confirm-desc" id="th-play-confirm-desc"></div>' +
+            '<div class="th-play-confirm-btns">' +
+              '<button type="button" class="th-play-confirm-cancel" id="th-play-confirm-cancel">取消</button>' +
+              '<button type="button" class="th-play-confirm-ok" id="th-play-confirm-ok">确认</button>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -14224,6 +14406,12 @@ function buildShellDOM() {
          进来时由 setViewportBg 写 src），删掉节点会连带砍掉整条图片自愈链。
          空 img 不请求任何东西，等第一张真图到了再生效。 */
       '<img class="th-gal-shell-bg-img" alt="" />' +
+      '<div class="th-custom-curtain" id="th-custom-curtain" hidden>' +
+        '<div class="th-custom-curtain-badge">' +
+          '<div class="th-custom-curtain-title">✦ 自定义开局 ✦</div>' +
+          '<div class="th-custom-curtain-sub" id="th-custom-curtain-sub">暗金过渡幕 · 正在推进开场剧情，AI 回复后自动切换至目标落点</div>' +
+        '</div>' +
+      '</div>' +
       /* ══ ★★ 2026-11-18：场景图加载遮罩。**必须紧跟 bg-img**（DOM 顺序不影响，
          但这样读代码的人一眼能看到它盖的是谁）。纯黑 + 「加载中」三个大字，
          由 thSceneLoadingShow/Hide 控制；细节与理由见 CSS 那段长注释。 */
@@ -14553,11 +14741,19 @@ function thImgMirror(url, n) {
   var clean = thImgClean(url);
   var m = clean.match(/^https:\/\/(?:cdn|fastly|gcore|testingcf)\.jsdelivr\.net\/gh\/([^\/]+)\/([^\/@]+)@([^\/]+)\/(.+)$/);
   var m2 = clean.match(/^https:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/);
-  if (!m && !m2) return clean;
+  var m3 = clean.match(/^https:\/\/gh-proxy\.com\/https:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/);
+  if (!m && !m2 && !m3) return clean;
   var user, repo, ref, rest;
+  var step = (n | 0);
   if (m) { user = m[1]; repo = m[2]; ref = m[3]; rest = m[4]; }
-  else { user = m2[1]; repo = m2[2]; ref = m2[3]; rest = m2[4]; }
-  var idx = (TH_IMG_PREFER + (n | 0)) % TH_IMG_HOSTS.length;
+  else if (m2) { user = m2[1]; repo = m2[2]; ref = m2[3]; rest = m2[4]; }
+  else {
+    /* ★ gh-proxy 正常时首次保留原址；若失败重试或连续失败 >=2 次，自动切 jsdelivr/raw 镜像 */
+    if (!step && TH_IMG_PREFER === 0 && (TH_IMG_HOST_FAILS['gh-proxy.com'] || 0) < 2) return clean;
+    user = m3[1]; repo = m3[2]; ref = m3[3]; rest = m3[4];
+    if (step > 0) step = step - 1;
+  }
+  var idx = (TH_IMG_PREFER + step) % TH_IMG_HOSTS.length;
   var host = TH_IMG_HOSTS[idx];
   if (host === 'raw.githubusercontent.com') {
     return 'https://raw.githubusercontent.com/' + user + '/' + repo + '/' + ref + '/' + rest;
@@ -14582,6 +14778,11 @@ function thImgStat(url) {
 function thImgBind(img, url, opts) {
   if (!img || !url) return;
   opts = opts || {};
+  /* ★ TauriTavern (TT酒馆) WebView 发送 tauri.localhost Referer 会被部分图床/代理拒掉，统一 no-referrer */
+  try {
+    img.referrerPolicy = 'no-referrer';
+    if (img.setAttribute) img.setAttribute('referrerpolicy', 'no-referrer');
+  } catch (eRp) {}
   var clean = thImgClean(url);
   var st = thImgStat(clean);
 
@@ -14603,6 +14804,7 @@ function thImgBind(img, url, opts) {
   if (thImgIsDead(clean)) {
     img.classList.remove('th-img-loading');
     img.classList.add('th-img-failed');
+    if (opts.onFail) { try { opts.onFail(img, TH_IMG_HEAL_MAX); } catch (eDf) {} }
     return;
   }
   /* 已经挂的是同一张且已在浏览器里解码完成 → 只补一次尺寸回调，不重设 src */
@@ -19410,8 +19612,43 @@ function resetForNewChat() {
     window.__thTagSwitchBusy = false;
   } catch (e5) {}
   try { _lastNightFlag = null; } catch (e7) {}
-  /* 生成态也归零，不然新聊天一进来那颗按钮就是「打断」 */
-  try { _genDoneAt = Date.now(); clearGenLock(); setGeneratingState(false); } catch (e8) {}
+  /* ★ 2026-12-13：新开聊天彻底重置生成态、流式长度基线、横幅、自定义开局与作品选择态，
+     避免新聊天卡在空白背景 + 假「⏳ 正在推进中…」！ */
+  try {
+    var _rawNow = '';
+    try { _rawNow = getLatestAIRawText() || ''; } catch (eRn) {}
+    _streamWatchLen = _rawNow.length;
+    _streamWatchAt = 0;
+    _sawHostSignal = false;
+    _hostSeenAt = 0;
+    _genDoneAt = Date.now();
+    clearGenLock();
+    setGeneratingState(false);
+    __thGenWasOn = false;
+    __thGenBanner(false);
+  } catch (e8) {}
+  try { window.__thCustomOpening = null; } catch (eCoR) {}
+  try {
+    if (HOST) {
+      HOST.__thNewChatSeq = (Number(HOST.__thNewChatSeq || 0) + 1);
+      HOST.__kxqGameChosen = '';
+      HOST.__kxqGameSelectDismissed = false;
+      HOST.__kxqForceSelect = false;
+    }
+    window.__kxqGameChosen = '';
+    window.__kxqGameSelectDismissed = false;
+    window.__thTitleEnteredChat = '';
+  } catch (eGReset) {}
+  /* 若壳已经挂在 DOM 里（未刷新网页直接新开聊天），立即切回标题首页并兜底解除 kxq-boot */
+  try {
+    if (typeof window.__thForceTitleMenu === 'function') window.__thForceTitleMenu();
+    var _shR = getDoc().getElementById('th-gal-shell-root');
+    if (_shR) {
+      _shR.classList.remove('is-custom-curtain');
+      var _ctR = _shR.querySelector('#th-custom-curtain');
+      if (_ctR) _ctR.setAttribute('hidden', '');
+    }
+  } catch (eTmR) {}
   /* ★ v94：变量嗅探的推进标记 / 去重键一并归零 */
   try { MvuSelfHealing.resetChat(); } catch (eMvuRst) {}
 }
@@ -30847,6 +31084,8 @@ function paintArcBtn(shell) {
 }
 
 async function updateContainer(shell) {
+  if (!shell) { try { shell = getDoc().getElementById('th-gal-shell-root'); } catch (eSh0) {} }
+  if (!shell) return;
   syncEnergyUI();
   /* ★ v137：小地图每轮跟着当前地点走；位置没变时函数内部会自己跳过重绘 */
   try { thMapSyncMinimap(); } catch (eMini) {}
@@ -31246,11 +31485,6 @@ async function updateContainer(shell) {
   var titlePlayBox = shell.querySelector('#th-gal-title-play-box');
   var btnTitleStart = shell.querySelector('#th-title-btn-start');
   var btnTitleLoad = shell.querySelector('#th-title-btn-load');
-  var btnTitleResume = shell.querySelector('#th-title-btn-resume');
-  /* ★ 2026-11-18：首页「公告查看 / 版本查看」两颗（作者要求）。
-     版本直接复用 thOpenChangelog —— 它就是功能页「📜 版本」那个弹层，
-     不另做一个，免得两处版本信息各自算一套（历史教训：同一个量两套判据必错）。 */
-  var btnTitleNotice = shell.querySelector('#th-title-btn-notice');
   var btnTitleVersion = shell.querySelector('#th-title-btn-version');
   var btnBranchVillage = shell.querySelector('#th-branch-card-village');
   var btnBranchApartment = shell.querySelector('#th-branch-card-apartment');
@@ -31269,16 +31503,19 @@ async function updateContainer(shell) {
   var btnSeasonWinter = shell.querySelector('#th-season-card-winter');
   var btnSeasonBack = shell.querySelector('#th-season-btn-back');
   var seasonArcLabel = shell.querySelector('#th-season-arc-name');
-  /* ★ v136 选插图页 */
-  var titleArtBox = shell.querySelector('#th-gal-title-art-box');
-  var btnArtOld = shell.querySelector('#th-art-card-old');
-  var btnArtNew = shell.querySelector('#th-art-card-new');
-  var btnArtMix = shell.querySelector('#th-art-card-mix');
-  var btnArtBack = shell.querySelector('#th-art-btn-back');
-  var artArcLabel = shell.querySelector('#th-art-arc-name');
-  /* ★ v139：玩家信息 / 开局类型 / 汇总确认 三屏 */
+  /* ★ 2026-12-13：玩家信息 / 开局类型 / 开局方式（默认或自定义）/ 汇总确认 */
   var titlePlayerBox = shell.querySelector('#th-gal-title-playerinfo-box');
   var titleStartTypeBox = shell.querySelector('#th-gal-title-starttype-box');
+  var titleOpenModeBox = shell.querySelector('#th-gal-title-openmode-box');
+  var omArcLabel = shell.querySelector('#th-om-arc-name');
+  var btnOmDefault = shell.querySelector('#th-om-card-default');
+  var btnOmCustom = shell.querySelector('#th-om-card-custom');
+  var titleCustomOpenBox = shell.querySelector('#th-gal-title-customopen-box');
+  var omLocGrid = shell.querySelector('#th-om-loc-grid');
+  var omCustomText = shell.querySelector('#th-om-custom-text');
+  var btnOmCustomCancel = shell.querySelector('#th-om-custom-cancel');
+  var btnOmCustomNext = shell.querySelector('#th-om-custom-next');
+  var btnOmBack = shell.querySelector('#th-om-btn-back');
   var titleConfirmBox = shell.querySelector('#th-gal-title-confirm-box');
   var piName = shell.querySelector('#th-pi-name');
   var piBody = shell.querySelector('#th-pi-body');
@@ -31389,9 +31626,10 @@ async function updateContainer(shell) {
     if (stored === 'branch') return started ? 'playing' : 'branch';
     if (stored === 'mode') return started ? 'playing' : 'mode';
     if (stored === 'season') return started ? 'playing' : 'season';
-    if (stored === 'art') return started ? 'playing' : 'art';
+    if (stored === 'art') return started ? 'playing' : 'playerinfo';
     if (stored === 'playerinfo') return started ? 'playing' : 'playerinfo';
     if (stored === 'starttype') return started ? 'playing' : 'starttype';
+    if (stored === 'openmode' || stored === 'customopen') return started ? 'playing' : stored;
     if (stored === 'confirm') return started ? 'playing' : 'confirm';
     if (stored === 'playing') return 'playing';
     return started ? 'playing' : 'menu';
@@ -31422,22 +31660,18 @@ async function updateContainer(shell) {
         try { setTimeout(_fitNow, 200); } catch (eT1) {}
       }
     } catch (eFts) {}
-    /* ★ 本聊天已经有进度时，主菜单多一个【▶ 回到游戏】，不必再走「开始游戏」 */
-    if (btnTitleResume) {
-      if (isGameStarted()) btnTitleResume.removeAttribute('hidden');
-      else btnTitleResume.setAttribute('hidden', '');
-    }
-    /* ★ v139：八屏（主菜单 / 篇章 / 模式 / 季节 / 插图 / 玩家信息 / 开局类型 / 汇总确认）互斥 */
-    var showMenu = (st !== 'play' && st !== 'branch' && st !== 'mode' && st !== 'season' && st !== 'art'
-      && st !== 'playerinfo' && st !== 'starttype' && st !== 'confirm');
+    /* ★ 2026-12-13：各屏互斥（已移除插图选择页、新增 openmode 开局方式页） */
+    var showMenu = (st !== 'play' && st !== 'branch' && st !== 'mode' && st !== 'season'
+      && st !== 'playerinfo' && st !== 'starttype' && st !== 'openmode' && st !== 'customopen' && st !== 'confirm');
     if (titleMenuBox) { if (showMenu) titleMenuBox.removeAttribute('hidden'); else titleMenuBox.setAttribute('hidden', ''); }
-    /* ★ v1.27：开局第一屏 */
     if (titlePlayBox) { if (st === 'play') titlePlayBox.removeAttribute('hidden'); else titlePlayBox.setAttribute('hidden', ''); }
     if (titleBranchBox) { if (st === 'branch') titleBranchBox.removeAttribute('hidden'); else titleBranchBox.setAttribute('hidden', ''); }
     if (titleSeasonBox) { if (st === 'season') titleSeasonBox.removeAttribute('hidden'); else titleSeasonBox.setAttribute('hidden', ''); }
-    if (titleArtBox) { if (st === 'art') titleArtBox.removeAttribute('hidden'); else titleArtBox.setAttribute('hidden', ''); }
     if (titlePlayerBox) { if (st === 'playerinfo') titlePlayerBox.removeAttribute('hidden'); else titlePlayerBox.setAttribute('hidden', ''); }
     if (titleStartTypeBox) { if (st === 'starttype') titleStartTypeBox.removeAttribute('hidden'); else titleStartTypeBox.setAttribute('hidden', ''); }
+    if (titleOpenModeBox) titleOpenModeBox.toggleAttribute('hidden', st !== 'openmode');
+    if (titleCustomOpenBox) titleCustomOpenBox.toggleAttribute('hidden', st !== 'customopen');
+    if (st === 'openmode' || st === 'customopen') thRenderOpenModeStep(st);
     if (titleConfirmBox) { if (st === 'confirm') { renderConfirm(); titleConfirmBox.removeAttribute('hidden', ''); } else titleConfirmBox.setAttribute('hidden', ''); }
     try { thUpdateSeasonHud(); } catch (eHud) {}
   }
@@ -31445,6 +31679,23 @@ async function updateContainer(shell) {
     writeTitleState('menu');
     applyTitleState();
   }
+  try {
+    window.__thForceTitleMenu = function () {
+      try {
+        if (!isGameStarted()) {
+          writeTitleState('menu');
+          applyTitleState();
+          setTimeout(function () {
+            try {
+              var _dF = getDoc();
+              var _tsF = _dF && _dF.getElementById('th-gal-title-screen');
+              if (_tsF && !_dF.querySelector('.kxq-game-select')) _tsF.classList.remove('kxq-boot');
+            } catch (eFb) {}
+          }, 500);
+        }
+      } catch (eFm) {}
+    };
+  } catch (eExpFm) {}
   function hideTitleScreen() {
     if (!titleScreen) return;
     titleScreen.style.display = 'none';
@@ -32012,9 +32263,17 @@ async function updateContainer(shell) {
       thSetArt(pArt);
       thSetStartType(pST);
       thSetPlayerInfo(pPI);
+      var pOM = 'default', pCLoc = '', pCTxt = '';
+      try { pOM = String(localStorage.getItem('thGalPendingOpenMode') || 'default'); localStorage.removeItem('thGalPendingOpenMode'); } catch (ePOm) {}
+      try { pCLoc = String(localStorage.getItem('thGalPendingCustomLoc') || ''); localStorage.removeItem('thGalPendingCustomLoc'); } catch (ePLc) {}
+      try { pCTxt = String(localStorage.getItem('thGalPendingCustomText') || ''); localStorage.removeItem('thGalPendingCustomText'); } catch (ePTx) {}
       markGameStarted();
       writeTitleState('playing');
-      startArc(arcGreetingIndex(pArc), pArc, { gameMode: pMode, season: pSeason, art: pArt, startType: pST, playerInfo: pPI });
+      if (pOM === 'custom' && pCTxt.trim()) {
+        thLaunchCustomOpening(pArc, { gameMode: pMode, season: pSeason, art: '新插图', startType: pST, playerInfo: pPI, targetLoc: pCLoc, customText: pCTxt });
+      } else {
+        startArc(arcGreetingIndex(pArc), pArc, { gameMode: pMode, season: pSeason, art: '新插图', startType: pST, playerInfo: pPI });
+      }
       applyTitleState();
       thUpdateSeasonHud();
       thRefreshSceneBg();
@@ -32027,9 +32286,8 @@ async function updateContainer(shell) {
     btnTitleStart.onclick = function (e) {
       e.stopPropagation();
       try { PixelAudio.playSelect(); } catch (eA) {}
-      /* 已经有进度时提一句：选篇章会把第 0 楼开场换成该篇章的（要接着玩请点【▶ 回到游戏】） */
       if (isGameStarted()) {
-        popToast('本聊天已有进度：选篇章会把开场换成该篇章的。只想继续玩，请点【▶ 回到游戏】。');
+        popToast('本聊天已有进度：重新选择开局将会开启新对话。');
       }
       /* ★ v1.27：多插一屏「用哪种方式玩」。作者要求「开始游戏的第一页就弄出来」，
          所以这一屏排在选篇章**之前** —— 玩家点开始游戏，第一眼看到的就是它。 */
@@ -32043,19 +32301,7 @@ async function updateContainer(shell) {
        它们只是「看一眼」的弹层，关掉还留在主菜单，不打断开局向导。
      ⚠ 版本走 __thOpenChangelog（功能页那颗用的同一个），公告走 __thOpenNotice；
        都做了「函数还没就绪」的明确提示，绝不点了没反应。 */
-  if (btnTitleNotice) {
-    btnTitleNotice.onclick = function (e) {
-      e.stopPropagation();
-      try { PixelAudio.playSelect(); } catch (eA0) {}
-      try {
-        if (typeof window.__thOpenNotice === 'function') window.__thOpenNotice();
-        else if (typeof thOpenNotice === 'function') thOpenNotice();
-        else throw new Error('公告模块没就绪');
-      } catch (eN) {
-        try { popToast('公告打不开：' + ((eN && eN.message) || '未知')); } catch (eN2) {}
-      }
-    };
-  }
+  /* ★ 2026-12-13：玩法查看按钮已删除，仅保留版本查看 */
   if (btnTitleVersion) {
     btnTitleVersion.onclick = function (e) {
       e.stopPropagation();
@@ -32087,13 +32333,54 @@ async function updateContainer(shell) {
       return f || null;
     }
 
+    var playConfirmModal = shell.querySelector('#th-play-confirm-modal');
+    var playConfirmTitle = shell.querySelector('#th-play-confirm-title');
+    var playConfirmDesc = shell.querySelector('#th-play-confirm-desc');
+    var playConfirmOk = shell.querySelector('#th-play-confirm-ok');
+    var playConfirmCancel = shell.querySelector('#th-play-confirm-cancel');
+    var _pendingPlayAction = null;
+
+    function closePlayConfirm() {
+      _pendingPlayAction = null;
+      if (playConfirmModal) playConfirmModal.setAttribute('hidden', '');
+    }
+    function openPlayConfirm(title, desc, okText, onConfirm) {
+      if (!playConfirmModal) { if (onConfirm) onConfirm(); return; }
+      _pendingPlayAction = onConfirm;
+      if (playConfirmTitle) playConfirmTitle.textContent = title;
+      if (playConfirmDesc) playConfirmDesc.textContent = desc;
+      if (playConfirmOk) playConfirmOk.textContent = okText || '确认';
+      playConfirmModal.removeAttribute('hidden');
+    }
+    if (playConfirmCancel) {
+      playConfirmCancel.onclick = function (e) { e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {} closePlayConfirm(); };
+    }
+    if (playConfirmModal) {
+      playConfirmModal.onclick = function (e) { if (e.target === playConfirmModal) { e.stopPropagation(); closePlayConfirm(); } };
+    }
+    if (playConfirmOk) {
+      playConfirmOk.onclick = function (e) {
+        e.stopPropagation();
+        try { PixelAudio.playSelect(); } catch (eA) {}
+        var fnGo = _pendingPlayAction;
+        closePlayConfirm();
+        if (typeof fnGo === 'function') fnGo();
+      };
+    }
+
     if (cardGal) {
       cardGal.onclick = function (e) {
         e.stopPropagation();
         try { PixelAudio.playSelect(); } catch (eA) {}
-        /* 已经是游戏版了 —— 直接往下走，不用切、不用刷 */
-        writeTitleState('branch');
-        applyTitleState();
+        openPlayConfirm(
+          '确认选择【游戏版】？',
+          '将以全屏 Galgame 界面继续开局设置（立绘、场景图与对话框），不会刷新网页。',
+          '确认进入游戏版',
+          function () {
+            writeTitleState('branch');
+            applyTitleState();
+          }
+        );
       };
     }
 
@@ -32101,29 +32388,32 @@ async function updateContainer(shell) {
       cardText.onclick = function (e) {
         e.stopPropagation();
         try { PixelAudio.playSelect(); } catch (eA) {}
-        var fn = findSwitcher();
-        if (!fn) {
-          /* 切换器没挂上（极少见：00-switcher 是共用脚本，理论上一定在）。
-             这种情况绝不能假装成功 —— 明确告诉玩家怎么手动走。 */
-          popToast('⚠ 切换器没准备好，请用右下角悬浮球切换，或刷新网页再试。');
-          return;
-        }
-        cardText.classList.add('is-busy');
-        popToast('正在切换成文字版…（会写卡数据并自动刷新）');
-        Promise.resolve(fn('text')).then(function (r) {
-          if (r && r.fatal) {
-            cardText.classList.remove('is-busy');
-            popToast('✗ 切换没成功，已停在游戏版。' + ((r.errs && r.errs[0]) ? ('原因：' + r.errs[0]) : ''));
-          } else if (r && r.skipped) {
-            /* 本来就已经是文字版（理论上进不到游戏版标题屏，兜一下） */
-            cardText.classList.remove('is-busy');
-            popToast('已经是文字版了，刷新一下网页就好。');
+        openPlayConfirm(
+          '确认切换到【文字版】？',
+          '切换到酒馆原生文字阅读模式会写入设置并自动刷新网页，请确认不是误触。',
+          '确认切换并刷新',
+          function () {
+            var fn = findSwitcher();
+            if (!fn) {
+              popToast('⚠ 切换器没准备好，请用右下角悬浮球切换，或刷新网页再试。');
+              return;
+            }
+            cardText.classList.add('is-busy');
+            popToast('正在切换成文字版…（会写卡数据并自动刷新）');
+            Promise.resolve(fn('text')).then(function (r) {
+              if (r && r.fatal) {
+                cardText.classList.remove('is-busy');
+                popToast('✗ 切换没成功，已停在游戏版。' + ((r.errs && r.errs[0]) ? ('原因：' + r.errs[0]) : ''));
+              } else if (r && r.skipped) {
+                cardText.classList.remove('is-busy');
+                popToast('已经是文字版了，刷新一下网页就好。');
+              }
+            }, function (err) {
+              cardText.classList.remove('is-busy');
+              popToast('✗ 切换出错：' + String(err && err.message ? err.message : err));
+            });
           }
-          /* 成功的话切换器那边 900ms 后自己 reload，这里什么都不做 */
-        }, function (err) {
-          cardText.classList.remove('is-busy');
-          popToast('✗ 切换出错：' + String(err && err.message ? err.message : err));
-        });
+        );
       };
     }
 
@@ -32137,22 +32427,7 @@ async function updateContainer(shell) {
     }
   })();
 
-  // 1b. 点击【回到游戏】——本聊天已有进度时直接回到存档位置（不新开聊天、不重写开场）
-  if (btnTitleResume) {
-    btnTitleResume.onclick = function (e) {
-      e.stopPropagation();
-      try { PixelAudio.playSelect(); } catch (eA) {}
-      writeTitleState('playing');
-      hideTitleScreen();
-      var saved = '';
-      try {
-        var sdR = getSD();
-        saved = (sdR && sdR.主角信息 && sdR.主角信息.地点) ? String(sdR.主角信息.地点).trim() : '';
-      } catch (errR) {}
-      if (saved && saved !== '开场白' && isKnownPlace(saved)) switchSceneLocation(saved, { free: true });
-      popToast('回到游戏：' + (saved && saved !== '开场白' ? saved : '开场白那一屏'));
-    };
-  }
+  /* ★ 2026-12-13：回到游戏按钮已彻底移除 */
 
   // 2. 点击【返回主菜单】
   if (btnBranchBack) {
@@ -32199,6 +32474,9 @@ async function updateContainer(shell) {
     try { localStorage.setItem('thGalPendingArt', thNormArt(art)); } catch (e1d) {}
     try { localStorage.setItem('thGalPendingStartType', thNormStartType(startType)); } catch (e1e) {}
     try { localStorage.setItem('thGalPendingPlayerInfo', JSON.stringify(thNormPlayerInfo(playerInfo))); } catch (e1f) {}
+    try { localStorage.setItem('thGalPendingOpenMode', String(thPendingOpenMode || 'default')); } catch (e1g) {}
+    try { localStorage.setItem('thGalPendingCustomLoc', String(thPendingCustomLoc || '')); } catch (e1h) {}
+    try { localStorage.setItem('thGalPendingCustomText', String(thPendingCustomText || '')); } catch (e1i) {}
     try {
       btn.click();
       popToast('已按酒馆的【新开聊天】开局：' + arcDisplayName(arc));
@@ -32210,11 +32488,14 @@ async function updateContainer(shell) {
     try { localStorage.removeItem('thGalPendingArt'); } catch (e3d) {}
     try { localStorage.removeItem('thGalPendingStartType'); } catch (e3e) {}
     try { localStorage.removeItem('thGalPendingPlayerInfo'); } catch (e3f) {}
+    try { localStorage.removeItem('thGalPendingOpenMode'); } catch (e3g) {}
+    try { localStorage.removeItem('thGalPendingCustomLoc'); } catch (e3h) {}
+    try { localStorage.removeItem('thGalPendingCustomText'); } catch (e3i) {}
     return false;
   }
 
   /* ══ ★ v139：八屏开局
-     menu → branch → mode → season → art → playerinfo → starttype → confirm → playing
+     menu → play → branch → season → playerinfo → starttype → openmode → [customopen] → confirm → playing
      前面七步只记选择，最后一步「✅ 确认开局」才真正 startArc。 */
   var thPendingArc = '';
   var thPendingMode = '纯爱';
@@ -32229,9 +32510,252 @@ async function updateContainer(shell) {
      玩家原话：「还有，默认新插图，而不是旧的。」
      改法：初始值直接取 thNormArt('')，让向导默认值和底层默认值是**同一个来源**，
      以后改默认只改 thNormArt 一处，不会再出现两边不一致。 */
-  var thPendingArt = thNormArt('');
+  var thPendingArt = '新插图';
   var thPendingStartType = '正常开局';
   var thPendingPlayerInfo = thNormPlayerInfo({});
+  var thPendingOpenMode = 'default';
+  var thPendingCustomLoc = '';
+  var thPendingCustomText = '';
+
+  /* ══ 2026-12-13：自定义开局可选落点表（选项式，均为局内真实有图场景） ══ */
+  var TH_CUSTOM_LOCS_BY_ARC = {
+    '夏越村': [
+      '春日大平家·客厅', '春日大平家·前院', '山上左寻家·客厅', '山上左寻家·前院',
+      '吉川大田家·客厅', '吉川大田家·前院', '西村太郎家·客厅', '西村太郎家·前院',
+      '小卖铺前', '小卖铺里', '林间庙宇前', '林间庙宇里', '林间小溪', '乡村公园里', '废弃大坝', '伐木场'
+    ],
+    '夏日乡间': [
+      '春日大平家·客厅', '春日大平家·前院', '山上左寻家·客厅', '山上左寻家·前院',
+      '吉川大田家·客厅', '吉川大田家·前院', '西村太郎家·客厅', '西村太郎家·前院',
+      '小卖铺前', '小卖铺里', '林间庙宇前', '林间庙宇里', '林间小溪', '乡村公园里', '废弃大坝', '伐木场'
+    ],
+    '公寓': [
+      '301室-客厅', '公寓楼下', '203室-客厅', '303室-客厅', '305室-客厅', '407室-客厅',
+      '便利店前', '便利店里', '公寓对面公园', '公寓3楼走廊'
+    ],
+    '神社': [
+      '神社客房', '神龛佛堂外', '神龛佛堂里', '鸟居长廊', '樱花巨树下',
+      '神社温泉', '神社主卧外', '神社小铺外', '神社小铺里', '后山入口·夏樱', '后山·苔庭与石组', '神山·山巅遥拜所'
+    ]
+  };
+  function thResolvePendingArc() {
+    var a = thPendingArc || '';
+    if (!a) { try { a = (window.__SPR_PICK && window.__SPR_PICK.arc) || ''; } catch (eA0) {} }
+    if (!a) { try { a = sessionStorage.getItem('thGalPendingArcChoice') || ''; } catch (eA1) {} }
+    return normArc(a || '夏越村');
+  }
+  function thCustomLocListForArc(arc) {
+    var a = normArc(arc || thResolvePendingArc());
+    return (TH_CUSTOM_LOCS_BY_ARC[a] || TH_CUSTOM_LOCS_BY_ARC['夏越村']).slice();
+  }
+  function thRenderOpenModeStep(step) {
+    var arc = thResolvePendingArc();
+    thPendingArc = arc;
+    var _omLbl = thEl('th-om-arc-name') || omArcLabel;
+    var _omGrid = thEl('th-om-loc-grid') || omLocGrid;
+    var customArc = thEl('th-om-custom-arc');
+    var _omTa = thEl('th-om-custom-text') || omCustomText;
+    if (_omLbl) _omLbl.textContent = arcDisplayName(arc);
+    if (step !== 'customopen') return;
+    if (customArc) customArc.textContent = arcDisplayName(arc);
+    thPendingOpenMode = 'custom';
+    var draft = window.__SPR_PICK = window.__SPR_PICK || {};
+    var chat = currentChatId();
+    if (draft.draftChat !== chat) {
+      draft.draftChat = chat;
+      draft.customText = '';
+      draft.customLoc = '';
+      thPendingCustomLoc = '';
+      if (_omGrid) delete _omGrid.dataset.arc;
+    }
+    thPendingCustomText = draft.customText || '';
+    var locs = thCustomLocListForArc(arc);
+    try {
+      var _pkL = (window.__SPR_PICK && window.__SPR_PICK.customLoc) || '';
+      if (_pkL && locs.indexOf(_pkL) >= 0) thPendingCustomLoc = _pkL;
+    } catch (ePkL) {}
+    if (!thPendingCustomLoc || locs.indexOf(thPendingCustomLoc) < 0) {
+      thPendingCustomLoc = locs[0] || arcHomePlace(arc);
+    }
+    try { window.__SPR_PICK = window.__SPR_PICK || {}; window.__SPR_PICK.customLoc = thPendingCustomLoc; } catch (eP0) {}
+    if (_omGrid && _omGrid.dataset.arc !== arc) {
+      _omGrid.dataset.arc = arc;
+      _omGrid.innerHTML = locs.map(function (loc) {
+        return '<button type="button" class="th-om-loc-chip' + (loc === thPendingCustomLoc ? ' is-on' : '') + '" data-om-loc="' + thConfirmEsc(loc) + '">' + thConfirmEsc(loc) + '</button>';
+      }).join('');
+      _omGrid.querySelectorAll('.th-om-loc-chip').forEach(function (btn) {
+        btn.onclick = function (ev) {
+          ev.stopPropagation();
+          try { PixelAudio.playSelect(); } catch (eA) {}
+          thPendingCustomLoc = String(btn.getAttribute('data-om-loc') || '');
+          try { window.__SPR_PICK = window.__SPR_PICK || {}; window.__SPR_PICK.customLoc = thPendingCustomLoc; } catch (eP) {}
+          _omGrid.querySelectorAll('.th-om-loc-chip').forEach(function (b2) {
+            b2.classList.toggle('is-on', b2 === btn);
+          });
+        };
+      });
+    }
+    if (_omTa && _omTa.value !== thPendingCustomText) _omTa.value = thPendingCustomText;
+  }
+  if (omCustomText) omCustomText.oninput = function () {
+    thPendingCustomText = this.value;
+    var pick = window.__SPR_PICK = window.__SPR_PICK || {};
+    pick.draftChat = currentChatId();
+    pick.customText = thPendingCustomText;
+  };
+  function thCountAiMessages() {
+    try {
+      var stCtx = getStContext();
+      if (stCtx && Array.isArray(stCtx.chat)) {
+        var n = 0;
+        for (var i = 0; i < stCtx.chat.length; i++) {
+          var m = stCtx.chat[i];
+          if (m && !m.is_user && !m.is_system && m.role !== 'user') n++;
+        }
+        return n;
+      }
+    } catch (e0) {}
+    try {
+      var all = getDoc().querySelectorAll('#chat .mes');
+      var n2 = 0;
+      for (var j = 0; j < all.length; j++) {
+        if (!all[j].classList.contains('is_user') && all[j].getAttribute('is_user') !== 'true') n2++;
+      }
+      return n2;
+    } catch (e1) {}
+    return 0;
+  }
+  function thSendCustomPromptToHost(promptText) {
+    try {
+      var doc = getDoc();
+      var ta = doc.querySelector('#send_textarea');
+      var btn = doc.querySelector('#send_but');
+      if (ta && btn) {
+        ta.value = promptText;
+        try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch (eI) {}
+        btn.click();
+        setTimeout(function () { try { if (ta.value === promptText) ta.value = ''; } catch (eC) {} }, 120);
+        return true;
+      }
+    } catch (e0) {}
+    try {
+      var th = (typeof window !== 'undefined' && window.TavernHelper) || (HOST && HOST.TavernHelper);
+      if (th && typeof th.triggerSlash === 'function') {
+        th.triggerSlash('/send ' + promptText);
+        th.triggerSlash('/trigger');
+        return true;
+      }
+    } catch (e1) {}
+    return false;
+  }
+  function thApplyCustomCurtainVisual(sh, active, targetLoc) {
+    if (!sh) return;
+    try {
+      var ct = sh.querySelector('#th-custom-curtain');
+      var sub = sh.querySelector('#th-custom-curtain-sub');
+      if (active) {
+        sh.classList.add('is-custom-curtain');
+        sh.setAttribute('data-scene', '自定义开局');
+        if (ct) ct.removeAttribute('hidden');
+        if (sub) sub.textContent = '目标落点：【' + (targetLoc || '') + '】· 正在推进中，AI 回复后将自动切至该场景';
+        var bgEl = sh.querySelector('.th-gal-shell-bg-img');
+        if (bgEl) setViewportBg(bgEl, getSceneBgUrl('自定义开局'));
+        var lbl = sh.querySelector('.th-gal-scene-label');
+        if (lbl) lbl.textContent = '自定义开局';
+        var locEl = sh.querySelector('[data-ts-loc]');
+        if (locEl) locEl.textContent = '📍 自定义开局';
+        var navLoc = sh.querySelector('#th-nav-loc');
+        if (navLoc) navLoc.textContent = '自定义开局';
+      } else {
+        sh.classList.remove('is-custom-curtain');
+        if (ct) ct.setAttribute('hidden', '');
+      }
+    } catch (eCv) {}
+  }
+  function thLaunchCustomOpening(arc, opts) {
+    opts = opts || {};
+    arc = normArc(arc);
+    var targetLoc = String(opts.targetLoc || '').trim() || arcHomePlace(arc);
+    var customText = String(opts.customText || '').trim();
+    try { thSetArcHint(arc); } catch (eH) {}
+    try { if (typeof HOST.__thPurgeRoster === 'function') HOST.__thPurgeRoster(arc); } catch (eP) {}
+    try { applyInitPatch(arcInitPatch(arc, opts.gameMode, opts.season, '新插图', opts.startType, opts.playerInfo)); } catch (eA0) {}
+    /* 系统级过渡地点：自定义开局 */
+    writeVars({ stat_data: { 全局: { 当前篇章: arc }, 主角信息: { 地点: '自定义开局' } } });
+    var openingWrapped = '<content>\n' + customText + '\n</content>';
+    try { writeFloorZero(openingWrapped); } catch (eF0) {}
+    /* 同步更新第 0 楼 DOM 展示，防止 700ms 巡检把旧占位正文读回对话框 */
+    try {
+      var _f0 = thFirstMeFloor();
+      var _f0t = _f0 && (_f0.querySelector('.mes_text') || _f0);
+      if (_f0t) _f0t.innerHTML = thGreetingPlainHtml(openingWrapped);
+    } catch (eF0d) {}
+    try {
+      DialogueReader.setRawText(openingWrapped, false);
+      DialogueReader.isOpen = true;
+      DialogueReader.render();
+    } catch (eDr) {}
+    try { BgmPlayer.syncArc(); } catch (eBgm) {}
+    try { thRosterEnsure(arc, {}); } catch (eEns) {}
+    var baseAi = thCountAiMessages();
+    var stateObj = { active: true, target: targetLoc, arc: arc, baseAiCount: baseAi, startedAt: Date.now() };
+    try { window.__thCustomOpening = stateObj; } catch (eSt) {}
+    try { sessionStorage.setItem('thCustomOpening::' + currentChatId(), JSON.stringify(stateObj)); } catch (eSs) {}
+    var sh = getDoc().querySelector('#th-gal-shell-root');
+    thApplyCustomCurtainVisual(sh, true, targetLoc);
+    /* 把自定义开场白与目标落点发给 AI 推进 */
+    var aiMsg = '【自定义开局】\n起始篇章：' + arcDisplayName(arc) + '\n目标落点：' + targetLoc +
+      '\n自定义开场白：\n' + customText +
+      '\n\n请严格承接以上自定义开场白，在【' + targetLoc + '】展开首轮剧情正文，并将主角地点更新为「' + targetLoc + '」。';
+    var sent = thSendCustomPromptToHost(aiMsg);
+    popToast(sent
+      ? ('✦ 已进入暗金过渡幕【自定义开局】，AI 回复后将自动切至「' + targetLoc + '」')
+      : ('✦ 已载入自定义开场白，请点击发送推进，AI 回复后将自动切至「' + targetLoc + '」'));
+    return true;
+  }
+  function thPollCustomOpeningTransition() {
+    try {
+      var st = window.__thCustomOpening || null;
+      if (!st) {
+        try {
+          var raw = sessionStorage.getItem('thCustomOpening::' + currentChatId());
+          if (raw) { st = JSON.parse(raw); window.__thCustomOpening = st; }
+        } catch (eR0) {}
+      }
+      if (!st || !st.active) return;
+      var sh = getDoc().querySelector('#th-gal-shell-root');
+      var curAi = thCountAiMessages();
+      var genBusy = !!(_isGeneratingPersistentLock || hostGenEvidence());
+      if (curAi > Number(st.baseAiCount || 0) && !genBusy) {
+        st.active = false;
+        window.__thCustomOpening = null;
+        try { sessionStorage.removeItem('thCustomOpening::' + currentChatId()); } catch (eRmS) {}
+        thApplyCustomCurtainVisual(sh, false, '');
+        var aiLoc = '';
+        try {
+          var sdNow = getSD();
+          aiLoc = String((sdNow && sdNow.主角信息 && sdNow.主角信息.地点) || '').trim();
+        } catch (eSd) {}
+        var dest = (aiLoc && aiLoc !== '自定义开局' && aiLoc !== '开场白' && isKnownPlace(aiLoc)) ? aiLoc : st.target;
+        writeVars({ stat_data: { 主角信息: { 地点: dest } } });
+        try {
+          if (typeof switchSceneLocation === 'function') switchSceneLocation(dest, { free: true, auto: true });
+          else if (setupInteractions && typeof setupInteractions.switchSceneLocation === 'function') setupInteractions.switchSceneLocation(dest, { free: true, auto: true });
+        } catch (eSw) {}
+        if (sh) {
+          var bgEl = sh.querySelector('.th-gal-shell-bg-img');
+          var bgUrl = getSceneBgUrl(dest);
+          if (bgEl && bgUrl) setViewportBg(bgEl, bgUrl);
+          try { updateContainer(sh); } catch (eUp) {}
+        }
+        try { thNavUpdateLabel(); } catch (eNv) {}
+        popToast('✦ 自定义开局完成 · 已自动切换至【' + dest + '】');
+      } else {
+        thApplyCustomCurtainVisual(sh, true, st.target);
+      }
+    } catch (ePollCo) {}
+  }
+  try { window.__thPollCustomOpening = thPollCustomOpeningTransition; } catch (eExpCo) {}
 
   function thConfirmEsc(x) {
     return String(x == null ? '' : x)
@@ -32269,9 +32793,9 @@ async function updateContainer(shell) {
     var t = arcDisplayName(thPendingArc);   /* 已含「篇」，不要再拼 */
     if (modeArcLabel) modeArcLabel.textContent = t;
     if (seasonArcLabel) seasonArcLabel.textContent = t;
-    if (artArcLabel) artArcLabel.textContent = t;
     if (piArcLabel) piArcLabel.textContent = t;
     if (stArcLabel) stArcLabel.textContent = t;
+    if (omArcLabel) omArcLabel.textContent = t;
   }
   function renderConfirm() {
     if (!confirmList) return;
@@ -32279,12 +32803,18 @@ async function updateContainer(shell) {
        而 window.__SPR_PICK 是玩家真正点过的东西，跨闭包唯一可信。 */
     try {
       var _pk = window.__SPR_PICK || {};
+      if (_pk.arc) thPendingArc = normArc(_pk.arc);
+      else if (!thPendingArc) thPendingArc = thResolvePendingArc();
       if (_pk.mode) thPendingMode = _pk.mode;
       if (_pk.season) thPendingSeason = _pk.season;
       if (_pk.art) thPendingArt = _pk.art;
       if (_pk.startType) thPendingStartType = _pk.startType;
       if (_pk.pi) thPendingPlayerInfo = _pk.pi;
+      if (_pk.openMode) thPendingOpenMode = _pk.openMode;
+      if (_pk.customLoc) thPendingCustomLoc = _pk.customLoc;
+      if (typeof _pk.customText === 'string') thPendingCustomText = _pk.customText;
     } catch (ePk) {}
+    thPendingArt = '新插图';
     var pi = thNormPlayerInfo(thPendingPlayerInfo);
     var rows = [
       /* ★ arcDisplayName 自带「篇」字（神社篇 / 幸福公寓篇 / 夏越村篇），
@@ -32299,8 +32829,14 @@ async function updateContainer(shell) {
       ['外貌身材', pi['玩家外貌身材'] || '未指定', !pi['玩家外貌身材']],
       ['玩家年龄', pi['玩家年龄'] || '未指定', !pi['玩家年龄']],
       ['玩家性格', pi['玩家性格'] || '未指定', !pi['玩家性格']],
-      ['开局类型', thPendingStartType === '梦幻开局' ? '🌙 梦幻开局 · 所有女角色好感 100' : '🌤 正常开局 · 原始好感起步', false]
+      ['开局类型', thPendingStartType === '梦幻开局' ? '🌙 梦幻开局 · 所有女角色好感 100' : '🌤 正常开局 · 原始好感起步', false],
+      ['开局方式', thPendingOpenMode === 'custom' ? ('✍️ 自定义开局 · 落点：' + (thPendingCustomLoc || arcHomePlace(thPendingArc))) : '📜 默认开局（使用预设开场白）', false]
     ];
+    if (thPendingOpenMode === 'custom' && thPendingCustomText) {
+      var _prev = thPendingCustomText.trim();
+      if (_prev.length > 48) _prev = _prev.slice(0, 48) + '…';
+      rows.push(['自定义开场白', _prev, false]);
+    }
     var h = '';
     rows.forEach(function (r) {
       h += '<div class="th-gal-confirm-row"><span class="th-gal-confirm-k">' + r[0] + '</span>' +
@@ -32316,6 +32852,7 @@ async function updateContainer(shell) {
     thPendingMode = '牛头';
     try {
       window.__SPR_PICK = window.__SPR_PICK || {};
+      window.__SPR_PICK.arc = thPendingArc;
       window.__SPR_PICK.mode = '牛头';
     } catch (ePickA) {}
     writeTitleState('season');
@@ -32370,14 +32907,7 @@ async function updateContainer(shell) {
           try { window.__thChooseSeason(seMap[card.id] || '夏'); } catch (eC2) {}
           return;
         }
-        /* 插图版本：old / new / mix */
-        card = t.closest('#th-art-card-old, #th-art-card-new, #th-art-card-mix');
-        if (card) {
-          ev.preventDefault(); ev.stopPropagation();
-          var arMap = { 'th-art-card-old': '旧插图', 'th-art-card-new': '新插图', 'th-art-card-mix': '新旧融合' };
-          try { window.__thChooseArt(arMap[card.id] || '新插图'); } catch (eC3) {}
-          return;
-        }
+        /* ★ 2026-12-13：插图选择环节已移除，默认新插图 */
         /* 开局类型：这两颗没有 id，只能按文案认 */
         card = t.closest('.th-gal-branch-card, .th-gal-starttype-card, button');
         if (card) {
@@ -32398,20 +32928,15 @@ async function updateContainer(shell) {
   } catch (eTd) {}
   function chooseSeason(season) {
     thPendingSeason = thNormSeason(season);
-    try { window.__SPR_PICK = window.__SPR_PICK || {}; window.__SPR_PICK.season = thPendingSeason; } catch (ePS) {}
-    try { sessionStorage.setItem('thGalPendingSeasonChoice', thPendingSeason); } catch (eS) {}
-    writeTitleState('art');
-    applyTitleState();
-  }
-  function chooseArt(art) {
-    thPendingArt = thNormArt(art);
-    try { window.__SPR_PICK = window.__SPR_PICK || {}; window.__SPR_PICK.art = thPendingArt; } catch (ePA) {}
-    try { sessionStorage.setItem('thGalPendingArtChoice', thPendingArt); } catch (eAr) {}
+    thPendingArt = '新插图';
+    try { window.__SPR_PICK = window.__SPR_PICK || {}; window.__SPR_PICK.season = thPendingSeason; window.__SPR_PICK.art = '新插图'; } catch (ePS) {}
+    try { sessionStorage.setItem('thGalPendingSeasonChoice', thPendingSeason); sessionStorage.setItem('thGalPendingArtChoice', '新插图'); } catch (eS) {}
     thPiFill(thPendingPlayerInfo);
     thSyncArcLabels();
     writeTitleState('playerinfo');
     applyTitleState();
   }
+  function chooseArt() { thPendingArt = '新插图'; }
   function choosePlayerInfo() {
     thPendingPlayerInfo = thPiCollect();
     /* ★ 必须和 mode / season / art / startType 一样落一份到 window.__SPR_PICK。
@@ -32430,18 +32955,13 @@ async function updateContainer(shell) {
   function chooseStartType(st) {
     thPendingStartType = thNormStartType(st);
     try { window.__SPR_PICK = window.__SPR_PICK || {}; window.__SPR_PICK.startType = thPendingStartType; } catch (ePSt) {}
-    /* 和其它几屏一样落一份 sessionStorage：按钮绑定被 DOM 重建冲掉时，
-       只剩这一行还能证明玩家点过什么。 */
     try { sessionStorage.setItem('thGalPendingStartTypeChoice', thPendingStartType); } catch (eSt) {}
-    renderConfirm();
-    writeTitleState('confirm');
+    thSyncArcLabels();
+    writeTitleState('openmode');
     applyTitleState();
   }
   function beginGameConfirmed() {
-    var arc = thPendingArc || '';
-    if (!arc) {
-      try { arc = normArc(sessionStorage.getItem('thGalPendingArcChoice') || '夏越村'); } catch (eBg) {}
-    }
+    var arc = thResolvePendingArc();
     var gm = thPendingMode;
     var se = thPendingSeason;
     var av = thPendingArt;
@@ -32452,10 +32972,13 @@ async function updateContainer(shell) {
       var _pk2 = window.__SPR_PICK || {};
       if (_pk2.mode) gm = thNormGameMode(_pk2.mode);
       if (_pk2.season) se = thNormSeason(_pk2.season);
-      if (_pk2.art) av = thNormArt(_pk2.art);
       if (_pk2.startType) st = thNormStartType(_pk2.startType);
       if (_pk2.pi) pi = thNormPlayerInfo(_pk2.pi);
+      if (_pk2.openMode) thPendingOpenMode = _pk2.openMode;
+      if (_pk2.customLoc) thPendingCustomLoc = _pk2.customLoc;
+      if (typeof _pk2.customText === 'string') thPendingCustomText = _pk2.customText;
     } catch (ePk2) {}
+    av = '新插图';
     /* ★ 和 sessionStorage 对一次。标题页每次 applyTitleState 都会重建 DOM，
        按钮的 onclick 绑在旧节点上会失效 —— 那种情况下 chooseMode 里的
        `thPendingMode = ...` 根本没执行，只有 sessionStorage 那行落了。
@@ -32465,8 +32988,7 @@ async function updateContainer(shell) {
       if (_svGm) gm = thNormGameMode(_svGm);
       var _svSe = sessionStorage.getItem('thGalPendingSeasonChoice');
       if (_svSe) se = thNormSeason(_svSe);
-      var _svAv = sessionStorage.getItem('thGalPendingArtChoice');
-      if (_svAv) av = thNormArt(_svAv);
+      av = '新插图';
       var _svSt = sessionStorage.getItem('thGalPendingStartTypeChoice');
       if (_svSt) st = thNormStartType(_svSt);
     } catch (eSv2) {}
@@ -32486,12 +33008,18 @@ async function updateContainer(shell) {
     markGameStarted();
     writeTitleState('playing');
     hideTitleScreen();
-    startArc(arcGreetingIndex(arc), arc, { gameMode: gm, season: se, art: av, startType: st, playerInfo: pi });
-    var __dm = window.__thJumpDetail || {};
-    if (needFreshChat()) popToast('本聊天已有剧情：开场白已换成' + arcDisplayName(arc) + '，但上下文还是旧的。要真开局请新开聊天再选。');
-    else popToast('已开启【' + arcDisplayName(arc) + ' · ' + gm + '模式 · ' + TH_SEASON_META[se].icon + se +
-      ' · ' + TH_ART_META[av].icon + av + ' · ' + (st === '梦幻开局' ? '🌙' : '🌤') + st + '】！跳转：数据层' +
-      (__dm.data ? 'OK' : '×') + '｜显示层' + (__dm.dom ? 'OK' : '×'));
+    if (thPendingOpenMode === 'custom' && String(thPendingCustomText || '').trim()) {
+      thLaunchCustomOpening(arc, {
+        gameMode: gm, season: se, art: '新插图', startType: st, playerInfo: pi,
+        targetLoc: thPendingCustomLoc, customText: thPendingCustomText
+      });
+    } else {
+      startArc(arcGreetingIndex(arc), arc, { gameMode: gm, season: se, art: '新插图', startType: st, playerInfo: pi });
+      var __dm = window.__thJumpDetail || {};
+      if (needFreshChat()) popToast('本聊天已有剧情：开场白已换成' + arcDisplayName(arc) + '，但上下文还是旧的。要真开局请新开聊天再选。');
+      else popToast('已开启【' + arcDisplayName(arc) + ' · ' + TH_SEASON_META[se].icon + se +
+        ' · ✨新插图 · ' + (st === '梦幻开局' ? '🌙' : '🌤') + st + '】！');
+    }
     thUpdateSeasonHud();
     thRefreshSceneBg();
   }
@@ -32531,28 +33059,14 @@ async function updateContainer(shell) {
     /* ★ 2026-11-21：没有「选模式」那一屏了，返回直接回选篇章。 */
     writeTitleState('branch'); applyTitleState();
   };
-  /* ★ v139：插图卡只记选择，不再直接开局 */
-  if (btnArtOld) btnArtOld.onclick = function (e) {
-    e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {} chooseArt('旧插图');
-  };
-  if (btnArtNew) btnArtNew.onclick = function (e) {
-    e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {} chooseArt('新插图');
-  };
-  if (btnArtMix) btnArtMix.onclick = function (e) {
-    e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {} chooseArt('新旧融合');
-  };
-  if (btnArtBack) btnArtBack.onclick = function (e) {
-    e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
-    writeTitleState('season'); applyTitleState();
-  };
-  /* ★ v139：玩家信息 / 开局类型 / 汇总确认 */
+  /* ★ 2026-12-13：玩家信息 / 开局类型 / 开局方式（默认或自定义）/ 汇总确认 */
   if (btnPiNext) btnPiNext.onclick = function (e) {
     e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {} choosePlayerInfo();
   };
   if (btnPiBack) btnPiBack.onclick = function (e) {
     e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
-    thPendingPlayerInfo = thPiCollect();       /* 退回前先把填的记住 */
-    writeTitleState('art'); applyTitleState();
+    thPendingPlayerInfo = thPiCollect();
+    writeTitleState('season'); applyTitleState();
   };
   if (btnStDream) btnStDream.onclick = function (e) {
     e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {} chooseStartType('梦幻开局');
@@ -32564,9 +33078,55 @@ async function updateContainer(shell) {
     e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
     writeTitleState('playerinfo'); applyTitleState();
   };
-  if (btnConfirmBack) btnConfirmBack.onclick = function (e) {
+  if (btnOmDefault) btnOmDefault.onclick = function (e) {
+    e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
+    thPendingOpenMode = 'default';
+    thPendingCustomText = '';
+    try { window.__SPR_PICK = window.__SPR_PICK || {}; window.__SPR_PICK.openMode = 'default'; window.__SPR_PICK.customText = ''; } catch (eP) {}
+    renderConfirm();
+    writeTitleState('confirm');
+    applyTitleState();
+  };
+  if (btnOmCustom) btnOmCustom.onclick = function (e) {
+    e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
+    thPendingOpenMode = 'custom';
+    try { window.__SPR_PICK = window.__SPR_PICK || {}; window.__SPR_PICK.openMode = 'custom'; } catch (eP) {}
+    writeTitleState('customopen'); applyTitleState();
+  };
+  if (btnOmCustomCancel) btnOmCustomCancel.onclick = function (e) {
+    e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
+    thPendingOpenMode = 'default';
+    if (window.__SPR_PICK) window.__SPR_PICK.openMode = 'default';
+    writeTitleState('openmode'); applyTitleState();
+  };
+  if (btnOmCustomNext) btnOmCustomNext.onclick = function (e) {
+    e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
+    var ta = thEl('th-om-custom-text') || omCustomText;
+    var txt = String((ta && ta.value) || '').trim();
+    if (!txt) { popToast('请先填写自定义开场白内容~'); try { if (ta) ta.focus(); } catch (eFc) {} return; }
+    thPendingOpenMode = 'custom';
+    thPendingCustomText = txt;
+    var activeLoc = (window.__SPR_PICK || {}).customLoc;
+    var validLocs = thCustomLocListForArc(thResolvePendingArc());
+    thPendingCustomLoc = validLocs.indexOf(activeLoc) >= 0 ? activeLoc : validLocs[0] || arcHomePlace(thPendingArc);
+    try {
+      window.__SPR_PICK = window.__SPR_PICK || {};
+      window.__SPR_PICK.openMode = 'custom';
+      window.__SPR_PICK.customLoc = thPendingCustomLoc;
+      window.__SPR_PICK.customText = thPendingCustomText;
+    } catch (eP) {}
+    renderConfirm();
+    writeTitleState('confirm');
+    applyTitleState();
+  };
+  if (btnOmBack) btnOmBack.onclick = function (e) {
     e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
     writeTitleState('starttype'); applyTitleState();
+  };
+  if (btnConfirmBack) btnConfirmBack.onclick = function (e) {
+    e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
+    writeTitleState((window.__SPR_PICK || {}).openMode === 'custom' ? 'customopen' : 'openmode');
+    applyTitleState();
   };
   if (btnConfirmGo) btnConfirmGo.onclick = function (e) {
     e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
@@ -32707,7 +33267,7 @@ function restoreSavedPlace(shell) {
   /* ══ 存档位置认不出的时候（地点改自由文本之后会出现）：
      不把人扔在开场白空屏上，也不乱传送：先试归一化，归一化不了就按当前篇章给一个能走的据点，
      顺手把变量写正，下一轮就不认了。 ══ */
-  if (!saved) return;                              /* 真的读不到，等下一次（每 700ms 会再调） */
+  if (!saved || saved === '自定义开局') return;     /* 读不到或处于系统过渡场景「自定义开局」时不动它 */
   if (!isKnownPlace(saved)) {
     var fix = '';
     if (isApartmentScene(saved)) {
@@ -33048,6 +33608,10 @@ function streamEvidence() {
        于是转圈停不下来（这就是「一直转」）。原文里没有我们的东西。 */
     var txt = '';
     try { txt = getLatestAIRawText() || ''; } catch (e1) {}
+    if (_streamWatchLen < 0) {
+      _streamWatchLen = txt.length;
+      return 'done';
+    }
     if (txt.length !== _streamWatchLen) {
       _streamWatchLen = txt.length;
       _streamWatchAt = now;
@@ -33111,6 +33675,7 @@ setInterval(function() {
     watchShellHealth();
     try { EnergyManager.watch(); } catch (eE) {}
     syncGenerationState();
+    try { if (typeof window.__thPollCustomOpening === 'function') window.__thPollCustomOpening(); } catch (eCoTick) {}
     /* ★ v95：每 2 秒轮询嗅探变量块格式（节流在 pollSniff 内部，心跳本身仍跑 700ms） */
     try { MvuSelfHealing.pollSniff(getDoc().getElementById('th-gal-shell-root')); } catch (ePoll) {}
   } catch (eTick) {}

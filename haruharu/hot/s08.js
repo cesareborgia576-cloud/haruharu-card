@@ -46,7 +46,7 @@
      ⇒ 取消门禁，始终渲染。 */
 
 
-  var VER = 'v17-avascale';   /* ★ v15：头像改成「立绘放大一倍 + 只取上半部分」，必须换 VER 才会重灌 CSS */
+  var VER = 'v18-20261212';   /* ★ v15：头像改成「立绘放大一倍 + 只取上半部分」，必须换 VER 才会重灌 CSS */
   var STYLE_ID = 'th-dialog-avatar-styles';
   var POLL_MS = 1200;          /* 常驻嗅探间隔 */
   var STABLE_MS = 500;         /* 文本稳定这么久才算写完，流式期间不渲染 */
@@ -442,8 +442,8 @@
 
     /* 幂等：已经渲染过就跳过；但如果内容被酒馆重绘过（.thdl-wrap 没了）
        就把标记清掉重来 —— 否则编辑过 / 重新生成过的楼永远不更新。 */
-    if (mesEl.getAttribute('data-thdl') === '1') {
-      if (box.querySelector('.thdl-wrap')) return 0;
+    /* 即使已打 data-thdl="1"，仍继续检查是否还有漏网的 {名}「话」文本节点（TreeWalker 本身跳过 .thdl-wrap，天然幂等） */
+    if (mesEl.getAttribute('data-thdl') === '1' && !box.querySelector('.thdl-wrap')) {
       mesEl.removeAttribute('data-thdl');
     }
 
@@ -517,20 +517,51 @@
      ★ v13：不能只认 `#chat .mes` —— 酒馆的容器 id 可能变（有的皮肤/插件会换），
      一旦选择器落空就「一张都不出」，而且完全静默、看不出原因。
      这里退一步：先按 #chat 找，找不到就直接全文档找 .mes。 */
-  function allMes() {
+  function allAiMes() {
     var doc = getDoc();
     var list = doc.querySelectorAll('#chat .mes');
     if (!list.length) list = doc.querySelectorAll('.mes[mesid], .mes[data-mesid], .mes');
     var out = [];
-    for (var i = list.length - 1; i >= 0 && out.length < 2; i--) {
+    for (var i = 0; i < list.length; i++) {
       var m = list[i];
       try {
         if (m.classList && m.classList.contains('is_user')) continue;
         if (m.getAttribute && m.getAttribute('is_user') === 'true') continue;
       } catch (e) {}
-      out.unshift(m);
+      out.push(m);
     }
     return out;
+  }
+  function allMes() {
+    var all = allAiMes();
+    return all.slice(Math.max(0, all.length - 2));
+  }
+  function stripOlder() {
+    try {
+      var doc = getDoc();
+      var all = allAiMes();
+      var cut = Math.max(0, all.length - 2);
+      for (var i = 0; i < cut; i++) {
+        var m = all[i];
+        if (!m.querySelector('.thdl-wrap')) continue;
+        var wraps = m.querySelectorAll('.thdl-wrap');
+        for (var j = 0; j < wraps.length; j++) {
+          var w = wraps[j];
+          var p = doc.createElement('p');
+          p.className = 'thdl-plain';
+          if (w.classList && w.classList.contains('is-narr')) {
+            var nt = w.querySelector('.thdl-narr-text');
+            p.textContent = nt ? nt.textContent : w.textContent;
+          } else {
+            var nm = w.querySelector('.thdl-name');
+            var bb = w.querySelector('.thdl-bubble');
+            p.textContent = (nm ? nm.textContent : '') + '「' + (bb ? bb.textContent : '') + '」';
+          }
+          if (w.parentNode) w.parentNode.replaceChild(p, w);
+        }
+        m.removeAttribute('data-thdl');
+      }
+    } catch (eS) {}
   }
 function scanAll() {
     var list = allMes();
@@ -547,28 +578,47 @@ function scanAll() {
      ══════════════════════════════════════════════════════════ */
   function isBusy() {
     try {
-      if (HOST.__thdlBusy) return true;
       var doc = getDoc();
-      if (doc.querySelector('#stop_generating:not([style*="display: none"])')) return true;
-      if (HOST.SillyTavern && HOST.SillyTavern.isGenerating) return true;
+      var stop = doc && doc.getElementById('mes_stop');
+      if (stop && doc.defaultView && doc.defaultView.getComputedStyle(stop).display !== 'none') return true;
+      var st = (HOST && HOST.SillyTavern) || window.SillyTavern;
+      var ctx = st && st.getContext ? st.getContext() : null;
+      if (ctx && ctx.streamingProcessor) return true;
     } catch (e) {}
     return false;
   }
 
-  /* ★ v12 起不能再用 [data-thdl="0"] / :not([data-thdl]) 选楼。
-     理由：某楼打了 data-thdl="1" 之后，酒馆一重绘（编辑、重生成、切 swipes），
-     .thdl-wrap 没了但 data-thdl 还在 —— 旧条件永远选不到它，等于再也不更新。
-     现在改成「先挑出真正需要干的楼」，有才进 scanAll，没有就秒退。 */
+  function hasUnrenderedDialog(m) {
+    if (!m) return false;
+    var bx = m.querySelector('.mes_text');
+    if (!bx) return false;
+    var doc = getDoc();
+    if (!doc.createTreeWalker) return false;
+    var w = doc.createTreeWalker(bx, 4, null, false), tn;
+    while ((tn = w.nextNode())) {
+      var v = tn.nodeValue;
+      if (!v || v.indexOf('{') === -1) continue;
+      if (!/\{[^{}\n]{1,20}\}/.test(v)) continue;
+      var p = tn.parentNode, skip = false;
+      while (p && p !== bx) {
+        try { if (p.matches && p.matches(SKIP_SEL)) { skip = true; break; } } catch (e0) {}
+        p = p.parentNode;
+      }
+      if (!skip) return true;
+    }
+    return false;
+  }
+
   function needWork(m) {
     if (!m) return false;
-    if (m.getAttribute('data-thdl') !== '1') return true;   /* 没渲染过 */
+    if (m.getAttribute('data-thdl') !== '1') return true;
     var bx = m.querySelector('.mes_text');
-    if (!bx) return true;
-    if (!bx.querySelector('.thdl-wrap')) {                   /* 被重绘过 */
+    if (!bx) return false;
+    if (!bx.querySelector('.thdl-wrap')) {
       m.removeAttribute('data-thdl');
       return true;
     }
-    return false;
+    return hasUnrenderedDialog(m);
   }
 
   function syncAvatars() {
@@ -585,7 +635,7 @@ function scanAll() {
         var img = box.querySelector('img');
         if (!img) {
           try { box.className = 'thdl-ava'; box.textContent = ''; } catch (e0) {}
-          img = doc.createElement('img'); img.alt = who; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+          img = getDoc().createElement('img'); img.alt = who; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
           img.onerror = (function (b, nm) { return function () { degradeAvatar(b, nm); }; })(box, labelOf(who));
           box.appendChild(img);
         }
@@ -595,7 +645,8 @@ function scanAll() {
   }
   function beat() {
     try {
-      if (isBusy()) return;      /* 生成中先不碰，等写完 */
+      if (isBusy()) return;
+      stripOlder();
       syncAvatars();
       var list = allMes();
       var any = false;
@@ -609,30 +660,58 @@ function scanAll() {
 
   function init() {
     try { ensureStyles(); } catch (eS) {}
-    /* 生成开始 → 标记忙；生成结束 → 清标记并立刻渲染一次 */
+    try {
+      var ls = (HOST && HOST.localStorage) || localStorage;
+      var sc = parseFloat(ls.getItem('th_ava_scale'));
+      if (isFinite(sc) && sc > 0) {
+        var d0 = getDoc();
+        if (d0 && d0.body) d0.body.style.setProperty('--th-ava-scale', String(sc));
+      }
+    } catch (eSc) {}
+    var _onDone = function () {
+      setTimeout(beat, 90);
+      setTimeout(beat, 360);
+    };
     try {
       var w = HOST;
       if (w.eventOn) {
-        w.eventOn('generation_started', function () { HOST.__thdlBusy = true; });
-        w.eventOn('generation_stopped', function () { HOST.__thdlBusy = false; setTimeout(beat, 80); });
-        w.eventOn('message_received', function () { HOST.__thdlBusy = false; setTimeout(beat, 80); });
-        w.eventOn('chat_changed', function () { setTimeout(beat, 120); });
+        w.eventOn('generation_ended', _onDone);
+        w.eventOn('generation_stopped', _onDone);
+        w.eventOn('character_message_rendered', _onDone);
+        w.eventOn('message_received', _onDone);
+        w.eventOn('message_edited', _onDone);
+        w.eventOn('message_swiped', _onDone);
+        w.eventOn('chat_changed', _onDone);
+      }
+      var st = (w.SillyTavern && w.SillyTavern.getContext) ? w.SillyTavern.getContext() : null;
+      if (st && st.eventSource && st.event_types) {
+        var et = st.event_types;
+        if (et.GENERATION_ENDED) st.eventSource.on(et.GENERATION_ENDED, _onDone);
+        if (et.GENERATION_STOPPED) st.eventSource.on(et.GENERATION_STOPPED, _onDone);
+        if (et.CHARACTER_MESSAGE_RENDERED) st.eventSource.on(et.CHARACTER_MESSAGE_RENDERED, _onDone);
+        if (et.MESSAGE_EDITED) st.eventSource.on(et.MESSAGE_EDITED, _onDone);
+        if (et.MESSAGE_SWIPED) st.eventSource.on(et.MESSAGE_SWIPED, _onDone);
+        if (et.CHAT_CHANGED) st.eventSource.on(et.CHAT_CHANGED, _onDone);
       }
     } catch (eE) {}
     try {
       if (HOST.__thdlTimer) clearInterval(HOST.__thdlTimer);
       HOST.__thdlTimer = setInterval(beat, POLL_MS);
     } catch (eT) {}
-    /* 观察器也留一份，热更时先断旧的 */
     try {
       if (HOST.__thdlObs) HOST.__thdlObs.disconnect();
       var doc = getDoc();
       var target = doc.getElementById('chat') || doc.body;
-      var ob = new MutationObserver(function () { setTimeout(beat, STABLE_MS); });
+      var _moT = 0;
+      var ob = new MutationObserver(function () {
+        if (isBusy()) return;
+        if (_moT) clearTimeout(_moT);
+        _moT = setTimeout(function () { _moT = 0; beat(); }, 240);
+      });
       ob.observe(target, { childList: true, subtree: true });
       HOST.__thdlObs = ob;
     } catch (eO) {}
-    setTimeout(beat, 400);
+    setTimeout(beat, 350);
   }
 
   /* 导出给 04 单测用（挂在 window 上不污染全局命名空间） */

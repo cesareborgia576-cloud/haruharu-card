@@ -327,6 +327,21 @@
   TEXT_SKIN_CSS += "\nbody.haru-skin-white #haru-status-host .hb-id-ava,body.haru-skin-white #haru-status-host .hb-ava-sq{background:#f6f1e4!important;border:1px dashed rgba(43,43,43,.35)!important;color:#1a1610!important;}\nbody.haru-skin-white #haru-status-host .hb-id-ava *,body.haru-skin-white #haru-status-host .hb-ava-sq *{color:#1a1610!important;}";
   TEXT_SKIN_CSS += "\nbody.haru-skin-white #th-start-host .thso-cover-meta{background:#f6efe2!important;border-color:#d8c8a8!important;}\nbody.haru-skin-white #th-start-host .thso-cover-row{color:#7a6a55!important;}\nbody.haru-skin-white #th-start-host .thso-cover-row b{color:#3a2f20!important;}\nbody.haru-skin-white #th-start-host .thso-cover-note{background:#f6efe2!important;border-left-color:#b08a45!important;color:#7a6a55!important;}\nbody.haru-skin-white #th-start-host .thso-cover-note-t{color:#8a6a2f!important;}";
 
+  TEXT_SKIN_CSS += "\n/*VARBLOCK*/\n[class~=\"kq-varblock\"],[class~=\"custom-kq-varblock\"]{margin:10px 0;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px;line-height:1.55;border:1px solid rgba(200,164,92,.45);border-radius:8px;overflow:hidden;background:rgba(18,14,9,.55);color:#e8dcc2;}\n[class~=\"kq-var-hd\"],[class~=\"custom-kq-var-hd\"]{display:flex;align-items:center;gap:7px;padding:6px 10px;font-weight:700;letter-spacing:.5px;background:rgba(200,164,92,.12);border-bottom:1px solid rgba(200,164,92,.25);}\n[class~=\"kq-var-dot\"],[class~=\"custom-kq-var-dot\"]{width:7px;height:7px;border-radius:50%;background:#6fae5c;box-shadow:0 0 6px rgba(111,174,92,.8);flex:none;}\n[class~=\"kq-varblock\"][class~=\"live\"] [class~=\"kq-var-dot\"],[class~=\"custom-kq-varblock\"][class~=\"custom-live\"] [class~=\"custom-kq-var-dot\"]{background:#e2a23c;box-shadow:0 0 6px rgba(226,162,60,.9);animation:kqVarPulse 1s ease-in-out infinite;}\n@keyframes kqVarPulse{0%,100%{opacity:.35;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}\n[class~=\"kq-varblock\"] pre,[class~=\"custom-kq-varblock\"] pre{margin:0;padding:8px 10px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:inherit;background:transparent;color:inherit;}\n[class~=\"kq-var-body\"] summary,[class~=\"custom-kq-var-body\"] summary{cursor:pointer;padding:5px 10px;color:#c9b98f;font-size:11px;list-style:none;}\n[class~=\"kq-var-body\"] summary::-webkit-details-marker,[class~=\"custom-kq-var-body\"] summary::-webkit-details-marker{display:none;}\n[class~=\"kq-var-body\"] summary::before,[class~=\"custom-kq-var-body\"] summary::before{content:\"▸ \";}\n[class~=\"kq-var-body\"][open] summary::before,[class~=\"custom-kq-var-body\"][open] summary::before{content:\"▾ \";}\nbody.haru-skin-white [class~=\"kq-varblock\"],body.haru-skin-white [class~=\"custom-kq-varblock\"]{background:#fbf7ee!important;border:2px solid #2b2b2b!important;border-radius:0!important;color:#1a1610!important;box-shadow:3px 3px 0 #000;}\nbody.haru-skin-white [class~=\"kq-var-hd\"],body.haru-skin-white [class~=\"custom-kq-var-hd\"]{background:#efe6d2!important;border-bottom:2px solid #2b2b2b!important;color:#1a1610!important;}\nbody.haru-skin-white [class~=\"kq-var-dot\"],body.haru-skin-white [class~=\"custom-kq-var-dot\"]{background:#3f7a2f!important;box-shadow:none!important;}\nbody.haru-skin-white [class~=\"kq-varblock\"][class~=\"live\"] [class~=\"kq-var-dot\"],body.haru-skin-white [class~=\"custom-kq-varblock\"][class~=\"custom-live\"] [class~=\"custom-kq-var-dot\"]{background:#c47a1e!important;}\nbody.haru-skin-white [class~=\"kq-var-body\"] summary,body.haru-skin-white [class~=\"custom-kq-var-body\"] summary{color:#6a5a3f!important;}";
+  var TEXT_SKIN_VER = "ts2-" + TEXT_SKIN_CSS.length;
+  function sbIsGenerating() {
+    try {
+      var d = doc();
+      if (d) {
+        var stop = d.getElementById("mes_stop");
+        if (stop && d.defaultView && d.defaultView.getComputedStyle(stop).display !== "none") return true;
+      }
+      var st = (TOP && TOP.SillyTavern) || window.SillyTavern;
+      var ctx = st && st.getContext ? st.getContext() : null;
+      if (ctx && ctx.streamingProcessor) return true;
+    } catch (eSbG) {}
+    return false;
+  }
   function inkOn() {
     try { return localStorage.getItem('haru_no_skin') !== '1'; } catch (e) { return true; }
   }
@@ -354,21 +369,33 @@
     try {
       var _gI = (typeof isGenerating === 'function') ? isGenerating
         : ((typeof TOP !== 'undefined' && TOP && typeof TOP.isGenerating === 'function') ? TOP.isGenerating : null);
-      if (_gI && _gI()) return;
+      if ((_gI && _gI()) || sbIsGenerating()) return;
     } catch (eGenI) {}
     var on = inkOn();
     /* 游戏版不装卷轴（body 没有 haru-txt-mode）—— 壳里那套界面不用正文美化 */
     try { if (!d.body.classList.contains('haru-txt-mode')) on = false; } catch (eMode) {}
-    var list = [];
+    var aiAll = [];
     try {
       var all = d.querySelectorAll('#chat .mes');
-      for (var ai = all.length - 1; ai >= 0 && list.length < 2; ai--) {
+      for (var ai = 0; ai < all.length; ai++) {
         var mm = all[ai];
         if (mm.classList && mm.classList.contains('is_user')) continue;
         if (mm.getAttribute && mm.getAttribute('is_user') === 'true') continue;
-        list.unshift(mm);
+        aiAll.push(mm);
       }
     } catch (e) { return; }
+    /* 严格仅保留最近两层 AI 回复的正文美化：旧楼层一律剥除 */
+    var keepFrom = Math.max(0, aiAll.length - 2);
+    for (var oi = 0; oi < keepFrom; oi++) {
+      var om = aiAll[oi];
+      if (om.classList && om.classList.contains(INK_MES)) {
+        var ot = null;
+        try { ot = om.querySelector('.mes_text'); } catch (eOt) {}
+        if (ot) inkStrip(om, ot);
+        else try { om.classList.remove(INK_MES); } catch (eOm) {}
+      }
+    }
+    var list = aiAll.slice(keepFrom);
     for (var i = 0; i < list.length; i++) {
       var mes = list[i];
       try {
@@ -431,8 +458,10 @@
         st.id = 'haru-txt-skin';
         d.head.appendChild(st);
       }
-  TEXT_SKIN_CSS += "\n/*VARBLOCK*/\n[class~=\"kq-varblock\"],[class~=\"custom-kq-varblock\"]{margin:10px 0;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px;line-height:1.55;border:1px solid rgba(200,164,92,.45);border-radius:8px;overflow:hidden;background:rgba(18,14,9,.55);color:#e8dcc2;}\n[class~=\"kq-var-hd\"],[class~=\"custom-kq-var-hd\"]{display:flex;align-items:center;gap:7px;padding:6px 10px;font-weight:700;letter-spacing:.5px;background:rgba(200,164,92,.12);border-bottom:1px solid rgba(200,164,92,.25);}\n[class~=\"kq-var-dot\"],[class~=\"custom-kq-var-dot\"]{width:7px;height:7px;border-radius:50%;background:#6fae5c;box-shadow:0 0 6px rgba(111,174,92,.8);flex:none;}\n[class~=\"kq-varblock\"][class~=\"live\"] [class~=\"kq-var-dot\"],[class~=\"custom-kq-varblock\"][class~=\"custom-live\"] [class~=\"custom-kq-var-dot\"]{background:#e2a23c;box-shadow:0 0 6px rgba(226,162,60,.9);animation:kqVarPulse 1s ease-in-out infinite;}\n@keyframes kqVarPulse{0%,100%{opacity:.35;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}\n[class~=\"kq-varblock\"] pre,[class~=\"custom-kq-varblock\"] pre{margin:0;padding:8px 10px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:inherit;background:transparent;color:inherit;}\n[class~=\"kq-var-body\"] summary,[class~=\"custom-kq-var-body\"] summary{cursor:pointer;padding:5px 10px;color:#c9b98f;font-size:11px;list-style:none;}\n[class~=\"kq-var-body\"] summary::-webkit-details-marker,[class~=\"custom-kq-var-body\"] summary::-webkit-details-marker{display:none;}\n[class~=\"kq-var-body\"] summary::before,[class~=\"custom-kq-var-body\"] summary::before{content:\"▸ \";}\n[class~=\"kq-var-body\"][open] summary::before,[class~=\"custom-kq-var-body\"][open] summary::before{content:\"▾ \";}\nbody.haru-skin-white [class~=\"kq-varblock\"],body.haru-skin-white [class~=\"custom-kq-varblock\"]{background:#fbf7ee!important;border:2px solid #2b2b2b!important;border-radius:0!important;color:#1a1610!important;box-shadow:3px 3px 0 #000;}\nbody.haru-skin-white [class~=\"kq-var-hd\"],body.haru-skin-white [class~=\"custom-kq-var-hd\"]{background:#efe6d2!important;border-bottom:2px solid #2b2b2b!important;color:#1a1610!important;}\nbody.haru-skin-white [class~=\"kq-var-dot\"],body.haru-skin-white [class~=\"custom-kq-var-dot\"]{background:#3f7a2f!important;box-shadow:none!important;}\nbody.haru-skin-white [class~=\"kq-varblock\"][class~=\"live\"] [class~=\"kq-var-dot\"],body.haru-skin-white [class~=\"custom-kq-varblock\"][class~=\"custom-live\"] [class~=\"custom-kq-var-dot\"]{background:#c47a1e!important;}\nbody.haru-skin-white [class~=\"kq-var-body\"] summary,body.haru-skin-white [class~=\"custom-kq-var-body\"] summary{color:#6a5a3f!important;}";
-      st.textContent = TEXT_SKIN_CSS;
+      if (st.getAttribute("data-ver") !== TEXT_SKIN_VER) {
+        st.textContent = TEXT_SKIN_CSS;
+        st.setAttribute("data-ver", TEXT_SKIN_VER);
+      }
       var hasGal = false;
       try { var _shG = d.getElementById('th-gal-shell-root'); hasGal = !!(_shG && !(_shG.closest && _shG.closest('#kxq-live-panel'))); } catch (eG) {}
       if (!hasGal) d.body.classList.add('haru-txt-mode');
@@ -1062,13 +1091,15 @@ function ensureStyle() {
       h += '<button type="button" class="' + cls + '" data-hb-act="' + act + '">' + items[i][0] + (st ? '<i class="hb-cell-st">' + st + '</i>' : '') + '</button>';
     }
     h += '</div>';
-    var _as = getScale('th_ava_scale'), _is = getScale('th_illu_scale');
-    h += '<div class="hb-title" style="margin-top:10px;">显示比例</div><div class="hb-grid">';
-    h += '<button type="button" class="hb-cell" data-hb-act="ava-">头像 －</button>';
-    h += '<button type="button" class="hb-cell" data-hb-act="ava+">头像 ＋</button>';
-    h += '<button type="button" class="hb-cell" data-hb-act="illu-">插图 －</button>';
-    h += '<button type="button" class="hb-cell" data-hb-act="illu+">插图 ＋</button>';
-    h += '</div><div class="hb-empty">头像 ' + Math.round(_as * 100) + '% · 插图 ' + Math.round(_is * 100) + '%</div>';
+    var _as = getScale('th_ava_scale'), _is = getScale('th_illu_scale'), _ss = getScale('th_stand_scale');
+    h += '<div class="hb-title" style="margin-top:10px;">显示比例（三项独立缩放）</div><div class="hb-grid">';
+    h += '<button type="button" class="hb-cell" data-hb-act="ava-">正文头像 －</button>';
+    h += '<button type="button" class="hb-cell" data-hb-act="ava+">正文头像 ＋</button>';
+    h += '<button type="button" class="hb-cell" data-hb-act="illu-">正文插图 －</button>';
+    h += '<button type="button" class="hb-cell" data-hb-act="illu+">正文插图 ＋</button>';
+    h += '<button type="button" class="hb-cell" data-hb-act="stand-">正文立绘 －</button>';
+    h += '<button type="button" class="hb-cell" data-hb-act="stand+">正文立绘 ＋</button>';
+    h += '</div><div class="hb-empty">正文头像 ' + Math.round(_as * 100) + '% · 正文插图 ' + Math.round(_is * 100) + '% · 正文立绘 ' + Math.round(_ss * 100) + '%</div>';
     return h;
   }
 
@@ -1242,16 +1273,18 @@ function ensureStyle() {
     try { console.log('[状态栏] ' + msg); } catch (e2) {}
   }
 
-  function getScale(k) { try { var v = parseFloat(localStorage.getItem(k)); return (isFinite(v) && v > 0) ? v : 1; } catch (e) { return 1; } }
+  function scaleLS() { try { return (TOP && TOP.localStorage) || localStorage; } catch (e) { return localStorage; } }
+  function getScale(k) { try { var v = parseFloat(scaleLS().getItem(k)); return (isFinite(v) && v > 0) ? v : 1; } catch (e) { return 1; } }
   function applyScale() {
-    var a = getScale('th_ava_scale'), i = getScale('th_illu_scale');
-    try { var d = doc(); if (d && d.body) { d.body.style.setProperty('--th-ava-scale', String(a)); d.body.style.setProperty('--th-illu-scale', String(i)); } } catch (e0) {}
-    try { if (TOP && TOP.document && TOP.document.body) { TOP.document.body.style.setProperty('--th-ava-scale', String(a)); TOP.document.body.style.setProperty('--th-illu-scale', String(i)); } } catch (e1) {}
+    var a = getScale('th_ava_scale'), i = getScale('th_illu_scale'), s = getScale('th_stand_scale');
+    try { var d = doc(); if (d && d.body) { d.body.style.setProperty('--th-ava-scale', String(a)); d.body.style.setProperty('--th-illu-scale', String(i)); d.body.style.setProperty('--th-stand-scale', String(s)); } } catch (e0) {}
+    try { if (TOP && TOP.document && TOP.document.body) { TOP.document.body.style.setProperty('--th-ava-scale', String(a)); TOP.document.body.style.setProperty('--th-illu-scale', String(i)); TOP.document.body.style.setProperty('--th-stand-scale', String(s)); } } catch (e1) {}
   }
   function bumpScale(k, d) {
     var v = getScale(k) + d;
     v = Math.max(0.6, Math.min(1.8, Math.round(v * 10) / 10));
-    try { localStorage.setItem(k, String(v)); } catch (e) {}
+    try { scaleLS().setItem(k, String(v)); } catch (e) {}
+    try { localStorage.setItem(k, String(v)); } catch (eL) {}
     applyScale();
     try { render(true); } catch (e2) {}
   }
@@ -1294,7 +1327,7 @@ function ensureStyle() {
         if (_r2.pools && _r2.pools['春日久美子']) pools = _r2.pools;
       } catch (eR2) {}
     }
-    var ORDER = ['白坂结奈','藤宫紫苑','西村百花','山上椿芽','春日久美子','春日葵','神代凛音','朝仓茜野','水野千晴','神谷奈绪','桃崎千鹤','吉川美穗','春日静奈','香本千玲','月读澪','斋宫若叶'];
+    var ORDER = ['白坂结奈','藤宫紫苑','西村百花','山上椿芽','春日久美子','春日葵','神代凛音','朝仓茜野','水野千晴','神谷奈绪','桃崎千鹤','吉川美穗','春日静奈','香本千玲','月读澪','斋宫若叶','御神木之灵','白蔵主'];
     var have = [];
     for (var _oi = 0; _oi < ORDER.length; _oi++) {
       var _w0 = ORDER[_oi], _pre = _w0 + '|', _c0 = 0;
@@ -1644,6 +1677,8 @@ function openIlluManager() {
       if (a === 'ava+') { bumpScale('th_ava_scale', 0.1); return; }
       if (a === 'illu-') { bumpScale('th_illu_scale', -0.1); return; }
       if (a === 'illu+') { bumpScale('th_illu_scale', 0.1); return; }
+      if (a === 'stand-') { bumpScale('th_stand_scale', -0.1); return; }
+      if (a === 'stand+') { bumpScale('th_stand_scale', 0.1); return; }
       if (a === 'deduce') {
         /* ★ 2026-12-04：功能页这颗只负责跳到「推演」分页，不再开悬浮面板。 */
         state.tab = 3;
@@ -1840,9 +1875,10 @@ function openIlluManager() {
         try {
           var _gfn = (typeof isGenerating === 'function') ? isGenerating
             : ((typeof TOP !== 'undefined' && TOP && typeof TOP.isGenerating === 'function') ? TOP.isGenerating : null);
-          if (_gfn && _gfn()) return;
+          if ((_gfn && _gfn()) || sbIsGenerating()) return;
         } catch (eG) {}
         _moBusy = true;
+        try { inkApply(); } catch (eI) {}
         try { render(false); } catch (eR) {}
         _moBusy = false;
       };
@@ -1852,5 +1888,30 @@ function openIlluManager() {
       });
       mo.observe(_moRoot, { childList: true, subtree: true });
     }
+    var _onDone = function () {
+      setTimeout(function () { try { inkApply(); render(false); } catch (eD) {} }, 100);
+      setTimeout(function () { try { inkApply(); render(false); } catch (eD2) {} }, 380);
+    };
+    try {
+      if (TOP && TOP.eventOn) {
+        TOP.eventOn('generation_ended', _onDone);
+        TOP.eventOn('generation_stopped', _onDone);
+        TOP.eventOn('character_message_rendered', _onDone);
+        TOP.eventOn('message_received', _onDone);
+        TOP.eventOn('message_edited', _onDone);
+        TOP.eventOn('message_swiped', _onDone);
+        TOP.eventOn('chat_changed', _onDone);
+      }
+      var _stE = (TOP && TOP.SillyTavern && TOP.SillyTavern.getContext) ? TOP.SillyTavern.getContext() : null;
+      if (_stE && _stE.eventSource && _stE.event_types) {
+        var _et = _stE.event_types;
+        if (_et.GENERATION_ENDED) _stE.eventSource.on(_et.GENERATION_ENDED, _onDone);
+        if (_et.GENERATION_STOPPED) _stE.eventSource.on(_et.GENERATION_STOPPED, _onDone);
+        if (_et.CHARACTER_MESSAGE_RENDERED) _stE.eventSource.on(_et.CHARACTER_MESSAGE_RENDERED, _onDone);
+        if (_et.MESSAGE_EDITED) _stE.eventSource.on(_et.MESSAGE_EDITED, _onDone);
+        if (_et.MESSAGE_SWIPED) _stE.eventSource.on(_et.MESSAGE_SWIPED, _onDone);
+        if (_et.CHAT_CHANGED) _stE.eventSource.on(_et.CHAT_CHANGED, _onDone);
+      }
+    } catch (eEv) {}
   } catch (e2) {}
 })();

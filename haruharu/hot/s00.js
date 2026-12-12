@@ -1,43 +1,46 @@
 /* ============================================================
-   《加载提醒 · 屏幕正中转圈》
-   作者要求（2026-11-26）：新增一个加载提醒脚本，屏幕正中间转圈显示「加载脚本中」，
-   照抄天元录的加载弹层。
-
+   《加载提醒 · 本地内嵌版遮罩》
    口径：
-   · 挂在 **顶层文档**（脚本跑在各自的隐藏 iframe 里，挂自己 document 玩家看不见）。
-   · pointer-events:none —— 只提示，不挡操作；忘了摘也不会把玩家锁死。
-   · 成功：立刻摘掉（忘摘 = 屏幕正中一块永远的板子）。
-   · 判「好了」：游戏壳 / 状态栏任一出现，或 10-core 的 thUiModeIs 就位并过了缓冲期。
-   · 兜底：最长 25 秒一定摘掉，绝不因为某个脚本挂了就一直转圈。
+   · 仅服务「脚本已内置在卡里」的本地内嵌版；
+   · 若热更加载器在场（__TH_LOADER_PRESENT__ / __TH_LOADER_MASK_DONE__ / data-owner="hot-loader"），
+     本脚本立即退出，绝不与热更加载器争抢遮罩权。
+   · 不以 #chat .mes 或 thUiModeIs 作为完成判据，也不在点击屏幕时误撤；
+     仅在当前模式真实 UI 根挂载完成（游戏壳 / 开局向导 / 文字状态栏或皮肤）后摘除。
+   · 每秒刷 data-hb 心跳：存活期间核心孤儿清扫绝不误杀；若 iframe 被酒馆回收导致心跳停跳
+     >= 10s，核心孤儿清扫自动摘除，绝不永久卡死。
    ============================================================ */
 (function () {
   'use strict';
 
-  /* ★ 2026-11-26：薄卡那边 loader 已经自己挂过遮罩了（它才是真正在下载脚本的人）。
-     loader 一开始就把 __TH_LOADER_PRESENT__ 置上，拉完再置 __TH_LOADER_MASK_DONE__。
-     看到任一个就直接退出 —— 遮罩归 loader 管，这里只服务「脚本已经内置在卡里」的本地卡。 */
+  function topWin() {
+    try { if (window.top && window.top.document) return window.top; } catch (e0) {}
+    try { if (window.parent && window.parent.document) return window.parent; } catch (e1) {}
+    return window;
+  }
+  function topDoc() {
+    try { var w = topWin(); if (w && w.document && w.document.documentElement) return w.document; } catch (e0) {}
+    try { if (document && document.documentElement) return document; } catch (e1) {}
+    return null;
+  }
+
+  /* 热更版由 loader 独占遮罩权，这里直接退出 */
   try {
+    var TW = topWin();
     if (window.__TH_LOADER_PRESENT__ || window.__TH_LOADER_MASK_DONE__) return;
-    if (window.top && (window.top.__TH_LOADER_PRESENT__ || window.top.__TH_LOADER_MASK_DONE__)) return;
-    /* ★ 双保险：屏幕上已经有 loader 挂的那块遮罩（同一个 id）就别再抢 ——
-       实测光靠全局变量不够（脚本可能跑在另一个 iframe 上下文里，读不到 top 上的标志）。 */
-    var _d = (window.top && window.top.document) || document;
-    if (_d && _d.getElementById('th-boot-mask')) return;
+    if (TW && (TW.__TH_LOADER_PRESENT__ || TW.__TH_LOADER_MASK_DONE__)) return;
+    var _d0 = topDoc();
+    var _ex = _d0 && _d0.getElementById('th-boot-mask');
+    if (_ex) return;
   } catch (e0) {}
 
   var ID = 'th-boot-mask';
   var STYLE_ID = 'th-boot-mask-style';
   var T0 = Date.now();
-  var HARD_MS = 12000;      /* 最长 12 秒（以前 25 秒，作者看到卡在加载中） */
-  var MIN_MS = 1200;        /* 至少显示 1.2 秒，避免一闪而过 */
+  var HARD_MS = 12000;
+  var MIN_MS = 350;
   var timer = null;
-
-  function topDoc() {
-    try { if (window.top && window.top.document && window.top.document.documentElement) return window.top.document; } catch (e0) {}
-    try { if (window.parent && window.parent.document && window.parent.document.documentElement) return window.parent.document; } catch (e1) {}
-    try { if (document && document.documentElement) return document; } catch (e2) {}
-    return null;
-  }
+  var hbTimer = null;
+  var closed = false;
 
   function ensureStyle(d) {
     try {
@@ -51,29 +54,35 @@
   }
 
   function show(main, sub) {
+    if (closed) return;
     try {
       var d = topDoc(); if (!d) return;
       ensureStyle(d);
       var w = d.getElementById(ID);
+      if (w && w.getAttribute('data-owner') === 'hot-loader') { closed = true; return; }
       if (!w) {
         w = d.createElement('div');
         w.id = ID;
-        w.setAttribute('data-t0', String(Date.now()));   /* ★ 2026-12-07：孤儿清扫用 */
+        w.setAttribute('data-owner', 'bootmask');
+        w.setAttribute('data-t0', String(T0));
+        w.setAttribute('data-hb', String(Date.now()));
         w.setAttribute('style',
-          'position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;margin:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;'
-          + 'background:rgba(6,9,6,.62);pointer-events:none;animation:thBootFade .25s ease-out;');
+          'position:fixed;inset:0;width:100vw;height:100vh;margin:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;'
+          + 'background:rgba(10,8,5,.66);pointer-events:none;animation:thBootFade .22s ease-out;transition:opacity .2s ease;');
         w.innerHTML =
-          '<div id="th-boot-box" style="min-width:230px;max-width:80vw;padding:20px 26px;border-radius:14px;text-align:center;'
-          + 'background:linear-gradient(160deg,rgba(24,30,18,.97),rgba(12,16,10,.98));'
-          + 'border:1px solid rgba(214,190,110,.42);'
-          + 'box-shadow:0 18px 48px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);">'
-          + '<div style="width:34px;height:34px;margin:0 auto 14px;border-radius:50%;'
-          + 'border:2px solid rgba(230,205,140,.20);border-top-color:#e8cb92;animation:thBootSpin .9s linear infinite;"></div>'
-          + '<div id="th-boot-main" style="font-size:15px;letter-spacing:.08em;color:#efe6d2;'
-          + 'font-family:system-ui,-apple-system,\'Noto Sans SC\',sans-serif;">脚本加载中…</div>'
-          + '<div id="th-boot-sub" style="margin-top:7px;font-size:11px;line-height:1.6;color:rgba(214,201,174,.72);'
-          + 'font-family:inherit;">正在准备卡牌脚本</div></div>';
+          '<div id="th-boot-box" style="pointer-events:auto;min-width:240px;max-width:82vw;padding:20px 26px;border-radius:14px;text-align:center;'
+          + 'background:linear-gradient(160deg,rgba(32,25,16,.97),rgba(14,11,7,.98));'
+          + 'border:1px solid rgba(214,180,104,.46);'
+          + 'box-shadow:0 18px 48px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,245,215,.06);">'
+          + '<div style="width:32px;height:32px;margin:0 auto 12px;border-radius:50%;'
+          + 'border:2.5px solid rgba(230,205,140,.20);border-top-color:#e8cb92;animation:thBootSpin .9s linear infinite;"></div>'
+          + '<div id="th-boot-main" style="font-size:15px;font-weight:700;letter-spacing:.06em;color:#f6e6c2;'
+          + 'font-family:system-ui,-apple-system,\'Microsoft YaHei\',\'Noto Sans SC\',sans-serif;">脚本加载中…</div>'
+          + '<div id="th-boot-sub" style="margin-top:7px;font-size:11.5px;line-height:1.55;color:rgba(222,205,172,.78);'
+          + 'font-family:inherit;">正在初始化卡牌界面</div></div>';
         (d.body || d.documentElement).appendChild(w);
+      } else {
+        w.setAttribute('data-hb', String(Date.now()));
       }
       var a = d.getElementById('th-boot-main'); if (a && main) a.textContent = main;
       var b = d.getElementById('th-boot-sub'); if (b && sub) b.textContent = sub;
@@ -81,78 +90,91 @@
   }
 
   function hide() {
+    if (closed) return;
+    closed = true;
+    try { if (timer) { clearTimeout(timer); timer = null; } } catch (e0) {}
+    try { if (hbTimer) { clearInterval(hbTimer); hbTimer = null; } } catch (e1) {}
     try {
       var d = topDoc(); if (!d) return;
       var el = d.getElementById(ID);
-      if (el && el.parentNode) el.parentNode.removeChild(el);
+      if (el && el.getAttribute('data-owner') !== 'hot-loader') {
+        el.style.opacity = '0';
+        setTimeout(function () { try { if (el.parentNode) el.parentNode.removeChild(el); } catch (eR) {} }, 200);
+      }
     } catch (e) {}
+  }
+
+  function detectMode() {
+    try {
+      var w = topWin();
+      var h = String((w && w.location && w.location.hash) || location.hash || '');
+      if (h.indexOf('sprmode=text') >= 0) return 'text';
+      if (h.indexOf('sprmode=game') >= 0) return 'game';
+      var ls = (w && w.localStorage) || localStorage;
+      var m = String(ls.getItem('SPR_UI_MODE') || ls.getItem('SPR_UNIFIED_MODE') || '');
+      if (m === 'text') return 'text';
+    } catch (e) {}
+    return 'game';
   }
 
   function ready() {
     var d = topDoc();
     if (!d) return false;
+    var m = detectMode();
     try {
-      if (d.getElementById('th-gal-shell-root')) return true;   /* 游戏壳建好了 */
-      if (d.querySelector('.hb-tabs')) return true;             /* 文字版状态栏出来了 */
+      if (m === 'text') {
+        if (d.querySelector('.hb-tabs, #haru-status-host')) return true;
+        if (d.getElementById('haru-txt-skin')) return true;
+      } else {
+        if (d.getElementById('th-gal-shell-root')) return true;
+        if (d.querySelector('#th-gal-title-screen, #spr-open-mask, .kxq-open-wrap')) return true;
+      }
     } catch (e0) {}
-    /* ★ 2026-11-26（作者：卡死在「脚本加载中」）：原来这里还要求「等 6 秒」，
-       结果状态栏一直没建出来就永远不满足，只能干等到 25 秒硬上限 —— 看起来就是卡死。
-       现在只要**模式切换器已经跑起来**（thUiModeIs 出现）就算脚本就绪，
-       这是整条加载链里最早、也最可靠的信号。 */
-    try { if (typeof window.thUiModeIs === 'function') return true; } catch (e1) {}
-    try { if (window.top && typeof window.top.thUiModeIs === 'function') return true; } catch (e2) {}
-    try { if (window.parent && window.parent !== window && typeof window.parent.thUiModeIs === 'function') return true; } catch (e3) {}
-    /* 最后兜底：聊天已经渲染出来（酒馆本身好了），也不再挡着 */
-    try { if (d.querySelector('#chat .mes')) return true; } catch (e4) {}
     if (Date.now() - T0 > HARD_MS) return true;
     return false;
   }
 
   function tick() {
+    if (closed) return;
     try {
+      var d = topDoc();
+      var bm = d && d.getElementById(ID);
+      if (bm && bm.getAttribute('data-owner') === 'hot-loader') { closed = true; return; }
+      if (bm) bm.setAttribute('data-hb', String(Date.now()));
       if (Date.now() - T0 > HARD_MS) { hide(); return; }
       if ((Date.now() - T0) >= MIN_MS && ready()) { hide(); return; }
-      timer = setTimeout(tick, 200);
+      timer = setTimeout(tick, 180);
     } catch (e) { hide(); }
   }
 
-  /* 尽早显示：脚本执行时 body 可能还没解析出来，用 rAF + 短轮询兜一下 */
-  show('脚本加载中…', '正在准备卡牌脚本');
-  if (!topDoc()) setTimeout(function () { show('脚本加载中…', '正在准备卡牌脚本'); }, 60);
-  try {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () { show('脚本加载中…', '正在准备卡牌脚本'); }, { once: true });
-    }
-  } catch (e3) {}
-  setTimeout(function () { show('脚本加载中…', '正在准备卡牌脚本'); }, 300);
+  show('脚本加载中…', '正在初始化卡牌界面');
+  if (!topDoc()) setTimeout(function () { show('脚本加载中…', '正在初始化卡牌界面'); }, 60);
+  hbTimer = setInterval(function () {
+    try {
+      if (closed) { clearInterval(hbTimer); hbTimer = null; return; }
+      var bm = topDoc() && topDoc().getElementById(ID);
+      if (bm && bm.getAttribute('data-owner') === 'bootmask') bm.setAttribute('data-hb', String(Date.now()));
+    } catch (eH) {}
+  }, 1000);
   tick();
 
-  /* 10-core 那边准备好了可以主动喊一声，立刻摘掉（不依赖轮询） */
   try {
     window.addEventListener('th-scripts-ready', hide, false);
-    if (window.top && window.top !== window) window.top.addEventListener('th-scripts-ready', hide, false);
+    var TW2 = topWin();
+    if (TW2 && TW2 !== window) TW2.addEventListener('th-scripts-ready', hide, false);
   } catch (e4) {}
 
-  /* ★ 2026-11-26：安全阀 —— 玩家一碰屏幕就摘掉。
-     万一某个判据失灵，也绝不会让这块板子一直挂在屏幕上。 */
-  try {
-    var bail = function () { hide(); };
-    window.addEventListener('pointerdown', bail, true);
-    window.addEventListener('keydown', bail, true);
-    if (window.top && window.top !== window) {
-      window.top.addEventListener('pointerdown', bail, true);
-      window.top.addEventListener('keydown', bail, true);
-    }
-  } catch (e5) {}
-
-  /* 2026-12-07：清掉热更加载器遗留的 xz-hot-mask —— EMB 没有 loader，不该有这块板子 */
+  /* 清理旧版热更加载器遗留的 xz-hot-mask / spr-hot-boot（仅非热更卡） */
   try {
     setInterval(function () {
       try {
-        if (window.__TH_LOADER_PRESENT__ || (window.top && window.top.__TH_LOADER_PRESENT__)) return;
-        var _dx = (window.top && window.top.document) || document;
-        var _xm = _dx.getElementById('xz-hot-mask');
-        if (_xm && _xm.parentNode) _xm.parentNode.removeChild(_xm);
+        var w = topWin();
+        if (window.__TH_LOADER_PRESENT__ || (w && w.__TH_LOADER_PRESENT__)) return;
+        var _dx = topDoc(); if (!_dx) return;
+        ['xz-hot-mask', 'spr-hot-boot'].forEach(function (id) {
+          var _xm = _dx.getElementById(id);
+          if (_xm && _xm.parentNode) _xm.parentNode.removeChild(_xm);
+        });
       } catch (eX) {}
     }, 2000);
   } catch (eXI) {}
