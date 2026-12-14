@@ -1,4 +1,24 @@
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=246;window.__SPR_CARD_VER="v2.20";window.__SPR_CARD_LABEL__="v2.20（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+(function registerGame(id,work,run){
+  const H=window.top||window;
+  const mode=(H.location.hash.match(/#sprmode=(game|text)/i)||[])[1]||H.localStorage.getItem('SPR_UI_MODE')||H.localStorage.getItem('SPR_UNIFIED_MODE')||'game';
+  if(mode==='text'){
+    run({
+      active:true,
+      on:(n,...args)=>n.addEventListener(...args),observe:(C,f)=>new C(f),listen:(f,...args)=>f(...args),
+      setTimeout:window.setTimeout.bind(window),clearTimeout:window.clearTimeout.bind(window),
+      setInterval:window.setInterval.bind(window),clearInterval:window.clearInterval.bind(window)
+    });
+    return
+  }
+  const modules=H.__kxqGameModules||(H.__kxqGameModules=new Map());
+  const m={id,work,run,core:id===2||id===15,frame:window,life:null};
+  modules.get(id)?.life?.stop();
+  modules.set(id,m);
+  window.addEventListener('pagehide',()=>{if(modules.get(id)===m){m.life?.stop();modules.delete(id)}},{once:true});
+  if(H.__kxqMountModule)H.__kxqMountModule(m)
+})(15,"spring",function(kxqLife){
+const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=247;window.__SPR_CARD_VER="v2.30";window.__SPR_CARD_LABEL__="v2.30（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = true;
 /* ★ 2026-11-24：装载标记 —— 20-heal 垫片用它判断 10-core 是否已在场，避免二次加载 */
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -126,7 +146,56 @@ try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window)
     } catch (eGH0) {}
     if (!_sprGM) { try { var _sprGL = _sprGW.localStorage.getItem('SPR_UI_MODE'); if (_sprGL === 'text' || _sprGL === 'game') _sprGM = _sprGL; } catch (eGL0) {} }
     if (!_sprGM) { try { var _sprGL2 = _sprGW.localStorage.getItem('SPR_UNIFIED_MODE'); if (_sprGL2 === 'text' || _sprGL2 === 'game') _sprGM = _sprGL2; } catch (eGL2) {} }
-    if (_sprGM === 'text') return;
+var kxqRoute=(function route(H){
+ // Only look at data belonging to the current chat. A blank title has schema defaults, not a selected story.
+ function read(){
+   let c={};try{c=H.SillyTavern.getContext()}catch(_){}
+   const ch=(c.characters||[])[c.characterId]||{}, id=c.chatId||c.chat_metadata?.chat_id||ch.chat||'';
+   const key=id?'KXQ.work.1/'+JSON.stringify([ch.avatar||c.characterId||'',id]):'';
+   const a=c.chat||[], last=a[a.length-1], first=a[0]?.mes||'';
+   let chosen='',saved='';
+   try{if(key)chosen=H.localStorage.getItem(key)}catch(_){}
+   function story(v){
+     const sd=v?.stat_data;if(!sd)return '';
+     const list=sd.主要角色列表||{}, arc=sd.全局?.当前篇章, loc=sd.主角信息?.地点;
+     if(a.length<=1&&(!loc||loc==='开场白')&&/【开局\s*·|请在标题界面/.test(first))return '';if(list.结衣||list.莉音||list.美雪||/^(姑姑家·|莉音的房间|结衣的房间)/.test(loc))return 'summer';
+     if(list.白坂结奈||list.神代凛音||list.神谷奈绪)return 'spring';
+     if(a.length>1||loc&&loc!=='开场白'){
+       if(arc==='夏日乡间'&&sd.全局?.作品模式==='原作'||arc==='村子')return 'summer';
+       if(/^(公寓|神社|夏越村)$/.test(arc))return 'spring';
+       if(sd.全局?.作品模式)return sd.全局.作品模式==='原作'?'summer':'spring'
+     }
+     return ''
+   }
+   const v=last?.variables;
+   saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
+   if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
+   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上/.test(first))saved='spring';
+   const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
+   return {key,saved,work};
+ }
+ function get(mode){
+   const state=read();
+   let w=state.work;
+   if(!w&&mode==='game'){
+     try{
+       const hint=JSON.parse(H.sessionStorage.getItem('KXQ.reloadWork')||'null');
+       if(hint&&Date.now()<hint.until&&(!state.key||hint.key===state.key||!H.SillyTavern?.getContext()?.chat?.length))w=hint.work;
+     }catch(_){}
+   }
+   if(!w&&mode==='text'){try{w=H.localStorage.getItem('SPR_OPEN_VER')==='spring'?'spring':'summer'}catch(_){}}
+   return w||(mode!=='text'&&H.__kxqActiveGame==='summer'?'summer':'spring')
+ }
+ function remember(w){
+   const r=read();if(!r.key||r.saved&&r.saved!==w)return false;
+   try{H.localStorage.setItem(r.key,w);H.localStorage.setItem('SPR_OPEN_VER',w);H.localStorage.setItem('SPR_CONTENT_MODE',w);return true}catch(_){return false}
+ }
+ function boot(work){
+   try{H.sessionStorage.setItem('KXQ.reloadWork',JSON.stringify({key:read().key,work,until:Date.now()+180000}))}catch(_){}
+ }
+ return {get,read,remember,boot}
+})(window.top||window);
+var kxqGame=_sprGM!=='text', kxqKind='spring';if(!kxqGame)return;if(kxqGame){_sprGW.__kxqActiveGame=kxqKind;}var kxqBlocked=function(){if(!kxqLife.active)return true;if(!kxqGame)return false;var x=kxqRoute.read();return !!(x.work&&x.work!==kxqKind)}
   } catch (eGG0) {}
 
 
@@ -4786,7 +4855,7 @@ try {
     try { if (window.top && window.top.document && window.top.document !== document) __thMapDocs.push(window.top.document); } catch (eD1) {}
     try { if (window.parent && window.parent.document && window.parent.document !== document && (!window.top || window.parent.document !== window.top.document)) __thMapDocs.push(window.parent.document); } catch (eD2) {}
     for (var __dI = 0; __dI < __thMapDocs.length; __dI++) {
-      try { __thMapDocs[__dI].addEventListener('click', __thMapOnClick, true); } catch (eD3) {}
+      try { kxqLife.on(__thMapDocs[__dI],'click', __thMapOnClick, true); } catch (eD3) {}
     }
     /* 拖动 / 滚轮缩放：挂在 viewport 上，重建后由 thMapBindView 重新挂 */
     /* ★ v158：点格子没反应的真因 —— viewport 里调用过 setPointerCapture，
@@ -4856,9 +4925,9 @@ try {
         sx = e.clientX; sy = e.clientY; ox = TH_MAP_STATE.tx; oy = TH_MAP_STATE.ty;
         vp.classList.add('is-dragging');
         /* ★ 绝不能 setPointerCapture（见上） */
-        doc.addEventListener('pointermove', onMove, true);
-        doc.addEventListener('pointerup', onUp, true);
-        doc.addEventListener('pointercancel', onUp, true);
+        kxqLife.on(doc,'pointermove', onMove, true);
+        kxqLife.on(doc,'pointerup', onUp, true);
+        kxqLife.on(doc,'pointercancel', onUp, true);
       });
       vp.addEventListener('wheel', function (e) {
         try { e.preventDefault(); } catch (ew) {}
@@ -5265,14 +5334,14 @@ var BgmPlayer = {
           } catch (eR2) {}
         };
         try {
-          window.addEventListener('pointerdown', unlockOnce, true);
-          window.addEventListener('keydown', unlockOnce, true);
+          kxqLife.on(window,'pointerdown', unlockOnce, true);
+          kxqLife.on(window,'keydown', unlockOnce, true);
           /* ★ 2026-11-26（音乐第 8 次）：状态栏在**另一个 iframe** 里，它的点击
              到不了本 iframe 的 window ⇒ 解锁监听永远等不到。顶层文档也挂一份。 */
           try {
             if (HOST && HOST.document && HOST.document !== document) {
-              HOST.document.addEventListener('pointerdown', unlockOnce, true);
-              HOST.document.addEventListener('keydown', unlockOnce, true);
+              kxqLife.on(HOST.document,'pointerdown', unlockOnce, true);
+              kxqLife.on(HOST.document,'keydown', unlockOnce, true);
             }
           } catch (eH2) {}
         } catch (eA) {}
@@ -5550,7 +5619,7 @@ function startFloorEliminator() {
 
   eliminateFloors();
   if (!window.__th_floor_observer) {
-    window.__th_floor_observer = new MutationObserver(function () { scheduleEliminateFloors(); });
+    window.__th_floor_observer = kxqLife.observe(MutationObserver,function () { scheduleEliminateFloors(); });
     window.__th_floor_observer.observe(chatContainer, { childList: true, subtree: false });
   }
 }
@@ -10010,6 +10079,7 @@ var STYLE = `<style id="th-gal-shell-style">
 
   /* ══ 自定义开局 · 暗金色过渡暗幕 ══ */
   #th-gal-title-menu-box #th-title-btn-load { height: calc(46px * var(--ui-scale, 1)) !important; min-height: calc(46px * var(--ui-scale, 1)) !important; }
+  #th-gal-title-menu-box .th-gal-title-subrow .th-gal-title-btn.is-sub { min-width:0 !important; padding-inline:6px !important; white-space:nowrap !important; }
   #th-gal-title-menu-box .th-gal-title-subrow { justify-content: center !important; }
   #th-gal-title-menu-box .th-gal-title-btn.is-sub { flex: 0 1 180px !important; height: calc(36px * var(--ui-scale, 1)) !important; min-height: calc(36px * var(--ui-scale, 1)) !important; }
   .th-custom-curtain {
@@ -12118,7 +12188,7 @@ try {
   if (!window.__thCalClickBound) {
     window.__thCalClickBound = true;
     var __thCalDoc = (typeof getDoc === 'function' ? getDoc() : document);
-    __thCalDoc.addEventListener('click', function (ev) {
+    kxqLife.on(__thCalDoc,'click', function (ev) {
       var el = ev.target;
       if (!el || !el.closest) return;
       var op = el.closest('[data-th-calopen]');
@@ -12171,7 +12241,7 @@ try {
         thCalRender(); return;
       }
     }, true);
-    __thCalDoc.addEventListener('keydown', function (ev) {
+    kxqLife.on(__thCalDoc,'keydown', function (ev) {
       if (ev.key === 'Escape') {
         var mm = thCalModal();
         if (mm && !mm.hasAttribute('hidden')) thCalClose();
@@ -12279,6 +12349,7 @@ function findMvuGlobal() {
 }
 
 function writeVars(patch) {
+if(kxqBlocked())return false;
   if (!patch || !patch.stat_data) return false;
   var ok = false;
 
@@ -12585,7 +12656,7 @@ function thOpenSwitchShow(who) {
     }
   };
   wrap.__thKeyHandler = onKey;
-  try { doc.addEventListener('keydown', onKey, true); } catch (eAK) {}
+  try { kxqLife.on(doc,'keydown', onKey, true); } catch (eAK) {}
 }
 
 var CharMenu = {
@@ -12880,7 +12951,7 @@ var CharMenu = {
         apply(((curIdx(n2) + d) % n2 + n2) % n2, true);
       }
     }
-    try { doc.addEventListener('keydown', onKey, true); } catch (eKB) {}
+    try { kxqLife.on(doc,'keydown', onKey, true); } catch (eKB) {}
     wrap.__thKeyHandler = onKey;
 
     try { PixelAudio.playPageBlip(); } catch (eB1) {}
@@ -14017,8 +14088,8 @@ var FullscreenMode = {
     if (sc) sc.classList.add('is-on');
     try { thPaintFsBtn(shell, true); } catch (eFs1) {}
 
-    window.addEventListener('resize', this._onResize = function () { self.layout(); }, true);
-    document.addEventListener('keydown', this._onKey = function (e) {
+    kxqLife.on(window,'resize', this._onResize = function () { self.layout(); }, true);
+    kxqLife.on(document,'keydown', this._onKey = function (e) {
       if (e.key === 'Escape') self.exit();
     }, true);
     this.layoutTimer = setInterval(function () { self.layout(); }, 800);
@@ -14225,6 +14296,9 @@ function buildShellDOM() {
               '<span class="btn-text">继续游戏</span>' +
             '</button>' +
             '<div class="th-gal-title-subrow">' +
+              '<button type="button" class="th-gal-title-btn is-sub" id="th-title-btn-works">' +
+                '<span class="btn-icon">◀</span><span class="btn-text">返回选择作品</span>' +
+              '</button>' +
               '<button type="button" class="th-gal-title-btn is-sub" id="th-title-btn-version">' +
                 '<span class="btn-icon">📜</span>' +
                 '<span class="btn-text">版本查看</span>' +
@@ -14253,7 +14327,7 @@ function buildShellDOM() {
                 '<div class="th-gal-branch-desc">打字阅读 · 状态栏 · 手机上更省电</div>' +
               '</div>' +
             '</div>' +
-            '<button type="button" class="th-gal-branch-back" id="th-play-btn-back">◀ 返回主菜单</button>' +
+            '<button type="button" class="th-gal-branch-back" id="th-play-btn-back">返回选择作品</button>' +
           '</div>' +
           '<div class="th-gal-title-branch-box" id="th-gal-title-branch-box" hidden>' +
             '<div class="th-gal-branch-header">✦ 请选择起始篇章 ✦</div>' +
@@ -14285,7 +14359,7 @@ function buildShellDOM() {
                 '<div class="th-gal-branch-desc">走不出去的结界 · 五位</div>' +
               '</div>' +
             '</div>' +
-            '<button type="button" class="th-gal-branch-back" id="th-branch-btn-back">◀ 返回主菜单</button>' +
+            '<button type="button" class="th-gal-branch-back" id="th-branch-btn-back">返回玩法选择</button>' +
           '</div>' +
           /* ★ 2026-11-21：模式概念取消 —— 「选模式」这一屏整块删除，选完篇章直接进选季节。 */
           /* ══ ★ v135：选完模式之后还有一步「选季节」 ══ */
@@ -16233,7 +16307,7 @@ try {
   if (!window.__thImgReloadBound) {
     window.__thImgReloadBound = true;
     var __thImgDoc = thImgGateDoc();
-    __thImgDoc.addEventListener('click', function (ev) {
+    kxqLife.on(__thImgDoc,'click', function (ev) {
       var el = ev.target;
       var t = (el && el.closest) ? el.closest('[data-th-reloadimg]') : null;
       if (!t) return;
@@ -16242,7 +16316,7 @@ try {
       thImgReloadAll(false);
     }, true);
     /* 场景图长按 / 右键 → 只重载当前场景 */
-    __thImgDoc.addEventListener('contextmenu', function (ev) {
+    kxqLife.on(__thImgDoc,'contextmenu', function (ev) {
       var el = ev.target;
       if (!el || !el.classList || !el.classList.contains('th-gal-shell-bg-img')) return;
       try { ev.preventDefault(); ev.stopPropagation(); } catch (e1) {}
@@ -16256,7 +16330,7 @@ try {
   if (!window.__thImgGateBound) {
     window.__thImgGateBound = true;
     var __thGateDoc2 = thImgGateDoc();
-    __thGateDoc2.addEventListener('click', function (ev) {
+    kxqLife.on(__thGateDoc2,'click', function (ev) {
       var el = ev.target;
       var b = (el && el.closest) ? el.closest('[data-th-gate-act]') : null;
       if (!b) return;
@@ -16892,7 +16966,7 @@ try {
   if (!window.__thSeasonClickBound) {
     window.__thSeasonClickBound = true;
     var __thClickDoc = (typeof getDoc === 'function') ? getDoc() : document;
-    __thClickDoc.addEventListener('click', function (ev) {
+    kxqLife.on(__thClickDoc,'click', function (ev) {
       var el = ev.target;
       var t = (el && el.closest) ? el.closest('[data-th-season], [data-th-weather], [data-th-art]') : null;
       if (!t) return;
@@ -16930,7 +17004,7 @@ try {
   if (!window.__thHelpClickBound) {
     window.__thHelpClickBound = true;
     var __thHelpDoc = (typeof getDoc === 'function') ? getDoc() : document;
-    __thHelpDoc.addEventListener('click', function (ev) {
+    kxqLife.on(__thHelpDoc,'click', function (ev) {
       var el = ev.target;
       var btn = (el && el.closest) ? el.closest('[data-th-help]') : null;
       if (!btn) return;
@@ -17714,7 +17788,7 @@ function setViewportBg(img, url) {
 }
 
 
-document.addEventListener('DOMContentLoaded', function () {
+kxqLife.on(document,'DOMContentLoaded', function () {
   var img = getDoc().querySelector('.th-gal-shell-bg-img');
   if (img) { if (img.complete) fitViewportToImage(img); else img.onload = function () { fitViewportToImage(img); }; }
 });
@@ -25522,7 +25596,7 @@ function setupGlobalDialogueShield() {
     } catch (e) { return false; }
   }
 
-  window.addEventListener('dblclick', function(e) {
+  kxqLife.on(window,'dblclick', function(e) {
     if (isInsideGameShell(e.target) && !isInteractiveTarget(e.target)) {
       e.preventDefault();
       e.stopPropagation();
@@ -25531,7 +25605,7 @@ function setupGlobalDialogueShield() {
   }, true);
 
   ['pointerdown', 'mousedown', 'touchstart', 'touchend', 'click'].forEach(function(evName) {
-    window.addEventListener(evName, function(e) {
+    kxqLife.on(window,evName, function(e) {
       if (isInsideGameShell(e.target) && e.detail > 1 && !isInteractiveTarget(e.target)) {
         e.preventDefault();
         e.stopPropagation();
@@ -26855,7 +26929,7 @@ function thBuildHudPanel(shell) {
      thNotifyUpdate 函数本体保留（不删代码），以后想恢复只改这一处调用。 */
   // try {
   //   if (typeof document !== 'undefined' && document.readyState === 'loading') {
-  //     document.addEventListener('DOMContentLoaded', function () { setTimeout(thNotifyUpdate, 2200); });
+  //     kxqLife.on(document,'DOMContentLoaded', function () { setTimeout(thNotifyUpdate, 2200); });
   //   } else {
   //     setTimeout(thNotifyUpdate, 2200);
   //   }
@@ -27231,7 +27305,7 @@ function setupHudFold(shell) {
     }
 
     /* 顶栏点一下也算「在用」，续命 */
-    if (top) top.addEventListener('click', function () { thHudArmAutoClose(shell); });
+    if (top) kxqLife.on(top,'click', function () { thHudArmAutoClose(shell); });
   }
 
   /* ★ v163：自动折叠心跳 —— 400ms 一次，永不递归断链 */
@@ -27962,6 +28036,7 @@ function setupInteractions(shell) {
   }
 
   function switchSceneLocation(locName, options) {
+if(kxqBlocked())return false;
     /* ★ 图标签给的背景覆盖是绑场景的：换到别的地点就作废，不让旧图粘着不走 */
     try {
       var __lv = String(locName == null ? '' : locName).trim();
@@ -28349,25 +28424,25 @@ function setupInteractions(shell) {
     try {
       /* ★ v87：壳一变尺寸（进全屏 / 出全屏 / 拉窗口 / 转屏）就顺手把对话框重排一次，
          别等那 700ms 的巡检，也别让用户看着一个按旧尺寸切出来的扁框。 */
-      new ResizeObserver(function () {
+      kxqLife.observe(ResizeObserver,function () {
         applyFontScale();
         try { DialogueReader.refit(); } catch (eR) {}
       }).observe(shell);
     } catch (e) { }
   }
-  window.addEventListener('resize', function () {
+  kxqLife.on(window,'resize', function () {
     applyFontScale();
     try { DialogueReader.refit(); } catch (eR2) {}
   });
   try {
-    document.addEventListener('fullscreenchange', function () {
+    kxqLife.on(document,'fullscreenchange', function () {
       try { DialogueReader.refit(); } catch (eF) {}
     });
-    document.addEventListener('webkitfullscreenchange', function () {
+    kxqLife.on(document,'webkitfullscreenchange', function () {
       try { DialogueReader.refit(); } catch (eF2) {}
     });
   } catch (eFF) {}
-  document.addEventListener('click', function () {
+  kxqLife.on(document,'click', function () {
     qa('.th-gal-font-pop', shell).forEach(function (m) { m.classList.remove('active'); });
   });
   applyFontScale();
@@ -29187,7 +29262,7 @@ var MvuSelfHealing = (function() {
       doc.__thGalPanelClickMap.push({ panel: panelEl, selector: selector, handler: handler });
       if (doc.__thGalPanelClickBound) return;   /* 总委托只挂一次 */
       doc.__thGalPanelClickBound = true;
-      doc.addEventListener('click', function (ev) {
+      kxqLife.on(doc,'click', function (ev) {
         try {
           var list = doc.__thGalPanelClickMap || [];
           for (var k = 0; k < list.length; k++) {
@@ -31084,6 +31159,7 @@ function paintArcBtn(shell) {
 }
 
 async function updateContainer(shell) {
+if(kxqBlocked())return false;
   if (!shell) { try { shell = getDoc().getElementById('th-gal-shell-root'); } catch (eSh0) {} }
   if (!shell) return;
   syncEnergyUI();
@@ -31536,7 +31612,7 @@ async function updateContainer(shell) {
   try {
     if (!window.__thTitleResizeBound) {
       window.__thTitleResizeBound = true;
-      window.addEventListener('resize', function () { try { fitTitleScreen(); } catch (e) {} });
+      kxqLife.on(window,'resize', function () { try { fitTitleScreen(); } catch (e) {} });
     }
   } catch (eRB) {}
   var titleInner = shell.querySelector('.th-gal-title-inner');
@@ -31810,6 +31886,7 @@ async function updateContainer(shell) {
   var GREETING_HOME_TEXT = '<content>\n— 春日狂想曲 —\n\n请在标题界面选择你要走的篇章。\n</content>';
 
   function applyInitPatch(jsonText) {
+if(kxqBlocked())return false;
     if (!jsonText) return false;
     var ops = null;
     try { ops = JSON.parse(jsonText); } catch (e) { return false; }
@@ -32051,6 +32128,7 @@ async function updateContainer(shell) {
          切场景 + 换 BGM + 刷界面，**绝不碰第 0 楼和对话框**。
          顶栏那颗篇章扁框走的就是这条 —— 玩家正玩着，点一下不该把开场白冲掉。 */
   function startArc(idx, arc, opts) {
+if(kxqBlocked())return false;
     opts = opts || {};
     var rewriteGreeting = (opts.rewriteGreeting !== false);
     arc = normArc(arc);
@@ -32343,10 +32421,12 @@ async function updateContainer(shell) {
     function closePlayConfirm() {
       _pendingPlayAction = null;
       if (playConfirmModal) playConfirmModal.setAttribute('hidden', '');
+if(playConfirmModal)delete playConfirmModal.__kxqChoice;
     }
     function openPlayConfirm(title, desc, okText, onConfirm) {
-      if (!playConfirmModal) { if (onConfirm) onConfirm(); return; }
+      if (!playConfirmModal) { if (window.top.confirm(title+'\n'+desc)&&onConfirm) onConfirm(); return; }
       _pendingPlayAction = onConfirm;
+playConfirmModal.__kxqChoice={key:kxqRoute.read().key,run:onConfirm};
       if (playConfirmTitle) playConfirmTitle.textContent = title;
       if (playConfirmDesc) playConfirmDesc.textContent = desc;
       if (playConfirmOk) playConfirmOk.textContent = okText || '确认';
@@ -32362,7 +32442,7 @@ async function updateContainer(shell) {
       playConfirmOk.onclick = function (e) {
         e.stopPropagation();
         try { PixelAudio.playSelect(); } catch (eA) {}
-        var fnGo = _pendingPlayAction;
+var entry=playConfirmModal&&playConfirmModal.__kxqChoice;var fnGo=entry?(entry.key===kxqRoute.read().key?entry.run:null):_pendingPlayAction;
         closePlayConfirm();
         if (typeof fnGo === 'function') fnGo();
       };
@@ -32390,7 +32470,7 @@ async function updateContainer(shell) {
         try { PixelAudio.playSelect(); } catch (eA) {}
         openPlayConfirm(
           '确认切换到【文字版】？',
-          '切换到酒馆原生文字阅读模式会写入设置并自动刷新网页，请确认不是误触。',
+          '切换时会刷新网页，清理当前界面的临时缓存。这是正常现象，刷新后重新进入这张角色卡即可。',
           '确认切换并刷新',
           function () {
             var fn = findSwitcher();
@@ -32400,7 +32480,7 @@ async function updateContainer(shell) {
             }
             cardText.classList.add('is-busy');
             popToast('正在切换成文字版…（会写卡数据并自动刷新）');
-            Promise.resolve(fn('text')).then(function (r) {
+            Promise.resolve(fn('text','play-dialog')).then(function (r) {
               if (r && r.fatal) {
                 cardText.classList.remove('is-busy');
                 popToast('✗ 切换没成功，已停在游戏版。' + ((r.errs && r.errs[0]) ? ('原因：' + r.errs[0]) : ''));
@@ -32423,13 +32503,16 @@ async function updateContainer(shell) {
         try { PixelAudio.playSelect(); } catch (eA) {}
         writeTitleState('menu');
         applyTitleState();
+        // 先收起玩法页，作品页的返回键仍可进入主菜单。
+        var works = shell.querySelector('#th-title-btn-works');
+        if (works) works.click();
       };
     }
   })();
 
   /* ★ 2026-12-13：回到游戏按钮已彻底移除 */
 
-  // 2. 点击【返回主菜单】
+  // 2. 篇章页退回玩法选择
   if (btnBranchBack) {
     btnBranchBack.onclick = function (e) {
       e.stopPropagation();
@@ -32673,6 +32756,7 @@ async function updateContainer(shell) {
     } catch (eCv) {}
   }
   function thLaunchCustomOpening(arc, opts) {
+if(kxqBlocked())return false;
     opts = opts || {};
     arc = normArc(arc);
     var targetLoc = String(opts.targetLoc || '').trim() || arcHomePlace(arc);
@@ -32887,7 +32971,7 @@ async function updateContainer(shell) {
     if (!window.__thTitleDelegate) {
       window.__thTitleDelegate = 1;
       var __tdDoc = getDoc();
-      __tdDoc.addEventListener('click', function (ev) {
+      kxqLife.on(__tdDoc,'click', function (ev) {
         var t = ev.target;
         if (!t || !t.closest) return;
         var card = null;
@@ -33243,6 +33327,7 @@ var _thRestoreDepth = 0;
 var _thRestoreDoneKey = '';
 
 function restoreSavedPlace(shell) {
+if(kxqBlocked())return false;
   if (!shell) return;
   if (_thRestoreDepth > 0) return;                 /* ★ 防重入：正在恢复，直接走开 */
   var scene = shell.getAttribute('data-scene') || '开场白';
@@ -33412,6 +33497,7 @@ function watchShellHealth() {
 }
 
 function mountInSlot() {
+if(kxqBlocked())return;
   var doc = getDoc();
   if (!doc.getElementById('th-gal-shell-style')) {
     doc.head.insertAdjacentHTML('beforeend', STYLE);
@@ -33699,7 +33785,7 @@ setInterval(function() {
 /* ══ ★ 22:20：开机任务不再挂 load 事件 ═══════════════════════════
    ★ 这是本文件里最隐蔽的一次「代码在、但永远不会跑」：
      热更脚本是 loader 用 createElement('script') 注入的，注入时机在
-     页面 load 之后 —— 而 window.addEventListener('load', …) 在 load
+     页面 load 之后 —— 而 kxqLife.on(window,'load', …) 在 load
      已经触发过的页面上**永远不会被调用**。
      所以挂在这里的世界书自动同步、背景音乐自动播放，一次都没执行过。
      现在改成：readyState 已是 complete 就延时直接跑，否则才等 load。 */
@@ -33759,7 +33845,7 @@ try {
   if (getDoc().readyState === 'complete') {
     thBootTasks();                    /* 注入时页面已 load 完：直接跑 */
   } else {
-    window.addEventListener('load', thBootTasks, { once: true });
+    kxqLife.on(window,'load', thBootTasks, { once: true });
     /* 双保险：万一 load 也错过了（iframe 里 readyState 不报 complete），12 秒后兜一次 */
     setTimeout(function () { try { if (!window.__thWbAuto) thBootTasks(); } catch (eD) {} }, 12000);
   }
@@ -34064,7 +34150,7 @@ function thAutoDriveMvu(retry) {
 try {
   if (typeof eventOn === 'function') {
     var evs = typeof tavern_events !== 'undefined' ? tavern_events : {};
-    eventOn(evs.MESSAGE_RECEIVED || 'MESSAGE_RECEIVED', function(msgId) {
+    kxqLife.listen(eventOn,evs.MESSAGE_RECEIVED || 'MESSAGE_RECEIVED', function(msgId) {
       /* ★ v81：自己刚发出去的那条不算「收到回复」，别把才亮起来的转圈掐了 */
       try {
         var ctxR = getStContext();
@@ -34090,7 +34176,7 @@ try {
       try { thDreamFavHeal(); } catch (eDreamHeal) {}
       try { setTimeout(thAutoDriveMvu, 1600); } catch (eAD) {}
     });
-    eventOn(evs.GENERATION_STARTED || 'GENERATION_STARTED', function() {
+    kxqLife.listen(eventOn,evs.GENERATION_STARTED || 'GENERATION_STARTED', function() {
       genRoundStart();   /* ★ v93：新的一轮，清掉停止闩锁 */
       /* ★ v96：新的一轮必须清掉上一轮的宿主信号记忆 ——
          否则上一轮记下的「见过酒馆停止」会残留，
@@ -34101,7 +34187,7 @@ try {
       setGeneratingState(true);
       try { MvuSelfHealing.markStreaming(); } catch (eMvuStart) {}
     });
-    eventOn(evs.GENERATION_STOPPED || 'GENERATION_STOPPED', function() {
+    kxqLife.listen(eventOn,evs.GENERATION_STOPPED || 'GENERATION_STOPPED', function() {
       _isGeneratingPersistentLock = false;
       setGeneratingState(false);
       mountInSlot();
@@ -34114,7 +34200,7 @@ try {
     /* ★ v93：GENERATION_ENDED 是新一代酒馆的「推进结束」，有就一定要接上。
        独立 try：这条路酒馆版本不认、eventOn 抛错，也不许带崩下面所有注册。 */
     try {
-      eventOn(evs.GENERATION_ENDED || 'GENERATION_ENDED', function() {
+      kxqLife.listen(eventOn,evs.GENERATION_ENDED || 'GENERATION_ENDED', function() {
         _isGeneratingPersistentLock = false;
         setGeneratingState(false);
         genRoundStop();
@@ -34125,7 +34211,7 @@ try {
     } catch (eGe) { try { console.warn('GENERATION_ENDED 事件不可用，已跳过（用 STOPPED / MESSAGE_RECEIVED 兜底）'); } catch (e2) {} }
     /* ★ v93：玩家按下发送 → 新的一轮开始，清掉停止闩锁 */
     try {
-      eventOn(evs.MESSAGE_SENT || 'MESSAGE_SENT', function() {
+      kxqLife.listen(eventOn,evs.MESSAGE_SENT || 'MESSAGE_SENT', function() {
         genRoundStart();
         /* ★ v96：玩家发起推进的这一刻就清干净（新一轮，从零开始判） */
         _sawHostSignal = false;
@@ -34134,7 +34220,7 @@ try {
       });
     } catch (eMs) { try { console.warn('MESSAGE_SENT 事件不可用，已跳过'); } catch (e3) {} }
 
-    eventOn(evs.CHARACTER_MESSAGE_RENDERED || 'CHARACTER_MESSAGE_RENDERED', function(msgId) {
+    kxqLife.listen(eventOn,evs.CHARACTER_MESSAGE_RENDERED || 'CHARACTER_MESSAGE_RENDERED', function(msgId) {
       /* LCS：这个事件在流式输出期间会反复触发，此刻正文还是半截，
          直接嗅探必然误判成「变量缺失」。这里只把判定器标成「还在输出」。 */
       try { MvuSelfHealing.markStreaming(); } catch (eMvuRen) {}
@@ -34664,7 +34750,7 @@ function thFestBindOnce() {
   } catch (e) { return; }
 
   /* 点画面推进 */
-  getDoc().addEventListener('click', function (ev) {
+  kxqLife.on(getDoc(),'click', function (ev) {
     if (!FestScene.playing) return;
     var el = FestScene.el();
     if (!el) return;
@@ -34683,7 +34769,7 @@ function thFestBindOnce() {
   }, true);
 
   /* 键盘：空格 / 回车 推进，Esc 直接收 */
-  getDoc().addEventListener('keydown', function (ev) {
+  kxqLife.on(getDoc(),'keydown', function (ev) {
     if (!FestScene.playing) return;
     var k = ev.key;
     if (k === ' ' || k === 'Enter' || k === 'ArrowRight') {
@@ -38046,7 +38132,7 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
         if (!d || !d.addEventListener) return;
         for (var i = 0; i < seenDocs.length; i++) if (seenDocs[i] === d) return;
         seenDocs.push(d);
-        try { d.addEventListener('click', onClick, true); } catch (eA) {}
+        try { kxqLife.on(d,'click', onClick, true); } catch (eA) {}
       }
       addTo(RDOC());
       try { addTo(document); } catch (eD1) {}
@@ -38097,3 +38183,4 @@ try {
   } catch (eSprGallery2) {}
 
 })();
+});

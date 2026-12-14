@@ -1143,6 +1143,7 @@
        新插图   → 新图优先；新图没有（角色整套 / 单个动作）→ 旧图
        新旧融合 → 两套拼一条队列（新在前、旧接后、URL 去重） */
   function poolOf(key) {
+if(window.top.__kxqActiveGame==='summer'){var p=(window.top.__KXQ_POOLS||{})[key];return p&&p.length?p:null;}
     var v = galArtSetOf();
     var op = GALLERY_POOLS[key];
     var np = NEW_ART_GALLERY_POOLS[key];

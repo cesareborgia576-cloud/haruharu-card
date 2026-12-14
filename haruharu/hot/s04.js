@@ -846,6 +846,7 @@
   function inArcName(n) {
     var name = String(n || '').trim();
     if (!name) return false;
+try{if(window.top.sprWorkModeNow&&window.top.sprWorkModeNow()==='summer')return ARC_PEOPLE['夏日乡间'].includes(name);}catch(eSummerNames){}
     var cur = currentArcOf();
     if ((ARC_PEOPLE[cur] || []).indexOf(name) >= 0) return true;
     /* 在别的篇章名单里的，一律不算本篇章的人 */
@@ -944,6 +945,7 @@
     return map;
   }
   function charBlurbs() {
+try{if(window.top.sprWorkModeNow&&window.top.sprWorkModeNow()==='summer')return [];}catch(eSummerBlurbs){}
     if (BLURB_CACHE) return BLURB_CACHE;
     var list = [];
     try {
@@ -1108,6 +1110,7 @@
   }
 
   function loadPlaces() {
+try{if(window.top.sprWorkModeNow&&window.top.sprWorkModeNow()==='summer')return ["姑姑家·玄关","姑姑家·客厅","姑姑家·厨房","结衣的房间","莉音的房间","姑姑家·主卧","姑姑家·更衣室","姑姑家·厕所","姑姑家·浴室","山上","山上·山腰","山上·山顶","河边","公园","学校","学校·教室","学校·保健室","学校·操场","体育仓库","商店门口","商店","商店·里间","海边","海边·礁石"];}catch(eSummerPlaces){}
     /* ★ 按篇章取地点表：公寓篇读「地点总表 公寓篇」，乡村篇读「地点总表 夏日乡间」。
        以前不看篇章，公寓篇也从乡村表里抄地名 → 会冒出小卖铺、春日家这种不该出现的地名。 */
     try {

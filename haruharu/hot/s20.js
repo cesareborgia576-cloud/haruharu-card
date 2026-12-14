@@ -1,3 +1,23 @@
+(function registerGame(id,work,run){
+  const H=window.top||window;
+  const mode=(H.location.hash.match(/#sprmode=(game|text)/i)||[])[1]||H.localStorage.getItem('SPR_UI_MODE')||H.localStorage.getItem('SPR_UNIFIED_MODE')||'game';
+  if(mode==='text'){
+    run({
+      active:true,
+      on:(n,...args)=>n.addEventListener(...args),observe:(C,f)=>new C(f),listen:(f,...args)=>f(...args),
+      setTimeout:window.setTimeout.bind(window),clearTimeout:window.clearTimeout.bind(window),
+      setInterval:window.setInterval.bind(window),clearInterval:window.clearInterval.bind(window)
+    });
+    return
+  }
+  const modules=H.__kxqGameModules||(H.__kxqGameModules=new Map());
+  const m={id,work,run,core:id===2||id===15,frame:window,life:null};
+  modules.get(id)?.life?.stop();
+  modules.set(id,m);
+  window.addEventListener('pagehide',()=>{if(modules.get(id)===m){m.life?.stop();modules.delete(id)}},{once:true});
+  if(H.__kxqMountModule)H.__kxqMountModule(m)
+})(20,"spring",function(kxqLife){
+const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
 /* ══ 关系网（独立脚本 · 两种模式都加载）═══════════════════════════════
    作者：「是他妈的文字版的那个关系网的按钮点不了」。
    ── 真凶 ──
@@ -29,6 +49,55 @@ function showToast(m) {
     } catch (eGH0) {}
     if (!_sprGM) { try { var _sprGL = _sprGW.localStorage.getItem('SPR_UI_MODE'); if (_sprGL === 'text' || _sprGL === 'game') _sprGM = _sprGL; } catch (eGL0) {} }
     if (!_sprGM) { try { var _sprGL2 = _sprGW.localStorage.getItem('SPR_UNIFIED_MODE'); if (_sprGL2 === 'text' || _sprGL2 === 'game') _sprGM = _sprGL2; } catch (eGL2) {} }
+var kxqRoute=(function route(H){
+ // Only look at data belonging to the current chat. A blank title has schema defaults, not a selected story.
+ function read(){
+   let c={};try{c=H.SillyTavern.getContext()}catch(_){}
+   const ch=(c.characters||[])[c.characterId]||{}, id=c.chatId||c.chat_metadata?.chat_id||ch.chat||'';
+   const key=id?'KXQ.work.1/'+JSON.stringify([ch.avatar||c.characterId||'',id]):'';
+   const a=c.chat||[], last=a[a.length-1], first=a[0]?.mes||'';
+   let chosen='',saved='';
+   try{if(key)chosen=H.localStorage.getItem(key)}catch(_){}
+   function story(v){
+     const sd=v?.stat_data;if(!sd)return '';
+     const list=sd.主要角色列表||{}, arc=sd.全局?.当前篇章, loc=sd.主角信息?.地点;
+     if(a.length<=1&&(!loc||loc==='开场白')&&/【开局\s*·|请在标题界面/.test(first))return '';if(list.结衣||list.莉音||list.美雪||/^(姑姑家·|莉音的房间|结衣的房间)/.test(loc))return 'summer';
+     if(list.白坂结奈||list.神代凛音||list.神谷奈绪)return 'spring';
+     if(a.length>1||loc&&loc!=='开场白'){
+       if(arc==='夏日乡间'&&sd.全局?.作品模式==='原作'||arc==='村子')return 'summer';
+       if(/^(公寓|神社|夏越村)$/.test(arc))return 'spring';
+       if(sd.全局?.作品模式)return sd.全局.作品模式==='原作'?'summer':'spring'
+     }
+     return ''
+   }
+   const v=last?.variables;
+   saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
+   if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
+   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上/.test(first))saved='spring';
+   const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
+   return {key,saved,work};
+ }
+ function get(mode){
+   const state=read();
+   let w=state.work;
+   if(!w&&mode==='game'){
+     try{
+       const hint=JSON.parse(H.sessionStorage.getItem('KXQ.reloadWork')||'null');
+       if(hint&&Date.now()<hint.until&&(!state.key||hint.key===state.key||!H.SillyTavern?.getContext()?.chat?.length))w=hint.work;
+     }catch(_){}
+   }
+   if(!w&&mode==='text'){try{w=H.localStorage.getItem('SPR_OPEN_VER')==='spring'?'spring':'summer'}catch(_){}}
+   return w||(mode!=='text'&&H.__kxqActiveGame==='summer'?'summer':'spring')
+ }
+ function remember(w){
+   const r=read();if(!r.key||r.saved&&r.saved!==w)return false;
+   try{H.localStorage.setItem(r.key,w);H.localStorage.setItem('SPR_OPEN_VER',w);H.localStorage.setItem('SPR_CONTENT_MODE',w);return true}catch(_){return false}
+ }
+ function boot(work){
+   try{H.sessionStorage.setItem('KXQ.reloadWork',JSON.stringify({key:read().key,work,until:Date.now()+180000}))}catch(_){}
+ }
+ return {get,read,remember,boot}
+})(window.top||window);
     if (_sprGM === 'text') return;
   } catch (eGG0) {}
 
@@ -1119,7 +1188,7 @@ function showToast(m) {
         if (!d || !d.addEventListener) return;
         for (var i = 0; i < seenDocs.length; i++) if (seenDocs[i] === d) return;
         seenDocs.push(d);
-        try { d.addEventListener('click', onClick, true); } catch (eA) {}
+        try { kxqLife.on(d,'click', onClick, true); } catch (eA) {}
       }
       addTo(RDOC());
       try { addTo(document); } catch (eD1) {}
@@ -1128,3 +1197,4 @@ function showToast(m) {
     })();
   } catch (eDeleg) {}
 })();
+});

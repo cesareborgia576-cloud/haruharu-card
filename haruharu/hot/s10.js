@@ -195,7 +195,55 @@
   /* 文字版：记住玩家上次选的版本；只有第一次（没有记录）才默认夏日。
      ⚠ 以前这里每次开机都写死 summer，玩家选了春日、下次进来又被切回夏日。 */
   var _savedOv = '';
-  try { _savedOv = String(localStorage.getItem('SPR_OPEN_VER') || ''); } catch (eSv0) {}
+var kxqRoute=(function route(H){
+ // Only look at data belonging to the current chat. A blank title has schema defaults, not a selected story.
+ function read(){
+   let c={};try{c=H.SillyTavern.getContext()}catch(_){}
+   const ch=(c.characters||[])[c.characterId]||{}, id=c.chatId||c.chat_metadata?.chat_id||ch.chat||'';
+   const key=id?'KXQ.work.1/'+JSON.stringify([ch.avatar||c.characterId||'',id]):'';
+   const a=c.chat||[], last=a[a.length-1], first=a[0]?.mes||'';
+   let chosen='',saved='';
+   try{if(key)chosen=H.localStorage.getItem(key)}catch(_){}
+   function story(v){
+     const sd=v?.stat_data;if(!sd)return '';
+     const list=sd.主要角色列表||{}, arc=sd.全局?.当前篇章, loc=sd.主角信息?.地点;
+     if(a.length<=1&&(!loc||loc==='开场白')&&/【开局\s*·|请在标题界面/.test(first))return '';if(list.结衣||list.莉音||list.美雪||/^(姑姑家·|莉音的房间|结衣的房间)/.test(loc))return 'summer';
+     if(list.白坂结奈||list.神代凛音||list.神谷奈绪)return 'spring';
+     if(a.length>1||loc&&loc!=='开场白'){
+       if(arc==='夏日乡间'&&sd.全局?.作品模式==='原作'||arc==='村子')return 'summer';
+       if(/^(公寓|神社|夏越村)$/.test(arc))return 'spring';
+       if(sd.全局?.作品模式)return sd.全局.作品模式==='原作'?'summer':'spring'
+     }
+     return ''
+   }
+   const v=last?.variables;
+   saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
+   if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
+   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上/.test(first))saved='spring';
+   const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
+   return {key,saved,work};
+ }
+ function get(mode){
+   const state=read();
+   let w=state.work;
+   if(!w&&mode==='game'){
+     try{
+       const hint=JSON.parse(H.sessionStorage.getItem('KXQ.reloadWork')||'null');
+       if(hint&&Date.now()<hint.until&&(!state.key||hint.key===state.key||!H.SillyTavern?.getContext()?.chat?.length))w=hint.work;
+     }catch(_){}
+   }
+   if(!w&&mode==='text'){try{w=H.localStorage.getItem('SPR_OPEN_VER')==='spring'?'spring':'summer'}catch(_){}}
+   return w||(mode!=='text'&&H.__kxqActiveGame==='summer'?'summer':'spring')
+ }
+ function remember(w){
+   const r=read();if(!r.key||r.saved&&r.saved!==w)return false;
+   try{H.localStorage.setItem(r.key,w);H.localStorage.setItem('SPR_OPEN_VER',w);H.localStorage.setItem('SPR_CONTENT_MODE',w);return true}catch(_){return false}
+ }
+ function boot(work){
+   try{H.sessionStorage.setItem('KXQ.reloadWork',JSON.stringify({key:read().key,work,until:Date.now()+180000}))}catch(_){}
+ }
+ return {get,read,remember,boot}
+})(window.top||window); _savedOv=kxqRoute.get('text');
   var OPEN_VER = (_savedOv === 'spring') ? 'spring' : 'summer';
   var ARCS = (OPEN_VER === 'spring' ? SPRING_ARCS : SUMMER_ARCS).slice();
   try { localStorage.setItem('SPR_OPEN_VER', OPEN_VER); localStorage.setItem('SPR_CONTENT_MODE', OPEN_VER); } catch (eSv) {}
@@ -238,6 +286,7 @@
     } catch (e) {}
   }
   function applyVer(v) {
+if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
     OPEN_VER = (v === 'spring') ? 'spring' : 'summer';
     ARCS = (OPEN_VER === 'spring' ? SPRING_ARCS : SUMMER_ARCS).slice();
     try { localStorage.setItem('SPR_OPEN_VER', OPEN_VER); localStorage.setItem('SPR_CONTENT_MODE', OPEN_VER); } catch (e0) {}
@@ -1099,7 +1148,7 @@
         }
       } catch (e3) {}
       if (!txt) txt = String(coverGet('__TH_WB_EXPECT_VER__') || '');
-      txt = 'v2.20';
+      txt = 'v2.30';
       el.textContent = txt;
     } catch (e4) {}
   }
