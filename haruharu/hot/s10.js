@@ -61,12 +61,12 @@
      所以**改了样式就必须换 id 尾号**，否则老页面 DOM 里那坨旧 CSS 会一直赢
      （新规则根本没被插进去，看起来就成了「改了没生效」）。
      ★ v1.28：重做「想玩 Galgame 版点我」那条（两行排版 + 蓝灰配色）→ 换号。 */
-  var STYLE_VER = 'v5';
+  var STYLE_VER = 'a1';
   var DONE_KEY = 'thStartDone';
   /* ★ v1.28：REV 是面板 DOM 的版本戳（renderPanel 里拿它判「已经在，别动」）。
      改结构就要换，否则老页面里那份旧 DOM 会被认成「已渲染」而不再重建
      —— 新加的那颗「切过去 ›」胶囊就永远长不出来。 */
-  var REV = 'thso-v2';
+  var REV = 'thso-v3';
   /* ★ v9.16 关键词触发（参考天元录 07）★
      开场白第 0 楼里放一个【开局 · xxx】标签；脚本扫到它才认定"这是开局楼"，
      把面板挂上去，再把标签文本抹掉（玩家看不到，AI 也不会把它当正文读）。
@@ -336,6 +336,37 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
     '</svg>';
   function sakuraSvg(sz) { return SAKURA_SVG.replace(/__SZ__/g, String(sz || 20)); }
 
+  /* 设计稿图标（描边风）与主题樱花 */
+  var K_ICO = {
+    user: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+    users: '<path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.2a3.5 3.5 0 0 1 0 6.6"/><path d="M17.6 13.7A6.5 6.5 0 0 1 21.5 20"/>',
+    map: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+    spark: '<path d="M11 3.5 12.8 8.2 17.5 10l-4.7 1.8L11 16.5 9.2 11.8 4.5 10l4.7-1.8L11 3.5Z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/>',
+    tag: '<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a2 2 0 0 1 1.4.6l6.4 6.4a2 2 0 0 1 0 2.8l-6.1 6.1a2 2 0 0 1-2.8 0L4.1 13.9a2 2 0 0 1-.6-1.3Z"/><circle cx="8" cy="8" r="1.4"/>',
+    sliders: '<path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+    cloud: '<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5a4.25 4.25 0 0 1 0 8.5H7Z"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    flag: '<path d="M5 21V4M5 5h11l-1.6 3.2L16 11.4H5"/>',
+    game: '<path d="M7 8h10a5 5 0 0 1 5 5v1.5A3.5 3.5 0 0 1 15.5 17l-1.2-1.6H9.7L8.5 17A3.5 3.5 0 0 1 2 14.5V13a5 5 0 0 1 5-5Z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="17.5" cy="13.5" r=".9"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>',
+    down: '<path d="M6 9l6 6 6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M12 5v14M5 12h14"/>',
+    here: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'
+  };
+  function ico(k) {
+    return '<svg class="k-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (K_ICO[k] || '') + '</svg>';
+  }
+  function sakuraD(sz) {
+    var p = [0, 72, 144, 216, 288];
+    return '<svg class="k-sakura" viewBox="0 0 48 48" width="' + sz + '" height="' + sz + '" aria-hidden="true">'
+      + '<g fill="currentColor">' + p.map(function (a) { return '<ellipse cx="24" cy="13" rx="6.2" ry="8.6"' + (a ? ' transform="rotate(' + a + ' 24 24)"' : '') + '/>'; }).join('') + '</g>'
+      + '<g fill="var(--sakura-in)" opacity=".6">' + p.map(function (a) { return '<ellipse cx="24" cy="13" rx="2.6" ry="5.4"' + (a ? ' transform="rotate(' + a + ' 24 24)"' : '') + '/>'; }).join('') + '</g>'
+      + '<circle cx="24" cy="24" r="4.2" fill="var(--sakura-core)"/></svg>';
+  }
+
   /* ══════════════ 状态 ══════════════ */
   var state = {
     open: false,          /* 面板当前是否要出现 */
@@ -530,6 +561,26 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
     } catch (e) {}
     return '';
   }
+
+  /* 卡上的开场白正文（不是聊天里那份拷贝）。
+     ★ 2026-12-14（作者：公寓开局人物变量没写入）：聊天里的开场白是创建时的旧拷贝，
+     公寓篇本来就不带 <JSONPatch>，只读聊天那份永远读不到人物种子；这里补读卡上的同一篇。 */
+  function cardGreetingText(idx) {
+    try {
+      var ctx = getStContext();
+      var ch = ctx && ctx.characters && ctx.characters[ctx.characterId];
+      if (!ch) return '';
+      var d = ch.data || ch;
+      if (!idx) return String(d.first_mes || '');
+      var alt = d.alternate_greetings || [];
+      return String(alt[idx - 1] || '');
+    } catch (e) { return ''; }
+  }
+
+  /* 公寓篇最后一层人物种子（和春日核心 APARTMENT_INIT_PATCH_JSON 同一份值）。
+     ★ 2026-12-14：热更版 / 缓存卡都改不了卡里的开场白正文，只能由脚本自带；
+     本文件回读时会和核心那份逐条比对，防止两边漂移。 */
+  var SPR_APT_SEED = [{"op":"replace","path":"/时间/年份","value":2018},{"op":"replace","path":"/时间/月份","value":7},{"op":"replace","path":"/时间/日期","value":28},{"op":"replace","path":"/时间/精确时间","value":"21:40"},{"op":"replace","path":"/全局/当前篇章","value":"公寓"},{"op":"insert","path":"/主要角色列表/神谷奈绪","value":{"姓名":"神谷奈绪","心里话":"他昨天就走过这段楼梯。我就是想让他再上来一次。","剧情线":"初始日常","好感度":20,"小穴":"饱满柔软，颜色浅。","奶子":"E罩杯，圆水滴形，乳晕浅粉。","足部":"白皙纤秀。","大腿":"线条柔软，被长裙遮着。","警惕值":0,"恶堕值":0,"被偷拍照片":0,"地点":"公寓2楼走廊-203号门","在场状态":false,"正在做":"做家务","具体正在做":"蹲在203门口给垃圾袋打结，打完了拎起来起身关门","穿着":"黑色短款开衫（长袖、下摆只到胸下），内搭白色低领背心，下身米黄色高腰半身裙（前片有斜裁的褶）"}},{"op":"insert","path":"/主要角色列表/桃崎千鹤","value":{"姓名":"桃崎千鹤","心里话":"汤再煮一会儿就稠了。今天多煮了一些，也不知道煮给谁。","剧情线":"初始日常","好感度":20,"小穴":"饱满干净，颜色浅。","奶子":"E罩杯，饱满挺立，乳晕浅粉。","足部":"白皙，脚背好看。","大腿":"匀称柔软，线条舒展。","警惕值":0,"恶堕值":0,"被偷拍照片":0,"地点":"公寓3楼走廊-303号门","在场状态":false,"正在做":"下厨","具体正在做":"站在303门口，手里捏着刚摘下来的发圈，头发松了一半","穿着":"白色细吊带背心（面料薄、贴身），外面披一件米白粗针织开衫（麻花纹、袖子宽松），下身驼色高腰百褶长裤"}},{"op":"insert","path":"/主要角色列表/白坂结奈","value":{"姓名":"白坂结奈","心里话":"弟弟总算搬来了这栋楼，以后想见他连车都不用开。","剧情线":"初始日常","好感度":90,"小穴":"饱满柔软。","奶子":"E罩杯，丰满白皙。","足部":"精致优美。","大腿":"白皙嫩滑。","警惕值":0,"恶堕值":80,"被偷拍照片":0,"地点":"301室-客厅","在场状态":true,"正在做":"做家务","具体正在做":"在 301 的客厅里把最后一摞纸箱推到墙边，直起腰抹了把汗","穿着":"白色宽松长袖T恤（圆领、袖子挽到小臂），下身蓝色牛仔短裤（裤脚翻边），腿上黑色薄丝袜"}},{"op":"insert","path":"/主要角色列表/水野千晴","value":{"姓名":"水野千晴","心里话":"今天锅里又多煮了一份……大概只是习惯吧。","剧情线":"初始日常","好感度":20,"小穴":"柔软温润。","奶子":"G罩杯，白皙柔软，乳晕淡粉。","足部":"白皙纤秀。","大腿":"线条柔和。","警惕值":0,"恶堕值":0,"被偷拍照片":0,"地点":"公寓4楼走廊","在场状态":false,"正在做":"做家务","具体正在做":"端着刚擦干净的窗台抹布，听见楼梯响，回头看了一眼","穿着":"淡色系棉麻长裙，外面搭一条半身围裙"}},{"op":"insert","path":"/主要角色列表/藤宫紫苑","value":{"姓名":"藤宫紫苑","心里话":"雨、旧棉布。今天多了点别的，一时说不上来。","剧情线":"初始日常","好感度":20,"小穴":"饱满柔软。","奶子":"G罩杯，饱满柔软，乳晕浅褐。","足部":"白皙纤长。","大腿":"线条圆润。","警惕值":0,"恶堕值":0,"被偷拍照片":0,"地点":"公寓4楼走廊-407号门","在场状态":false,"正在做":"娱乐","具体正在做":"倚在 407 门边，隔着走廊抬眼，笑意留在眼尾，没把话说完","穿着":"浅紫色吊带长裙（细肩带、裙身垂坠），外面罩一件米白薄纱长外套（料子透、袖子宽），腰间系一条金色编织腰链"}},{"op":"insert","path":"/主角信息/地点","value":"301室-客厅"},{"op":"insert","path":"/主角信息/零花钱","value":0},{"op":"insert","path":"/主角信息/精力值","value":40},{"op":"insert","path":"/主角信息/背包","value":{}},{"op":"insert","path":"/苦主列表/智本大和","value":{"姓名":"智本大和","心里话":"她弟弟来了……那我今天是不是该早点走。","地点":"301室-客厅","心理阶段":"阶段一-无敌意","在场状态":true,"正在做":"娱乐","具体正在做":"坐在 301 客厅的沙发边上，手放在膝盖上，几次想开口又咽了回去"}}];
 
   /* ══════════════ 完成判据（三路，照天元录 guessDone 的兜底思路）══════════════
      ① chat flag thStartDone —— 本面板自己写的，最可信
@@ -740,6 +791,44 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
     return errs;
   }
 
+  /* ★ 2026-12-14：春日开局把夏日那 8 个人从名单里抠掉。
+     writeStatData 走 deepMergeInto —— 只覆盖不删除。上一版错误兜底写进来的
+     美雪/结衣/莉音/镜/灯里/凉花/雫/美月 会永远留在「主要角色列表」里：
+     状态栏人物页、关系网、立绘、推演全都还在认他们，连 kxqRoute.read()
+     都会因为「list.结衣」把整局判成夏日。旧档重新确认一次开局即可修回来。
+     ⚠ 只删这 8 个夏日专有名字：春日三篇没有同名角色，不会误伤。 */
+  var SUMMER_ONLY_NAMES = ['美雪', '结衣', '莉音', '镜', '灯里', '凉花', '雫', '美月'];
+  function purgeSummerRoster() {
+    var mvu = findMvuGlobal();
+    if (!mvu || typeof mvu.getMvuData !== 'function' || typeof mvu.replaceMvuData !== 'function') return 0;
+    var targets = [{ type: 'chat' }, { type: 'message', message_id: 'latest' }];
+    var removed = 0;
+    for (var i = 0; i < targets.length; i++) {
+      try {
+        var root = mvu.getMvuData(targets[i]);
+        if (!root || typeof root !== 'object') continue;
+        var sd = root.stat_data || root.sata_data;
+        if (!sd || typeof sd !== 'object') continue;
+        var list = sd['主要角色列表'];
+        if (!list || typeof list !== 'object') continue;
+        var hit = false;
+        for (var k = 0; k < SUMMER_ONLY_NAMES.length; k++) {
+          if (Object.prototype.hasOwnProperty.call(list, SUMMER_ONLY_NAMES[k])) {
+            delete list[SUMMER_ONLY_NAMES[k]];
+            hit = true;
+            removed++;
+          }
+        }
+        if (!hit) continue;
+        root.stat_data = sd;
+        var p = mvu.replaceMvuData(root, targets[i]);
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } catch (ePg) {}
+    }
+    if (removed) log('春日开局：已从名单里清掉夏日角色 ' + removed + ' 条');
+    return removed;
+  }
+
   /* 写完后的补写拍：只补「设置字段包」，不重发整份种子。
      MVU 异步 parseMessage 开场白时可能用不带设置的旧快照整份 replaceMvuData，
      把刚写的设置冲掉 —— 900ms / 2400ms 各补一拍，冲掉就捡回来。 */
@@ -801,8 +890,20 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
       /* ② 预设从目标开场白取种子；自定义只读补丁，不切 swipe */
       var text = arc.idx ? greetingTextOf(arc.idx) : '';
       var ops = arc.idx ? extractJsonPatch(text) : [];
-      if (!ops.length && arc.idx) {
-        /* ★ 2026-11-25：开场白缺 <JSONPatch>（公寓那篇就是这样）→ 用 10-core 的篇章种子兜底 */
+      /* ★ 2026-12-14（作者：春日公寓开局，状态栏全是夏日的 / 人物变量没写入）：
+         春日的人物种子按三条路找：聊天里的开场白 → 卡上的同一篇开场白 → 脚本自带的公寓种子。
+         绝不落到夏日核心的 __TH_ARC_SEED_OPS__：文字版里春日核心整段 return，
+         那份是夏日那一份，normArc 把一切归成「夏日乡间」，公寓会借到整村 8 个夏日角色。 */
+      if (!ops.length && arc.idx && OPEN_VER === 'spring') {
+        try {
+          var _ct = cardGreetingText(arc.idx);
+          if (_ct) { var _cops = extractJsonPatch(_ct); if (_cops.length) ops = _cops; }
+        } catch (eCardG) {}
+        if (!ops.length && String(arc.key) === '公寓') {
+          try { ops = JSON.parse(JSON.stringify(SPR_APT_SEED)); } catch (eApt0) {}
+        }
+      }
+      if (!ops.length && arc.idx && OPEN_VER !== 'spring') {
         try {
           var fnSeed = (window.__TH_ARC_SEED_OPS__ || (window.top && window.top.__TH_ARC_SEED_OPS__));
           if (typeof fnSeed === 'function') {
@@ -826,6 +927,8 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
       }
       var statObj = opsToStatData(patched);
       var errs = await writeStatData(statObj);
+      /* ★ 2026-12-14：春日开局顺手清掉夏日名单（旧档被错误兜底污染过也能修回来）。 */
+      if (OPEN_VER === 'spring') { try { purgeSummerRoster(); } catch (ePurge) {} }
       /* 2026-12-07：开局立刻落到所选落点 —— 以前只写变量不切壳，乡村篇会停在开场白黑屏 */
       try {
         var _land = '';
@@ -952,12 +1055,7 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
      全套覆盖 input / button 的酒馆默认样式 —— 主文档里酒馆的 CSS 会渗进来。 */
   function ensureStyle() {
     var doc = getDoc();
-    /* ★ v1.28：判据从「有没有这个 id」改成「有没有这个**版本**的 id」。
-       原来只要存在 #th-start-style 就直接 return —— 热更之后老页面里
-       那坨旧 CSS 还在，于是「改了样式玩家看不到」。
-       现在 id 带版本号：版本一变，旧的那个元素找不到，就会重新注入。 */
     if (doc.getElementById(STYLE_ID + '-' + STYLE_VER)) return;
-    /* 顺手把旧版本的清掉，免得两份 CSS 同时存在互相打架 */
     try {
       var olds = doc.querySelectorAll('style[id^="' + STYLE_ID + '-"]');
       for (var oi = 0; oi < olds.length; oi++) {
@@ -966,130 +1064,32 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
         }
       }
     } catch (eOld) {}
-    var css = [
-      '#' + STYLE_ID + ' { display: none; }',
-      '#' + HOST_ID + ' { margin: 10px auto 4px; max-width: min(860px, 97vw); }',
-      /* v1.2 日光配色：白底 + 深墨字 + 蓝灰主色（原夜樱深紫粉在白底上浅粉字看不清） */
-      '.thso-card { background: linear-gradient(170deg, #221d15, #1a1610) !important; border: 1px solid rgba(200,164,92,.28) !important; border-radius: 12px !important; padding: 12px 15px 11px !important; color: #f0e6d2 !important; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important; font-size: 13px !important; line-height: 1.6 !important; box-shadow: 0 10px 30px rgba(0,0,0,.45) !important; box-sizing: border-box !important; text-align: left !important; }',
-      '.thso-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 2px 2px 8px !important; margin-bottom: 8px !important; border-bottom: 1px solid rgba(200,164,92,.22) !important; background: transparent !important; }',
-      '.thso-sakura { flex: 0 0 auto !important; display: block !important; }',
-      '.thso-title { font-size: 15px !important; font-weight: 800 !important; color: #f0e6d2 !important; letter-spacing: 1px !important; line-height: 1.2 !important; }',
-      '.thso-sub { font-size: 10.5px !important; color: #b3a68c !important; letter-spacing: .4px; margin-left: auto !important; }',
-      /* ★ v1.27：文字版面板顶上的「想玩 Galgame 版点我」。
-         文字版没有壳、没有标题屏，这条是文字版玩家唯一能看到的「换模式」入口，
-         所以做成整行醒目按钮，不做成角落里的小链接。
-         ──────────────────────────────────────────────────────────────────
-         ★ v1.28 重做。作者反馈原话：「文字版的这个页太tm丑了，甚至没有美化，排版也丑。」
-         抓到的两个真问题：
-         ① 排版：`.thso-playbtn-txt` 上写了 white-space:nowrap，
-            副标题又 margin-left:auto 顶到最右 —— 三块挤在一条线上，
-            窄容器里就变成「想玩 Galgame 版点我全屏画面·立绘与对话框·点哪走哪」一坨。
-            现在改成**两行**（主标题 / 副标题各占一行），nowrap 全部删掉。
-         ② 配色：原来是金色 #c8a96b + 米黄底 #fffdf7。可这块面板从 v1.2 起
-            就是「日光配色」——白底 #ffffff、深墨字 #23272c、主色蓝灰 #3d6f9e
-            （见 ensureStyle 顶上那段注释）。金色在这套里是外来的，看着就脏。
-            现在全套改用面板自己的蓝灰系：淡蓝底 + 白图标盒 + 白胶囊箭头。
-         ⚠ 三块结构（图标 / 两行文字 / 右侧胶囊）必须都能收缩：
-           主标题要能换行，所以 body 那块给 min-width:0，否则 flex 子项
-           不会缩，长文案照样顶出去。 */
-      '.thso-playtip { margin: 0 0 12px !important; }',
-      '.thso-playbtn { display: flex !important; align-items: center !important; gap: 10px !important; width: 100% !important; box-sizing: border-box !important; padding: 9px 12px !important; border-radius: 10px !important; border: 1px solid rgba(200,164,92,.38) !important; background: linear-gradient(135deg, #26211a, #1e1a13) !important; cursor: pointer !important; text-align: left !important; font-family: inherit !important; transition: border-color .15s, background .15s, box-shadow .15s, transform .15s !important; }',
-      '.thso-playbtn:hover { border-color: #c8a45c !important; background: #2b251c !important; box-shadow: 0 4px 14px rgba(200,164,92,.18) !important; }',
-      '.thso-playbtn:active { transform: scale(.99) !important; }',
-      '.thso-playbtn.is-busy { opacity: .55 !important; pointer-events: none !important; }',
-      /* 图标装进白色小盒子里 —— 光一个 emoji 漂在彩色底上会显得脏 */
-      '.thso-playbtn-ico { flex: 0 0 auto !important; width: 32px !important; height: 32px !important; border-radius: 9px !important; display: flex !important; align-items: center !important; justify-content: center !important; background: #2b251c !important; border: 1px solid rgba(200,164,92,.30) !important; font-size: 16px !important; line-height: 1 !important; box-shadow: 0 1px 3px rgba(61,111,158,.08) !important; }',
-      /* 两行文字块：min-width:0 是关键，否则 flex 子项不肯缩、长文案顶出去 */
-      '.thso-playbtn-body { flex: 1 1 auto !important; min-width: 0 !important; display: flex !important; flex-direction: column !important; gap: 2px !important; }',
-      '.thso-playbtn-txt { font-size: 12.5px !important; font-weight: 800 !important; color: #e8cd96 !important; letter-spacing: .3px !important; line-height: 1.35 !important; }',
-      '.thso-playbtn-sub { font-size: 10.5px !important; color: #b3a68c !important; line-height: 1.4 !important; }',
-      /* 右侧胶囊：给「这是可点的」一个明确的视觉出口，不靠 hover 才看得出来 */
-      '.thso-playbtn-go { flex: 0 0 auto !important; font-size: 10.5px !important; font-weight: 800 !important; color: #d9b168 !important; padding: 5px 10px !important; border-radius: 999px !important; background: #2b251c !important; border: 1px solid rgba(200,164,92,.38) !important; white-space: nowrap !important; line-height: 1 !important; box-shadow: 0 1px 3px rgba(61,111,158,.08) !important; }',
-      '.thso-playbtn:hover .thso-playbtn-go { border-color: #c8a45c !important; background: #c8a45c !important; color: #1a1610 !important; }',
-      /* 手机上：胶囊藏掉（窄屏挤不下），字号各收一档，副标题保留 ——
-         它是「换过去能得到什么」的唯一说明，藏了玩家就只能猜。
-         ★ v1.28 修：断点从 480px 收到 560px。480 那一档在 340~480 之间
-           胶囊还留着，把文字块挤到 126px 宽，于是标题断成「想玩 Galgame 版点 / 我」——
-           一个「我」字独占一行，比藏掉胶囊难看多了。宁早藏。 */
-      '@media (max-width: 560px) { .thso-playbtn-go { display: none !important; } .thso-playbtn-txt { font-size: 12px !important; } .thso-playbtn-sub { font-size: 10px !important; } .thso-playbtn { padding: 8px 10px !important; gap: 8px !important; } .thso-playbtn-ico { width: 28px !important; height: 28px !important; font-size: 14px !important; } }',
-      /* 极窄屏（< 330px）再收一档，保证副标题也只占一行 */
-      '@media (max-width: 330px) { .thso-playbtn-sub { font-size: 9.5px !important; letter-spacing: -.1px !important; } }',
-      '.thso-sect { margin: 12px 0 2px !important; }',
-      '.thso-sect-t { font-size: 11px !important; font-weight: 700 !important; color: #d9b168 !important; margin-bottom: 6px !important; letter-spacing: .8px !important; line-height: 1.3 !important; }',
-      '.thso-cards { display: flex !important; flex-wrap: wrap !important; gap: 10px !important; }',
-      /* 季节四个一行放下（原来 3+1 换行） */
-      /* 季节四列：12px 间隔，卡片本身去掉 min-width/flex —— grid 里两者会把 4 列挤成贴边 */
-      '.thso-cards-4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px !important; }',
-      '.thso-cards-4 .thso-item { min-width: 0 !important; flex: none !important; width: auto !important; }',
-      '@media (max-width: 620px) { .thso-cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }',
-      '.thso-item { flex: 1 1 158px !important; min-width: 148px !important; min-height: 43px !important; border: 1px solid #3d3527 !important; border-radius: 10px !important; padding: 8px 11px !important; cursor: pointer !important; background: #211d16 !important; transition: border-color .15s, background .15s, box-shadow .15s !important; box-sizing: border-box !important; user-select: none !important; -webkit-user-select: none !important; }',
-      '.thso-item:hover { border-color: #c8a45c !important; background: #26211a !important; }',
-      '.thso-item.on { border-color: #c8a45c !important; background: rgba(217,177,104,.12) !important; box-shadow: 0 0 0 2px rgba(200,164,92,.18) !important; }',
-      '.thso-item-tag { font-size: 10.5px !important; color: #a89b84 !important; line-height: 1.35 !important; }',
-      '.thso-item.on .thso-item-tag { color: #e8cd96 !important; }',
-      '.thso-item-name { font-size: 13px !important; font-weight: 700 !important; color: #f0e6d2 !important; line-height: 1.4 !important; }',
-      '.thso-item-desc { font-size: 10.5px !important; color: #a89b84 !important; line-height: 1.4 !important; margin-top: 1px !important; }',
-      '.thso-grid2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px 10px !important; }',
-      '.thso-field { min-width: 0 !important; }',
-      '.thso-field label { display: block !important; font-size: 10.5px !important; color: #b3a68c !important; margin-bottom: 3px !important; font-weight: 700 !important; letter-spacing: .5px; }',
-      '.thso-field input { width: 100% !important; box-sizing: border-box !important; background: #1a1610 !important; border: 1px solid #3d3527 !important; border-radius: 8px !important; color: #f0e6d2 !important; padding: 8px 10px !important; font-size: 12.5px !important; font-family: inherit !important; outline: none !important; line-height: 1.4 !important; }',
-      '.thso-field input:focus { border-color: #c8a45c !important; box-shadow: 0 0 0 2px rgba(200,164,92,.18) !important; }',
-      '.thso-field input::placeholder { color: #6f6552 !important; }',
-      '.thso-ver-row { flex-direction: column !important; align-items: center !important; gap: 6px !important; }',
-      '.thso-ver-seg { justify-content: center !important; }',
-      '.thso-outline { width: 100% !important; box-sizing: border-box !important; min-height: 96px !important; resize: vertical !important; background: #1a1610 !important; border: 1px solid #3d3527 !important; border-radius: 8px !important; color: #f0e6d2 !important; padding: 9px 10px !important; font-size: 12.5px !important; font-family: inherit !important; line-height: 1.55 !important; outline: none !important; margin-top: 8px !important; }',
-      '.thso-outline:focus { border-color: #c8a45c !important; box-shadow: 0 0 0 2px rgba(200,164,92,.18) !important; }',
-      '.thso-outline[hidden] { display: none !important; }',
-      '.thso-outline-tip { font-size: 10.5px !important; color: #9a8c72 !important; line-height: 1.55 !important; margin-top: 6px !important; }',
-      '.thso-summary { margin: 14px 0 0 !important; border: 1px dashed rgba(200,164,92,.35) !important; border-radius: 10px !important; padding: 9px 12px !important; background: #1e1a13 !important; font-size: 12px !important; color: #d8cdb6 !important; }',
-      '.thso-summary b { color: #e8cd96 !important; font-weight: 800 !important; }',
-      '.thso-summary .thso-su-empty { color: #8a929b !important; }',
-      '.thso-cover { text-align: center !important; padding: 72px 8px 26px !important; }',
-      '.thso-cover-title { font-size: 42px !important; font-weight: 900 !important; letter-spacing: 10px !important; color: #e8cd96 !important; text-shadow: 0 2px 12px rgba(200,164,92,.35) !important; font-family: "Songti SC","STSong","Noto Serif SC",serif !important; }',
-      '.thso-cover-line { width: 120px !important; height: 1px !important; margin: 12px auto !important; background: linear-gradient(90deg, transparent, rgba(200,164,92,.75), transparent) !important; }',
-      '.thso-cover-sub { font-size: 12px !important; color: #b3a68c !important; line-height: 1.9 !important; letter-spacing: .5px !important; max-width: 520px !important; margin: 0 auto !important; }',
-      '.thso-cover-meta { margin: 34px 0 0 !important; border: 1px solid rgba(200,164,92,.22) !important; border-radius: 10px !important; background: #1e1a13 !important; padding: 8px 12px !important; }',
-      '.thso-cover-row { display: flex !important; justify-content: space-between !important; font-size: 11.5px !important; color: #a89b84 !important; padding: 3px 0 !important; }',
-      '.thso-cover-row b { color: #e8cd96 !important; }',
-      '.thso-cover-note { margin-top: 18px !important; border-left: 2px solid rgba(200,164,92,.45) !important; padding: 8px 12px !important; background: rgba(200,164,92,.05) !important; font-size: 11px !important; color: #a89b84 !important; line-height: 1.75 !important; border-radius: 0 8px 8px 0 !important; }',
-      '.thso-cover-note-t { font-weight: 800 !important; color: #d9b168 !important; margin-bottom: 4px !important; letter-spacing: 2px !important; }',
-      '.thso-actions { display: flex !important; gap: 10px !important; margin-top: 12px !important; }',
-      'button.thso-btn { flex: 1 1 auto !important; font-family: inherit !important; font-size: 13.5px !important; font-weight: 800 !important; padding: 10px 18px !important; border-radius: 10px !important; cursor: pointer !important; letter-spacing: 2px !important; transition: all .15s !important; line-height: 1.4 !important; }',
-      'button.thso-btn-confirm { background: linear-gradient(135deg, #d9b168, #b08c42) !important; border: 1px solid #c8a45c !important; color: #1a1610 !important; box-shadow: 0 4px 14px rgba(200,164,92,.28) !important; flex: 2 1 auto !important; }',
-      'button.thso-btn-confirm:hover:not(:disabled) { filter: brightness(1.08) !important; box-shadow: 0 6px 20px rgba(200,164,92,.4) !important; }',
-      'button.thso-btn:disabled { opacity: .5 !important; cursor: not-allowed !important; }',
-      'button.thso-btn-ghost { background: #26211a !important; border: 1px solid rgba(200,164,92,.30) !important; color: #d9b168 !important; }',
-      'button.thso-btn-ghost:hover { border-color: #c8a45c !important; color: #e8cd96 !important; }',
-      '.thso-note { margin-top: 9px !important; font-size: 10.5px !important; color: #8c8069 !important; line-height: 1.5 !important; }',
-      '#' + CHIP_ID + ' { position: fixed !important; right: 14px !important; bottom: 20px !important; width: 42px !important; height: 42px !important; border-radius: 50% !important; background: linear-gradient(160deg, #2b251c, #1e1a13) !important; border: 1px solid rgba(200,164,92,.38) !important; box-shadow: 0 4px 14px rgba(0,0,0,.45) !important; z-index: 9998 !important; cursor: grab !important; display: flex !important; align-items: center !important; justify-content: center !important; touch-action: none !important; user-select: none !important; -webkit-user-select: none !important; transition: transform .15s !important; }',
-      '#' + CHIP_ID + ':hover { transform: scale(1.08) !important; border-color: #c8a45c !important; }',
-      '#' + CHIP_ID + ' svg { display: block !important; }',
-      '#th-start-toast { position: fixed !important; top: 14px !important; left: 50% !important; transform: translate(-50%, -14px) !important; z-index: 100000 !important; max-width: min(88vw, 560px) !important; box-sizing: border-box !important; padding: 10px 16px !important; border-radius: 10px !important; background: #ffffff !important; border: 1px solid #d8dde3 !important; box-shadow: 0 10px 28px rgba(40,50,60,.16) !important; color: #23272c !important; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important; font-size: 12.5px !important; line-height: 1.6 !important; text-align: left !important; opacity: 0 !important; pointer-events: none !important; transition: opacity .22s ease, transform .22s ease !important; }',
-      '#th-start-toast.th-start-toast-show { opacity: 1 !important; transform: translate(-50%, 0) !important; }'
-    ,
-      '@font-face{font-family:"KXQPix";src:url("https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/kxq-assets/47952f313229253c41b99a580b4a81fe26fa9682/kxq/font/mplus-1m-regular.ttf") format("truetype");font-display:swap;}',
-      '[class*="thso-"]{border-radius:0 !important;font-family:"KXQPix","Microsoft YaHei",sans-serif !important;text-shadow:1px 1px 0 #000 !important;}',
-      '.thso-card .thso-btn,.thso-card .thso-btn.thso-btn-ghost,.thso-card .thso-item,.thso-card .thso-input,.thso-card .thso-textarea{border-radius:0 !important;}',
-      '[class*="thso-"].thso-panel,[class*="thso-"].thso-card{background:#1a1510 !important;border:2px solid #c8a45c !important;box-shadow:4px 4px 0 #000 !important;}',
-      '[class*="thso-"].thso-btn{background:#2a2116 !important;border:2px solid #c8a45c !important;box-shadow:2px 2px 0 #000 !important;color:#f0e6d2 !important;}',
-      '[class*="thso-"].thso-btn:hover{background:#3a2d1c !important;}',
-      '[class*="thso-"].thso-input,[class*="thso-"].thso-textarea{background:#0f0c08 !important;border:2px solid #4a3a22 !important;color:#f0e6d2 !important;}',
-    ,
-      '.thso-card .thso-btn,.thso-card .thso-item,.thso-card .thso-input,.thso-card .thso-textarea{border:3px solid #c8a45c !important;box-shadow:0 0 0 2px #000 !important;background:#1f1912 !important;}',
-      '.thso-card{border:3px solid #c8a45c !important;box-shadow:0 0 0 2px #000 !important;}',
-    ,
-      '.thso-card,.thso-card .thso-btn,.thso-card .thso-item{clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));-webkit-clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));}',
-      '.thso-ver-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px;}',
-      '.thso-ver-lab{font-size:11px;color:#9a8c72;letter-spacing:2px;}',
-      '.thso-ver-seg{display:inline-flex;border:2px solid #2b2b2b;box-shadow:2px 2px 0 #000;background:#fffdf6;}',
-      '.thso-ver-btn{border:0;border-right:2px solid #2b2b2b;background:transparent;color:#1a1610;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:0;padding:6px 10px;cursor:pointer;line-height:1.2;white-space:nowrap;}',
-      '.thso-ver-btn:last-child{border-right:0;}',
-      '.thso-ver-btn.on{background:#c8a45c;color:#1a1610;}',
-    ].join('\n');
+    var css = ".th{--f-sans:system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans SC\",sans-serif;\n  --f-serif:\"Songti SC\",\"STSong\",\"Noto Serif SC\",\"Source Han Serif SC\",\"SimSun\",serif;\n  --rs:6px;--rm:10px;--rl:14px;position:relative;width:100%;font-family:var(--f-sans);font-size:13px;line-height:1.6;color:var(--ink);background:var(--bg-1)}\n.th *{box-sizing:border-box}\n.th [hidden]{display:none !important}\n.no-anim .th *{animation:none !important}\n.th button{font-family:inherit}\n.th-white{\n  --bg-1:#fbf7ee;--bg-2:#fffdf7;--bg-3:#f4ecdb;--bg-4:#e9dfc8;\n  --line:#e2d4b7;--line-2:#cdb98e;--line-3:#b08a45;\n  --ink:#1a1610;--ink-2:#3a2f20;--muted:#6f5f47;--dim:#978769;\n  --acc:#8a6a2f;--acc-2:#6b4f1f;--acc-3:#b08a45;--acc-soft:rgba(176,138,69,.10);--acc-soft2:rgba(176,138,69,.20);\n  --btn-a:#d3b06a;--btn-b:#a8822f;--on-acc:#fffaf0;\n  --pink:#b4506f;--pink-soft:rgba(180,80,111,.12);--violet:#6a4aa8;--violet-soft:rgba(106,74,168,.12);--green:#3f7a4a;--green-soft:rgba(63,122,74,.12);\n  --shadow:inset 0 1px 0 rgba(255,255,255,.85),0 6px 18px rgba(96,74,30,.10);\n  --shadow-2:0 14px 34px rgba(70,50,20,.18);\n  --map-bg:#fbf7ee;--map-grid:rgba(138,106,47,.09);--map-edge:rgba(138,106,47,.36);--map-node:#fffdf7;--map-stroke:#8a6a2f;--map-lab:#3a2f20;\n  --tk-shadow:rgba(96,74,30,.18);\n  --sakura:#d98aa6;--sakura-in:#fff;--sakura-core:#c9a55a;\n  --tex:repeating-linear-gradient(0deg,rgba(120,90,40,.024) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,40,.018) 0 1px,transparent 1px 4px);\n  border:1px solid var(--line-2)}\n.th-gold{\n  --bg-1:#1a1610;--bg-2:#221d15;--bg-3:#15120d;--bg-4:#2e2619;\n  --line:rgba(200,164,92,.20);--line-2:rgba(200,164,92,.38);--line-3:#c8a45c;\n  --ink:#f0e6d2;--ink-2:#f6e3b4;--muted:#b3a68c;--dim:#8c8069;\n  --acc:#c8a45c;--acc-2:#e8cd96;--acc-3:#f6e3b4;--acc-soft:rgba(200,164,92,.10);--acc-soft2:rgba(200,164,92,.20);\n  --btn-a:#f0d79a;--btn-b:#c8a45c;--on-acc:#1a1408;\n  --pink:#e88aa8;--pink-soft:rgba(232,138,168,.14);--violet:#a88ce0;--violet-soft:rgba(168,140,224,.14);--green:#8fd8a8;--green-soft:rgba(143,216,168,.12);\n  --shadow:inset 0 1px 0 rgba(246,227,180,.07),0 8px 22px rgba(0,0,0,.38);\n  --shadow-2:0 16px 40px rgba(0,0,0,.6);\n  --map-bg:#100d09;--map-grid:rgba(200,164,92,.07);--map-edge:rgba(200,164,92,.34);--map-node:#1b1610;--map-stroke:#c8a45c;--map-lab:#e8d6b0;\n  --tk-shadow:rgba(0,0,0,.5);\n  --sakura:#e8a0bb;--sakura-in:#fff;--sakura-core:#e8cd96;\n  --tex:repeating-linear-gradient(0deg,rgba(255,215,120,.018) 0 1px,transparent 1px 3px),radial-gradient(110% 62% at 50% 0%,rgba(200,164,92,.11),transparent 72%);\n  border:1px solid var(--line-2)}\n\n/* ══════════════════════ 通用小框（两套主题共用结构） ══════════════════════ */\n@keyframes kIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}\n@keyframes kGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}\n@keyframes kPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}\n@keyframes kRing{0%{transform:scale(.5);opacity:.95}100%{transform:scale(2.8);opacity:0}}\n@keyframes kShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}\n@keyframes kSweep{0%,62%{left:-70%}100%{left:130%}}\n@keyframes kPetal{0%{transform:translate3d(0,-12px,0) rotate(0);opacity:0}12%{opacity:.55}78%{opacity:.32}100%{transform:translate3d(var(--dx,40px),560px,0) rotate(600deg);opacity:0}}\n@keyframes kLine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}\n.th .k-anim{animation:kIn .36s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0)*45ms)}\n.th .k-ico{width:14px;height:14px;flex:0 0 auto;display:block}\n.th .k-sakura{display:block;flex:0 0 auto;color:var(--sakura)}\n.th .k-card{border:1px solid var(--line);border-radius:var(--rm);background:var(--bg-2);box-shadow:var(--shadow)}\n.th .k-sect{display:flex;align-items:center;gap:9px;margin:0 0 9px;font-size:11px;font-weight:800;letter-spacing:.26em;color:var(--acc)}\n.th .k-sect b{font-family:var(--f-serif);font-size:12.5px;letter-spacing:.04em;color:var(--acc-2)}\n.th .k-sect em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--dim)}\n.th .k-sect::after{content:\"\";flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}\n.th .k-sublabel{font-size:10.5px;font-weight:700;letter-spacing:.3em;color:var(--dim);margin:12px 0 7px;display:flex;align-items:center;gap:8px}\n.th .k-sublabel::before{content:\"\";width:5px;height:5px;background:var(--acc);transform:rotate(45deg);opacity:.7}\n.th .k-ver{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.th .k-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.th .k-opts.is-stack{grid-template-columns:1fr}\n.th .k-arcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}\n.th .k-opt{position:relative;display:flex;flex-direction:column;gap:3px;padding:11px 13px 12px;padding-right:32px;border:1px solid var(--line);border-radius:var(--rm);background:var(--bg-2);cursor:pointer;text-align:left;user-select:none;-webkit-user-select:none;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}\n.th .k-opt:hover{border-color:var(--line-3);transform:translateY(-1px);box-shadow:var(--shadow)}\n.th .k-opt:active{transform:translateY(0)}\n.th .k-opt.on{border-color:var(--acc);background:linear-gradient(180deg,var(--acc-soft2),var(--acc-soft));box-shadow:inset 0 0 0 1px var(--acc),var(--shadow)}\n.th .k-opt::after{content:\"\";position:absolute;right:10px;top:11px;width:14px;height:14px;border-radius:50%;border:1px solid var(--line-2);background:var(--bg-1);transition:border-color .18s,background .18s,box-shadow .18s}\n.th .k-opt.on::after{border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 3px var(--bg-2);animation:kPop .28s ease both}\n.th .k-opt-n{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--ink-2);line-height:1.35}\n.th .k-opt-d{font-size:11px;color:var(--muted);line-height:1.55}\n.th .k-seal{flex:0 0 auto;width:22px;height:22px;border-radius:5px;border:1px solid var(--acc);background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-family:var(--f-serif);font-size:12.5px;font-weight:900;line-height:1}\n.th .k-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}\n.th .k-field{display:flex;flex-direction:column;gap:5px;min-width:0}\n.th .k-field>span{font-size:10.5px;font-weight:700;letter-spacing:.24em;color:var(--muted)}\n.th .k-in{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:var(--rs);background:var(--bg-3);color:var(--ink);font:inherit;font-size:12.5px;line-height:1.5;outline:none;transition:border-color .18s,box-shadow .18s,background .18s}\n.th .k-in:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft);background:var(--bg-2)}\n.th .k-in::placeholder{color:var(--dim)}\n.th textarea.k-in{min-height:96px;resize:vertical;line-height:1.75}\n.th .k-outline{margin-top:10px;display:grid;gap:7px}\n.th .k-tip{font-size:10.5px;color:var(--dim);line-height:1.65}\n.th .k-gal{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px dashed var(--line-3);border-radius:var(--rm);background:linear-gradient(135deg,var(--acc-soft),transparent 72%);color:inherit;font-size:inherit;cursor:pointer;text-align:left;transition:border-color .18s,box-shadow .18s,transform .18s}\n.th .k-gal:hover{border-style:solid;border-color:var(--acc);box-shadow:var(--shadow);transform:translateY(-1px)}\n.th .k-gal-ico{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--bg-2);border:1px solid var(--line-2);color:var(--acc)}\n.th .k-gal-ico .k-ico{width:18px;height:18px}\n.th .k-gal-b{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}\n.th .k-gal-t{font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:.04em}\n.th .k-gal-s{font-size:10.5px;color:var(--muted)}\n.th .k-gal-go{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--acc);padding:5px 11px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg-2);white-space:nowrap;transition:.18s}\n.th .k-gal:hover .k-gal-go{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}\n.th .k-actions{display:flex;gap:10px;padding:14px 18px 16px;border-top:1px solid var(--line);background:var(--bg-2)}\n.th .k-btn{appearance:none;border:1px solid var(--line-2);background:var(--bg-1);color:var(--ink-2);font-size:13px;font-weight:800;letter-spacing:.2em;padding:11px 18px;border-radius:var(--rm);cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s,filter .16s}\n.th .k-btn:hover{border-color:var(--acc);transform:translateY(-1px);box-shadow:var(--shadow)}\n.th .k-btn:active{transform:translateY(0) scale(.99)}\n.th .k-btn-primary{flex:2;position:relative;overflow:hidden;color:var(--on-acc);border-color:var(--btn-b);background:linear-gradient(180deg,var(--btn-a),var(--btn-b));box-shadow:0 6px 18px var(--acc-soft2),inset 0 1px 0 rgba(255,255,255,.35)}\n.th .k-btn-primary::after{content:\"\";position:absolute;top:-10%;bottom:-10%;width:38%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:kSweep 5.2s ease-in-out infinite;pointer-events:none}\n.th .k-btn-primary:hover{filter:brightness(1.06);box-shadow:0 10px 24px var(--acc-soft2),inset 0 1px 0 rgba(255,255,255,.35)}\n.th .k-btn-ghost{flex:1}\n.th .k-btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}\n.th .k-row span em{font-style:normal}\n.th .k-btn-xl{padding:13px 46px;font-size:14px;letter-spacing:.5em;text-indent:.5em}\n.th .k-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);font-size:10.5px;color:var(--ink);white-space:nowrap;line-height:1.55}\n.th .k-chip i{font-style:normal;font-size:9.5px;color:var(--dim);letter-spacing:.08em}\n.th .k-chip b{color:var(--acc-2);font-weight:800}\n.th .k-chip .k-ico{width:12px;height:12px;color:var(--acc)}\n.th .k-tag{display:inline-flex;align-items:baseline;gap:5px;padding:2px 8px;border-radius:var(--rs);border:1px solid var(--line);background:var(--bg-3);font-size:11px;color:var(--ink);line-height:1.65}\n.th .k-tag i{font-style:normal;font-size:9.5px;color:var(--dim);letter-spacing:.06em}\n.th .k-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.06em;border:1px solid var(--green);color:var(--green);background:var(--green-soft);white-space:nowrap}\n.th .k-pill.is-off{border-color:var(--line-2);color:var(--dim);background:transparent}\n.th .k-bar{position:relative;height:7px;border-radius:999px;background:var(--bg-4);border:1px solid var(--line);overflow:hidden}\n.th .k-bar i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--acc-3));transform-origin:left center;animation:kGrow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 90ms)}\n.th .k-bar.is-pink i{background:linear-gradient(90deg,color-mix(in srgb,var(--pink) 62%,#000),var(--pink))}\n.th .k-bar.is-violet i{background:linear-gradient(90deg,color-mix(in srgb,var(--violet) 62%,#000),var(--violet))}\n.th .k-bar.is-green i{background:linear-gradient(90deg,color-mix(in srgb,var(--green) 62%,#000),var(--green))}\n.th .k-metric-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;gap:6px}\n.th .k-metric-h span{font-size:10.5px;color:var(--muted);letter-spacing:.14em}\n.th .k-metric-h b{font-size:13px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}\n.th .k-quote{padding:7px 11px;border-left:2px solid var(--acc);background:var(--acc-soft);border-radius:0 var(--rs) var(--rs) 0;font-size:11.5px;line-height:1.7;color:var(--ink-2)}\n.th .k-foot{font-size:11px;color:var(--muted);line-height:1.6;display:flex;gap:7px;align-items:baseline}\n.th .k-foot::before{content:\"\";flex:0 0 auto;width:4px;height:4px;border-radius:50%;background:var(--line-3);transform:translateY(-2px)}\n.th .k-cell{padding:10px 12px;border:1px solid var(--line);border-radius:var(--rm);background:var(--bg-2);box-shadow:var(--shadow);display:grid;gap:5px;align-content:start;min-width:0}\n.th .k-k{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--muted)}\n.th .k-v{font-size:14px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.3;word-break:break-all}\n.th .k-v small{font-size:10.5px;font-weight:600;color:var(--dim)}\n.th .k-rows{border:1px solid var(--line);border-radius:var(--rm);background:var(--bg-2);overflow:hidden;box-shadow:var(--shadow)}\n.th .k-row{display:flex;align-items:center;gap:12px;padding:9px 13px;border-bottom:1px dashed var(--line)}\n.th .k-row:last-child{border-bottom:0}\n.th .k-row b{flex:0 0 auto;min-width:66px;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--muted)}\n.th .k-row span{flex:1 1 auto;text-align:right;font-size:12.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}\n.th .k-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;border:1px solid var(--acc);background:var(--acc-soft);color:var(--acc-2);font-size:11px;font-weight:800;letter-spacing:.04em}\n.th .k-mini{appearance:none;margin-left:auto;padding:2px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg-1);color:var(--acc);font-size:10.5px;font-weight:800;letter-spacing:.1em;cursor:pointer;transition:.16s}\n.th .k-mini:hover{border-color:var(--acc);background:var(--acc);color:var(--on-acc)}\n.th .k-empty{padding:18px 8px;text-align:center;font-size:11.5px;color:var(--dim);border:1px dashed var(--line);border-radius:var(--rm)}\n.th .k-fn{appearance:none;display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:var(--rm);background:var(--bg-2);color:var(--ink-2);font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap;cursor:pointer;text-align:left;transition:border-color .18s,transform .18s,box-shadow .18s}\n.th .k-fn:hover{border-color:var(--acc);transform:translateY(-1px);box-shadow:var(--shadow)}\n.th .k-fn:active{transform:translateY(0) scale(.99)}\n.th .k-fn-r{margin-left:auto;display:inline-flex;align-items:center;gap:7px}\n.th .k-fn-st{font-size:10.5px;font-weight:800;color:var(--dim);white-space:nowrap}\n.th .k-fn.is-on .k-fn-st{color:var(--green)}\n.th .k-sw{position:relative;flex:0 0 auto;width:30px;height:16px;border-radius:999px;background:var(--bg-4);border:1px solid var(--line-2);transition:background .2s,border-color .2s}\n.th .k-sw::after{content:\"\";position:absolute;top:1px;left:1px;width:12px;height:12px;border-radius:50%;background:var(--dim);transition:left .2s,background .2s}\n.th .is-on>.k-sw,.th .k-fn.is-on .k-sw{background:var(--acc);border-color:var(--acc)}\n.th .is-on>.k-sw::after,.th .k-fn.is-on .k-sw::after{left:15px;background:var(--on-acc)}\n.th .k-step{display:flex;align-items:center;gap:8px;padding:7px 9px 7px 11px;border:1px solid var(--line);border-radius:var(--rm);background:var(--bg-2)}\n.th .k-step>span{font-size:11.5px;color:var(--muted);letter-spacing:.06em;white-space:nowrap}\n.th .k-step-ctl{margin-left:auto;display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--bg-3)}\n.th .k-step-ctl button{appearance:none;border:0;background:transparent;color:var(--acc);width:25px;height:22px;font-size:14px;font-weight:800;cursor:pointer;line-height:1;transition:background .15s}\n.th .k-step-ctl button:hover{background:var(--acc-soft2)}\n.th .k-step-ctl b{min-width:46px;text-align:center;font-size:11.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}\n.th .k-toast{position:absolute;left:50%;bottom:20px;transform:translate(-50%,14px);max-width:88%;padding:9px 18px;border-radius:10px;background:var(--ink);color:var(--bg-1);font-size:12px;font-weight:700;letter-spacing:.04em;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .26s,transform .26s;z-index:30;box-shadow:var(--shadow-2);text-align:center}\n.th .k-toast.show{opacity:1;transform:translate(-50%,0)}\n.th .sb-page{display:grid;gap:12px}\n\n/* 地图小框（两套主题各自配色） */\n.th .k-map{position:relative;height:var(--map-h,300px);border:1px solid var(--line);border-radius:var(--rm);overflow:hidden;background-color:var(--map-bg);background-image:linear-gradient(var(--map-grid) 1px,transparent 1px),linear-gradient(90deg,var(--map-grid) 1px,transparent 1px);background-size:20px 20px}\n.th .k-map svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:center center}\n.th .k-map-tools{position:absolute;right:8px;top:8px;display:grid;gap:5px;z-index:2}\n.th .k-map-tools button{appearance:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--acc);font-size:13px;font-weight:800;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow);transition:.15s}\n.th .k-map-tools button:hover{border-color:var(--acc);background:var(--acc-soft2)}\n.th .k-map-edge{stroke:var(--map-edge);stroke-width:1.3;fill:none}\n.th .k-map-node{fill:var(--map-node);stroke:var(--map-stroke);stroke-width:1.4}\n.th .k-map-lab{font-size:12px;fill:var(--map-lab);text-anchor:middle;font-weight:700}\n.th .k-map-here{fill:var(--acc);stroke:var(--map-bg);stroke-width:1.5}\n.th .k-map-ring{fill:none;stroke:var(--acc);stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:kRing 2.2s ease-out infinite}\n/* 推演面板小框 */\n.th .k-ded{display:grid;gap:10px}\n.th .k-ded-h{display:flex;align-items:center;gap:8px;padding:7px 11px;border-left:3px solid var(--acc);background:linear-gradient(90deg,var(--acc-soft2),transparent);border-radius:0 var(--rs) var(--rs) 0;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--acc-2)}\n.th .k-ded-p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.75}\n.th .k-ded-card{border:1px solid var(--line);border-radius:var(--rm);background:var(--bg-2);padding:10px 12px;display:grid;gap:8px}\n.th .k-ded-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.th .k-ded-row>.k-lab{flex:0 0 auto;min-width:30px;font-size:11px;color:var(--muted)}\n.th .k-ded-row .k-in{flex:1 1 130px;padding:6px 9px;font-size:11.5px}\n.th .k-ded-row .k-in.k-in-num{flex:0 0 auto;width:76px}\n.th .k-check{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2);cursor:pointer;user-select:none;-webkit-user-select:none}\n.th .k-check i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line-2);background:var(--bg-3);display:inline-grid;place-items:center;font-style:normal;font-size:9px;line-height:1;color:transparent;transition:.15s}\n.th .k-check.is-on i{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}\n.th .k-ded-out{border:1px dashed var(--line-2);border-radius:var(--rs);padding:9px 11px;font-size:11.5px;color:var(--dim);line-height:1.7;background:var(--bg-3)}\n.th .k-btn-row{display:flex;gap:7px;flex-wrap:wrap}\n.th .k-btn-s{appearance:none;padding:6px 12px;border-radius:var(--rs);border:1px solid var(--line-2);background:var(--bg-3);color:var(--ink-2);font-size:11.5px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:.16s}\n.th .k-btn-s:hover{border-color:var(--acc);color:var(--acc-2)}\n.th .k-btn-s.is-primary{border-color:var(--btn-b);background:linear-gradient(180deg,var(--btn-a),var(--btn-b));color:var(--on-acc);font-weight:800}\n\n.th-white{\n  --bg-1:#fbf7ee;--bg-2:#fffdf7;--bg-3:#f4ecdb;--bg-4:#e9dfc8;\n  --line:#e2d4b7;--line-2:#cdb98e;--line-3:#b08a45;\n  --ink:#1a1610;--ink-2:#3a2f20;--muted:#6f5f47;--dim:#978769;\n  --acc:#8a6a2f;--acc-2:#6b4f1f;--acc-3:#b08a45;--acc-soft:rgba(176,138,69,.10);--acc-soft2:rgba(176,138,69,.20);\n  --btn-a:#d3b06a;--btn-b:#a8822f;--on-acc:#fffaf0;\n  --pink:#b4506f;--pink-soft:rgba(180,80,111,.12);--violet:#6a4aa8;--violet-soft:rgba(106,74,168,.12);--green:#3f7a4a;--green-soft:rgba(63,122,74,.12);\n  --shadow:inset 0 1px 0 rgba(255,255,255,.85),0 6px 18px rgba(96,74,30,.10);\n  --shadow-2:0 14px 34px rgba(70,50,20,.18);\n  --map-bg:#fbf7ee;--map-grid:rgba(138,106,47,.09);--map-edge:rgba(138,106,47,.36);--map-node:#fffdf7;--map-stroke:#8a6a2f;--map-lab:#3a2f20;\n  --tk-shadow:rgba(96,74,30,.18);\n  --sakura:#d98aa6;--sakura-in:#fff;--sakura-core:#c9a55a;\n  --tex:repeating-linear-gradient(0deg,rgba(120,90,40,.024) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,40,.018) 0 1px,transparent 1px 4px);\n  border:1px solid var(--line-2)}\n.th-gold{\n  --bg-1:#1a1610;--bg-2:#221d15;--bg-3:#15120d;--bg-4:#2e2619;\n  --line:rgba(200,164,92,.20);--line-2:rgba(200,164,92,.38);--line-3:#c8a45c;\n  --ink:#f0e6d2;--ink-2:#f6e3b4;--muted:#b3a68c;--dim:#8c8069;\n  --acc:#c8a45c;--acc-2:#e8cd96;--acc-3:#f6e3b4;--acc-soft:rgba(200,164,92,.10);--acc-soft2:rgba(200,164,92,.20);\n  --btn-a:#f0d79a;--btn-b:#c8a45c;--on-acc:#1a1408;\n  --pink:#e88aa8;--pink-soft:rgba(232,138,168,.14);--violet:#a88ce0;--violet-soft:rgba(168,140,224,.14);--green:#8fd8a8;--green-soft:rgba(143,216,168,.12);\n  --shadow:inset 0 1px 0 rgba(246,227,180,.07),0 8px 22px rgba(0,0,0,.38);\n  --shadow-2:0 16px 40px rgba(0,0,0,.6);\n  --map-bg:#100d09;--map-grid:rgba(200,164,92,.07);--map-edge:rgba(200,164,92,.34);--map-node:#1b1610;--map-stroke:#c8a45c;--map-lab:#e8d6b0;\n  --tk-shadow:rgba(0,0,0,.5);\n  --sakura:#e8a0bb;--sakura-in:#fff;--sakura-core:#e8cd96;\n  --tex:repeating-linear-gradient(0deg,rgba(255,215,120,.018) 0 1px,transparent 1px 3px),radial-gradient(110% 62% at 50% 0%,rgba(200,164,92,.11),transparent 72%);\n  border:1px solid var(--line-2)}\n\n/* ══════════════════════ 通用小框（两套主题共用结构） ══════════════════════ */\n@keyframes kIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}\n@keyframes kGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}\n@keyframes kPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}\n@keyframes kRing{0%{transform:scale(.5);opacity:.95}100%{transform:scale(2.8);opacity:0}}\n@keyframes kShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}\n@keyframes kSweep{0%,62%{left:-70%}100%{left:130%}}\n@keyframes kPetal{0%{transform:translate3d(0,-12px,0) rotate(0);opacity:0}12%{opacity:.55}78%{opacity:.32}100%{transform:translate3d(var(--dx,40px),560px,0) rotate(600deg);opacity:0}}\n@keyframes kLine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}\n/* ══════════════════════ 开局脚本 · 方案 A「扉页 + 档案卡」 ══════════════════════ */\n.oa{position:relative;background:var(--bg-1)}\n.oa-cover{position:relative;padding:38px 28px 34px;text-align:center;background:radial-gradient(120% 70% at 50% 0%,var(--acc-soft),transparent 62%),var(--bg-1)}\n.oa-cover::before,.oa-cover::after{content:\"\";position:absolute;width:24px;height:24px;border:1px solid var(--line-3);pointer-events:none;opacity:.8}\n.oa-cover::before{left:14px;top:14px;border-right:0;border-bottom:0}\n.oa-cover::after{right:14px;bottom:14px;border-left:0;border-top:0}\n.oa-orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--acc)}\n.oa-orn-l{width:64px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}\n.oa-orn-l:last-child{transform:scaleX(-1)}\n.oa-kicker{margin-top:16px;font-size:10.5px;letter-spacing:.56em;text-indent:.56em;color:var(--muted)}\n.oa-title{margin:10px 0 0;font-family:var(--f-serif);font-size:34px;line-height:1.3;font-weight:900;letter-spacing:.16em;text-indent:.16em;color:var(--acc-2)}\n.th-gold .oa-title{background:linear-gradient(100deg,#a67c33 0%,#e0b96f 22%,#fff6dc 50%,#e0b96f 78%,#a67c33 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:kShine 7s ease-in-out infinite}\n.oa-rule{width:150px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--acc),transparent)}\n.oa-meta{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}\n.oa-meta-i{display:flex;align-items:baseline;gap:8px;padding:6px 15px;border:1px solid var(--line-2);border-radius:999px;background:var(--bg-2);font-size:11.5px;box-shadow:var(--hl, none)}\n.oa-meta-i span{color:var(--muted);letter-spacing:.14em}\n.oa-meta-i b{color:var(--acc-2);font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}\n.oa-note{max-width:540px;margin:20px auto 0;text-align:left;border:1px solid var(--line-2);border-left:3px solid var(--acc);border-radius:4px var(--rm) var(--rm) 4px;background:var(--bg-2);padding:12px 16px 13px;box-shadow:var(--shadow)}\n.oa-note-t{font-size:10.5px;font-weight:800;letter-spacing:.5em;color:var(--acc);margin-bottom:6px}\n.oa-note p{margin:0;font-size:12px;line-height:1.85;color:var(--muted)}\n.oa-note p.oa-adult{color:var(--ink-2);font-weight:700}\n.oa-start{margin-top:26px}\n.oa-head{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--bg-2)}\n.oa-head-l{display:flex;align-items:center;gap:11px;min-width:0}\n.oa-head-t{font-family:var(--f-serif);font-size:16px;font-weight:900;letter-spacing:.18em;color:var(--ink-2);line-height:1.25}\n.oa-head-s{font-size:10.5px;color:var(--muted);letter-spacing:.14em}\n.oa-steps{display:flex;align-items:center;gap:6px;margin:0 0 0 auto;padding:0;list-style:none}\n.oa-steps li{font-size:10.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--dim);letter-spacing:.14em;transition:.2s}\n.oa-steps li.is-done{color:var(--muted);border-color:var(--line-2);background:var(--acc-soft)}\n.oa-steps li.is-on{color:var(--on-acc);background:var(--acc);border-color:var(--acc);font-weight:800}\n.oa-body{padding:16px 18px 8px;display:grid;gap:17px}\n@container (max-width:560px){\n  .oa-cover{padding:30px 16px 28px}\n  .oa-title{font-size:26px;letter-spacing:.1em;text-indent:.1em}\n  .oa-grid2,.th .k-grid2{grid-template-columns:1fr}\n  .th .k-arcs{grid-template-columns:1fr}\n  .oa-body{padding:14px 14px 6px;gap:15px}\n  .oa-head{padding:12px 14px}\n  .th .k-actions{padding:12px 14px 14px}\n}\n/* ══════════════════════ 氛围层：纸纹 / 金尘 / 顶线 / 落樱 ══════════════════════ */\n.oa,.ob,.oc,.s1,.s2,.s3,.s4{background-color:var(--bg-1);background-image:var(--tex)}\n.sb{position:relative}\n.sb::before{content:\"\";position:absolute;left:0;right:0;top:0;height:2px;z-index:3;pointer-events:none;opacity:.85;background:linear-gradient(90deg,transparent,var(--acc) 20%,var(--acc-3) 50%,var(--acc) 80%,transparent);background-size:200% 100%;animation:kLine 6s ease-in-out infinite}\n.s1-id{position:relative}\n.s1-id::before,.s1-id::after{content:\"\";position:absolute;width:13px;height:13px;border:1px solid var(--line-3);opacity:.65;pointer-events:none}\n.s1-id::before{right:9px;top:9px;border-left:0;border-bottom:0}\n.s1-id::after{right:9px;bottom:9px;border-left:0;border-top:0}\n.oa-cover>*{position:relative;z-index:1}\n.oa-cover>.oa-petals,.oa-cover>.oa-wm{position:absolute;z-index:0}\n.oa-petals{inset:0;overflow:hidden;pointer-events:none}\n.oa-petal{position:absolute;top:-24px;border-radius:70% 0 70% 0;background:var(--sakura);opacity:0;animation:kPetal linear infinite}\n.oa-wm{right:-56px;bottom:-64px;opacity:.07;transform:rotate(-14deg);pointer-events:none}\n\n/* 运行环境适配（酒馆消息内 & 两套主题） */\n#th-start-host{margin:10px auto 4px;max-width:min(860px,97vw);box-sizing:border-box}\n#th-start-host .th{container-type:inline-size;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.38);text-align:left;line-height:1.6}\nbody.haru-skin-white #th-start-host .th{\n  --bg-1:#fbf7ee;--bg-2:#fffdf7;--bg-3:#f4ecdb;--bg-4:#e9dfc8;\n  --line:#e2d4b7;--line-2:#cdb98e;--line-3:#b08a45;\n  --ink:#1a1610;--ink-2:#3a2f20;--muted:#6f5f47;--dim:#978769;\n  --acc:#8a6a2f;--acc-2:#6b4f1f;--acc-3:#b08a45;--acc-soft:rgba(176,138,69,.10);--acc-soft2:rgba(176,138,69,.20);\n  --btn-a:#d3b06a;--btn-b:#a8822f;--on-acc:#fffaf0;\n  --pink:#b4506f;--pink-soft:rgba(180,80,111,.12);--violet:#6a4aa8;--violet-soft:rgba(106,74,168,.12);--green:#3f7a4a;--green-soft:rgba(63,122,74,.12);\n  --shadow:inset 0 1px 0 rgba(255,255,255,.85),0 6px 18px rgba(96,74,30,.10);\n  --shadow-2:0 14px 34px rgba(70,50,20,.18);\n  --map-bg:#fbf7ee;--map-grid:rgba(138,106,47,.09);--map-edge:rgba(138,106,47,.36);--map-node:#fffdf7;--map-stroke:#8a6a2f;--map-lab:#3a2f20;\n  --tk-shadow:rgba(96,74,30,.18);\n  --sakura:#d98aa6;--sakura-in:#fff;--sakura-core:#c9a55a;\n  --tex:repeating-linear-gradient(0deg,rgba(120,90,40,.024) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,40,.018) 0 1px,transparent 1px 4px);\n  border:1px solid var(--line-2)}\nbody.haru-skin-white #th-start-host .th.oa-panel{box-shadow:0 14px 34px rgba(70,50,20,.18)}\nbody.haru-skin-white #th-start-host .oa-title{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:var(--acc-2);color:var(--acc-2);animation:none}\n#th-start-host .th .k-gal{color:var(--ink-2)}\n#th-start-host .th .k-gal.is-busy{opacity:.55;pointer-events:none}\n#th-start-host .th .k-opt{outline:none}\n#th-start-host .th button{text-shadow:none}\n#th-start-host .th .k-btn-primary{color:var(--on-acc)}\n#th-start-host .th .k-opt.is-ver{cursor:pointer}\n" + '\n' +
+      '#' + CHIP_ID + ' { position: fixed !important; right: 14px !important; bottom: 20px !important; width: 42px !important; height: 42px !important; border-radius: 50% !important; background: linear-gradient(160deg, #2b251c, #1e1a13) !important; border: 1px solid rgba(200,164,92,.38) !important; box-shadow: 0 4px 14px rgba(0,0,0,.45) !important; z-index: 9998 !important; cursor: grab !important; display: flex !important; align-items: center !important; justify-content: center !important; touch-action: none !important; user-select: none !important; -webkit-user-select: none !important; transition: transform .15s !important; }\n' +
+      '#' + CHIP_ID + ':hover { transform: scale(1.08) !important; border-color: #c8a45c !important; }\n' +
+      '#' + CHIP_ID + ' svg { display: block !important; }\n' +
+      '#th-start-toast { position: fixed !important; top: 14px !important; left: 50% !important; transform: translate(-50%, -14px) !important; z-index: 100000 !important; max-width: min(88vw, 560px) !important; box-sizing: border-box !important; padding: 10px 16px !important; border-radius: 10px !important; background: var(--bg-2, #221d15) !important; border: 1px solid var(--line-2, rgba(200,164,92,.38)) !important; box-shadow: 0 10px 28px rgba(0,0,0,.28) !important; color: var(--ink, #f0e6d2) !important; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important; font-size: 12.5px !important; line-height: 1.6 !important; text-align: left !important; opacity: 0 !important; pointer-events: none !important; transition: opacity .22s ease, transform .22s ease !important; }\n' +
+      '#th-start-toast.th-start-toast-show { opacity: 1 !important; transform: translate(-50%, 0) !important; }\n' +
+      'body.haru-skin-white #th-start-toast { background: #fffdf7 !important; border-color: #cdb98e !important; color: #1a1610 !important; }';
     var st = doc.createElement('style');
     st.id = STYLE_ID + '-' + STYLE_VER;
     st.textContent = css;
     (doc.head || doc.documentElement).appendChild(st);
+  }
+
+  function optHtml(group, val, seal, name, desc, on, isVer) {
+    return '<div class="k-opt' + (on ? ' on' : '') + (isVer ? ' is-ver' : '') + '" data-thso-' + (isVer ? 'ver' : 'pick') + '="' + escAttr(isVer ? val : group) + '"'
+      + (isVer ? '' : ' data-thso-val="' + escAttr(val) + '"')
+      + ' role="button" tabindex="0">'
+      + '<div class="k-opt-n">' + (seal ? '<span class="k-seal">' + seal + '</span>' : '') + escHtml(name) + '</div>'
+      + (desc ? '<div class="k-opt-d">' + escHtml(desc) + '</div>' : '')
+      + '</div>';
+  }
+  var PETALS = [[7, 9, 0, 27], [21, 12, 3.2, 34], [35, 10, 6.1, 29], [49, 13, 1.4, 37], [63, 9, 8.6, 31], [77, 12, 4.9, 33], [90, 10, 11.2, 28]];
+  function petalsHtml() {
+    return '<div class="oa-petals">' + PETALS.map(function (p) {
+      return '<i class="oa-petal" style="left:' + p[0] + '%;width:' + p[1] + 'px;height:' + Math.round(p[1] * 1.25) + 'px;animation-duration:' + p[3] + 's;animation-delay:-' + p[2] + 's;--dx:' + (p[0] % 2 ? 64 : -64) + 'px"></i>';
+    }).join('') + '</div>';
   }
 
   /* ══════════════ 面板渲染 ══════════════ */
@@ -1148,7 +1148,7 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
         }
       } catch (e3) {}
       if (!txt) txt = String(coverGet('__TH_WB_EXPECT_VER__') || '');
-      txt = 'v2.30';
+      txt = 'v2.31';
       el.textContent = txt;
     } catch (e4) {}
   }
@@ -1156,85 +1156,77 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
   function panelHtml() {
     var step = (state.step === 2) ? 2 : 1;
     var h = '';
-    h += '<div class="thso-card" data-thso-rev="' + REV + '">';
+    h += '<div class="th th-gold oa-panel" data-thso-rev="' + REV + '">';
 
     if (step === 1) {
-      /* ── 第 1 页：标题页（天元录式）── */
-      h += '<div class="thso-cover">' +
-        '<div class="thso-cover-title">春日/夏日狂想曲</div>' +
-        '<div class="thso-cover-line"></div>' +
-        '</div>';
-      h += '<div class="thso-cover-meta">' +
-        '<div class="thso-cover-row"><span>卡版本</span><b id="thso-cover-ver">' + escHtml(String(coverGet('__SPR_CARD_VER') || coverGet('__TH_WB_EXPECT_VER__') || '—')) + '</b></div>' +
-        '<div class="thso-cover-row"><span>世界书</span><b id="thso-cover-wb">检测中…</b></div>' +
-        '</div>';
-      h += '<div class="thso-cover-note">' +
-        '<div class="thso-cover-note-t">前言</div>' +
-        '卡作者：Cesare　改编自原作：夏日狂想曲<br>' +
-         '本卡含成人向内容，请确认已成年后再继续。<br>' +
-        '开局后可在「功能」页随时调整模式、屏蔽与美化；剧情由模型推演，变量由 MVU 落库。' +
-        '</div>';
-      h += '<div class="thso-actions" style="margin-top:34px;">' +
-        '<button type="button" class="thso-btn thso-btn-confirm" data-thso-act="next">开始 ›</button>' +
-        '</div>';
+      h += '<div class="oa oa-cover">'
+        + petalsHtml() + '<span class="oa-wm">' + sakuraD(300) + '</span>'
+        + '<div class="oa-orn"><span class="oa-orn-l"></span>' + sakuraD(26) + '<span class="oa-orn-l"></span></div>'
+        + '<div class="oa-kicker">文字版 · 开局向导</div>'
+        + '<h1 class="oa-title">春日/夏日狂想曲</h1>'
+        + '<div class="oa-rule"></div>'
+        + '<div class="oa-meta">'
+        + '<div class="oa-meta-i"><span>卡版本</span><b id="thso-cover-ver">' + escHtml(String(coverGet('__SPR_CARD_VER') || coverGet('__TH_WB_EXPECT_VER__') || '—')) + '</b></div>'
+        + '<div class="oa-meta-i"><span>世界书</span><b id="thso-cover-wb">检测中…</b></div>'
+        + '</div>'
+        + '<div class="oa-note"><div class="oa-note-t">前言</div>'
+        + '<p>卡作者：Cesare　改编自原作：夏日狂想曲</p>'
+        + '<p class="oa-adult">本卡含成人向内容，请确认已成年后再继续。</p>'
+        + '<p>开局后可在「功能」页随时调整模式、屏蔽与美化；剧情由模型推演，变量由 MVU 落库。</p>'
+        + '</div>'
+        + '<div class="oa-start"><button type="button" class="k-btn k-btn-primary k-btn-xl" data-thso-act="next">开始 <span>›</span></button></div>'
+        + '</div>';
     } else {
-      /* ── 第 2 页：设置页 ── */
-      h += '<div class="thso-head">' + sakuraSvg(22) +
-        '<span class="thso-title">春日/夏日狂想曲 · 开局设置</span>' +
-        '<span class="thso-sub">第 2 / 2 页</span></div>';
+      h += '<div class="oa oa-set">'
+        + '<header class="oa-head"><div class="oa-head-l">' + sakuraD(24) + '<div><div class="oa-head-t">开局设置</div><div class="oa-head-s">春日/夏日狂想曲</div></div></div>'
+        + '<ol class="oa-steps"><li class="is-done">扉页</li><li class="is-on">设置</li></ol></header>'
+        + '<div class="oa-body">';
 
-      h += '<div class="thso-ver-row">'
-        + '<span class="thso-ver-lab">开局版本</span>'
-        + '<span class="thso-ver-seg">'
-        + '<button type="button" class="thso-ver-btn' + (OPEN_VER === 'spring' ? ' on' : '') + '" data-thso-ver="spring">原创-春日狂想曲</button>'
-        + '<button type="button" class="thso-ver-btn' + (OPEN_VER === 'summer' ? ' on' : '') + '" data-thso-ver="summer">原作-夏日狂想曲</button>'
-        + '</span></div>';
-
-      if (OPEN_VER === 'spring') {
-        h += '<div class="thso-sect"><div class="thso-sect-t">篇章</div><div class="thso-cards">';
-        ARCS.forEach(function (a) {
-          h += '<div class="thso-item' + (draft.arc === a.key ? ' on' : '') + '" data-thso-pick="arc" data-thso-val="' + escHtml(a.key) + '"><b>' + escHtml(a.tag) + '</b><br><span style="font-size:10px;opacity:.7;">' + escHtml(a.desc) + '</span></div>';
-        });
-        h += '</div></div>';
-      }
-
-      h += '<div class="thso-playtip" data-thso-playtip="1">' +
-        '<button type="button" class="thso-playbtn" data-thso-act="toGame">' +
-          '<span class="thso-playbtn-ico">🎮</span>' +
-          '<span class="thso-playbtn-body">' +
-            '<span class="thso-playbtn-txt">想玩 Galgame 版点我</span>' +
-            '<span class="thso-playbtn-sub">全屏画面 · 立绘与对话框 · 点哪走哪</span>' +
-          '</span>' +
-          '<span class="thso-playbtn-go">切过去 ›</span>' +
-        '</button>' +
-        '</div>';
-
-                  h += '<div class="thso-sect"><div class="thso-sect-t">① 玩家信息</div><div class="thso-grid2">';
-      PLAYER_KEYS.forEach(function (k) {
-        h += '<div class="thso-field"><label>' + PLAYER_LABEL[k] + '</label>' +
-          '<input type="text" data-thso-field="' + k + '" value="' + escAttr(String(draft.player[k] || '')) + '" placeholder="' + escAttr(PLAYER_PLACEHOLDER[k]) + '" autocomplete="off" /></div>';
+      h += '<section><h3 class="k-sect"><b>01</b>作品版本</h3>'
+        + '<div class="k-ver">'
+        + optHtml('ver', 'spring', '春', '春日狂想曲', '原创剧情线', OPEN_VER === 'spring', true)
+        + optHtml('ver', 'summer', '夏', '夏日狂想曲', '原作剧情线', OPEN_VER === 'summer', true)
+        + '</div>';
+      var ARC_LABEL = { '夏越村': '夏越村篇', '公寓': '幸福公寓', '神社': '山上神社', '夏日乡间': '夏日乡间篇' };
+      h += '<div data-thso-arcs-wrap="1"' + (OPEN_VER === 'spring' ? '' : ' hidden') + '>'
+        + '<div class="k-sublabel">篇章</div><div class="k-arcs">';
+      ARCS.forEach(function (a) {
+        var arcName = ARC_LABEL[a.key] || a.tag || a.key;
+        h += '<div class="k-opt' + (draft.arc === a.key ? ' on' : '') + '" data-thso-pick="arc" data-thso-val="' + escAttr(a.key) + '" role="button" tabindex="0">'
+          + '<div class="k-opt-n">' + escHtml(arcName) + '</div></div>';
       });
-      h += '</div></div>';
+      h += '</div></div></section>';
 
-            h += '<div class="thso-sect"><div class="thso-sect-t">② 开局方式</div><div class="thso-cards">';
-      h += itemHtml('openingMode', 'preset', '📖 预设开局', '预设开局', '跳转到所选篇章的开场白，从原剧情开始', draft.openingMode === 'preset');
-      h += itemHtml('openingMode', 'custom', '✍ 自定义开局', '自定义开局', '停在开场白 0，按你写的大纲让正文 AI 生成开场', draft.openingMode === 'custom');
-      h += '</div>';
-      h += '<textarea class="thso-outline" data-thso-outline="1" placeholder="写下你想要的开场大纲：时间、地点、谁在场、发生什么、你想怎么切入……"' + (draft.openingMode === 'custom' ? '' : ' hidden') + '>' + escAttr(String(draft.customOutline || '')) + '</textarea>';
-      h += '<div class="thso-outline-tip"' + (draft.openingMode === 'custom' ? '' : ' hidden') + '>自定义不会跳开场白：脚本只把角色放回各自家里（在场=false），正文 AI 按这份大纲生文；写到谁再补谁的动态状态。</div>';
-      h += '</div>';
+      h += '<button type="button" class="k-gal" data-thso-act="toGame">'
+        + '<span class="k-gal-ico">' + ico('game') + '</span>'
+        + '<span class="k-gal-b"><span class="k-gal-t">想玩 Galgame 版点我</span><span class="k-gal-s">全屏画面 · 立绘与对话框 · 点哪走哪</span></span>'
+        + '<span class="k-gal-go">切过去 ›</span></button>';
 
-h += '<div class="thso-sect"><div class="thso-sect-t">③ 开局类型</div><div class="thso-cards">';
-      h += itemHtml('startType', '正常开局', '🌤 原始好感起步', '正常开局', '开场白种子里的好感原样生效（全员 20）', draft.startType === '正常开局');
-      h += itemHtml('startType', '梦幻开局', '🌙 所有女角色好感 100', '梦幻开局', '种子里的每位女角色好感直接拉满', draft.startType === '梦幻开局');
-      h += '</div></div>';
+      h += '<section><h3 class="k-sect"><b>02</b>玩家信息</h3><div class="k-grid2">';
+      PLAYER_KEYS.forEach(function (k) {
+        h += '<label class="k-field"><span>' + escHtml(PLAYER_LABEL[k]) + '</span>'
+          + '<input class="k-in" type="text" data-thso-field="' + k + '" value="' + escAttr(String(draft.player[k] || '')) + '" placeholder="' + escAttr(PLAYER_PLACEHOLDER[k]) + '" autocomplete="off" /></label>';
+      });
+      h += '</div></section>';
 
-      var _sum0 = summaryHtml();
-      if (_sum0) h += '<div class="thso-summary" data-thso-summary="1">' + _sum0 + '</div>';
-      h += '<div class="thso-actions">' +
-        '<button type="button" class="thso-btn thso-btn-ghost" data-thso-act="prev">‹ 上一步</button>' +
-        '<button type="button" class="thso-btn thso-btn-confirm" data-thso-act="confirm">✓ 确认开局</button>' +
-        '</div>';
+      h += '<section><h3 class="k-sect"><b>03</b>开局方式</h3><div class="k-opts">'
+        + optHtml('openingMode', 'preset', '', '预设开局', '跳转到所选篇章的开场白，从原剧情开始', draft.openingMode === 'preset')
+        + optHtml('openingMode', 'custom', '', '自定义开局', '停在开场白 0，按你写的大纲让正文 AI 生成开场', draft.openingMode === 'custom')
+        + '</div>'
+        + '<div class="k-outline" data-thso-outline-wrap="1"' + (draft.openingMode === 'custom' ? '' : ' hidden') + '>'
+        + '<textarea class="k-in" data-thso-outline="1" placeholder="写下你想要的开场大纲：时间、地点、谁在场、发生什么、你想怎么切入……">' + escAttr(String(draft.customOutline || '')) + '</textarea>'
+        + '<div class="k-tip">自定义不会跳开场白：脚本只把角色放回各自家里（在场=false），正文 AI 按这份大纲生文；写到谁再补谁的动态状态。</div>'
+        + '</div></section>';
+
+      h += '<section><h3 class="k-sect"><b>04</b>开局类型</h3><div class="k-opts">'
+        + optHtml('startType', '正常开局', '', '正常开局', '开场白种子里的好感原样生效（全员 20）', draft.startType === '正常开局')
+        + optHtml('startType', '梦幻开局', '', '梦幻开局', '种子里的每位女角色好感直接拉满', draft.startType === '梦幻开局')
+        + '</div></section>';
+
+      h += '</div>'
+        + '<footer class="k-actions"><button type="button" class="k-btn k-btn-ghost" data-thso-act="prev">‹ 上一步</button>'
+        + '<button type="button" class="k-btn k-btn-primary" data-thso-act="confirm">✓ 确认开局</button></footer>'
+        + '</div>';
     }
 
     h += '</div>';
