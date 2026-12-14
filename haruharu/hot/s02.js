@@ -18,7 +18,7 @@
   if(H.__kxqMountModule)H.__kxqMountModule(m)
 })(2,"summer",function(kxqLife){
 const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=248;window.__SPR_CARD_VER="v2.31";window.__SPR_CARD_LABEL__="v2.31（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=249;window.__SPR_CARD_VER="v2.32";window.__SPR_CARD_LABEL__="v2.32（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = false;
 /* ★ 2026-11-24：装载标记 —— 20-heal 垫片用它判断 10-core 是否已在场，避免二次加载 */
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -4084,6 +4084,66 @@ function thNavMove(dir) {
   try { thNavUpdateLabel(); } catch (e4) {}
 }
 function thNavUpdateLabel() { try { var el = _thNavDoc().getElementById("th-nav-loc"); if (!el) return; el.textContent = thNavHereLabel(); try { el.style.setProperty('color', '#f6e3b4', 'important'); el.style.setProperty('text-shadow', '0 1px 2px rgba(0,0,0,.65)', 'important'); } catch (eC) {} } catch (e) {} }
+function thNavPlace(nav) {
+  try {
+    var d = _thNavDoc();
+    var el = nav || d.getElementById('th-scene-nav-bar');
+    if (!el) return;
+    if (el.classList && el.classList.contains('is-inline')) return;
+    var vp = el.closest ? el.closest('.th-gal-shell-viewport') : null;
+    if (!vp) return;
+    var card = vp.querySelector('.th-gal-status-card');
+    if (!card) return;
+    var cr = card.getBoundingClientRect();
+    var pr = vp.getBoundingClientRect();
+    if (!(cr.height > 0) || !(pr.height > 0)) {
+      el.style.removeProperty('top');
+      el.style.removeProperty('left');
+      el.style.removeProperty('right');
+      return;
+    }
+    el.style.setProperty('top', Math.max(0, Math.round(cr.bottom - pr.top + 8)) + 'px', 'important');
+    el.style.setProperty('left', Math.max(0, Math.round(cr.left - pr.left)) + 'px', 'important');
+    el.style.setProperty('right', 'auto', 'important');
+  } catch (eP) {}
+}
+function thNavObserve(nav) {
+  try {
+    if (!nav) return;
+    var vp = nav.closest ? nav.closest('.th-gal-shell-viewport') : null;
+    if (!vp) return;
+    var win = (vp.ownerDocument && vp.ownerDocument.defaultView) || window;
+    if (!nav.__thNavRO) {
+      var RO = (win && win.ResizeObserver) || (typeof ResizeObserver !== 'undefined' ? ResizeObserver : null);
+      if (RO) nav.__thNavRO = new RO(function () { try { thNavPlace(nav); } catch (eR) {} });
+    }
+    var ro = nav.__thNavRO;
+    if (ro && nav.__thNavROVP !== vp) {
+      try { ro.disconnect(); } catch (eD) {}
+      ro.observe(vp);
+      nav.__thNavROVP = vp;
+    }
+    var card = vp.querySelector('.th-gal-status-card');
+    if (ro && card && nav.__thNavROCard !== card) {
+      if (nav.__thNavROCard) { try { ro.unobserve(nav.__thNavROCard); } catch (eU) {} }
+      ro.observe(card);
+      nav.__thNavROCard = card;
+    }
+    if (!nav.__thNavWinBound) {
+      nav.__thNavWinBound = true;
+      try { win.addEventListener('resize', function () { try { thNavPlace(nav); } catch (eW) {} }); } catch (eWB) {}
+    }
+    if (card && nav.__thNavClickCard !== card) {
+      if (nav.__thNavClickCard && nav.__thNavClickFn) {
+        try { nav.__thNavClickCard.removeEventListener('click', nav.__thNavClickFn, true); } catch (eCR) {}
+      }
+      var _navClick = function () { setTimeout(function () { try { thNavPlace(nav); } catch (eC) {} }, 0); };
+      try { card.addEventListener('click', _navClick, true); } catch (eCA) {}
+      nav.__thNavClickCard = card;
+      nav.__thNavClickFn = _navClick;
+    }
+  } catch (eO) {}
+}
 function thNavInstall() {
   var d = _thNavDoc();
   var nav = d.getElementById('th-scene-nav-bar');
@@ -4115,6 +4175,10 @@ function thNavInstall() {
     try { nav.querySelector('#th-nav-prev').style.setProperty('color', '#e0b96f', 'important'); nav.querySelector('#th-nav-next').style.setProperty('color', '#e0b96f', 'important'); } catch (eNC) {}
     nav.querySelector('#th-nav-prev').addEventListener('click', function (ev) { ev.stopPropagation(); ev.preventDefault(); thNavMove(-1); });
     nav.querySelector('#th-nav-next').addEventListener('click', function (ev) { ev.stopPropagation(); ev.preventDefault(); thNavMove(1); });
+  }
+  if (!nav.classList.contains('is-inline')) {
+    thNavPlace(nav);
+    thNavObserve(nav);
   }
   thNavUpdateLabel();
 }

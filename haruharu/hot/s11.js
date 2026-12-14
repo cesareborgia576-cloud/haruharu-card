@@ -1662,6 +1662,28 @@ function openIlluManager() {
     var d0 = doc();
     /* ★ 2026-12-08 性能：只盯聊天区；260ms 合并；生成中/后台不抢 CPU。
        旧版盯 document.body + 每个 token 同步 readSD()+JSON.stringify ⇒ 长回复必卡。 */
+    /* 状态栏内左右滑动不触发酒馆翻页：swiped-events 在 document 上派发 swiped-left/right，
+       RossAscends-mods 监听后切 .swipe_left/.swipe_right；在 document 捕获阶段拦掉来自状态栏的事件。 */
+    try {
+      if (TOP.__haruStatusSwipeGuardFn) {
+        d0.removeEventListener('swiped-left', TOP.__haruStatusSwipeGuardFn, true);
+        d0.removeEventListener('swiped-right', TOP.__haruStatusSwipeGuardFn, true);
+      }
+    } catch (eSGRm) {}
+    try {
+      var _swGuard = function (ev) {
+        try {
+          var t = ev && ev.target;
+          if (t && t.closest && t.closest('#' + HOST_ID)) {
+            ev.stopImmediatePropagation();
+            ev.stopPropagation();
+          }
+        } catch (eGS) {}
+      };
+      d0.addEventListener('swiped-left', _swGuard, true);
+      d0.addEventListener('swiped-right', _swGuard, true);
+      TOP.__haruStatusSwipeGuardFn = _swGuard;
+    } catch (eSGAdd) {}
     var _moRoot = d0 && (d0.getElementById('chat') || d0.body);
     if (_moRoot && typeof MutationObserver === 'function') {
       var _moTimer = 0, _moBusy = false;

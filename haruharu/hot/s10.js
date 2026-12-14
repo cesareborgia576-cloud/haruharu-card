@@ -1148,7 +1148,7 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer'))return;
         }
       } catch (e3) {}
       if (!txt) txt = String(coverGet('__TH_WB_EXPECT_VER__') || '');
-      txt = 'v2.31';
+      txt = 'v2.32';
       el.textContent = txt;
     } catch (e4) {}
   }
