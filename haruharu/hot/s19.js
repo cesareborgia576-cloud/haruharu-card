@@ -94,7 +94,7 @@ var kxqRoute=(function route(H){
    const v=last?.variables;
    saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
    if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
-   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上/.test(first))saved='spring';
+   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
    const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
    return {key,saved,work};
  }
@@ -606,8 +606,10 @@ var kxqRoute=(function route(H){
     if (!arr.some(function (op) { return String(op.path || '') === '/全局/天气'; })) {
       arr.push({ op: 'insert', path: '/全局/天气', value: '晴朗' });
     }
+    var visitors={"公寓":{"黑川纱纪":{"姓名":"黑川纱纪","地点":"公寓楼下","在场状态":false},"朝仓日和":{"姓名":"朝仓日和","地点":"公寓3楼走廊","在场状态":false}},"神社":{"月读铃":{"姓名":"月读铃","地点":"神社小铺外","在场状态":false},"花守千夏":{"姓名":"花守千夏","地点":"樱花巨树下","在场状态":false}}}[String(opt&&opt.arc||"")];
+    if(visitors)arr.push({op:"insert",path:"/NPC列表",value:visitors});
     if (!arr.some(function (op) { return String(op.path || '') === '/全局/插图版本'; })) {
-      arr.push({ op: 'insert', path: '/全局/插图版本', value: '旧插图' });
+      arr.push({ op: 'insert', path: '/全局/插图版本', value: '自动' });
     }
 
     return arr;

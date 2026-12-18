@@ -79,7 +79,7 @@ var kxqRoute=(function route(H){
    const v=last?.variables;
    saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
    if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
-   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上/.test(first))saved='spring';
+   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
    const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
    return {key,saved,work};
  }
@@ -168,7 +168,7 @@ var kxqRoute=(function route(H){
      状态栏「人物」页为什么是对的：它走 10-core 的立绘池 thStandingUrl()，
      她那张是**内嵌的 WebP（透明背景 385×826）**，跟网络无关，永远能显示。
      ⇒ 正文头像改成直接问 10-core 要同一张图（和状态栏人物页完全同源）。 */
-  function standingOf(name) {
+  function standingOf(name,row) {
     var n = String(name || '').trim();
     if (!n) return '';
     var scopes = [];
@@ -179,7 +179,7 @@ var kxqRoute=(function route(H){
     for (var i = 0; i < scopes.length; i++) {
       try {
         if (scopes[i] && typeof scopes[i].__thStandingUrl === 'function') {
-          var u = scopes[i].__thStandingUrl(n);
+          var u = scopes[i].__thStandingUrl(n,row);
           if (u) return u;
         }
       } catch (e4) {}
@@ -191,7 +191,7 @@ var kxqRoute=(function route(H){
         try {
           var w = ifr[j].contentWindow;
           if (w && typeof w.__thStandingUrl === 'function') {
-            var u2 = w.__thStandingUrl(n);
+            var u2 = w.__thStandingUrl(n,row);
             if (u2) return u2;
           }
         } catch (e5) {}
@@ -201,7 +201,7 @@ var kxqRoute=(function route(H){
   }
 
   /* 这个名字该不该上头像。玩家（# / user）永远不上头像。 */
-  function avatarOf(name) {
+  function avatarOf(name,row) {
     
     try { var _st0 = (HOST && HOST.__KXQ_STATE_OF) || window.__KXQ_STATE_OF || (window.top && window.top.__KXQ_STATE_OF) || null; var _sl0 = (HOST && HOST.__KXQ_SLEEP_URLS) || window.__KXQ_SLEEP_URLS || (window.top && window.top.__KXQ_SLEEP_URLS) || null; if (_sl0 && _sl0[name]) { var _sv0 = _st0 ? String(_st0(name) || '正常') : '正常'; if (_sv0 !== '正常') { var _se0 = _sl0[name]; if (typeof _se0 === 'string') return _se0; return (_sv0 === '准备睡觉' || _sv0 === '即将睡觉') ? _se0.open : _se0.closed; } } } catch (eST0) {}
     try { var _ds0 = (HOST && HOST.__KXQ_DRESS_STATE_OF) || window.__KXQ_DRESS_STATE_OF || (window.top && window.top.__KXQ_DRESS_STATE_OF) || null; var _du0 = (HOST && HOST.__KXQ_DRESS_URLS) || window.__KXQ_DRESS_URLS || (window.top && window.top.__KXQ_DRESS_URLS) || null; if (_du0 && _du0[name]) { var _dv0 = _ds0 ? String(_ds0(name) || '不漏') : '不漏'; if (_dv0 !== '不漏' && _du0[name][_dv0]) return _du0[name][_dv0]; } } catch (eDS0) {}
@@ -222,17 +222,17 @@ var kxqRoute=(function route(H){
         for (var _si = 0; _si < _sc.length; _si++) {
           try {
             if (_sc[_si] && typeof _sc[_si].__thStandingUrl === 'function') {
-              var _u = _sc[_si].__thStandingUrl(n);
+              var _u = _sc[_si].__thStandingUrl(n,row);
               if (_u) return _u;
             }
           } catch (e2) {}
         }
       } catch (e3) {}
-      var su = standingOf(n);
+      var su = standingOf(n,row);
       if (su) return su;
     }
     /* ★ 夏日 CHAR_IMAGES 里没有的（春日角色）也问 10-core 的立绘池。 */
-    var _su = standingOf(n);
+    var _su = standingOf(n,row);
     if (_su) return _su;
     return CHAR_IMAGES[n] || '';
   }
@@ -317,7 +317,17 @@ var kxqRoute=(function route(H){
      把一段原始正文渲染成「旁白 + 对话框」的 DOM 片段。
      纯转换：给文本和解析结果，吐一个 DocumentFragment。单测可调。
      ══════════════════════════════════════════════════════════ */
-  function buildFragment(rawText) {
+  function avatarRows(el) {
+    try {
+      var id = parseInt(el.getAttribute('mesid'),10);
+      if (isFinite(id) && HOST.Mvu && HOST.__SPR_CLOTHES_LIST) {
+        var data = HOST.Mvu.getMvuData({ type:'message', message_id:id });
+        return (data && (data.stat_data || data.sata_data) || {}).主要角色列表 || {};
+      }
+    } catch (e) {}
+    return {};
+  }
+  function buildFragment(rawText, rows) {
     var doc = getDoc();
     var frag = doc.createDocumentFragment();
     var parts = parseDialogs(rawText);
@@ -339,7 +349,7 @@ var kxqRoute=(function route(H){
         var row = el('div', 'thdl-wrap');
         var ava = el('div', 'thdl-ava');
         ava.setAttribute('data-who', p.who);
-        var url = avatarOf(p.who);
+        var url = avatarOf(p.who, rows && rows[p.who]);
         if (url) {
           var img = el('img');
           img.src = url;
@@ -550,7 +560,7 @@ var kxqRoute=(function route(H){
       if (!sp) continue;                     /* 凑不出完整对白：一个节点都不动 */
 
       var res;
-      try { res = buildFragment(sp.text); } catch (e1) { continue; }
+      try { res = buildFragment(sp.text, avatarRows(mesEl)); } catch (e1) { continue; }
       if (!res.count) continue;              /* 纯旁白：整段原样不动 */
 
       /* 这段节点是否正好占满父容器（常见 <p> 里就一句对白）。
@@ -695,11 +705,12 @@ function scanAll() {
       var recent = allMes();
       for (var ri = 0; ri < recent.length; ri++) {
         var found = recent[ri].querySelectorAll('.thdl-ava[data-who]');
-        for (var rj = 0; rj < found.length; rj++) list.push(found[rj]);
+        var rows = found.length ? avatarRows(recent[ri]) : {};
+        for (var rj = 0; rj < found.length; rj++) list.push({box:found[rj],rows:rows});
       }
       for (var i = 0; i < list.length; i++) {
-        var box = list[i], who = box.getAttribute('data-who');
-        var url = avatarOf(who); if (!url) continue;
+        var box = list[i].box, who = box.getAttribute('data-who');
+        var url = avatarOf(who,list[i].rows[who]); if (!url) continue;
         var img = box.querySelector('img');
         if (!img) {
           try { box.className = 'thdl-ava'; box.textContent = ''; } catch (e0) {}

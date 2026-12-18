@@ -79,7 +79,7 @@ var kxqRoute=(function route(H){
    const v=last?.variables;
    saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
    if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
-   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上/.test(first))saved='spring';
+   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
    const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
    return {key,saved,work};
  }
@@ -136,7 +136,7 @@ var kxqRoute=(function route(H){
   "神谷奈绪": "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E7%A5%9E%E8%B0%B7%E5%A5%88%E7%BB%AA.webp",
   "桃崎千鹤": "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E6%A1%83%E5%B4%8E%E5%8D%83%E9%B9%A4.webp",
   "神代凛音": "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__立绘_01.png",
-  "月读澪": "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E6%9C%88%E8%AF%BB%E6%BE%AA.webp",
+  "月读澪": "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@d048a4345a421865adf620be5573d92611b44b1e/haru-v3/19973850c73192d1123b27ba.webp",
   "斋宫若叶": "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E6%96%8B%E5%AE%AB%E8%8B%A5%E5%8F%B6.webp",
   "山上左寻": "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/image-hosting@main/blog/1790812333896.png",
   "西村太郎": "https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/image-hosting@main/blog/1790812333896.png",

@@ -75,7 +75,7 @@ var kxqRoute=(function route(H){
    const v=last?.variables;
    saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
    if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
-   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上/.test(first))saved='spring';
+   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
    const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
    return {key,saved,work};
  }
@@ -100,8 +100,7 @@ var kxqRoute=(function route(H){
  }
  return {get,read,remember,boot}
 })(window.top||window);
-    var _sprOpenS = ''; try { _sprOpenS = String(_sprGW.localStorage.getItem('SPR_OPEN_VER') || ''); } catch (eOS) {}
-    if (_sprGM==='text'&&_sprOpenS === 'spring') return;
+    // 动态分流：不在加载期按 SPR_OPEN_VER 提前退出，改由 isActiveWork() 随聊天切换判定。
   } catch (eGG0) {}
 
   /* ★ 2026-11-26（作者：文字版正文插图不显示了）：原来这里按 thUiModeIs('text') 加了门禁，
@@ -110,6 +109,7 @@ var kxqRoute=(function route(H){
 
 
   var VER = 'v27-20261212';
+  function isActiveWork(){if(_sprGM!=='text')return true;try{if(typeof HOST!=='undefined'&&HOST&&typeof HOST.sprWorkModeNow==='function')return HOST.sprWorkModeNow()==='summer';}catch(e0){}try{return kxqRoute.get('text')==='summer';}catch(e1){return true;}}
   var STYLE_ID = 'th-illu-styles';
   var POLL_MS = 1000;
   /* 自动轮播间隔：一张图停 2 秒 */
@@ -380,6 +380,7 @@ var kxqRoute=(function route(H){
 
   /* 开关一按立刻生效：已渲染的插图块全撤掉，再按当前开关重扫一遍 */
   function applyBlockNow() {
+    if (!isActiveWork()) return false;
     try {
       var doc = getDoc();
       var blocks = doc.querySelectorAll('.thillu');
@@ -394,7 +395,7 @@ var kxqRoute=(function route(H){
       return true;
     } catch (e) { return false; }
   }
-  try { HOST.__thIlluApplyBlock = window.__thIlluApplyBlock = applyBlockNow; } catch (eAB) {}
+  // 仅在当前会话归属夏日时接管 HOST.__thIlluApplyBlock。
 
   /* 建一个插图块。多张图时在**同一个框里**轮播：
        默认 ROTATE_MS（2 秒）自动切一张
@@ -1183,6 +1184,8 @@ var kxqRoute=(function route(H){
     } catch (e) {}
   }
   function scanAll() {
+    if (!isActiveWork()) return 0;
+    claimHost();
     stripOlder();
     var list = allMes();
     var total = 0;
@@ -1206,7 +1209,7 @@ var kxqRoute=(function route(H){
 
   function beat() {
     try {
-      if (isBusy()) return;
+      if (!isActiveWork() || isBusy()) return;
       scanAll();
     } catch (e) {}
   }
@@ -1217,7 +1220,7 @@ var kxqRoute=(function route(H){
       var sc = illuScale(), d0 = getDoc();
       if (d0 && d0.body) d0.body.style.setProperty('--th-illu-scale', String(sc));
     } catch (eSc) {}
-    var _onDone = function () { setTimeout(beat, 100); setTimeout(beat, 380); };
+    var _onDone = function () { if (!isActiveWork()) return; claimHost(); setTimeout(beat, 100); setTimeout(beat, 380); };
     try {
       var w = HOST;
       if (w.eventOn) {
@@ -1241,11 +1244,11 @@ var kxqRoute=(function route(H){
       }
     } catch (eE) {}
     try {
-      if (HOST.__thilluTimer) clearInterval(HOST.__thilluTimer);
-      HOST.__thilluTimer = setInterval(beat, POLL_MS);
+      if (HOST.__thilluTimerSummer) clearInterval(HOST.__thilluTimerSummer);
+      HOST.__thilluTimerSummer = setInterval(beat, POLL_MS);
     } catch (eT) {}
     try {
-      if (HOST.__thilluObs) HOST.__thilluObs.disconnect();
+      if (HOST.__thilluObsSummer) HOST.__thilluObsSummer.disconnect();
       var doc = getDoc(), target = doc.getElementById('chat') || doc.body, _moT = 0;
       var ob = kxqLife.observe(MutationObserver,function () {
         if (isBusy()) return;
@@ -1253,23 +1256,28 @@ var kxqRoute=(function route(H){
         _moT = setTimeout(function () { _moT = 0; beat(); }, 240);
       });
       ob.observe(target, { childList: true, subtree: true });
-      HOST.__thilluObs = ob;
+      HOST.__thilluObsSummer = ob;
     } catch (eO) {}
     setTimeout(beat, 350);
   }
 
-  try {
-    (HOST.__thIlluRender = {
-      VER: VER,
-      ROTATE_MS: ROTATE_MS,
-      parseIllus: parseIllus,
-      poolOf: poolOf,
-      buildIllu: buildIllu,
-      renderOne: renderOne,
-      scanAll: scanAll,
-      pools: GALLERY_POOLS
-    });
-  } catch (eX) {}
+  var _api = {
+    work: 'summer',
+    VER: VER,
+    ROTATE_MS: ROTATE_MS,
+    parseIllus: parseIllus,
+    poolOf: poolOf,
+    buildIllu: buildIllu,
+    renderOne: renderOne,
+    scanAll: scanAll,
+    claim: claimHost,
+    pools: GALLERY_POOLS
+  };
+  function claimHost() {
+    if (!isActiveWork()) return;
+    try { HOST.__thIlluRender = _api; HOST.__thIlluApplyBlock = window.__thIlluApplyBlock = applyBlockNow; } catch (eX) {}
+  }
+  try { HOST.__thIlluRenderSummer = _api; claimHost(); } catch (eX) {}
 
   init();
 })();

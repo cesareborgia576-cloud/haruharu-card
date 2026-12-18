@@ -5,7 +5,7 @@ if(!M){try{var L=W.localStorage.getItem('SPR_UI_MODE')||W.localStorage.getItem('
 if(M!=='text')return;}catch(e){}
 var HOST=(function(){try{if(window.top&&window.top.document&&window.top.document.body)return window.top;}catch(e){}try{if(window.parent&&window.parent.document&&window.parent.document.body)return window.parent;}catch(e){}return window;})();
 function gd(){try{return HOST.document||document;}catch(e){return document;}}
-var WL='白坂结奈,藤宫紫苑,西村百花,山上椿芽,春日久美子,春日葵,神代凛音,朝仓茜野,水野千晴,神谷奈绪,桃崎千鹤,吉川美穗,春日静奈,香本千玲,月读澪,斋宫若叶,御神木之灵,白蔵主,结衣,莉音,美雪,镜,灯里,凉花,雫,美月'.split(',');
+var WL='月读铃,黑川纱纪,花守千夏,朝仓日和,白坂结奈,藤宫紫苑,西村百花,山上椿芽,春日久美子,春日葵,神代凛音,朝仓茜野,水野千晴,神谷奈绪,桃崎千鹤,吉川美穗,春日静奈,香本千玲,月读澪,斋宫若叶,御神木之灵,白蔵主,结衣,莉音,美雪,镜,灯里,凉花,雫,美月'.split(',');
 function getCtx(){try{var s=(HOST&&HOST.SillyTavern)||window.SillyTavern;return s&&s.getContext?s.getContext():null;}catch(e){return null;}}
 function busy(){
 try{var d=gd(),s=d&&d.getElementById('mes_stop');
@@ -28,18 +28,18 @@ if(isFinite(id)){try{d=M.getMvuData({type:'message',message_id:id});}catch(e){}}
 if(!d){try{d=M.getMvuData({type:'message',message_id:'latest'});}catch(e){}}
 if(!d){try{d=M.getMvuData({type:'chat'});}catch(e){}}
 return(d&&(d.stat_data||d.sata_data))||{};}catch(e){return {};}}
-function standingOf(n){
-if(String(n||'').indexOf('白坂结奈')>=0){var fy=pg('__thStandingUrl');if(typeof fy==='function'){try{var uy=fy(n);if(uy)return uy;}catch(e){}}}
+function standingOf(n,row){
+if(String(n||'').indexOf('白坂结奈')>=0){var fy=pg('__thStandingUrl');if(typeof fy==='function'){try{var uy=fy(n,row);if(uy)return uy;}catch(e){}}}
 try{var st=pg('__KXQ_STATE_OF'),sl=pg('__KXQ_SLEEP_URLS');if(sl&&sl[n]){var sv=st?String(st(n)||'正常'):'正常';if(sv!=='正常'){var se=sl[n];return typeof se==='string'?se:((sv==='准备睡觉'||sv==='即将睡觉')?se.open:se.closed);}}}catch(e){}
 try{var ds=pg('__KXQ_DRESS_STATE_OF'),du=pg('__KXQ_DRESS_URLS');if(du&&du[n]){var dv=ds?String(ds(n)||'不漏'):'不漏';if(dv!=='不漏'&&du[n][dv])return du[n][dv];}}catch(e){}
 try{var of=pg('__KXQ_OUTFIT_OF'),ou=pg('__KXQ_OUTFIT_URLS');if(ou&&ou[n]){var ov=of?String(of(n)||'便服'):'便服';if(ou[n][ov])return ou[n][ov];}}catch(e){}
 try{var a=pg('__KXQ_ACTOR_URLS');if(a&&a[n])return a[n];}catch(e){}
-try{var f=pg('__thStandingUrl');if(typeof f==='function'){var u=f(n);if(u)return u;}}catch(e){}
+try{var f=pg('__thStandingUrl');if(typeof f==='function'){var u=f(n,row);if(u)return u;}}catch(e){}
 try{var sg=pg('__SPR_GALLERY_URLS');if(sg&&sg[n]&&sg[n]['便服'])return sg[n]['便服'];}catch(e){}
 return '';}
 function presentWL(el){
-var tbl=readSD(el)['主要角色列表']||{},out=[];
-for(var i=0;i<WL.length;i++){var n=WL[i],r=tbl[n];if(r&&(r['在场状态']===true||String(r['在场状态'])==='true')){var u=standingOf(n);if(u)out.push({name:n,url:u});}}
+var sd=readSD(el),tbl=Object.assign({},sd['主要角色列表']||{},sd.NPC列表||{}),out=[];
+for(var i=0;i<WL.length;i++){var n=WL[i],r=tbl[n];if(r&&(r['在场状态']===true||String(r['在场状态'])==='true')){var u=standingOf(n,r);if(u)out.push({name:n,url:u});}}
 return out;}
 var CSS='人物立绘{display:none!important}.thpl-box{margin:10px auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:8px 12px;border-radius:10px;background:rgba(20,16,12,.38);border:1px solid rgba(200,164,92,.35)}.thpl-box.is-empty{padding:8px 14px;font-size:12px;color:#b3a68c}.thpl{width:calc(200px * var(--th-stand-scale,1));max-width:100%;text-align:center}.thpl img{display:block;width:100%;height:auto;max-height:calc(380px * var(--th-stand-scale,1));object-fit:contain;margin:0 auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}.thpl-name{font-size:12px;font-weight:700;color:#e8cd96;margin-top:4px}.thpl-nav{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}.thpl-btn{font-size:11px;padding:4px 9px;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(200,164,92,.4);color:#f0e6d2}.thpl-btn.on{background:#c8a45c;color:#1a1610;font-weight:700}.thpl-pg{font-size:11px;color:#c9b892}body.haru-skin-white .thpl-box{background:#fbf7ee!important;border:2px solid #2b2b2b!important;border-radius:0!important;box-shadow:3px 3px 0 #000!important}body.haru-skin-white .thpl-box.is-empty,body.haru-skin-white .thpl-pg{color:#5a4f3c!important}body.haru-skin-white .thpl-name{color:#1a1610!important}body.haru-skin-white .thpl-btn{background:#f0e6d2!important;border-color:#2b2b2b!important;color:#1a1610!important}body.haru-skin-white .thpl-btn.on{background:#c8a45c!important}';
 function ensureCss(d){var s=d.getElementById('thpl-style');if(!s){s=d.createElement('style');s.id='thpl-style';(d.head||d.documentElement).appendChild(s);}if(s.getAttribute('data-ver')!=='v2'){s.textContent=CSS;s.setAttribute('data-ver','v2');}}

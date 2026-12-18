@@ -18,120 +18,120 @@
   if(H.__kxqMountModule)H.__kxqMountModule(m)
 })(2,"summer",function(kxqLife){
 const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=249;window.__SPR_CARD_VER="v2.32";window.__SPR_CARD_LABEL__="v2.32（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=250;window.__SPR_CARD_VER="v2.40";window.__SPR_CARD_LABEL__="v2.40（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = false;
-/* ★ 2026-11-24：装载标记 —— 20-heal 垫片用它判断 10-core 是否已在场，避免二次加载 */
+ 
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
-/* ============================================================
-   《四邻宅邸 & 全景漫游 & 真同层完美完全体 v27.0》
-   ★★ v164（2026-11-11）：**正文契约只剩一层 `<content>`**。
 
-   用户原话：「我们早就全面下架对话框显示这个标签了，你还你妈在那对话框显示呢，
-   这个格式补全。」
 
-   【现行契约】模型用**内置思维链**思考，思维链结束后就是正文，正文**必须**用
-   `<content>` 包裹，**只有这一层**：
-     <content>正文</content>
-   不要再套 `<对话框显示>`、`<gametext>`、`<正文>` 之类的外壳 —— 套了也能读，
-   但那是历史兼容，不是要求。
 
-   【历史沿革（只作考古，不构成要求）】
-     · v103~v110：只认 `<对话框显示>`，漏写就整块空白。
-     · v147：改回穷举法（content / gametext / game / maintext / 正文 / text
-       六个正文标签 + 思维链尾部）。
-     · v153：`<对话框显示>` 被列进「只脱壳不吞内容」白名单，
-       老存档里残留它也不会把正文吃掉。
-     · v164：世界书、开场白、内嵌正文缓存、补全提示词、自检面板文案
-       全部改成 `<content>`，`<对话框显示>` 彻底下线。
-   旧的「拦截 / 直通」两套美化识别（v60~v95）已下线：
-     顶层 🎨 按钮删除，LCS_BEAUTIFY_ENABLED 恒为 false（拦截）。
-   ★★ v164 其他改动：
-     · 时间变量改成 年/月/日/时/分 五件套，「第几天 / 精确时间」彻底删除。
-     · 选项方向图标重做：emoji 项不加箭头、图标 11px→15px、
-       「来时的路」由导航栈判返回、公寓上下楼按楼层数判而非按小地图 y。
-     · 场景图串篇修复：四个村宅「主卧」不再落到神社主卧图；
-       小卖铺前 / 里 换成真正的乡村图。
-     · 小地图顶/底两个说明框删除，收进「?」浮层，手机端画布 69.7%→89.8%。
-   1. 【选项框极限微缩】：宽度压至42%，内边距极窄化，不再突兀遮挡；
-   2. 【28%超高透明度】：换用极淡黑透质感(rgba(10,12,16,0.28))，通透轻盈；
-   3. 【直通客厅拓扑】：彻底移除一楼二楼户型图，进宅直达客厅，房间全由选项切换；
-   4. 【保持全部核心】：正文紧密流式揉合、翻页嗅探<大位置>、全屏顶层连点熔断防小铅笔。
-   5. 【v48】：变量读取退回单来源（不再深合并 message 层），存档进场只在真的换地方时才动手。
-   6. 【v49】：一条 AI 消息的地点标签只认一次，玩家自己点的移动优先级最高（不然会被旧标签拽着走不了）。
-   7. 【v50】：脚本注释里的破折号换成逗号。
-   8. 【v51】：变量读取按「最新消息层 → 旧消息层补缺 → chat 补缺」来（AI 写的是消息楼层，读 chat 读不到在场状态），
-        合并前先深拷贝，不动 MVU 的活数据。
-   9. 【v52】：新增「🕘 历史」按钮，可以查看 / 编辑 / 删除历史楼层；立绘加一层很轻的上下悬浮。
-   10. 【v53】：对话框识别正文改成三层（正文标签 → 思维链标签尾部之后 → 整层全收），
-        （v82 起不再弹任何识别提示，想回看原文就点「🕘 历史楼层」）。
-   11. 【v54】：音乐开关写进浏览器缓存（sessionStorage）：关了音乐之后，刷新页面 / 新开聊天都不会自己放起来，
-        把浏览器关掉才会重置。
-   12. 【v55】：立绘悬浮换到槽位那一层、幅度改成 20px，真正看得见。
-   13. 【v56】：悬浮幅度收到 5px，并且按「底边 0 间隙」定相位：基准往下压 5px（超出底边一点点，被裁掉），
-        只向上走，最高点刚好贴住 0 间隙，全程不露缝。
-   14. 【v57】：存档进场之后把当前正文的地点标签就地作废，修「刚按存档进到客厅，又被开场白那条正文的标签拽回去」。
-   15. 【v58】：开场白那一屏只留一条专属去路「🚗 下车，走到姨妈家前院」，不再跟前院共用同一套选项。
-   16. 【v59】：对话框发送不再扣精力；查看信息面板去掉「观察身材」已经显示的那几项。
-   17. 【v60】：接《后台推演外置AI》：切场景后外置推演出来的场外动向直接拿来用（新鲜时覆盖正文里那份）。
-   18. 【v61】：全屏那四层的 z-index 从顶天的 2147483646/2147483647 降到 2147483000~2147483003（让位给外置推演的面板）。
-   19. 【v62】：控制舱加一颗「🎲 推演」按钮，点一下开《后台推演外置AI》的面板（悬浮球撤掉，入口挪到按钮栏）。
-   20. 【v63】：外置推演按钮改成「多处找接口 + DOM 事件兜底 + 300ms 后才提示」，
-        修「脚本明明开着却提示没加载」（酒馆助手脚本各自跑在自己的 window 里，互相看不见）。
-   21. 【v77】：全屏改用**暴力隐藏**（把游戏壳以外的兄弟节点全部 display:none，酒馆的导航栏 / 输入栏再也不会漏），
-        真全屏优先向最顶层文档请求（iframe 里也能进）；新增「🔄 横屏」强制横屏按钮（v81 起这两颗按钮连同整套全屏代码一起搬出了核心脚本，改用外置的《全屏》）。
-   21b.【v76】：按钮栏加「⛶ 全屏」：真全屏（Fullscreen API）+ 藏掉酒馆界面 + 安全区铺满 + 屏幕常亮；
-        安卓还能锁横屏；iPhone 退化成 CSS 全屏并提示「添加到主屏幕」。
-   21b.【v75】：在场状态写着 true、地点却不在 {{user}} 那一场的人，判定为已经走了（不读他那份旧变量）。
-   21b.【v74】：parseDeductions 补上「具体正在做」（原来根本没解析它），并修「正在做」把详情吃掉的问题。
-   21b.【v73】：名单显示改成「推演优先」（推演里有这个人就用推演的地点 / 正在做 / 具体正在做 / 心里话），
-        修「推演在前院、显示在客厅、变量在厨房」；立绘不再把缺房间的人算成客厅。
-   21b.【v72】：连携转移改成先弹「跟着走 / 留在这里」确认条，点了才挪人；有连携标签的这一轮先不管地点标签。
-   21b.【v71】：新增「连携转移」：剧情里有人把 {{user}} 带到别处时，正文加一个 <连携转移> 标签，
-        脚本把 {{user}}（连带路的人）挪过去；一条消息只认一次，认过永久作废。
-   21b.【v70】：全面取消 <在场人物> 标签：谁在场只看变量的 在场状态；不在场的人查看信息时以最新推演为准。
-   21b.【v64】：正文识别前先剥掉「非正文块」（后台推演 / UpdateVariable / Analysis / JSONPatch），
-        免得主 AI 那一楼没写 <content> 时，第三层兜底把推演和变量当正文塞进对话框。
-   22. 【v81】：点发送立刻进生成态（那颗按钮同时变成「打断」，点它停生成）；生成判据改成三路证据
-        （酒馆按钮 / 我方消息刚发出去 / 正文还在变长），不再只看酒馆那个按钮的结构。
-   23. 【v82】：对话框识别正文不再弹任何「第几层识别」的提示（原来一 / 二 / 三层各弹一条），静默识别；
-        玩家想看原始楼层，点按钮栏的「🕘 历史」。
-   24. 【v83】：壳从此待在**最新那一楼**（以前挂一次就一辈子停在开场白那一楼，对话框跟着念开场白）；
-        正文读取也改成认最新那一楼，不再跟着壳走。
-        另外名单分家：在场的人以变量为准（推演只补空字段），不在场的人才推演优先。
-   25. 【v84】：换聊天 / 读存档时把上一局的状态全部归零（精力值缓存、名单、推演记录、对话框页码、
-        各种「认过了」的指纹、生成态）；外置推演那份记录改成按 chatId 校验，对不上就丢掉。
-   29. 【v90】：分页不再切字。以前拿「字号 × 0.62」估中文每行能装几个字——那是英文字母的宽度系数，
-        容量被高估了六成，最后几行就被框边缘切掉（看着就是「一行只剩上半截」）。
-        现在改成 Canvas 测宽 + 真实可用高度（扣掉名牌与框的内边距），单块超长的段落一律按行拆页；
-        渲染完还会实测溢没溢，溢了就自动收紧容量并重排，直到每页真能装下；
-        长正文（>4000 字）那条粗分页也补上了同样的高度检查。
-        顺手把 break-all 改成整词换行（英文单词不再被劈两半），正文区 y 轴一律可滚兜底。
-        顶栏那颗「🌸 标题首页」按钮按需求移除了。
-   31. 【v92/v93】：思维链从机制上杀 —— **完全不靠标签名字**。
-        一个美化想活下来，必须过两关之一：① 带 class/id（否则 CSS 选不中它，根本没法美化）；
-        ② 被自己的 CSS 藏了（折叠没展开 / display:none / 透明度 0）。
-        反着做就是两张网：「带 class/id 就删」+「看不见就删」，一次交叉，名字一个都不用知道。
-        再加两条同样不靠猜的：酒馆渲染正文用的是 <p> / 裸文本，从不给正文段挂 class；
-        details 是 HTML 里折叠的唯一原生实现（JS 模拟的折叠一定带 class，已被第一张网拦下）。
-        保险阀：剔完剩字不足两成就整条退回不剔，宁可漏杀不误杀。
-        ★ v93 起按需求把「只认 <content>」和内置的名字型正则（details / summary / reasoning / thinking 等）
-        全部删掉，面板默认规则也清空——这条路现在真的一个预设名字都不猜。
-   30. 【v91】：正文净化器。对话框以前直接读整条消息的渲染结果，预设自带的思维链 / 折叠块
-        （details 之类，标签名一个预设一个样，穷举不完）会连着内容一起漏进对话框。
-        另加了可自定义的屏蔽规则（控制舱「🚫 屏蔽美化」按钮），一行一条，支持 css:选择器 / re:正则 / 文本特征。
-        另：跨天发零花钱的提示按篇章分开了（公寓篇不再弹「久美子塞给你」）。
-   28. 【v88】：藏其它楼层改成「脚本确认壳活着、看得见」才生效（body.th-gal-shell-live），
-        壳要是被关掉的全屏弹窗扣住或者掉出 DOM，类就摘掉、聊天记录立刻回来，
-        并且连续两拍不对劲会把壳捞回最新那一楼（或重造），不用再刷新；
-        精力值改成变量优先 + 每 700ms 对表，AI 改的精力值终于会显示出来。
-   27. 【v87】：对话框那口「最多多高」不再靠 CSS 百分比（全屏把壳搬进弹窗之后它算出来的数会变，
-        量不到就塌成几十像素、正文被切）。改成脚本按视口尺寸写 px，跟分页共用一把尺子；
-        并把「视口宽高 + 字号」也做成指纹，进出全屏 / 拉窗口 / 换字号就重新分页（以前只看正文变没变）；
-        单页字数上限从 360 提到 900，宽屏也能把框填满。另有 refit() 出口给外部调用。
-   26. 【v85】：发送那颗转圈的判据重做。长度改量聊天记录里的原文（以前量 DOM，DOM 里我们的壳一直在变，
-        于是永远停不下来）；静默门槛从 2.6 秒放到 8 秒（以前流式卡一下就被判结束，于是转一下停一下）；
-        再加一路直接信号：酒馆正文旁边那颗「停止」亮着就跟着转，它灭了 1.5 秒就收尾。
-   ============================================================ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (function () {
 'use strict';
   /* SPR_HARD_GATE 2026-12-04：先读 hash/localStorage，00 还没跑也能判；不再依赖脚本开关 */
@@ -170,7 +170,7 @@ var kxqRoute=(function route(H){
    const v=last?.variables;
    saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
    if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
-   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上/.test(first))saved='spring';
+   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
    const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
    return {key,saved,work};
  }
@@ -199,24 +199,24 @@ var kxqGame=_sprGM!=='text', kxqKind='summer';if(kxqGame){_sprGW.__kxqActiveGame
   } catch (eGG0) {}
 
 
-/* ══ ★ 2026-11-15 23:35 回滚：这里曾经有一段 __SPR_LOADER_GEN__ < 2 就 return 的守卫，
-   上线 10 分钟就被玩家实锤「全炸了」，已整段删除。**不要再加回来。**
 
-   ── 为什么它一定会炸 ────────────────────────────────────────────────
-   那个判据假设「新卡才会广播 GEN=2、老卡不广播」，然后据此把老卡整卡拦死。
-   但现实是：**玩家手里拿的本来就是之前发出去的那张卡**，那份 loader 里
-   根本没有 GEN 这个变量 —— 也就是说这条守卫在**每一个真实玩家**身上都成立，
-   一上线 = 全服白屏，一个都进不去。
 
-   而「只认 COS」这件事本身**不需要** loader 配合：新仓库的地址写死在脚本里，
-   老卡从 COS 拉到新脚本，新脚本本来就会照新逻辑跑。想靠卡内 loader 版本
-   去区分新老卡，前提是玩家已经导入了新卡 —— 可要是他已经导入新卡，
-   那还需要拦什么？
 
-   ── 教训 ──────────────────────────────────────────────────────────
-   「需要玩家先换卡才能成立的判据」，不能用来当开机闸门。
-   凡是「读不到某个标记就整卡停摆」的写法，都等于把没升级的用户全部踢下线。
-   ──────────────────────────────────────────────────────────────────── */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 var P = 'th-gal-shell';
 
@@ -229,25 +229,25 @@ var APARTMENT_CORRIDOR_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%"><rect width="1920" height="1080" fill="#0f172a"/><polygon points="0,0 720,380 720,700 0,1080" fill="#1e293b"/><polygon points="1920,0 1200,380 1200,700 1920,1080" fill="#1a2333"/><polygon points="0,0 1920,0 1200,380 720,380" fill="#0c111d"/><polygon points="0,1080 720,700 1200,700 1920,1080" fill="#111827"/><rect x="720" y="380" width="480" height="320" fill="#020617"/><rect x="760" y="410" width="400" height="260" rx="4" fill="#0369a1" opacity="0.3" stroke="#38bdf8" stroke-width="3"/><ellipse cx="960" cy="380" rx="60" ry="15" fill="#fef08a" opacity="0.8"/><circle cx="480" cy="240" r="16" fill="#fde047" opacity="0.75"/><circle cx="1440" cy="240" r="16" fill="#fde047" opacity="0.75"/><polygon points="160,180 380,290 380,820 160,960" fill="#334155" stroke="#64748b" stroke-width="4"/><polygon points="1760,180 1540,290 1540,820 1760,960" fill="#2d3748" stroke="#4a5568" stroke-width="4"/><text x="60" y="1030" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="800" letter-spacing="4">幸福公寓 · 内走廊通道</text></svg>'
 );
 
-/* ★ v165f：便利店底图 —— 玩家自己出好了整套「四季 × 时段」，正式实装。
-   ──────────────────────────────────────────────────────────────
-   历史（怕以后有人又改回去，写在这里）：
-     · v94~v165e：「便利店前 / 便利店里」一直指向**同一张内嵌 SVG 占位符**
-       （一块白板子加 24H 字样），玩家看到的就是「图掉了」。
-     · v165e 我试过从图床随手抓两张看着像都市夜景的实景图填上 ——
-       结果门店显示成和室榻榻米、店内显示成街边公园，比空白更糟。
-       查证后确认两个图床仓库里根本没有便利店图。
-     · v165e 末尾改成内嵌 SVG 插画（内容对、必定显示、12KB），先兜住。
-     · **v165f：玩家用 ComfyUI 出了整套新图，实装替换掉 SVG。**
-   新图规格（D:\App\ComfyUI\wb_scenes\春日狂想曲\便利店_四季）：
-     门店 4 季 × 3 时段 = 12 张；店内 3 时段 = 3 张（店内看不出季节，够用）
-     原图 1152×648 PNG → 压成 q86 progressive JPEG，15 张合计 2.44MB
-   托管：独立仓库 cesareborgia576-cloud/haruharu-convenience
-     为什么另开一仓：jsDelivr 有单仓 50MB 上限（v157 撞过 403），
-     便利店这批单独放，以后加天气/别的篇章也不会把老仓拖到超限。
-   取图规则：季节走 thSeasonOf()，时段走 timeBucket()（白天/傍晚/黑夜），
-     缺档自动降级（没夜图就用黄昏，再没有就用白天），永不留白。
-   ⚠ 覆盖槽位保留：想换图还是只改下面两个空字符串，不用碰别的代码。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var CONV_CDN = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-convenience@main/convenience/';
 var CONVENIENCE_IMG_OVERRIDE_FRONT = '';   /* ← 贴门店实景图 URL，留空＝用下面这套 */
 var CONVENIENCE_IMG_OVERRIDE_INNER = '';   /* ← 贴店内实景图 URL，留空＝用下面这套 */
@@ -266,9 +266,9 @@ var CONVENIENCE_INNER_SETS = {
   night: CONV_CDN + 'inner/night.jpg'
 };
 
-/* 取门店图：季节 → 时段，缺档往邻档降级。
-   ★ 覆盖优先：玩家在 CONVENIENCE_IMG_OVERRIDE_FRONT 贴了链接就直接用玩家的，
-     不管季节时段 —— 那是玩家明确说「我就要这张」的意思，别自作聪明去覆盖他。 */
+
+
+
 function convenienceFrontUrl() {
   if (CONVENIENCE_IMG_OVERRIDE_FRONT) return CONVENIENCE_IMG_OVERRIDE_FRONT;
   var se = '';
@@ -282,26 +282,26 @@ function convenienceInnerUrl() {
   return pickTimeUrl(CONVENIENCE_INNER_SETS) || '';
 }
 
-/* 保留旧变量名：外面（含测试、日志）还有引用 CONVENIENCE_FRONT_IMG 的地方。
-   ★ 覆盖优先：玩家贴了链接就用玩家的；没贴就为空，实际取图走
-     convenienceFrontUrl() / convenienceInnerUrl()（那里才带季节和时段）。
-   为什么留成空串而不是预先算一次：这两个是**模块加载那一刻**的快照，
-   那时季节/时段还没读到，预先算出来就等于把「夏天」焊死。
-   真取图一律走函数，别读这两个变量。 */
+
+
+
+
+
+
 var CONVENIENCE_FRONT_IMG = CONVENIENCE_IMG_OVERRIDE_FRONT || '';
 var CONVENIENCE_INNER_IMG = CONVENIENCE_IMG_OVERRIDE_INNER || '';
-/* 兼容槽位：老代码里有几处 push(CONVENIENCE_STORE_IMG) 想给「便利店」兜个底。
-   玩家没贴覆盖链接时这里就是空串，push() 会自己忽略空串，不会推空链接进队列；
-   真正的 15 张已经在 thImgUrlsForArc() 的公寓分支里整批推过了。 */
+
+
+
 var CONVENIENCE_STORE_IMG = CONVENIENCE_FRONT_IMG;
 
 /* ══ 双线开场白正文内嵌缓存（防开局正文串篇） ══ */
-/* ══ ★ 开场白自带的初始化 JSONPatch（从开场白文件原样抽出来）══
-   跳转时由脚本直接应用，不再指望酒馆去解析第 0 楼里的 <UpdateVariable> 块。
-   改开场白文件里的 JSONPatch 之后，这里要跟着重新抽一次。 */
-/* ★ v165i 抢修记录：这段三行字面量（VILLAGE / APARTMENT / SHRINE）都是**单行超长字符串**。要改动它们时，请按「行」定位（找到以 var XXX = 开头的那一行，整行替换），**不要**用 indexOf("';\n") 找结尾 —— 那会跨过一整份补丁，把后面两份一起切掉（v165i 真发生过一次）。 */
-var VILLAGE_INIT_PATCH_JSON = "[{\"op\":\"replace\",\"path\":\"/时间/年份\",\"value\":2018},{\"op\":\"replace\",\"path\":\"/时间/月份\",\"value\":7},{\"op\":\"replace\",\"path\":\"/时间/日期\",\"value\":26},{\"op\":\"replace\",\"path\":\"/时间/精确时间\",\"value\":\"07:40\"},{\"op\":\"replace\",\"path\":\"/主角信息/地点\",\"value\":\"姑姑家·玄关\"},{\"op\":\"replace\",\"path\":\"/主角信息/零花钱\",\"value\":500},{\"op\":\"replace\",\"path\":\"/主角信息/精力值\",\"value\":100},{\"op\":\"replace\",\"path\":\"/主角信息/背包\",\"value\":{}},{\"op\":\"replace\",\"path\":\"/全局/当前篇章\",\"value\":\"夏日乡间\"},{\"op\":\"replace\",\"path\":\"/全局/季节\",\"value\":\"夏\"},{\"op\":\"replace\",\"path\":\"/全局/天气\",\"value\":\"晴朗\"},{\"op\":\"replace\",\"path\":\"/全局/插图版本\",\"value\":\"新插图\"},{\"op\":\"replace\",\"path\":\"/全局/开局类型\",\"value\":\"正常开局\"},{\"op\":\"replace\",\"path\":\"/苦主列表\",\"value\":{}},{\"op\":\"insert\",\"path\":\"/主要角色列表/美雪\",\"value\":{\"姓名\":\"美雪\",\"心里话\":\"这孩子来得真早。\",\"剧情线\":\"初始日常\",\"好感度\":30,\"小穴\":\"成熟饱满，颜色偏深。\",\"奶子\":\"E 罩杯，沉甸甸地垂着，乳晕浅褐。\",\"足部\":\"白皙，脚踝细。\",\"大腿\":\"丰腴，围裙下露出一截。\",\"穿着\":\"浅粉色针织居家上衣，深色长直发\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"姑姑家·玄关\",\"在场状态\":true,\"正在做\":\"迎你进门\",\"具体正在做\":\"把门让开，转身往屋里走\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/结衣\",\"value\":{\"姓名\":\"结衣\",\"心里话\":\"他好像一直在看我。\",\"剧情线\":\"初始日常\",\"好感度\":25,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，形状挺。\",\"足部\":\"白皙，脚背好看。\",\"大腿\":\"匀称，短裙下线条柔和。\",\"穿着\":\"露肩白上衣配橙棕色下装，深蓝色长直发\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"姑姑家·客厅\",\"在场状态\":true,\"正在做\":\"看书\",\"具体正在做\":\"窝在沙发角落翻一本旧杂志\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/莉音\",\"value\":{\"姓名\":\"莉音\",\"心里话\":\"今天好热，什么都不想做。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，饱满。\",\"足部\":\"晒成浅蜜色。\",\"大腿\":\"紧实，牛仔短裤下线条明显。\",\"穿着\":\"绿色吊带背心配牛仔裤，金发戴发夹\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"莉音的房间\",\"在场状态\":true,\"正在做\":\"发呆\",\"具体正在做\":\"趴在床上，手撑着下巴\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/镜\",\"value\":{\"姓名\":\"镜\",\"心里话\":\"这批孩子，体力还得练。\",\"剧情线\":\"初始日常\",\"好感度\":15,\"小穴\":\"干净。\",\"奶子\":\"E 罩杯，形状好。\",\"足部\":\"白皙，脚趾圆润。\",\"大腿\":\"修长。\",\"穿着\":\"深色运动外套配白上衣，红色短发\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"学校\",\"在场状态\":false,\"正在做\":\"上课\",\"具体正在做\":\"在操场带学生跑步\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/灯里\",\"value\":{\"姓名\":\"灯里\",\"心里话\":\"那个外乡人，拍卡打得怎么样？\",\"剧情线\":\"初始日常\",\"好感度\":15,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，柔软。\",\"足部\":\"白皙，脚踝细。\",\"大腿\":\"匀称。\",\"穿着\":\"学生校服，短袖短裤，带卡牌收纳包\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"公园\",\"在场状态\":false,\"正在做\":\"拍卡\",\"具体正在做\":\"在公园长椅边跟孩子们打拍卡\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/凉花\",\"value\":{\"姓名\":\"凉花\",\"心里话\":\"样本还差三只，今天得再上山一趟。\",\"剧情线\":\"初始日常\",\"好感度\":18,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，柔软。\",\"足部\":\"白皙，脚踝细。\",\"大腿\":\"匀称。\",\"穿着\":\"浅卡其野外衬衫配工装短裤，细框眼镜，带采集盒和捕虫网\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"山上\",\"在场状态\":false,\"正在做\":\"采集\",\"具体正在做\":\"蹲在林道边翻落叶找昆虫\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/雫\",\"value\":{\"姓名\":\"雫\",\"心里话\":\"今天也没几个客人，正好偷懒。\",\"剧情线\":\"初始日常\",\"好感度\":15,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，柔软。\",\"足部\":\"白皙，脚踝细。\",\"大腿\":\"匀称。\",\"穿着\":\"无袖高领条纹针织上衣配牛仔裤，棕褐色短发\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"商店\",\"在场状态\":true,\"正在做\":\"看店\",\"具体正在做\":\"趴在柜台上翻漫画\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/美月\",\"value\":{\"姓名\":\"美月\",\"心里话\":\"今天鱼群会靠岸。\",\"剧情线\":\"初始日常\",\"好感度\":12,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，柔软。\",\"足部\":\"白皙，脚踝细。\",\"大腿\":\"匀称。\",\"穿着\":\"浅蓝白海边休闲上衣配沙滩短裤，赤脚\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"海边\",\"在场状态\":false,\"正在做\":\"钓鱼\",\"具体正在做\":\"在防波堤边看鱼群\"}},{\"op\":\"replace\",\"path\":\"/全局/作品模式\",\"value\":\"原作\"}]";
-var VILLAGE_OPENING_CONTENT = "<content>\r\n（车上。车窗外的稻田一直铺到山脚，蝉声压过引擎声。）\r\n\r\n{母亲}「抱歉哦，{{user}}。今年没法陪你一起过暑假……」\r\n\r\n{父亲}「实在对不住啊……没想到，居然要连着一个月回不了家……」\r\n\r\n{#}「不不，不要在意啦！我很期待和表姐她们见面哦！」\r\n\r\n{母亲}「呵呵。」\r\n\r\n{母亲}「{{user}}还记得小结衣、小莉音的事情吗？」\r\n\r\n{父亲}「上次见是几年前了来着？应该记不得了吧？」\r\n\r\n{#}「啊哈哈哈……唔，但是玩得很尽兴这点我还记得哦～」\r\n\r\n{母亲}「呵呵，那时候{{user}}可粘姐姐了呢。」\r\n\r\n{母亲}「一跟你说要回家了，还哭得稀里哗啦的折腾人……」\r\n\r\n{#}「哎哎！？有这回事……！？」\r\n\r\n{父亲}「有啊～而且啊……还说什么『我才不想回家啦～』，闹得不行哦？」\r\n\r\n{父亲}「嘛，毕竟你是独生子嘛——和年纪相近的小伙伴分别，肯定特别难受吧？」\r\n\r\n{母亲}「呵呵，要是今年也哭个没完，那该怎么办才好呢？」\r\n\r\n{#}「现、现在我肯定不会那样了啦！（大概……）」\r\n\r\n{父亲}「哈哈！哦，差不多能看见他们家啦。准备下车咯～」\r\n\r\n{母亲}「好久没见到美雪了呢，不知道她过得好不好。」\r\n\r\n{母亲}「怎么样？{{user}}。和小结衣、小莉音一起度过的暑假，好玩吗？」\r\n\r\n{#}「嗯！度过了一个非常棒的暑假哦！」\r\n\r\n{母亲}「是吗，那就好。」\r\n\r\n{父亲}「话说回来，你不是收到了封信吗？」\r\n\r\n{#}「啊……那个……是……秘、秘密！」\r\n\r\n{母亲}「哎呀～什么什么？是不想爸爸妈妈看到的东西吗？」\r\n\r\n{父亲}「哈哈哈！一会肯定要打电话给美雪问问！」\r\n\r\n{#}「真是的……！爸爸！」\r\n\r\n{母亲}「……不过太好了。{{user}}看起来很高兴的样子。」\r\n\r\n{父亲}「是呢。明年还想不想来玩啊？」\r\n\r\n{#}「啊…… ……嗯！」\r\n\r\n{母亲}「呵呵，呐，老公？要不明年我们也一起请假来玩吧？」\r\n\r\n（车停在门口。蝉声一下子近了。）\r\n\r\n于是接下来，我要在姑姑家度过一个月了。\r\n\r\n我的父母在同一个单位工作，这次要长期出差。今年夏天家里没什么人，在美雪姑姑提议下，爸妈决定让我去姑姑家叨扰一个月。\r\n\r\n和一直对我很温柔的结衣姐姐，以及有点轻浮的莉音姐一起。\r\n\r\n这是我第一个，和自家人以外的人度过的夏天―――\r\n\r\n和她们一起的话，说不定能创造出许多回忆呢―――\r\n\r\n今年的暑假，和以往完全不同……我的内心已经感觉到了这特别夏日的来临。\r\n</content>";
+
+
+
+ 
+var VILLAGE_INIT_PATCH_JSON = "[{\"op\":\"replace\",\"path\":\"/时间/年份\",\"value\":2018},{\"op\":\"replace\",\"path\":\"/时间/月份\",\"value\":7},{\"op\":\"replace\",\"path\":\"/时间/日期\",\"value\":26},{\"op\":\"replace\",\"path\":\"/时间/精确时间\",\"value\":\"07:40\"},{\"op\":\"replace\",\"path\":\"/主角信息/地点\",\"value\":\"姑姑家·客厅\"},{\"op\":\"replace\",\"path\":\"/主角信息/零花钱\",\"value\":500},{\"op\":\"replace\",\"path\":\"/主角信息/精力值\",\"value\":100},{\"op\":\"replace\",\"path\":\"/主角信息/背包\",\"value\":{}},{\"op\":\"replace\",\"path\":\"/全局/当前篇章\",\"value\":\"夏日乡间\"},{\"op\":\"replace\",\"path\":\"/全局/季节\",\"value\":\"夏\"},{\"op\":\"replace\",\"path\":\"/全局/天气\",\"value\":\"晴朗\"},{\"op\":\"replace\",\"path\":\"/全局/插图版本\",\"value\":\"新插图\"},{\"op\":\"replace\",\"path\":\"/全局/开局类型\",\"value\":\"正常开局\"},{\"op\":\"replace\",\"path\":\"/苦主列表\",\"value\":{}},{\"op\":\"insert\",\"path\":\"/主要角色列表/美雪\",\"value\":{\"姓名\":\"美雪\",\"心里话\":\"这孩子来得真早。\",\"剧情线\":\"初始日常\",\"好感度\":30,\"小穴\":\"成熟饱满，颜色偏深。\",\"奶子\":\"E 罩杯，沉甸甸地垂着，乳晕浅褐。\",\"足部\":\"白皙，脚踝细。\",\"大腿\":\"丰腴，围裙下露出一截。\",\"穿着\":\"浅粉色针织居家上衣，深色长直发\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"姑姑家·客厅\",\"在场状态\":true,\"正在做\":\"聊天\",\"具体正在做\":\"在客厅笑着看孩子们闹\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/结衣\",\"value\":{\"姓名\":\"结衣\",\"心里话\":\"他好像一直在看我。\",\"剧情线\":\"初始日常\",\"好感度\":25,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，形状挺。\",\"足部\":\"白皙，脚背好看。\",\"大腿\":\"匀称，短裙下线条柔和。\",\"穿着\":\"露肩白上衣配橙棕色下装，深蓝色长直发\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"姑姑家·客厅\",\"在场状态\":true,\"正在做\":\"聊天\",\"具体正在做\":\"坐在沙发边听莉音姐说话\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/莉音\",\"value\":{\"姓名\":\"莉音\",\"心里话\":\"今天好热，什么都不想做。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，饱满。\",\"足部\":\"晒成浅蜜色。\",\"大腿\":\"紧实，牛仔短裤下线条明显。\",\"穿着\":\"绿色吊带背心配牛仔裤，金发戴发夹\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"姑姑家·客厅\",\"在场状态\":true,\"正在做\":\"聊天\",\"具体正在做\":\"兴致勃勃地提议去房子探险\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/镜\",\"value\":{\"姓名\":\"镜\",\"心里话\":\"这批孩子，体力还得练。\",\"剧情线\":\"初始日常\",\"好感度\":15,\"小穴\":\"干净。\",\"奶子\":\"E 罩杯，形状好。\",\"足部\":\"白皙，脚趾圆润。\",\"大腿\":\"修长。\",\"穿着\":\"深色运动外套配白上衣，红色短发\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"学校\",\"在场状态\":false,\"正在做\":\"上课\",\"具体正在做\":\"在操场带学生跑步\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/灯里\",\"value\":{\"姓名\":\"灯里\",\"心里话\":\"那个外乡人，拍卡打得怎么样？\",\"剧情线\":\"初始日常\",\"好感度\":15,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，柔软。\",\"足部\":\"白皙，脚踝细。\",\"大腿\":\"匀称。\",\"穿着\":\"学生校服，短袖短裤，带卡牌收纳包\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"公园\",\"在场状态\":false,\"正在做\":\"拍卡\",\"具体正在做\":\"在公园长椅边跟孩子们打拍卡\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/凉花\",\"value\":{\"姓名\":\"凉花\",\"心里话\":\"样本还差三只，今天得再上山一趟。\",\"剧情线\":\"初始日常\",\"好感度\":18,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，柔软。\",\"足部\":\"白皙，脚踝细。\",\"大腿\":\"匀称。\",\"穿着\":\"浅卡其野外衬衫配工装短裤，细框眼镜，带采集盒和捕虫网\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"山上\",\"在场状态\":false,\"正在做\":\"采集\",\"具体正在做\":\"蹲在林道边翻落叶找昆虫\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/雫\",\"value\":{\"姓名\":\"雫\",\"心里话\":\"今天也没几个客人，正好偷懒。\",\"剧情线\":\"初始日常\",\"好感度\":15,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，柔软。\",\"足部\":\"白皙，脚踝细。\",\"大腿\":\"匀称。\",\"穿着\":\"无袖高领条纹针织上衣配牛仔裤，棕褐色短发\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"商店\",\"在场状态\":true,\"正在做\":\"看店\",\"具体正在做\":\"趴在柜台上翻漫画\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/美月\",\"value\":{\"姓名\":\"美月\",\"心里话\":\"今天鱼群会靠岸。\",\"剧情线\":\"初始日常\",\"好感度\":12,\"小穴\":\"干净，颜色浅。\",\"奶子\":\"E 罩杯，柔软。\",\"足部\":\"白皙，脚踝细。\",\"大腿\":\"匀称。\",\"穿着\":\"浅蓝白海边休闲上衣配沙滩短裤，赤脚\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"海边\",\"在场状态\":false,\"正在做\":\"钓鱼\",\"具体正在做\":\"在防波堤边看鱼群\"}},{\"op\":\"replace\",\"path\":\"/全局/作品模式\",\"value\":\"原作\"}]";
+var VILLAGE_OPENING_CONTENT = "<content>\r\n（车上。车窗外的稻田一直铺到山脚，蝉声压过引擎声。）\r\n\r\n{母亲}「抱歉哦，{{user}}。今年没法陪你一起过暑假……」\r\n\r\n{父亲}「实在对不住啊……没想到，居然要连着一个月回不了家……」\r\n\r\n{#}「不不，不要在意啦！我很期待和表姐她们见面哦！」\r\n\r\n{母亲}「呵呵。」\r\n\r\n{母亲}「{{user}}还记得小结衣、小莉音的事情吗？」\r\n\r\n{父亲}「上次见是几年前了来着？应该记不得了吧？」\r\n\r\n{#}「啊哈哈哈……唔，但是玩得很尽兴这点我还记得哦～」\r\n\r\n{母亲}「呵呵，那时候{{user}}可粘姐姐了呢。」\r\n\r\n{母亲}「一跟你说要回家了，还哭得稀里哗啦的折腾人……」\r\n\r\n{#}「哎哎！？有这回事……！？」\r\n\r\n{父亲}「有啊～而且啊……还说什么『我才不想回家啦～』，闹得不行哦？」\r\n\r\n{父亲}「嘛，毕竟你是独生子嘛——和年纪相近的小伙伴分别，肯定特别难受吧？」\r\n\r\n{母亲}「呵呵，要是今年也哭个没完，那该怎么办才好呢？」\r\n\r\n{#}「现、现在我肯定不会那样了啦！（大概……）」\r\n\r\n{父亲}「哈哈！哦，差不多能看见他们家啦。准备下车咯～」\r\n\r\n{母亲}「好久没见到美雪了呢，不知道她过得好不好。」\r\n\r\n{母亲}「怎么样？{{user}}。和小结衣、小莉音一起度过的暑假，好玩吗？」\r\n\r\n{#}「嗯！度过了一个非常棒的暑假哦！」\r\n\r\n{母亲}「是吗，那就好。」\r\n\r\n{父亲}「话说回来，你不是收到了封信吗？」\r\n\r\n{#}「啊……那个……是……秘、秘密！」\r\n\r\n{母亲}「哎呀～什么什么？是不想爸爸妈妈看到的东西吗？」\r\n\r\n{父亲}「哈哈哈！一会肯定要打电话给美雪问问！」\r\n\r\n{#}「真是的……！爸爸！」\r\n\r\n{母亲}「……不过太好了。{{user}}看起来很高兴的样子。」\r\n\r\n{父亲}「是呢。明年还想不想来玩啊？」\r\n\r\n{#}「啊…… ……嗯！」\r\n\r\n{母亲}「呵呵，呐，老公？要不明年我们也一起请假来玩吧？」\r\n\r\n{母亲}「今年我们家{{user}}受人家照顾了，来帮帮美雪也好……」\r\n\r\n{父亲}「啊～说的也是。偶尔回乡下感觉也不错呢。」\r\n\r\n{#}「啊，那个……爸爸妈妈你们……你们别来……好不好？」\r\n\r\n{母亲}「哎呀，怎么～？叛逆期到了？」\r\n\r\n{父亲}「哈哈！嘛，难得出来玩，父母一起的话可没法玩得尽兴吧！」\r\n\r\n{母亲}「什么什么？难道你们还会玩些危险的游戏吗？」\r\n\r\n{#}「才没有！真的没有啦……！」\r\n\r\n{#}「啊，啊哈哈哈……」\r\n\r\n{父亲}「好，下次我和美雪提提吧。我也好久没见正和君了，倒是挺想见他的。」\r\n\r\n{母亲}「呵呵。那么下次就一家人一起出去玩吧，{{user}}。」\r\n\r\n{#}「嗯！」\r\n\r\n（车停在门口。蝉声一下子近了。）\r\n\r\n于是接下来，我要在姑姑家度过一个月了。\r\n\r\n我的父母在同一个单位工作，这次要长期出差。今年夏天家里没什么人，在美雪姑姑提议下，爸妈决定让我去姑姑家叨扰一个月。\r\n\r\n和一直对我很温柔的结衣姐姐，以及有点轻浮的莉音姐一起。\r\n\r\n这是我第一个，和自家人以外的人度过的夏天―――\r\n\r\n和她们一起的话，说不定能创造出许多回忆呢―――\r\n\r\n今年的暑假，和以往完全不同……我的内心已经感觉到了这特别夏日的来临。\r\n\r\n（到了姑姑家门口，门从里面被拉开。）\r\n\r\n{美雪}「哥哥快进来吧。到得真早呢～」\r\n\r\n{父亲}「哦，好久不见。最近还好吗？」\r\n\r\n{母亲}「好久不见了呢，美雪。」\r\n\r\n{美雪}「我也好久没见幸子了呢。还是一如既往地有精神呀。」\r\n\r\n{美雪}「{{user}}君也好久不见啦。还记得姑姑吗？」\r\n\r\n{#}「你好！」\r\n\r\n{#}「唔……美雪姑姑…？」\r\n\r\n{美雪}「呵呵。欢迎来我们家，{{user}}君。你长大了呢。」\r\n\r\n{#}「嗯！」\r\n\r\n{母亲}「虽然在学校排身高还老是排在前几个呢。」\r\n\r\n{#}「妈妈！不要提那个啦！」\r\n\r\n{父亲}「小结衣还有小莉音不在吗？」\r\n\r\n{美雪}「她们在房间里哦。应该听到动静也该下来了……」\r\n\r\n{莉音}「呀！{{user}}好久不见～！」\r\n\r\n{#}「啊……这位……是莉音姐姐吗？」\r\n\r\n{莉音}「哇……你居然还记得啊？明明都好几年没见了……」\r\n\r\n{#}「算，算是从气质分辨出来的吧……？不过感觉之前好像不是金发……」\r\n\r\n{莉音}「没错哦～不是原本就这样的。毕竟我都是成熟的女性啦，染个头发也很正常吧。」\r\n\r\n{#}「成，成熟的女性……」\r\n\r\n{莉音}「相比之下，{{user}}还是和以前一样小只呢…真的有好好吃饭吗～？」\r\n\r\n{#}「不，不许说我的身高啦！姐姐你真是的……」\r\n\r\n{美雪}「{{user}}君才来就欺负人家可不行哦？」\r\n\r\n{#}「啊……！结衣姐姐！」\r\n\r\n{结衣}「你好呀，{{user}}君。抱歉哦，莉音姐刚刚那样捉弄你……」\r\n\r\n{莉音}「怎么啦～？结衣怎么突然变得像个姐姐一样……看来见到{{user}}来我们家高兴坏啦～？」\r\n\r\n{结衣}「才，才不是啦！是莉音姐一来就欺负{{user}}我才……！」\r\n\r\n{莉音}「是吗……昨天是谁说「{{user}}要来了～」，兴奋得不行啊～？」\r\n\r\n{美雪}「哎呀…是这样吗，结衣？」\r\n\r\n{结衣}「才，才没有！我可没有兴奋！真是的……连妈妈都欺负我……」\r\n\r\n{莉音}「啊哈哈哈！」\r\n\r\n{结衣}「啊哈哈哈！」\r\n\r\n{美雪}「呵呵…」\r\n\r\n{美雪}「不过这下我放心了。{{user}}君都还记得我家这几个女儿……我还想着要是他们处不来该怎么办呢……看这样子，是我白担心啦…」\r\n\r\n{美雪}「那么……哥哥。你们什么时候要来接他呢？」\r\n\r\n{父亲}「啊啊。预计30日就能来接他回家了。」\r\n\r\n{母亲}「虽然这么说不太好意思…不过能拜托你们照顾他一整个暑假吗？」\r\n\r\n{美雪}「当然了，包在我身上吧～我们家除了我老公就全是女孩子了……我想我家女儿们能多个弟弟也会很高兴的。」\r\n\r\n{父亲}「不好意思了，美雪，你能照顾他真是帮大忙了。」\r\n\r\n{父亲}「正和君他……还在上班吗？」\r\n\r\n{美雪}「……是呀。他今天晚上会回来的……他最近挺忙的样子呢…这个月也常要去上班。」\r\n\r\n{父亲}「这样啊………看来都遇上了忙碌的时期呢。」\r\n\r\n{母亲}「{{user}}都要麻烦你们照顾，还想说要跟正和君打个招呼的……真的太谢谢你了，美雪。以后一定好好补偿你。」\r\n\r\n{美雪}「不用在意这种小事啦，幸子。我也和女儿们一样，非常高兴能和{{user}}君一块生活呢。」\r\n\r\n{父亲}「那我们差不多也该走了。」\r\n\r\n{母亲}「{{user}}，可不许给别人家添麻烦哦～要和小结衣和小莉音好好相处哦～」\r\n\r\n{#}「嗯！」\r\n\r\n{莉音}「别担心啦，阿姨～{{user}}跟我们已经非常亲密啦～」\r\n\r\n{结衣}「…姐姐你马上就进入状态了啊……」\r\n\r\n{母亲}「呵呵…我家儿子就拜托你们两个小姑娘啦～」\r\n\r\n{母亲}「那么…美雪。这一个月就麻烦你了。」\r\n\r\n{美雪}「没问题。工作加油哦，幸子。」\r\n\r\n{莉音}「那我们来玩什么好呢？」\r\n\r\n{莉音}「啊，对了。房子探险怎么样？毕竟你都好几年没来了，肯定忘记我们家什么样子了吧？」\r\n\r\n{结衣}「哎呀……其实姐姐才是吧，{{user}}君一来就人来疯起来了。」\r\n\r\n{莉音}「你笨啊，结衣。{{user}}要在我们家呆到30日的……在他回去前不就是该尽情玩，创造一大堆美好回忆才对吗？」\r\n\r\n{莉音}「来，{{user}}！这边这边！」\r\n\r\n{#}「马上来！莉音姐！」\r\n\r\n{结衣}「啊，莉音姐！等等我啊！」\r\n\r\n{美雪}「呵呵…看来从今天开始，家里要热闹起来了呢～」\r\n</content>";
 var APARTMENT_INIT_PATCH_JSON='[]', SHRINE_INIT_PATCH_JSON='[]', APARTMENT_OPENING_CONTENT='', SHRINE_OPENING_CONTENT='';
 
 
@@ -365,22 +365,22 @@ function summerThumb(k){
 
 
 var SCENE_IMGS = {
-  /* ══ ★★ 2026-11-18 作者要求：**开场白不再有场景图** ═══════════════════
-     原话：「开场白的场景图删除，不再有开场白场景图这个设定。」
-     这里原来挂着一张 1790783339756.jpg。
-     ──────────────────────────────────────────────────────────────────
-     为什么删掉的是**这一条键**、不是只删 UI 里那个 img：
-       SCENE_IMGS 是「地点名 → 底图」的唯一死表，getSceneBgUrl 的最后
-       一道兜底就是 `if (SCENE_IMGS[name]) return SCENE_IMGS[name];`。
-       只把 img 的 src 去掉，下一次 updateContainer / thRefreshSceneBg
-       换个时机又会从这张表把图捞回来 —— 图会「删了又自己回来」。
-       删键之后「开场白」这一屏彻底没有底图，只剩 CSS 那层暗和纸渐变
-       （.th-gal-shell-viewport 的 radial-gradient，v161 加的），
-       第一眼不是黑屏，也不会再冒出一张「开场白背景照」。
-     ⚠ 删键会连带影响 isKnownPlace（它原来用 `SCENE_IMGS[txt]` 判合法），
-       那里已经补了显式判断，见 isKnownPlace 里的注释 ——
-       不补的话新聊天（主角信息.地点 = '开场白'）会被 restoreSavedPlace
-       判成「认不出的存档位置」直接传送到客厅。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   '乡村小路': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022588.jpg',
   '小卖铺前': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022608.jpg',
   '小卖铺里': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790796501811.jpg',
@@ -405,14 +405,14 @@ var SCENE_IMGS = {
   room_br: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998245.jpg',
   /* ══ 公寓篇场景图映射（301 单独一套，跟乡村老图分开）══ */
   '公寓楼下': APARTMENT_EXTERIOR_IMG,
-  /* ★ v165f：便利店这两格**故意留空**，不是掉了图。
-     原因：这两张图要跟着「季节 × 时段」变（4 季 × 3 时段），
-     而 SCENE_IMGS 是**模块加载那一刻**求值的死表 —— 在这里写
-     convenienceFrontUrl() 等于把「加载时是夏天白天」焊死，之后玩家
-     走到冬天黑夜还是那张夏天的白天照。
-     真取图走 getSceneBgUrl() 里的便利店分支（那里每次调用都重算）。
-     留空之后：任何读 SCENE_IMGS['便利店前'] 的老代码拿到的都是 ''，
-     各处的 push() 会自动忽略空串，不会把空链接推给加载队列。 */
+  
+
+
+
+
+
+
+
   '便利店前': '',
   '便利店里': '',
   '公寓2楼走廊': APARTMENT_CORRIDOR_IMG,
@@ -427,10 +427,10 @@ var SCENE_IMGS = {
   '301室-杂物间': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1791189431377.jpg',
   '301室-阳台': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1791189431383.jpg',
 
-  /* ══ ★ v98：神社篇场景图（单图兼容位）。
-     分时段的图请填到下面的 SHRINE_IMG_SETS 里（白天/日落/夜晚各一格）；
-     这里留着当“没配分时段图时的兜底”。两边都留空时 getSceneBgUrl 会返回 ''，
-     页面保持上一张背景，不会白屏也不会报错。 ══ */
+  
+
+
+
   '鸟居长廊': '',
   '神龛佛堂外': '',
   '神龛佛堂里': '',
@@ -443,8 +443,8 @@ var SCENE_IMGS = {
 
 var ROAD_IMG = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022588.jpg';
 
-/* ★ v69：天黑之后（18:00 到次日 5:00）这些地点换成夜景图，增强代入感。
-   只列出来的这些有夜图，其它地点照旧用白天的图。 */
+
+
 var NIGHT_FROM_MIN = 18 * 60;
 var NIGHT_TO_MIN = 5 * 60;
 
@@ -460,10 +460,10 @@ function timeBucket() {
   return 'day';
 }
 
-  /* ══ 乡村篇各家屋内的房间图（原卡老图）══
-     跟公寓 301 的房间图**彻底分开**：两边不许共用同一张。
-     键跟 parseLocation() 给的房间键对齐：living 客厅 / kitchen 厨房 / bath 浴室 /
-     room_tl 主卧 / room_tr·room_bl·room_br 次卧（同图）/ yard 前院（在 SCENE_IMGS 里）。 */
+  
+
+
+
 var VILLAGE_ROOM_IMGS = {
   living:  'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998254.jpg',
   kitchen: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790733076140.jpg',
@@ -474,12 +474,12 @@ var VILLAGE_ROOM_IMGS = {
   room_br: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998245.jpg'
 };
 
-/* ══ 场景图床（以图床为准） ══
-   键 = 场景类型；「复用」的键会给多个地点共用：
-   · 房间的门外 → 公寓各号门（门厅节点）
-   · 公寓走廊   → 各楼层走廊
-   · 玄关/浴室/客厅/厨房/主卧/次卧/杂物间/阳台 → 301 与夏日乡间各家的同类型房间
-   表里没有的地点（例：便利店前/里、小卖铺里 暂无图）不配图，引擎保持原背景。 */
+
+
+
+
+
+
 var IMG_CDN = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/image-hosting@main/blog/';
 var SCENE_IMG_SETS = {
   apartment_door: { name: '房间的门外', day: IMG_CDN + '1791193825499.jpg', night: IMG_CDN + '1791193825509.jpg' },
@@ -493,11 +493,11 @@ var SCENE_IMG_SETS = {
   balcony:        { name: '阳台',       day: IMG_CDN + '1791189431383.jpg', night: IMG_CDN + '1791189431399.jpg' },
   room_2nd:       { name: '次卧',       day: IMG_CDN + '1791189431374.jpg', dusk: IMG_CDN + '1791189431397.jpg', night: IMG_CDN + '1791193410228.jpg' },
   storage:        { name: '杂物间',     day: IMG_CDN + '1791189431377.jpg', dusk: IMG_CDN + '1791189431394.jpg', night: IMG_CDN + '1791189431406.jpg' },
-  /* ★ v164：小卖铺是【夏日乡间】的地点，不是公寓的。
-     v98 建这张表时把 shop_front / shop_in 一起塞进了「公寓图床」段落，
-     填的是 IMG_CDN（image-hosting 仓库）里那三张 —— 那三张是公寓的图，
-     结果乡村小卖铺前贴的是公寓楼下的图。现在改成乡村自己那两张老图
-     （SCENE_IMGS['小卖铺前'] / SCENE_IMGS['小卖铺里'] 就有的 1790783022608 / 1790796501811）。 */
+  
+
+
+
+
   shop_front:     { name: '小卖铺前',   day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022608.jpg' },
   shop_in:        { name: '小卖铺里',   day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790796501811.jpg' },
   /* 夏日乡间的公园：沿用旧图 */
@@ -506,21 +506,21 @@ var SCENE_IMG_SETS = {
   park_apartment: { name: '公寓对面公园', day: IMG_CDN + '1791189431452.jpg', dusk: IMG_CDN + '1791189431349.jpg', night: IMG_CDN + '1791189431353.jpg' }
 };
 
-/* ══ ★ v98：神社篇场景图 · 分时段（白天 / 日落 / 夜晚）══
-   8 个场景各留三个位置。图还没到，先全部留空：
-   pickTimeUrl() 会返回 ''，页面保持上一张背景，不白屏也不报错。
 
-   拿到图之后只要往对应的 day / dusk / night 里填 URL 就行，其余代码一行不用动。
-   缺档会自动往邻档降级（比如只给了 day，晚上也用 day 那张）。
-   时段怎么分：05:00–16:30 白天｜16:30–18:30 日落｜18:30–次日 05:00 夜晚
-   （由脚本读游戏内时间自动切，玩家不用管） */
+
+
+
+
+
+
+
 var SHRINE_IMG_SETS = {
-  /* ══ ★ 2026-12-07：神社篇院内场景图整批重做 ══════════════════════════════════
-     图床 haruharu-shrine-v3 / shrine_v3，1376×768。原来那批 a.imgckr.com 的图已全部失效（404）。
-     10 个地点 × 早 / 日落 / 晚；神社小铺里只有一张「全天」，另两档留空、由 pickTimeUrl 自动降级。
-     ★ 三位巫女各有一间主卧（神社主卧·凛音 / ·澪 / ·若叶），三间共用 main_room 这一组。
-     ★ 樱花巨树下（cherry）是这次新增的院内地点。
-     ★ 后山由 19 处削减到 4 处（back_01 / back_03 / back_06 / back_19），并进神社片区；四季图照旧。 */
+  
+
+
+
+
+
   tunnel:        { name: '鸟居长廊', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/torii_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/torii_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/torii_night.jpg' },
   yard:          { name: '神龛佛堂外', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_night.jpg' },
   hall_in:       { name: '神龛佛堂里', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/hall_in_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/hall_in_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/hall_in_night.jpg' },
@@ -532,11 +532,11 @@ var SHRINE_IMG_SETS = {
   shop_out:      { name: '神社小铺外', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_out_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_out_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_out_night.jpg' },
   /* 小铺里只有一张图：填在白天，其余两档自动降级用这张 */
   shop_in:       { name: '神社小铺里', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_in_day.jpg', dusk: '', night: '' },
-  /* ══ ★ v157：神社后山正式场景 ══ 2026-12-07 由 19 处削减到 4 处（约 80%）。
-     基础档 day/dusk/night 是 shrine_summer（夏）这套，seasons 里只有春/秋/冬：
-       · 玩家选「夏」⇒ seasons['夏'] 不存在 ⇒ 退回基础档 ✓
-       · 选春/秋/冬 ⇒ 用 seasons[那一季]，基础档的夏图不会被下载 ✓
-     夜里春 / 夏 / 秋是同一张（山里夜色不随季节变），只有冬天落雪。 */
+  
+
+
+
+
   back_01: { name: '后山入口·夏樱', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_night.jpg',
     seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb01_night.jpg' } } },
   back_03: { name: '后山·苔庭与石组', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_night.jpg',
@@ -547,9 +547,9 @@ var SHRINE_IMG_SETS = {
     seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb19_night.jpg' } } }
 };
 
-/* ★ v159：神社场景组按「季节 → 时段」取图。
-   季节档没给某张（比如 春 的夜图，就是夏夜那张逐字节副本）时，
-   自动回退到 base 组，和 pickTimeUrl 的降级规则叠着用，永不白屏。 */
+
+
+
 function shrineSetUrl(set) {
   if (!set) return '';
   var se = '';
@@ -562,8 +562,8 @@ function shrineSetUrl(set) {
   return pickTimeUrl(set);
 }
 
-/* 神社篇固值地名 → 上面那一组的键（名字必须与「地点总表 神社篇」一字不差）
-   ★ 2026-12-07：院内 12 个 + 后山 4 个；三间主卧共用 main_room。 */
+
+
 var SHRINE_IMG_KEY = {
   '鸟居长廊': 'tunnel',
   '神龛佛堂外': 'yard',
@@ -584,21 +584,21 @@ var SHRINE_IMG_KEY = {
 };
 
 
-/* ══ ★ v135：四季场景图池（四个系列）═══════════════════════════════
-   用户稍后给图床链接，直接往下面四个对象里按「场景键」填 URL 即可，
-   其余代码一行都不用改；没填的键自动回退到原来的时段图 / 单图。
 
-   场景键（与现有图床一一对应）：
-     title                                    标题页背景
-     apartment_gate / apartment_hall / apartment_door / park_apartment
-     entry / living / kitchen / bath / room_main / room_2nd / storage / balcony
-     shop_front / shop_in / park / village_park
-     shrine_tunnel / shrine_yard / shrine_hall_in / shrine_guest / shrine_onsen
-     shrine_main_room / shrine_main_room_out / shrine_shop_out / shrine_shop_in
-     village_yard / village_road / forest_path / forest_shrine / forest_stream
-     dam / lumber / village_gate / village_bridge / field_hut
-   SEASON_WEATHER_IMGS 是可选的「天气专属图」，优先级更高；
-   不给就只用 SEASON_SCENE_IMGS，再没有就走原来的时段图 / 单图。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var SEASON_SCENE_IMGS = { '春': {}, '夏': {}, '秋': {}, '冬': {} };
 var SEASON_WEATHER_IMGS = {
   '春': { '晴朗': {}, '阴天': {}, '下雨': {} },
@@ -622,35 +622,35 @@ function seasonSceneKeyOf(name) {
       var c = (typeof normalizeApartmentPlace === 'function' ? normalizeApartmentPlace(n) : '') || n;
       if (c.indexOf('便利店') !== -1) return 'apartment_gate';
       if (c.indexOf('对面公园') !== -1) return 'park_apartment';
-      /* ══ ★ 2026-11-16：**门外节点「号门」和「号房」都认** ═══════════════
-         玩家报「有一些号房的门前全是走廊的图」。
-         ★ 2026-11-16 晚：地点名**已全量改成「号门」**（见 TH_MAP_DEF 与
-           MAP_TOPOLOGY），但正则里的 `房` **故意留着** —— 老存档的变量里
-           存的还是 `公寓3楼走廊-303号房`，删掉就让他们全部掉回走廊图。
+      
 
-         ── 原来错在哪 ──────────────────────────────────────────────────
-         这条判断只认 `号门`。而当时公寓的门前地点有两套写法：
-           · 2 楼：`公寓2楼走廊-201号门` / `-203号门`   → 命中，给门外图 ✓
-           · 3/4 楼：`公寓3楼走廊-303号房` / `-305号房` / `-405号房` / `-407号房`
-                                                    → **不命中**，落到下面
-                                                      `走廊` 那条 ⇒ 给走廊图 ✗
-         于是 6 个门前地点里，2 楼那 2 个对、3/4 楼那 4 个全是走廊。
-         玩家说的「有一些号房门前是走廊」，就是这 4 个。
 
-         ── 真正的分界不是「号门 / 号房」────────────────────────────────
-         而是「带不带 `室`」：
-           · 含 `室`    ⇒ 门内的房间，走下面的户型分支
-           · 不含 `室`  ⇒ 门外 / 走廊节点
-         所以判据写成「(号门|号房) 且不含 室」，顺序也要排在户型和走廊之前。
-         ⚠ 别因为「号房这词已经废了」就把 `房` 从正则里删掉 —— 那是拿
-           老存档换来的干净，会当场变成「一升级就全是走廊图」。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       if (/(\d{3})\s*号(门|房)/.test(c) && c.indexOf('室') === -1) return 'apartment_door';
       if (c.indexOf('走廊') !== -1) return 'apartment_hall';
       if (c.indexOf('公寓楼下') !== -1) return 'apartment_gate';
-      /* ★ 19:12：这里原来写死 301室 —— 201 / 203 / 303 / 305 / 407 全部掉到下面的
-         return 'apartment_gate'，于是女主家的客厅、主卧、浴室显示的全是「公寓楼下」
-         那张外景。玩家报「公寓篇的房间是不是都没图」，其实是「全贴成了大门口」。
-         公寓篇每户户型一样，按「任意三位房号 + 房间类型」复用同一套室内图。 */
+      
+
+
+
       if (/(\d{3})\s*室/.test(c)) {
         var room = c.split('-').pop();
         if (room.indexOf('门口') !== -1) return 'entry';
@@ -688,12 +688,12 @@ function seasonSceneKeyOf(name) {
   if (n.indexOf('乡村小路') !== -1) return 'village_road';
   return 'village_road';
 }
-/* ★ 06:00：预加载发生在**入局之前**（玩家刚在开局页选了季节、变量还没写），
-   这时 thSeasonOf() 读 stat_data 是空的，只会回落到默认「夏」，
-   结果永远预载错季节。这里按优先级找真正选中的那个：
-     ① 存档变量 全局.季节（已入局）
-     ② 开局页点选时写下的全局/本地值（未入局）
-     ③ 默认夏 */
+
+
+
+
+
+
 function thSeasonForPreload() {
   var s = '';
   try {
@@ -712,8 +712,8 @@ function thSeasonForPreload() {
 function seasonSceneUrl(name) {
 if(kxqGame)return summerBg(name);
   try {
-    /* ★ v155：v146 那批四季图已整批删除（只有季节档、没有时段档，会把
-       白天/黄昏/夜晚全盖成同一张）。这里只走旧的分时段图池。 */
+    
+
     var se = thSeasonOf(), w = thWeatherOf(), k = seasonSceneKeyOf(name);
     var byW = SEASON_WEATHER_IMGS[se] && SEASON_WEATHER_IMGS[se][w];
     if (byW && byW[k]) return byW[k];
@@ -749,8 +749,8 @@ var NIGHT_IMGS = {
   '乡村小路': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625277.jpg'
 };
 
-/* ★ v165c：时间落库是 年/月/日/精确时间("HH:MM") 四件套。
-   统一走 thTimeRead()，拿不到时间时返回 null（夜间判定按「不夜间」处理）。 */
+
+
 function gameMinutes() {
   try {
     if (typeof thTimeRead !== 'function') return null;
@@ -780,8 +780,8 @@ function nightImgFor(sceneName) {
 
 var TH_PX_SCENE = {};;
 
-/* ══ 夏日狂想曲测试卡：场景图（解包 parallaxes，压平暖暗底 + 2x 最近邻 + WebP，走 gh-proxy） ══
-   关键词优先、时段兜底；命中就返回，没命中返回空串交回春日原来的图床逻辑。 */
+
+
 /* ★ 测试开场：第 0 楼的开场白原文（点按钮时直接喂给对话框） */
 var KXQ_TEST_OPENING = "<content>\n七月的最后一个星期，你从爸妈的车上下来。\n\n车尾灯拐过山道，蝉声一下子涌上来，比城里响得多，也密得多。\n\n<剧情连携移动>|姑姑家·玄关</剧情连携移动>\n\n行李箱的轮子在土路上磕磕绊绊。抬头是整片压下来的绿，稻田一直铺到山脚，风一吹，稻浪翻出一层浅金。\n\n这次爸妈要长期出差，家里没人，商量来商量去，最后是美雪姑姑开口：让你去她家住一个月。\n\n一个月。\n\n你在心里把这三个字念了一遍，觉得它比这段山路还要长。\n\n<剧情连携移动>|春日家·玄关</剧情连携移动>\n\n门没锁，虚掩着。你刚把箱子提上台阶，门就从里面被拉开了。\n\n{美雪}「哥哥快进来吧。到得真早呢～」\n\n她站在玄关的阴影里，围裙还系着，头发随意挽在脑后。看见你，眼睛弯起来。\n\n{美雪}「路上累了吧？快进来，冰麦茶我刚冰上。」\n\n她把门让开，转身往里走，木地板在脚下轻轻响。\n</content>";
 var KXQ_SCENE_URL = {
@@ -848,8 +848,8 @@ function getSceneBgUrl(sceneName) {
   if (!name) return '';
   if (name === '自定义开局') return 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%2250%25%22%20cy%3D%2238%25%22%20r%3D%2268%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23362814%22%2F%3E%3Cstop%20offset%3D%2248%25%22%20stop-color%3D%22%23161008%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23070503%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%221232%22%20height%3D%22672%22%20rx%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23c8a45c%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E';
 if(kxqGame)return summerBg(name);
-  /* 2026-12-07：春日模式下绝不能走夏日关键词图 —— 「山上左寻家」含「山」、
-     「吉川大田家」含「田」，会被夏日户外图顶掉。先看当前作品模式。 */
+  
+
   var _springWork = false;
   try { var _wm = (window.top && window.top.sprWorkModeNow) || window.sprWorkModeNow; if (typeof _wm === 'function' && _wm() === 'spring') _springWork = true; } catch (eW) {}
   if (!_springWork) { try { if (String(localStorage.getItem('SPR_CONTENT_MODE') || '') === 'spring') _springWork = true; } catch (eC) {} }
@@ -869,37 +869,37 @@ if(kxqGame)return summerBg(name);
   /* ═══ 公寓篇：一切照图床走 ═══ */
   if (isApartmentScene(name)) {
     var canon = normalizeApartmentPlace(name) || name;
-    /* ★ v165f：便利店真图接上了 —— 这里必须调函数，不能读变量。
-       ──────────────────────────────────────────────────────────────
-       走过的弯路（三版，全是坑，写下来防止有人又改回去）：
-         v94~v165e 前半：`if (canon.indexOf('便利店') !== -1) return '';`
-                        一句「图床里没有便利店」直接判死刑，下面 SCENE_IMGS 那张图
-                        永远走不到。玩家原话「便利店和前的图好像掉了」—— 是根本没接上。
-         v165e 后半：    改成返回 CONVENIENCE_FRONT_IMG / _INNER_IMG 两个变量，
-                        但那时这俩变量的值是**内嵌 SVG 占位符**（一块白板子写 24H）。
-                        能显示了，但显示的是占位符不是画。
-         v165f（现在）： 玩家用 ComfyUI 出了整套「四季 × 三时段」真图，已推图床。
-       ⚠ 所以这里是 return 一次**函数调用**，不是读变量：
-         convenienceFrontUrl() 内部按 thSeasonOf() 选季节组、再按 timeBucket() 选时段，
-         变量（CONVENIENCE_FRONT_IMG）只是玩家手动覆盖用的空槽位，默认是空串。
-         读变量 = 永远返回空串 = 又变成「图掉了」。 */
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (canon.indexOf('便利店') !== -1) {
-      /* 店里 / 店外分两张；「便利店里 / 便利店里面 / 便利店内部」含「里」或「内」就走进店那张 */
+       
       var inShop = (canon.indexOf('里') !== -1) || (canon.indexOf('内') !== -1);
       return inShop ? convenienceInnerUrl() : convenienceFrontUrl();
     }
     if (canon.indexOf('对面公园') !== -1) return pickTimeUrl(SCENE_IMG_SETS.park_apartment);
-    /* ★ 2026-11-16：与 thSceneKey 同一处修正 —— 门前节点「号门」和「号房」都认。
-       3/4 楼当年的门前地点写的是 `-303号房` / `-305号房` / `-405号房` / `-407号房`，
-       只认 `号门` 的话这四个全会掉到下面的 `走廊` 分支 ⇒ 门前显示走廊图。
-       判据是「(号门|号房) 且不含 室」：带 `室` 的是门内的房间，走下面的户型分支。
-       ★ 现在地点名已统一定为「号门」，`房` 留在正则里只为老存档 ——
-         见 thSceneKey 那边同一段说明。 */
+    
+
+
+
+
+
     if (/(\d{3})\s*号(门|房)/.test(canon) && canon.indexOf('室') === -1) return pickTimeUrl(SCENE_IMG_SETS.apartment_door);
     if (canon.indexOf('走廊') !== -1) return pickTimeUrl(SCENE_IMG_SETS.apartment_hall);
     if (canon.indexOf('公寓楼下') !== -1) return pickTimeUrl(SCENE_IMG_SETS.apartment_gate);
-    /* ★ 19:12：与上面 thSceneKey 同一处修正 —— 任意房号都按房间类型给图，
-       不再只认 301室（其余房号以前全部返回 apartment_gate = 楼下大门口）。 */
+    
+
     if (/(\d{3})\s*室/.test(canon)) {
       var room = canon.split('-').pop();
       if (room.indexOf('门口') !== -1) return pickTimeUrl(SCENE_IMG_SETS.entry);
@@ -915,8 +915,8 @@ if(kxqGame)return summerBg(name);
     return pickTimeUrl(SCENE_IMG_SETS.apartment_gate);
   }
 
-  /* ═══ ★ v98：神社篇 —— 先读分时段图（白天 / 日落 / 夜晚）；
-     还没填的话就回退到 SCENE_IMGS 那张单图；再没有就返回空（保持上一张背景，不白屏） ═══ */
+  
+
   if (isShrineScene(name)) {
     var sh = normalizeShrinePlace(name) || name;
     var shKey = SHRINE_IMG_KEY[sh];
@@ -937,11 +937,11 @@ if(kxqGame)return summerBg(name);
   /* ═══ 夏日乡间：户外先看图床有没有 ═══ */
   if (name.indexOf('小卖铺前') !== -1) return pickTimeUrl(SCENE_IMG_SETS.shop_front);
   if (name.indexOf('小卖铺里') !== -1) return pickTimeUrl(SCENE_IMG_SETS.shop_in);   /* 暂无图 */
-  /* ★ v154：分时段优先（park 组里有 night），单图兜底。
-     原写法 SCENE_IMGS[name] 在前，SCENE_IMG_SETS.park.night 永远走不到，夜里也是白天图。 */
+  
+
   if (name.indexOf('公园') !== -1) return pickTimeUrl(SCENE_IMG_SETS.park) || SCENE_IMGS[name] || '';
 
-  /* ═══ 其余（乡村小路 / 林间 / 大坝 / 代木场 / 村口 / 开场白）沿用旧图，天黑走夜图 ═══ */
+   
   if (timeBucket() === 'night') {
     var nightUrl = nightImgFor(name);
     if (nightUrl) return nightUrl;
@@ -957,36 +957,36 @@ if(kxqGame)return summerBg(name);
 }
 
 var MAP_TOPOLOGY = {
-  /* ★ v37：开场白那一屏以前一条去路都没有，一进卡没得点。
-     正文里你就坐在春日大平家的客厅，所以这里跟「春日大平家」同款去路。 */
-  /* ★ v58：开场白只有这一条去路，而且是它专属的。
-     以前这里照抄了「春日大平家·前院」的三条去路，开场白跟前院长得一模一样，玩家分不清自己是在车上还是在院子里。
-     现在：开场白默认弹对话框，正文读完、把对话框关掉之后，才出现这一条「下车，走到姨妈家前院」；
-     进了前院才会看到前院自己的去路（两条小路 + 进宅客厅）。 */
+  
+
+  
+
+
+
   '开场白': [
     { label: '🚗 下车，走到姨妈家前院', target: '春日大平家·前院', kind: 'move' }
   ],
-  /* ══ ★★ 2026-11-16：四户宅邸的室内房间，补全 7 个拓扑节点 ═══════════
-     作者原话：「别人的房子怎么少了房间」。
-     ────────────────────────────────────────────────────────────────
-     ── 以前错在哪 ──
-     TH_MAP_GRID 会给每一户算出 7 个房间坐标（客厅/厨房/浴室/主卧/次卧1/2/3），
-     小地图和大地图上**都画出来了**。但这些名字在 MAP_TOPOLOGY 里
-     **一条记录都没有** —— 于是：
-       · 玩家在地图上点「春日大平家·厨房」→ thMapDoJump → thMapIndoorJump 认得
-         （它按 HOUSES+ROOM_NAMES 反查），走 setSingleRoom 进去，看着没问题
-       · 但 indoor 那一套只吃 `indoor-bl-kitchen` 这类键，
-         `春日大平家·厨房` 这个**地名**在拓扑里不存在
-       · 只要走的是「按地名切场景」那条路（正文标签、老存档、连携、直接改地点变量），
-         MAP_TOPOLOGY['春日大平家·厨房'] === undefined ⇒ 选项栏空 ⇒ 走不出去
-     「别人家少了房间」就是：**自己家（303/301）走 indoor 循环没问题，
-     别人家的房间点进去是个死格子**。
-     ────────────────────────────────────────────────────────────────
-     ── 现在怎么补 ──
-     照着 301室 那一组的形状来（客厅做枢纽）：
-       客厅 ⇄ 厨房 / 主卧 / 次卧1 / 次卧2 / 次卧3 / 浴室，客厅 ⇄ 前院
-     四户户型相同，逐户写全 —— 不写循环，因为这是数据表，
-     生成器会让「哪户漏了」这种问题在源码里看不出来。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   '春日大平家·客厅': [
     { label: '前往: 厨房', target: '春日大平家·厨房' },
     { label: '前往: 主卧', target: '春日大平家·主卧' },
@@ -1188,45 +1188,45 @@ var MAP_TOPOLOGY = {
   '公寓2楼走廊': [
     { label: '前往: 下楼(公寓楼下)', target: '公寓楼下' },
     { label: '前往: 上楼(3楼走廊)', target: '公寓3楼走廊' },
-    /* ★ 2026-11-16：结奈搬去 301 了，201 空置。按钮仍留着（那扇门还在，
-       玩家可以走过去、可以敲，只是没人应），文案直说「空房」。 */
+    
+
     { label: '前往: 201号门前(空房)', target: '公寓2楼走廊-201号门' },
     { label: '前往: 203号门前(神谷奈绪)', target: '公寓2楼走廊-203号门' }
   ],
   '公寓2楼走廊-201号门': [
-    /* ★ 2026-11-16：结奈搬走了，这间空了。屋子本身还在 ——
-       世界书《地点总表 公寓篇》原话：「201 是已经搬空的屋子：
-       可以进去，里面没有家具也没有人」。
-       所以给「进去看看」，但文案写「空房」，不给模型递「有人应门」的钩子。 */
+    
+
+
+
     { label: '前往: 返回2楼走廊', target: '公寓2楼走廊' },
   ],
   '公寓2楼走廊-203号门': [
     { label: '前往: 返回2楼走廊', target: '公寓2楼走廊' },
-    /* ★ 2026-11-16：**门外 ⇄ 门内** 的通行边，这才是「房间」真正进得去的地方。
-       玩家原话：「其他人房间的房间呢，你到底在搞几把毛」——
-       他的意思不只是「地图上没画」，而是**根本进不去**：
-       原来 6 个门牌节点每条都只有「返回走廊」一条去路，
-       203室-客厅 / 303室-主卧 / 407室-浴室 …… 在 MAP_TOPOLOGY 里
-       **一个 key 都没有**，所以那些房间只是白名单里的字符串，
-       玩家永远走不进去，地图上自然也永远只有走廊和门。
-       现在每个门牌都能推门进屋，屋里按户型连通（见下面 203室-客厅 那一组）。
-       ★★ 2026-11-16 09:1x：这条**不再写死**。
-       作者：「进别人家要敲门，不能直接进。」写死的「敲门进屋」等于门永远开着。
-       现在门牌节点的去路由 thDoorChoicesFor() 现场算：
-         · 门开着 → 「🚪 进屋(203 · 神谷奈绪家 · 玄关)」
-         · 门关着 → 「🚪 敲门(203 · 神奈绪家)」（点了只发一句敲门旁白，不进屋）
-       见 renderChoiceOverlay 里那一段。 */
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
   ],
   '公寓3楼走廊': [
     { label: '前往: 下2楼走廊', target: '公寓2楼走廊' },
     { label: '前往: 上4楼走廊', target: '公寓4楼走廊' },
-    /* ★ 19:12 作者设定：白坂结奈是玩家的亲姐，玩家住的就是她家 ——
-       原来这里写「自己家」，现在直接写「白坂结奈家」。
-       ★ 2026-11-16：结奈搬进 301 和 {{user}} **同住**（她主卧、{{user}} 次卧1），
-         所以这里就是「回家」，不再是「去姐姐家串门」。
-       ★ 2026-11-16 再改：进屋不再走独立的 `301室-门口`，改走走廊上的
-         `301号门` —— 和另外 5 户**同一个形状**（走廊 → 门 → 屋），
-         图上三条线一样长，玩家不用记「自己家特殊」。 */
+    
+
+
+
+
+
+
     { label: '前往: 回家(301 · 白坂结奈家)门前', target: '公寓3楼走廊-301号门' },
     { label: '前往: 303号门前', target: '公寓3楼走廊-303号门' },
     { label: '前往: 305号门前', target: '公寓3楼走廊-305号门' }
@@ -1247,50 +1247,50 @@ var MAP_TOPOLOGY = {
   ],
   '公寓4楼走廊-405号门': [
     { label: '前往: 返回4楼走廊', target: '公寓4楼走廊' },
-    /* ★ 2026-11-16：405 本局没人住（浅间茉由已下架留档），但**门后有屋子**。
-       以前这里只有「返回走廊」一条去路，而 405室 在地图上有坐标 ——
-       于是图上有 405室 这个点，玩家却永远走不到它（孤岛，玩家说的
-       「这么多重复的地点」里就有它）。现在给一条「门外站着」的去路：
-       屋子存在、能进、里面空的，跟 201 一样处理。 */
+    
+
+
+
+
   ],
   '公寓4楼走廊-407号门': [
     { label: '前往: 返回4楼走廊', target: '公寓4楼走廊' },
   ],
 
-  /* ══ ★ 2026-11-16：**别人家的屋里** —— 这次真铺进拓扑了 ══════════════
-     玩家原话：「其他人房间的房间呢，你到底在搞几把毛，我说房间啊，
-               不是他妈房子，不是号房，是房间」
-     ──────────────────────────────────────────────────────────────────
-     原来 MAP_TOPOLOGY 里 76 个节点，201/203/303/305/407 的**房间一个都没有**：
-     白名单 APARTMENT_PLACES 里有 `203室-客厅` 这些字符串，
-     但拓扑里没有 key ⇒ 没有任何一条边指向它 ⇒ 玩家走不进去。
-     于是「房间」这个词在游戏里等于不存在，地图上当然也画不出来。
-     ──────────────────────────────────────────────────────────────────
-     现在按各家真实户型铺边（世界书《地点总表 公寓篇》就是这么分的）：
-       203 / 201  客厅-主卧-浴室（小户型，一条链）
-       303 / 305  客厅-主卧-厨房-浴室（多一间厨房）
-       407        客厅-主卧-浴室-阳台（紫苑家多一个阳台）
-     ★ 结构照抄 301 那套：**客厅是枢纽**，其余房间一律从客厅进出。
-       不做「主卧直通浴室」—— 那在世界书里没有，写出来就是假路。
-     ★ 201 空置：屋子还在、能进（世界书说「可以进去，里面没有家具也没有人」），
-       所以也铺边，只是门牌那边不给「敲门进屋」的按钮（怕模型顺着写出人来）。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   '203室-客厅': [
     { label: '前往: 主卧', target: '203室-主卧' },
     { label: '前往: 浴室', target: '203室-浴室' },
-    /* ★ 2026-11-16：以前直接跳 `公寓2楼走廊-203号门`（一步出门），
-       把玄关这层整个跳过去了。作者原话：「我他妈从房子走到门口反耳有玄关，
-       然后才是走出门外」—— 动线必须是**客厅 → 玄关 → 门外**三段。
-       现在统一：客厅的出口指向本户门口，由门口再通向走廊。 */
+    
+
+
+
     { label: '🚪 走到玄关', target: '203室-门口' }
   ],
   '203室-主卧': [{ label: '前往: 客厅', target: '203室-客厅' }],
   '203室-浴室': [{ label: '前往: 客厅', target: '203室-客厅' }],
 
-  /* 201 / 405 —— 本局都没人住，屋子还在、能进、里面空的。
-     世界书《地点总表 公寓篇》原话：「可以进去，里面没有家具也没有人」。
-     ⚠ 必须给它们铺边：地图上 201室 / 405室 有坐标，
-       拓扑没有边的话就是**孤岛** —— 图上画着一个点，永远走不到，
-       正是玩家说的「这么多重复的地点」。（改自 2026-11-16 可达性体检） */
+  
+
+
+
+
   '201室-客厅': [
     { label: '前往: 主卧', target: '201室-主卧' },
     { label: '前往: 浴室', target: '201室-浴室' },
@@ -1337,51 +1337,51 @@ var MAP_TOPOLOGY = {
   '407室-浴室': [{ label: '前往: 客厅', target: '407室-客厅' }],
   '407室-阳台': [{ label: '前往: 客厅', target: '407室-客厅' }],
 
-  /* ★ 2026-11-16：`301室-门口` 不再是「走廊上那个独立的门前点」。
-     它跟 `公寓3楼走廊-301号门` 重复（两个都表示「站在门外」），
-     玩家截图里说的「重复地点」就有它。现在：
-       · 走廊 → 301号门 → 301室-客厅   ← 主路径，跟另外 5 户一个形状
-       · 301室-门口 退化成**玄关**（进了门之后那一小块），折到 301室
-     ⚠ 名字仍留在 APARTMENT_PLACES 里（老存档变量里存着这个值，
-       删了会让 normalizeApartmentPlace 返回空串 ⇒ 图掉了）。
-     ⚠ 必须给一条回走廊的边：老存档就停在「301室-门口」，
-       只给「进屋」的话玩家出不去（当年 神社客房 就是这么关死过）。 */
+  
+
+
+
+
+
+
+
+
   '301室-门口': [
     { label: '🚪 进屋: 客厅', target: '301室-客厅' },
-    /* ══ ★★ 2026-11-16：**玄关回走廊必须经门牌**，不许一步跳 ══════════
-       玩家原话：「线不要乱画啊，301室需要走 `公寓3楼走廊-301号门` 才能进去。
-                 怎么他妈线能直接连到3楼走廊？」
-       ──────────────────────────────────────────────────────────────────
-       ── 上一版错在哪 ──
-       这里原来写 `target: '公寓3楼走廊'`。而 thMapUnitOf() 会把
-       `301室-门口` 折成 `301室`（它带 `室-` 前缀）——
-       于是这条边在地图上变成 **「301室 ⇄ 公寓3楼走廊」**，
-       一个在 x=58、一个在 x=48，直线横穿中间的 `301号门`(x=53)，
-       被 thOrthoScore 判为「穿过别的格子」⇒ 走 A* 绕行 ⇒
-       图上就是那条绕过门牌再绕回来的线。
-       7 户全中：201/203/301/303/305/405/407 各一条，一共 7 条假边。
-       ──────────────────────────────────────────────────────────────────
-       ── 现在 ──
-       玄关在**门内**，推开门才是门牌（门外），再走才到走廊。
-       所以玄关的去路是 `公寓3楼走廊-301号门`，三段动线才完整：
-         客厅 ⇄ 玄关(301室-门口) ⇄ 门外(301号门) ⇄ 走廊
-       图上：`301室(58,11) → 301号门(53,11) → 3楼走廊(48,11)`
-       三者同一行，两段全是直线，**一次都不用拐**，也不可能绕过谁。
-       ⚠ 不要为了「少一层跳转」把这条改回走廊 —— 那正是这条假边的来源。 */
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     { label: '前往: 出门(301 · 门外)', target: '公寓3楼走廊-301号门' }
   ],
-  /* ★★ 2026-11-16：给另外 5 户补「门口」节点。
-     为什么现在补：`normalizeApartmentPlace` 以前把所有认不出的
-     `XXX室-YYY` 兜底成 `XXX室-门口`，而这些节点在地图拓扑里**根本不存在** ⇒
-     从地图点进别人家会落到一个没有出边的死节点，选项栏空、人也出不来。
-     兜底已经改掉（现在归到客厅），但**老存档里存的就是 `203室-门口` 这类值**，
-     一进来还是会查到不存在的节点。补上这几条，老存档也能自己走出去。
-     ⚠ 一律给「进屋: 客厅」+「返回走廊」两条，形状跟 301 完全一致。 */
+  
+
+
+
+
+
+
   '201室-门口': [
     { label: '🚪 进屋: 客厅', target: '201室-客厅' },
-    /* ★ 2026-11-16：出门必须经门牌，理由见 `301室-门口` 那段长注释。
-       直接 `target: '公寓2楼走廊'` 会在图上画出一条
-       「201室 ⇄ 2楼走廊」的假边（绕过 201号门）。 */
+    
+
+
     { label: '前往: 出门(201 · 门外)', target: '公寓2楼走廊-201号门' }
   ],
   '203室-门口': [
@@ -1432,39 +1432,39 @@ var MAP_TOPOLOGY = {
     { label: '前往: 客厅', target: '301室-客厅' }
   ],
 
-  /* ══ ★ v98：神社篇地图拓扑（8 个固值场景互联） ══
-     ★ v165g：这一段整体重写，起因是玩家这段话：
-       「神社篇他妈有些地点乱写名字啊，檐廊是他妈啥，而且出去檐廊是神社主卧外，
-        神社主卧还他妈能去檐廊，然后檐廊又是他妈大院，大院又他妈是神龛佛堂外。你想干嘛。」
+  
 
-     拆开看，他其实是同时踩到了**三个**问题：
 
-     ① 【叫法】内部名「神龛佛堂外 / 神社主卧外」界面上原样显示，
-        玩家读不出这是「大院 / 檐廊」。→ 已在 cleanLabel 里做显示替换
-        （见下面的 PLACE_SUB，以及全局的 thPlaceLabel / TH_PLACE_ALIAS）。
 
-     ② 【拓扑】'神社客房' 只有「出门到檐廊」一条去路，**没有回程**。
-        玩家进客房就再也回不来（原先檐廊那边倒是有「去客房」，但客房出不去）。
-        这是真 bug，不是叫法问题。现在客房 ↔ 檐廊 双向通了。
 
-     ③ 【label 绕】主卧 ↔ 檐廊 本来是对的（屋里屋外，必须双向），
-        但两边 label 一个写「出门(到檐廊)」、一个写「拉门回屋(主卧)」，
-        再加上檐廊那条「走下檐廊(到大院)」——玩家在一屏里看到
-        「檐廊 / 主卧外 / 大院 / 神龛佛堂外」四个词指三个地方，就绕晕了。
-        现在 label 全部改成**动作 + 目标显示名**的统一写法：
-        「走进主卧」「走上檐廊」「下院子」，一屏读完不会再有歧义。
 
-     ★ 结构（这才是神社该有的样子，世界书也是这么写的）：
-         鸟居长廊 ──→ 神社大院（神龛佛堂外，全社的枢纽）
-                         ├─→ 正殿（神龛佛堂里）
-                         ├─→ 温泉
-                         ├─→ 小铺门外 ─→ 小铺里
-                         └─→ 主卧檐廊（主卧门外那道木廊，也是客房门前）
-                                ├─→ 巫女寝室（神社主卧）
-                                └─→ 客房（神社客房）
-       即：**住的地方分两层** —— 屋里(主卧/客房) → 檐廊 → 院子 → 社内各处。
-       世界书《地点总表 神社篇》原文就是这么规定的：
-       「主卧门外是一道檐廊……再往外走下檐廊才是那片大院」。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   '鸟居长廊': [
     { label: '🚶 往里走（神龛佛堂外）', target: '神龛佛堂外' },
     /* ★ v131：结界不再是死路 —— 顺着鸟居往下就回到夏越村、也能去镇上 */
@@ -1495,8 +1495,8 @@ var MAP_TOPOLOGY = {
   '神社温泉': [
     { label: '出浴场（回神龛佛堂外）', target: '神龛佛堂外' }
   ],
-  /* ★ 2026-12-07：三位巫女各有一间主卧，门都开在共用檐廊（神社主卧外）上。
-     这四处是一体：凛音的主卧 / 澪的主卧 / 若叶的主卧 / 主卧外。 */
+  
+
   '神社主卧·凛音': [
     { label: '出门（到神社主卧外）', target: '神社主卧外' }
   ],
@@ -1520,8 +1520,8 @@ var MAP_TOPOLOGY = {
   '神社小铺里': [
     { label: '走出小铺', target: '神社小铺外' }
   ],
-  /* ══ ★ v157：神社后山 —— ★ 2026-12-07 由 19 处削减到 4 处（约 80%），并进神社片区。
-     入口 ⇄ 苔庭 ⇄ 林道 ⇄ 山巅，一条道走到底，每一处都能原路退回。 */
+  
+
   '后山入口·夏樱': [
     { label: '返回: 鸟居长廊', target: '鸟居长廊' },
     { label: '前往: 后山·苔庭与石组', target: '后山·苔庭与石组' }
@@ -1540,11 +1540,11 @@ var MAP_TOPOLOGY = {
 };
 
 
-/* ══════════════════════════════════════════════════════════
-   ★ LCS v10：插图动作图床池（2026/10/13 全量替换）
-   键 = 角色全名 → 动作 → URL 数组（多图随机取一张）。
-   写法：<插图>人物名｜动作</插图>，脚本按此表自动配图，正文里不写 URL。
-   ══════════════════════════════════════════════════════════ */
+
+
+
+
+
 var LCS_ACT_POOL = {
   '春日久美子': {
     '乳交': ['https://a.imgckr.com/2026/10/13/XGqog.png'],
@@ -1603,97 +1603,97 @@ function lcsActImageUrl(charName, actState) {
   } catch (e) { return ''; }
 }
 
-/* ★ v165e：白坂结奈新立绘（玩家提供 385×826 透明背景 PNG，压成 WebP q88 内嵌）。
-   为什么不写成图床 URL：这张图玩家是当附件给的，图床仓库当前既没有上传凭据、
-   也无法保证将来链接不失效。内嵌 base64 是唯一「一定能显示」的做法 ——
-   代价是卡片大约 +51KB（WebP 已压过，原 PNG 388KB → 51KB）。
-   以后若有了稳定的图床链接，把 CHAR_STANDINGS['白坂结奈'] 换成 URL 即可，这个常量可以删。 */
+
+
+
+
+
 var YUNA_STANDING_DATA = 'data:image/webp;base64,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';
 
 var CHAR_STANDINGS = {
-  /* ★ v138：浅间茉由（405）已下架留档，不再写进 init patch。
-     水野千晴（305）仍无立绘 URL —— 有图了填进 CHAR_STANDINGS 即可；
-     她们在 init patch 的主要角色列表里，thIsKnownPerson 认得出，界面只是暂时不画立绘。
+  
 
-     ★ v165e：白坂结奈**已经有图了**。以前这里根本没有她这一项（上面那行注释写着
-     「白坂结奈（201）、水野千晴（305）仍无立绘 URL」），所以她在公寓 201 门口
-     站着却画不出立绘。现在指向 YUNA_STANDING_DATA（玩家提供的新图，内嵌 WebP）。
 
-     ★★ 2026-11-16 15:2x：**有了新立绘的人，旧立绘从这里物理删除**。
-     作者原话：「有了新立绘的旧立绘就删除，没有新立绘的就用旧立绘也就是不删除。」
-     已删的 7 位（它们都在 CHAR_STANDINGS_MULTI 里有新图了）：
-       白坂结奈 / 藤宫紫苑 / 西村百花 / 山上椿芽 / 春日久美子 / 春日葵 / 神代凛音
-     ⚠ 这不是「下架旧插图」，是「同一个人不需要两张图」。
-       判断依据是 CHAR_STANDINGS_MULTI 有没有这个人的键 —— 加新图时记得回来删旧行，
-       忘了删也不会画旧图（thStandingList 里新池优先），只是留了个死数据。
-     ⚠ 反过来：**没有新立绘的人一个都不许删**。下面这 7 位只有旧图：
-       神谷奈绪 / 桃崎千鹤 / 吉川美穗 / 春日静奈 / 香本千玲 / 月读澪 / 斋宫若叶
-       删了就是「所有人物全部消失」（这个坑踩过两次）。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   /* ★ 公寓篇：神谷奈绪（透明背景立绘） */
   '神谷奈绪': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E7%A5%9E%E8%B0%B7%E5%A5%88%E7%BB%AA.webp',
   /* ★ v98：公寓篇新增角色 —— 桃崎千鹤 */
   '桃崎千鹤': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E6%A1%83%E5%B4%8E%E5%8D%83%E9%B9%A4.webp',
-  /* ★ v133：松本美咲 / 朝仓茜野留档不上场，立绘原样留在下面这个注释块里。
-     白坂结奈现住 201，别再把 201 当成松本美咲的房间。 */
-  /*
-  '松本美咲': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/image-hosting/blog/TW_%E5%8D%95LoRA%E7%94%BB%E9%A3%8E_00110_%E9%80%8F%E6%98%8E%E8%83%8C%E6%99%AF.png',
-  */
-  /* ★ v165S：吉川美穗换图。旧图是 imgckr 的 XlrEm.png（831×1215）；
-     新图 740×1199 透明 PNG，紧裁无留白，重画时丢了全部元数据。
-     ──────────────────────────────────────────────────────────────────
-     ⚠ 为什么挂到 haruharu-village 而不是 haruharu-scenes：
-       haruharu-scenes 已经被 v157 的四季图撑到 76MB，
-       jsDelivr 对**单仓库 > 50MB** 是全站拒答的：
-         "Package size exceeded the configured limit of 50 MB"
-       连之前能用的老图也会一起 403 —— 不是这张图的问题，是整个仓不能用了。
-       haruharu-village 只有 9.6MB，安全。
-     ⚠ 文件名带中文「立绘」，URL 里必须百分号编码，否则 jsDelivr 404。
-       下面这串 %E7%AB%8B%E7%BB%98 就是「立绘」的 UTF-8 编码，别手改。 */
+  
+
+  
+
+
+  
+
+
+
+
+
+
+
+
+
+
   '吉川美穗': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/mihou/mihou__%E7%AB%8B%E7%BB%98_01.png',
-  /* ★ 2026-11-16：山上椿芽 / 春日久美子 / 春日葵 的旧图已删（三位都有新立绘了，
-     见 CHAR_STANDINGS_MULTI）。作者规矩：有新的就不要旧的。 */
+  
+
   '春日静奈': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E6%98%A5%E6%97%A5%E9%9D%99%E5%A5%88.webp',
   /* ★ v98：香本千玲（小卖铺看店人）—— 本次新增立绘 */
   '香本千玲': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E9%A6%99%E6%9C%AC%E5%8D%83%E7%8E%B2.webp',
-  /* ★ v165j：志藤理惠**不给立绘**（玩家 2026-11-11 明确：她已下架，不用管）。
-     立绘位保持空白，不写空串（空 src 会画出坏图）——
-     thStandingUrl 返回空串时界面按「没有立绘」处理，不会出问题。
-     ⚠ 她是「有变量、没立绘」的少数人之一，_v165j_audit_standings.js 会把它归到「已接受」。 */
-  /* ══ ★ v98：神社篇三位巫女的立绘 ══
-     ★ 2026-11-16：神代凛音的旧图已删（她有新立绘：rinne 三张）。
-       月读澪 / 斋宫若叶**没有**新图，旧图保留 —— 删了她们就没立绘了。 */
-  '月读澪': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E6%9C%88%E8%AF%BB%E6%BE%AA.webp',
+  
+
+
+
+  
+
+
+  '月读澪': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@d048a4345a421865adf620be5573d92611b44b1e/haru-v3/19973850c73192d1123b27ba.webp',
   '斋宫若叶': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E6%96%8B%E5%AE%AB%E8%8B%A5%E5%8F%B6.webp',
-  /* ★ v139：两位神社非人的立绘位 —— 玩家稍后给链接，直接把下面两行取消注释并换成 URL 即可。
-     没给之前**不要**写空串（空 src 会画出坏图），界面按「没有立绘」处理，正文也不提「立绘」。
-     白蔵主：温柔又妩媚的好妖，白狐 / 女子人影；御神木之灵：温柔带着母性的树灵。
-     '白蔵主': 'https://...',
-     '御神木之灵': 'https://...',
-     ★ v165i：这两位**就在主要角色列表里**（玩家明确要求），只是永远不进苦主列表。
-     立绘仍由外置脚本按名字挂载。 */
-  /* ══ ★ v165Q：苦主立绘**整体下架**（玩家 2026-11-12 明确要求）═════════
-     玩家原话：「苦主的立绘去掉，不要在网站展示」
-     ──────────────────────────────────────────────────────────────────────
-     ── 原来这里是什么 ──
-     v44 给 9 位苦主挂了两张照片，全指向同一张 1600×1600 的方图：
-       1790812333896.jpg → 山上左寻 / 西村太郎 / 吉川大田 / 香本悠 / 志腾上林
-       1790812333888.jpg → 春日大平 / 吉川宏 / 西村诚 / 山上和也
-     那两张是**写实照片型场景图**，不是透明立绘：满幅方形、零留白。
-     挂进对话框后一个方格吃掉半屏，而且双人并排时两张互压 ——
-     这正是玩家反复说的「立绘太大、显示不全」的直接来源。
-     ──────────────────────────────────────────────────────────────────────
-     ── 现在怎么处理 ──
-     九行全部删掉，一个不剩。理由不是「不好看」，是玩家要求它们不要出现：
-     苦主在故事里本就该是一群模糊的面孔，挂照片反而抢戏。
-     ⚠ 删掉之后 thStandingUrl() 对这 9 个名字返回空串，
-       界面按「没有立绘」处理 —— 画的是占位框（占位框里只有名字，没有「点击看详情」
-       的假提示，见 renderStandingChar），不会出坏图，也不会留白块。
-     ⚠ **不要**改写成空字符串：空 src 会画出坏图图标，比没有更难看的。
-     ──────────────────────────────────────────────────────────────────────
-     ── 连带影响（已核对） ──
-     · _F_STANDING_YARD 那套 h:78/fw:1 的参数留着但用不上了 ——
-       没有 URL 就不会渲染，参数不参与任何计算。留着是为了将来万一恢复。
-     · 立绘预览站「通用立绘」整个分区已一并删除，不再展示苦主。 */
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 };
 
 /* ★ v46：每家多一个「前院」，四家 × 8 个点 = 32 个屋内地点 */
@@ -1711,11 +1711,11 @@ var HOST = (function () {
 
 function getDoc() { return HOST.document || document; }
 
-/* ★ 11-14 18:00：手机宽度下现场立绘只画一个人。
-   判据只看屏幕物理尺寸，跟「有没有开全屏视窗」无关 —— 全屏只是把同一个
-   游戏壳搬到顶层 div，innerWidth 不变，所以窄屏开不开全屏都一致。
-   updateContainer 每 700ms 会重算一次，横竖屏切换 / 窗口缩放自动跟上。
-   620px = 常见手机竖屏宽度上限；900px 以内且竖屏 = 平板竖屏，也算窄。 */
+
+
+
+
+
 function thIsNarrowScreen() {
   try {
     var w = (HOST && HOST.innerWidth) || window.innerWidth || 1024;
@@ -1724,13 +1724,13 @@ function thIsNarrowScreen() {
   } catch (eW) { return false; }
 }
 
-/* ══ ★ v155：跨 document 找元素 ══
-   以前全卡统一用 getDoc()，但 getDoc() 只认 HOST.document 一个。
-   HOST 优先取 window.top —— 壳要是长在另一个 document 里（外置全屏、
-   楼层外置、或酒馆把聊天塞进 iframe），所有 getElementById 全部返回 null，
-   而且**静默**返回：函数第一行 `if (!x) return;` 就退了，控制台一声不吭。
-   小地图「点了没反应」就是这个。
-   这里不再赌 document 是哪一份，而是**挨个找**，谁有就算谁的。 */
+
+
+
+
+
+
+
 function thDocList() {
   var out = [], d;
   try { d = document; if (d) out.push(d); } catch (e1) {}
@@ -1764,11 +1764,11 @@ var HOUSES = {
   'br': { id: 'br', name: '西村太郎家', char: '西', match: ['西村', '太郎'] }
 };
 
-/* ★ v31 音乐：分篇章的歌单。想加歌就往对应那一栏里塞一条，name 是显示名、url 是直链。
-   各篇章各一份，公寓篇不会放乡村篇的歌；还没配歌的篇章就留空，不播。 */
-/* ★ 安全模式：卡死保命开关。
-   开了就把三件最花钱的事关掉：① 图组 CG 不画 ② 对话框不分页（整段一页）③ 立绘不画。
-   记在浏览器缓存里，刷新也保留。设了它还会自报家门，便于定位到底是不是它们。 */
+
+
+
+
+
 function thSafeMode() {
   try { return localStorage.getItem('thGalSafeMode') === '1'; } catch (e) { return false; }
 }
@@ -1776,25 +1776,25 @@ function thSetSafeMode(on) {
   try { localStorage.setItem('thGalSafeMode', on ? '1' : '0'); } catch (e) {}
 }
 
-/* ★ 刚选过的篇章：变量写入后要一小会儿才被读到，
-   这段空窗期以前会默认回「夏日乡间」——于是点公寓篇会先闪一下乡村的图和歌。
-   这里存一份即时提示，读不到变量时先用它。
 
-   ★ v118：这份提示**必须按存档分**。
-     以前是一颗全局键 thGalSummerLastArc —— 在 A 存档点过公寓，打开 B 存档（神社线）
-     变量还没读到的头几百毫秒里，读到的 hint 是「公寓」：
-     顶栏扁框显示幸福公寓篇、歌单换成公寓的、背景图也是公寓楼下。
-     玩家看到的就是「新存档一进来先闪一下别人的篇章」。 */
+
+
+
+
+
+
+
+
 var TH_ARC_HINT = '';
-/* 提示键：按存档分。拿不到存档 id 时是 'default'（页面刚加载那一刻属正常，
-   那时变量也还没读，读不到提示就当没有，跟以前一样）。 */
+
+
 function arcHintKey() {
   var id = 'default';
   try { id = currentChatId(); } catch (e) { id = 'default'; }
   return 'thGalSummerLastArc::' + id;
 }
-/* 第一次读：先读本存档那份；本存档没有，才兼容读一次老键（升级上来的存档不至于丢掉提示）。
-   兼容读只是为了让老数据不白丢，写入**只写新键** —— 老键从此不再被更新。 */
+
+
 try {
   TH_ARC_HINT = localStorage.getItem(arcHintKey()) || '';
   if (!TH_ARC_HINT) TH_ARC_HINT = localStorage.getItem('thGalSummerLastArc') || '';
@@ -1806,117 +1806,117 @@ function thSetArcHint(arc) {
 }
 
 
-/* ═══════════════════════════════════════════════════════════════════
-   ★ v137 小地图 / 世界地图
-   拓扑图 MAP_TOPOLOGY 是邻接表，没有坐标；这里给每个节点补一份网格坐标，
-   再把邻接表 + 室内环合成一张无向图，用来算「一次跨了多少格」。
-   ═══════════════════════════════════════════════════════════════════ */
+
+
+
+
+
 var TH_MAP_CELL = 54;
 /* ★ v157：右侧新开「神社后山」片区（x 35~50），原三片区坐标一格不动 */
-/* ★ v165P：画布尺寸必须盖住真实坐标范围。
-   ──────────────────────────────────────────────────────────────────────
-   ★ 这是个一直存在的硬 bug，本轮对坐标做全量体检时才发现：
-     TH_MAP_COLS = 52 / TH_MAP_ROWS = 20（v157 时的老值），
-     而 v165O 把公寓/神社/后山整体右移到 x=56..97、
-     夏日乡间的房屋块下移到 y=30。
-     结果：**x ≥ 52 的 49 个格子全部落在画布外**，
-     大地图上门只看得见夏日乡间一片，神社/公寓/后山被右边界直接裁掉。
-     这不是「字太小」或「放不下」的问题 —— 是那些格子压根没被画出来。
-   ──────────────────────────────────────────────────────────────────────
-   现在按 TH_MAP_DEF + 房屋块的**真实最大坐标**取，再留 1 格边距。
-   写成显式常量而不是运行时算，是为了让 TH_MAP_GRID 还没建好时也能用；
-   下面加了断言注释，改坐标忘了改这里会立刻露馅（见 _tmp_bounds.js）。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_MAP_COLS = 110;   /* 真实最大 x = 105（神山那列）+ 4 边距 */
 var TH_MAP_ROWS = 29;    /* 真实最大 y = 26（公寓对面公园）+ 3 边距 */
-/* ★ v156：区域色从霓虹三色（蓝 / 品红 / 青）改成土色三档。
-   这三个 color 会同时喂给 SVG 连线（+55 alpha）和区域框的 inset 外光（+18），
-   所以光改 CSS 底色没用 —— 只要这里还是 #60a5fa，框里就往外漏蓝光，
-   一眼还是「赛博地图」。label 里的 🌾⛩️🏢 也一并去掉，区域名靠留白和字距撑。 */
+
+
+
+
 var TH_MAP_AREAS = [
-  /* ══ ★ v165O：四个片区整体重排 —— 夏日乡间要变大，别人就得让路 ══════════
-     玩家原话：「小地图里面的地图某些挨得还是太近了，比如夏日乡间的房子，
-               7宫格挨得很近，字体全部重叠，字体不仅重叠和字体之间
-               还和其他的格子重叠」
-     ──────────────────────────────────────────────────────────────────────
-     夏日乡间有 4 户人家 × 7 个屋内点 + 20 多个村内节点。
-     旧框只有 20×18 格，房子只能按 3×3 密排（行距 1 格），
-     而地名写在方块正下方 —— 行距 1 格就是「上一排的字
-     直接落进下一排的方块」。要让它们不压，行距必须 ≥ 3 格。
-     ⚠ 关键：小地图**只画当前片区**，所以片区之间绝不能重叠 ——
-       夏日乡间一放大就会把公寓圈进来，那边的人点会串到村里。
-       所以四个片区按「从左到右互不重叠」分配横坐标。
-     ══ ★ 2026-11-16：整体收拢 ══════════════════════════════════════
-     作者原话：「地图有点乱，说实话，而且格子隔太远了，
-               当初只是贴的太近而已，结果你反耳一下子搞这么远。」
-     ────────────────────────────────────────────────────────────────
-     ── 当时的真实病灶（`_audit_collide.mjs` 实测，不是感觉）──
-       · 全图密度只有 3%~8%，夏日乡间 30 行里 **19 行完全是空的**；
-       · 夏日乡间框 55×30，在 978×549 视口下 fit 出 0.310，
-         被 `Math.max(0.42)` 夹住 ⇒ **开图根本显示不全，缺 12 列 6 行**；
-       · 后山 19 处字压字/字压方块、公寓 16 处、神社 4 处
-         —— 该挤的地方反而还在重叠。
-     ── 所以真问题不是「整体太散」，是「该挤的没挤、该松的没松」──
-     解法不是乘个系数，是**按每个点实际标签高度给间距**：
-       · 小地图短名先缩短（`303号门`→`303`、`神龛佛堂里`→`佛堂里`），
-         让「一格一字」的碎折行不再发生（详见 thMapMiniLabel）；
-       · 再把折行宽度从「方块宽」改到「邻居间距」（thMmWrapLabel 调用处）；
-       · 坐标按「短名 3 格 / 长名 4 格」重排，行不再空着。
-     ── 现在 ──
-       夏日乡间 0~46  神社 66~82  公寓 47~65  后山 83~106
-       （顺序仍是「从左到右」，但每个框都贴着实际内容，不再留大片死白）
-     ✅ 实测结果：四片区**全部 0 碰撞**（原 145 处），
-        框从 55×30 收到 47×26。
-     ⚠ 这个 0 是 `_audit_collide.mjs` 在 6 档缩放下逐点算出来的，
-       以后**改任何一个坐标都要重跑它**，否则又会退回去。 */
-  /* ★ v165P：夏日乡间框扩到 y=40 —— 公园-伐木场那支挪到了村内底部空地
-     （y=30~37），房屋块只到 y=23，中间 y=24~29 是空的走道。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
   { key: '夏日乡间', x0: 0, y0: 0, x1: 46, y1: 25, label: '夏越村', color: '#8a7a52', cx: 23, cy: 12 },
-  /* ★ 2026-12-07：神社片区向右扩到 x=106 —— 后山削减到 4 处后并进神社篇地图，
-     不再是独立片区（下面那条「后山」已删）。片区框之间仍然互不重叠。 */
+  
+
   { key: '神社', x0: 66, y0: 0, x1: 106, y1: 21, label: '山上神社', color: '#a35a4a', cx: 86, cy: 10 },
-  /* ★ v165N：公寓片区扩框（y0 11→6）。
-     玩家原话：「把里和外，前和里的同一个场所的格子，搞点间隔，
-               字全部重叠了和格子」
-     ──────────────────────────────────────────────────────────────
-     旧布局的病灶：走廊和房门是**同一行相邻两格**（甚至同一个 y），
-     「公寓2楼走廊-201号门」这一串 11 个字横排要 3 格宽，
-     直接把走廊名、203号门、对面那格一起盖掉。
-     拉开间距需要纵向空间，11~19 这 9 格塞不下「3 层 × (走廊 + 2 门)」，
-     所以框往上抬到 y=6。片区更大了，但这是一张要读字的图，
-     宁可多点留白，也不能让地名挤成一团墨。
-     ★ v165O：横向整体右移到 56 起（给夏日乡间腾地方），宽度不变。
-     ★★ 2026-11-16：**纵向 27 行 → 19 行**（y1 26→18）。
-        节点实际只到 y=16，框到 26 会留 10 行死白 ——
-        小地图按框裁视野，那 10 行就是纯浪费，格子被动缩小 35%。
-        现在框 47~65 × 0~18 = **19×19 正方形**，和 112px 方画布同比例，
-        一格能到 5.3px（原来是 3.86px）。这就是「相隔远」的量化解释：
-        长条框套方画布，两边必有一边白给。 */
-  /* ★★ 2026-11-16：横向**不动**（仍是 65），纵向 27 → 19 行。
-     户型块铺在房号右侧 2 列内（最右 x=63），所以不需要扩框。
-     ⚠ 一度想把框扩到 67 好放下 4 列户型，但**神社框从 x=66 起** ⇒
-       直接重叠，节点会被 thMapAreaOf 判到邻片（「一进某处小地图就跳片」）。
-       片区框互不重叠是硬约束，不能让位给户型排版 —— 所以改的是户型宽度。
-     现在框 47~65 × 0~18 = **19×19 正方形**，和 112px 方画布同比例，
-     一格能到 5.3px（原来 21×29 的长条是 3.86px）。
-     这就是「相隔远」的量化解释：长条框套方画布，两边必有一边白给。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
   { key: '公寓', x0: 47, y0: 0, x1: 65, y1: 18, label: '幸福公寓', color: '#6d7a74', cx: 55, cy: 9 },
-  /* ★ 2026-12-07：「神社后山」独立片区取消 —— 后山削减到 4 处，并入上面的神社片区。 */
+   
 ];
-/* [地点全名, x, y] —— 名字必须与 MAP_TOPOLOGY / 地点总表一字不差 */
+ 
 var TH_MAP_DEF = [
-  /* ══ ★ v165O：夏日乡间整体重排 ══════════════════════════════════════════
-     玩家原话：「小地图里面的地图某些挨得还是太近了，比如夏日乡间的房子，
-               7宫格挨得很近，字体全部重叠，字体不仅重叠和字体之间
-               还和其他的格子重叠」
-     ──────────────────────────────────────────────────────────────────
-     旧布局的病灶（两处，都是「间距 < 字宽」）：
-       ① 主路一行 10 个节点、间距 2 格，而「春日大平家·前院」宽 2.6 格
-          —— 名字天生比间距宽，怎么挪都压。
-       ② 四户人家的棋子全压在 y=10~12，而主路在 y=8：
-          前院（y=8）的字往下落 1.5 格，正落进房子第一排（y=10）。
-     新布局：主路 y=8 → 14（跟房屋块拉开 4 格），横向步长 2 → 3；
-     房屋块整体下移到 y=16 起，行距 3（见 TH_MAP_ROOM_POS）。
-     ⚠ 这里只改坐标，不改拓扑：连线和可达性走 MAP_TOPOLOGY，与数字无关。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
   ['开场白', 0, 10],
   ['春日大平家·前院', 2, 7],
   ['乡村小路-春日大平家通往山上左寻家', 7, 7],
@@ -1927,59 +1927,59 @@ var TH_MAP_DEF = [
   ['西村太郎家·前院', 35, 7],
   ['乡村小路-西村太郎家通往村口大门', 40, 7],
   ['村口大门', 45, 7],
-  /* 小卖铺 / 林间：跟主路拉开纵向 8 格
-     ★ v165P：「通往小卖铺前」(18,6) 连着四个前院（4/16/28/40, 14），
-     直线过去必然从「小卖铺前」(24,6) 上穿过。
-     把路口挪到 x=14（在第一个前院左边），连线先竖着下来到 y=10 空行，
-     再横到目标列 —— 走空行不压格。 */
+  
+
+
+
+
   ['乡村小路-通往小卖铺前', 7, 2],
   ['小卖铺前', 20, 2],
   ['小卖铺里', 20, 0],
   ['乡村小路-村口大门通往小卖铺前', 41, 2],
 
-  /* ══ ★ v165S：林间那一片整体重排 —— 修「同一行上字压字」══════════════
-     玩家原话：「小地图的地图也是。」
-     ──────────────────────────────────────────────────────────────────────
-     ── 实测出来的病灶（碰撞检测，多档缩放复发）──
-       · 「林间小路」(6,3) 和 「林间庙宇前」(3,3)：**同一行，只差 3 格**。
-         4 个字的地名在 1.25× 下宽 3.22 格 —— 天生比间距宽，怎么调字号都压。
-       · 「林间小路通往林间小溪」(6,0) 和 「林间小溪」(9,0)：同理，差 3 格。
-       · 「林间小溪通往废弃大坝」(3,7) 和 「废弃大坝」(0,7)：同理，差 3 格。
-       · 上一版把它们分别搬到 y=0 / y=3 / y=7 的三个「隔间」，
-         但每间隔间内部还是同一行——**跨行不压、同行必压**，这是关键。
-     ──────────────────────────────────────────────────────────────────────
-     ── 怎么排 ──
-     把每条链路的核心点按「主点 + 支路另起一行」摆开，让**同一行相邻两点
-     至少隔 5 格**（5 格 = 4.85 单位，够 4 字地名带余量）：
-       林间庙宇里  (1,4)   林间庙宇前  (6,4)      ← 庙宇一条线，隔 5 格
-       林间小路    (11,4)                          ← 再隔 5 格
-       乡村小路-通往林间小路 (11,8)                ← 支路单独一行，纵向 4 格
-       林间小路通往林间小溪  (5,1)                 ← 上行链路，另起一行
-       林间小溪    (10,1)                          ← 隔 5 格
-       林间小溪通往废弃大坝  (3,7)                 ← 大坝支路，单独一行
-       废弃大坝    (8,7)                           ← 隔 5 格
-     ⚠ 只改坐标不改拓扑：连线与可达性走 MAP_TOPOLOGY，跟数字无关。
-     ⚠ 纵向一律 ≥ 4 格：地名最多 3 行，每行 1.1 单位，3 行才 3.3 —— 4 格是安全余量。
-     ⚠ ★ v165S 补：「乡村小路-通往林间小路」的小地图短名是「→林间」，
-        最初放 (11,8) 时离「废弃大坝」(8,7) 只差 3 格 —— 1.25×/1.5× 下
-        「→林间」横宽 3 格，又压上了大坝的字。现在收到 (11,7)：
-        跟「林间小路」(11,4) 同列、纵向整 3 行，连线是竖直直线（零斜线）；
-        跟「废弃大坝」(8,7) 横向隔 3 格但**同行** —— 已把大坝挪到 x=8，
-        「→林间」短（3 字），实测 1.21 单位宽，3 格 = 2.91 单位够用。
-        改完 6 档缩放全部 0 冲突。 */
-  /* ══ ★★ 2026-11-16：林间那条线整体下移 2 行（y=17 → 19）══════════════
-     为什么：y=17 那一行**正压在房屋块最下面的「次卧3」(y=18) 上**。
-     地名写在方块下方，`林间庙宇里(0,17)` 的字要往下长到 y≈18.2，
-     而 `春日大平家·次卧3(2,18)` 就在那儿、横向只差 2 格 ⇒ 必压。
-     ──────────────────────────────────────────────────────────────────────
-     ⚠ 这是**布局**问题，不是折行算法的问题 —— 我第一次想着调 perRow 去治，
-       连改两版都无效（10 → 16 处），因为 2 格的横向距离根本放不下任何两个字。
-       判断依据很简单：**纵向只差 1 行时，横向再怎么折都没用**。
-     ──────────────────────────────────────────────────────────────────────
-     腾挪空间查过：y=19 空的，y=21~23 空的，
-     下巴（y=24 公园伐木场）不动，所以只往下让 2 行就够。
-       y=17 → 19  庙宇里 / 庙宇前 / 林间小路
-       y=20 → 22  通往林间小路 / 通往小溪 / 小溪 / 通往大坝 / 大坝 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
   ['林间庙宇里', 0, 19],
   ['林间庙宇前', 4, 19],
   ['林间小路', 8, 19],
@@ -1988,127 +1988,127 @@ var TH_MAP_DEF = [
   ['林间小溪', 17, 22],
   ['林间小溪通往废弃大坝', 22, 22],
   ['废弃大坝', 27, 22],
-  /* 公园 / 伐木场：主路下方，给房屋块让出中间地带
-     ★ v165P：收在 y=25..28（房屋块到 y=23，下面只剩 2~5 行可用）。
-     y=25/27/28 三行全空，正好放下这一支。
-     这样夏日乡间的高度从 41 收回到 29，大地图打开时不会缩得太小。 */
-  /* ══ ★ v165S：公园 / 伐木场那一支重排 —— 修「公园的字压住伐木场的方块」══
-     玩家原话：「小地图的地图也是。」（指地图本身还要修）
-     ──────────────────────────────────────────────────────────────────────
-     ── 实测出来的病灶（碰撞检测，1×~3× 六档全都报，说明不是缩放问题）──
-       · 乡村公园里 (24,27)  vs  伐木场 (24,28)   ← **同一列，只差 1 行**
-       · 「乡村公园里」5 个字折成 3 行（乡村/公园/里），
-         第 2、3 行落在 y+0.92 和 y+1.85 处 —— 而伐木场的方块中心就在
-         y+1.0 那一行。文字直接糊在方块上，方块和字互相吃掉。
-       · 「乡村小路-乡村公园通往伐木场」(33,27) 离公园 9 格，
-         这条连线要横跨半个村子，中间还得穿 (33,27) 附近所有空地。
-     ──────────────────────────────────────────────────────────────────────
-     ── 怎么排 ──
-     公园、伐木场、中间那条路，改成**横向一线、纵向留 3 行**：
-       乡村小路-山上左寻家通往伐木场 (10,26)
-       乡村小路-通往乡村公园        (14,26)
-       乡村公园里                   (18,26)
-       乡村小路-乡村公园通往伐木场    (23,26)
-       伐木场                       (28,26)
-     全部落在 y=26 这一行，步长 4~5 格（≥ 3 行地名所需）。
-     这样：① 五个点彼此不同行不同列相邻，「字压方块」物理上不可能；
-           ② 公园→伐木场那条路缩到 5 格，是一段正常的短接；
-           ③ 原来那点「Y 字分叉」的语义还在（伐木场两条入口：山上家 / 公园）。
-     ⚠ 只改坐标不改拓扑：连线与可达性走 MAP_TOPOLOGY，跟数字无关。
-     ⚠ 行距必须 ≥ 3：地名最多 3 行，每行 1.1 × lblFs，2 行就会咬到邻居。 */
+  
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   ['乡村小路-山上左寻家通往伐木场', 4, 24],
   ['乡村小路-通往乡村公园', 9, 24],
   ['乡村公园里', 14, 24],
   ['乡村小路-乡村公园通往伐木场', 19, 24],
   ['伐木场', 24, 24],
 
-  /* ★ v165d：公寓楼层坐标翻正 —— 楼上在上，楼下在下。
-     原来的排法是「楼下 y=10 → 4楼 y=16」，即**往上走反而在图上往下**。
-     这直接导致选项箭头只能靠 thFloorOf 特判才能标对（v162/v164 的返工都源于此）。
-     玩家的要求很简单：「根据小地图来，小地图所在地点，下一格是哪里，
-     选项前往这里箭头就是 ↓」—— 地图自己得先说人话。
-     现在：楼下 y=18 在最底，楼层越高 y 越小。这样「上楼 = ↑」是几何事实，
-     不再需要任何楼层特判；箭头只要读坐标。 */
-  /* ══ ★ 2026-11-16：公寓片区整块重排 —— 「其他人的房间呢」 ════════════
-     玩家原话：「其他人房间的房间呢，你到底在搞几把毛，我说房间啊，
-               不是他妈房子，不是号房，是房间，而且他妈为什么这么多重复的地点」
-               截图里指着孤零零挂在右上角的 407室：
-               「来，告诉我，407 和走廊的 407 房有什么他妈区别！！」
-     ────────────────────────────────────────────────────────────────────
-     ── 旧图到底错在哪 ──
-     ① **房号和走廊在图上毫无关系。**
-        4 楼走廊 (62,7)、407号门 (58,7)、407室 (68,2)。
-        房号那一列（x=68）从 y=2 到 y=17 一路排下来，
-        跟自家楼层**只靠猜**：407室 y=2 是 4 楼，405室 y=5 也是 4 楼……
-        看图的人只会觉得「右上角挂了个 407室，和走廊那个 407 房重复了」。
-     ② **301 的 8 个房间铺在楼层剖面图上。**
-        301室-主卧(60,12) 和 公寓3楼走廊(62,12) 同一行，
-        客厅(63,14)/厨房(63,9)/阳台(63,19) 把 x=63 整列占满 ——
-        3 条楼层走廊（x=62）右边一格全是自己家的房间，糊成一片。
-     ③ **别人的房间一个格子都没有**（见下面「合并成一个点」的说明）。
-     ────────────────────────────────────────────────────────────────────
-     ── 现在的排法：走廊 → 门 → 屋，三列一条直线 ───────────────────────
-        x=58  楼层走廊（竖向串起来，上楼 = y 变小）
-        x=62  门牌点 —— 玩家原话里的「走廊的 407 房」，**站在门外**
-        x=66  那户人家 —— `407室`，**门内**
-     ★ 三列同排、横向只隔 4 格：从走廊走到门口、再进屋，
-       在图上就是一条直着往右走的路。房号终于跟自家楼层绑在一起了。
-     ★ 每层最多 3 户（301/303/305），所以每层给 3 个门位。
+  
 
-        4 楼  走廊(58,4)   405号门(62,2) → 405室(66,2)
-                          407号门(62,7) → 407室(66,7)（紫苑家）
-        3 楼  走廊(58,11)  303号门(62,9) → 303室(66,9)（千鹤家）
-                          301号门(62,11)→ 301室(66,11)（自己家 · 结奈）
-                          305号门(62,13)→ 305室(66,13)（千晴家）
-        2 楼  走廊(58,17)  201号门(62,15)→ 201室(66,15)（空置）
-                          203号门(62,19)→ 203室(66,19)（奈绪家）
-     ────────────────────────────────────────────────────────────────────
-     ── 「合并成一个点」是玩家的决定，不是偷懒 ──────────────────────────
-     问过：「住户房间在地图上到底怎么画？」→ 答：「合并成一个点」。
-     所以 301室-客厅 / 303室-主卧 / 407室-卫生间 这些**房间名全部不进
-     TH_MAP_GRID**，由 thMapUnitOf() 折到 `XXX室` 那一个点上。
-       · 地点名照旧能用（世界书、拓扑、变量里都是 `407室-客厅`）
-       · 地图上一个房号只占一格，不会 6 户 × 4 间 = 24 个碎点糊成一片
-       · 页脚那行仍显示真实房间名 ——「我现在在 407室-客厅」看得见
-     ⚠ 只改坐标，不改拓扑：连线与可达性走 MAP_TOPOLOGY，跟数字无关。 */
-  /* ══ ★★ 2026-11-16（第二次收拢）：公寓纵向 27 行 → 19 行 ══════════════
-     玩家原话：「而且地图相隔还是很远啊，你这咋绘制的」
-     ────────────────────────────────────────────────────────────────────
-     ── 上一版为什么「看着还是远」──
-     上一版每层楼的户与户之间隔 **3 格**（303室 y=8 / 301室 y=11 / 305室 y=14），
-     理由写的是「地名 3 行，行距需求 3 格」。但那是**错的因果**：
-     真正该问的是「这个名字到底需要几行」——
-     上一版 perRow 算出来是 **2**，于是连「301」这种三个数字都被劈成
-     「30 / 1」两行、「405室」劈成「40 / 5室」。
-     名字被自己劈碎 ⇒ 行数虚高 ⇒ 行距被顶到 3 格 ⇒ 整片区 27 行高。
-     ────────────────────────────────────────────────────────────────────
-     ── 现在两头一起治 ──
-     ① 标签：perRow 2 → 4（见下面 thMmWrapLabel 那里的改动），
-        「301」「405室」「楼下」全部**一行放得下**，不再劈数字。
-     ② 坐标：户与户行距 3 → **2**（1 行字 + 1 行缝），走廊放在本层正中。
-     ────────────────────────────────────────────────────────────────────
-     排法（x 三列不变：走廊 48 / 门牌 53 / 屋 58）：
 
-        4楼   405门(53,0)→405室(58,0)      走廊(48,1)
-              407门(53,2)→407室(58,2)
-        3楼   303门(53,4)→303室(58,4)      走廊(48,6)
-              301门(53,6)→301室(58,6)
-              305门(53,8)→305室(58,8)
-        2楼   201门(53,10)→201室(58,10)    走廊(48,11)
-              203门(53,12)→203室(58,12)
-        楼下  公寓楼下(48,14)  对面公园(48,16)
-        东侧  便利店前(63,14)  便利店里(63,16)
 
-     ★ 纵向 0~18 = **19 行**，横向 47~65 = 19 格 ⇒ 片区接近正方形。
-       小地图按框裁视野，方形框在 112px 方画布上**一格能到 5.3px**，
-       上一版是 3.86px（21×29 的长条，纵向被压扁 38%）。
-       这就是「相隔远」的量化解释：不是坐标大，是**长宽比不对**，
-       方框套长条，两边必然有一边白给。
-     ────────────────────────────────────────────────────────────────────
-     ⚠ 每层只有「本层走廊」连自己那 2~3 扇门，跨层只走 走廊 ⇄ 走廊。
-       所以走廊→门牌的 L 形竖段只落在**本层那 2 格**里，不会穿过别层。
-     ⚠ 门牌与自家屋**同行**（301门 y=6 与 301室 y=6），那条边是纯直线。
-     ⚠ 只改坐标，不改拓扑：连线与可达性走 MAP_TOPOLOGY，跟数字无关。 */
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   ['公寓楼下', 48, 14],
   ['公寓对面公园', 48, 16],
   ['便利店前', 63, 14],
@@ -2134,28 +2134,28 @@ var TH_MAP_DEF = [
   ['公寓2楼走廊-203号门', 53, 12],
   ['203室', 58, 12],
 
-  /* ★ v165N：神社九点重排 —— 同一场所的「里 / 外」必须隔开两格。
-     玩家原话：「把里和外，前和里的同一个场所的格子，搞点间隔，
-               字全部重叠了和格子」
-     ──────────────────────────────────────────────────────────────
-     旧坐标的病灶：
-       神龛佛堂外(25,3) / 神龛佛堂里(25,2)   → 上下只隔 1 格
-       神社小铺外(28,5) / 神社小铺里(28,6)   → 上下只隔 1 格
-     一格 = 54px（大地图）/ 1 个 viewBox 单位（小地图）。
-     而「神龛佛堂外」5 个字，即使在 3× 放大下也要横跨 2 个格子。
-     结果就是地名从上方那格一路糊到下方那格，方块也被字压住。
-     ──────────────────────────────────────────────────────────────
-     新排法：全部拉开到「间距 2」，纵向 0~8 共四档。
-     ★ v165O：横向整体右移 28（片区搬到 50 起），间距 2 → 3。
-     方位语义也保住了：往里走（进正殿）= ↑，往下出山 = ↓。 */
-  /* ★ v165P：神社九点按「同行/同列才连线」重排，消灭穿格。
-     实测「神社小铺外 (76,7) ⇄ 神龛佛堂外 (73,4)」这条 G 道会从
-     「神社温泉 (73,7)」正中穿过去 —— 看图像是温泉连着佛堂。
-     现在把温泉挪到佛堂正下方同一列，小铺那列单独成链，互不穿越。
-       佛堂里(73,1) → 佛堂外(73,4) → 温泉(73,7)  ← 一条竖链
-       客房(77,1)   主卧外(77,4)   小铺外(77,7) → 小铺里(77,10) ← 另一条竖链
-       主卧(80,4) 与主卧外同行
-       鸟居长廊(70,4) 与佛堂外、主卧外同行 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
   ['鸟居长廊', 68, 7],
   ['神龛佛堂里', 72, 3],
   ['神龛佛堂外', 72, 7],
@@ -2169,60 +2169,60 @@ var TH_MAP_DEF = [
   ['神社温泉', 81, 7],
   ['神社小铺外', 81, 11],
   ['神社小铺里', 81, 15],
-  /* ★ 2026-12-07：后山由 19 处削减到 4 处，坐标收进神社片区框（x 66~106） */
+   
   ['后山入口·夏樱', 86, 3],
   ['后山·苔庭与石组', 86, 8],
   ['后山林道·苔石与老杉', 86, 13],
   ['神山·山巅遥拜所', 86, 18]
 ];
-/* 四户人家的 7 个屋内点（前院已在拓扑里），铺在各自前院下方的房间块。
-   ★ v165O：横向步长 4 → 12。
-   块本身的横向跨度是 8 格（-4 / 0 / +4 三列），
-   步长必须**大于块宽**才留得下缝：步长 9 时两户之间只剩 1 格，
-   「浴室」和隔壁的「客厅」还是贴着；改成 12 之后缝有 4 格。 */
-/* ★ v165P：横向步长 12，起点右移。
-   块本身的横向跨度是 9 格（0 / 4 / 8 三列，见 TH_MAP_ROOM_POS），
-   步长必须**大于块宽**才留得下缝，12 给到 4 格缝。
-   ⚠ 起点从 3 改成 4：旧值配 -4 偏移会算出 x = -1，
-     三个房间（客厅/主卧/次卧3）落到画布左边外面，
-     在图上直接看不见，也导致 thMapAreaOf 把它们判成「不属于任何片区」。 */
+
+
+
+
+
+
+
+
+
+
+
 var TH_MAP_HOUSE_X = { bl: 2, tl: 13, tr: 24, br: 35 };
 
-/* ══ ★ v165d：选项方向图标 —— 只按小地图几何判方位 ══
-   玩家原话（v165d，推翻 v164 那套）：
-     「还有，这个选项改一下，我的设计有误。根据小地图来，比如说，小地图所在地点，
-      就地图上，下一格是哪里哪里，那么选项前往这里，箭头就是↓，
-      然后返回选项机制取消。」
 
-   ── v164 错在哪 ──
-   它叠了三套判据：
-     ① 来路栈命中 → 画一个 U 形回转的「返回图标」；
-     ② 公寓两边都是楼层 → 比层数给 ↑ / ↓；
-     ③ 其余 → 按坐标。
-   问题有两个：
-     · 「返回图标」是另一套语言。玩家看地图学的是 ↑↓←→ 四个方向，
-       突然冒出一个回转箭头，得再学一次；而且同一个方向，
-       有时是 ↓、有时是返回图标，看起来像两回事。
-     · ② 和 ③ 是两份真相 —— v162 之所以把「上楼」标成 ↓，
-       正是因为地图上楼下画在最上面、4 楼画在最下面，而代码又去信坐标。
-       只要地图本身是反的，任何以坐标为准的实现都会错。
 
-   ── 现在只有一条判据 ──
-   ① label 自带 emoji / 现成图标 → 不给箭头（上轮定的规矩，保留）
-   ② 其余 → 看小地图：从当前格出发，**路径上的下一格**在哪边，就标哪边。
-      · 相邻格：下一格就是目标本身
-      · 隔几格：下一格是路径的门户，这才是「下一格往哪走」
-      · 图上不通：退回两点直线方向，至少不空着
 
-   配套改动：公寓楼层坐标这一轮翻正了（楼下在最底、4 楼在最顶），
-   所以「上楼＝↑、下楼＝↓」现在是**几何事实**，不需要任何楼层特判。
-   返回图标机制整套删除（TH_ICON_BACK_SVG / 来路栈 / thFloorOf 一并清掉）。
-*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_CHOICE_ICON_FALLBACK = '↑';
 
-/* 判「从 here 走一步，第一步往哪个方向」。
-   优先用真实路径的第一步 —— 目标隔得远时，直线方向会骗人
-   （比如从楼下要去村口，直线指向右边，实际得先出门往左）。 */
+
+
+
 function thChoiceStepDir(here, target) {
   if (!here || !target) return null;
   var hp = thMapDefPos(here), tp = thMapDefPos(target);
@@ -2241,8 +2241,8 @@ function thChoiceStepDir(here, target) {
   return thDirByPos(hp, tp);
 }
 
-/* label 里是不是已经带了自己的图标（emoji / 符号）。
-   先把纯方向箭头剥掉再判，免得 ▶ 前进 这种被当成「有图标」。 */
+
+
 function thLabelHasOwnIcon(txt) {
   var t = String(txt == null ? '' : txt);
   if (!t) return false;
@@ -2274,27 +2274,27 @@ function thMapDefPos(name) {
   return null;
 }
 
-/* 按小地图坐标判方位。
-   ★ v165P：改成「先横后竖」—— 与连线的 L 形路由逐字对应。
-   ──────────────────────────────────────────────────────────────────────
-   玩家原话：「一个地点只能前往上下左右，而不是斜着走，斜着走玩家还咋判断」
-   ──────────────────────────────────────────────────────────────────────
-   旧写法：dx 优先，dx 相同再看 dy —— 这个规则本身没错，
-   但它只判「第一步」，而当时连线画的是**斜线**：
-   线从 a 斜着飘到 b，箭头却只指一个方向，玩家看到两个答案。
-   现在连线固定成「先横后竖」两段，箭头也必须说同一句话：
-     有横向位移 → 先往左/右（横那一段）
-     只有纵向   → 再判上/下
-   这样「线往哪边走」和「箭头指哪边」是同一个几何事实，不可能打架。 */
+
+
+
+
+
+
+
+
+
+
+
+
 function thDirByPos(here, p) {
   if (!here || !p) return '↑';
   return thOrthoFirstStep(here.x, here.y, p.x, p.y);
 }
 
-/* 给一组去路判方向。
-   返回 [{i, icon}]，icon 只可能是 '↑' / '←' / '→' / '↓' / null。
-   null = 这一项不要箭头（它自己有 emoji）。
-   ★ v165d：不再有 'back' —— 返回机制整套取消，四个方向就是全部语言。 */
+
+
+
+
 function thChoiceIcons(curName, routes) {
   var out = [];
   for (var i = 0; i < routes.length; i++) {
@@ -2309,8 +2309,8 @@ function thChoiceIcons(curName, routes) {
   return out;
 }
 
-/* ★ v165d：返回图标（TH_ICON_BACK_SVG）整套删除 —— 玩家要的是「返回机制取消」，
-   四个方向 ↑←→↓ 就是全部语言，不再有第五种符号需要额外学。 */
+
+
 function thChoiceIconHtml(icon) {
   if (!icon) return '';                       /* 自带 emoji 的项不画箭头 */
   var cls = 'th-ch-icon th-ch-icon-fwd';
@@ -2319,32 +2319,32 @@ function thChoiceIconHtml(icon) {
   else if (icon === '↓') cls += ' is-down';
   return '<span class="' + cls + '" aria-hidden="true">' + icon + '</span>';
 }
-/* ══ 四户人家的 7 个屋内点位 ══════════════════════════════════════════════
-   ★ v165P：改成「一条走廊」的蛇形排布 —— 每一条屋内连线都是直线，零交叉。
-   ──────────────────────────────────────────────────────────────────────
-   玩家原话：「很多格子之间的路径居然有斜着的，这是不对的，也就是，
-             一个地点只能前往上下左右，而不是斜着走，斜着走玩家还咋判断。」
-   ──────────────────────────────────────────────────────────────────────
-   ── 旧布局错在哪 ──
-   v165O 用的是 [-4, 0, +4] × [17, 20, 23] 的 3×3 方块：
-       客厅(-4) 厨房(0) 浴室(+4)
-       主卧(-4) 次卧1(0) 次卧2(+4)
-       次卧3(-4)
-   而真实可走顺序是 ROOM_KEYS_ORDER：客厅→厨房→浴室→主卧→次卧1→次卧2→次卧3
-   这条链在 3×3 方块上走，必然跨列跨行 —— 前院(-4,14)→客厅(-4,17) 是直的，
-   但「浴室(+4,17)→主卧(-4,20)」要横跨 8 格再下 3 格，就是一坨斜线。
-   另外 bl 这一户的 x=3 配 -4 偏移，直接算出 x = **-1**，
-   三个房间落到画布左边外面去了。
-   ──────────────────────────────────────────────────────────────────────
-   ── 现在：把 7 个房间摊成一条「走廊」，按可走顺序拐两个弯 ──
-       客厅(0,17) → 厨房(4,17) → 浴室(8,17)
-                                       ↓
-       次卧3(0,23) ← 次卧2(0,20) ← 主卧(8,20)
-   每一对相邻房间都是同行或同列，连线全直，**一次都不用拐**。
-   前院在客厅正上方 (hx, 14)，进宅那条线也是竖直的。
-   ──────────────────────────────────────────────────────────────────────
-   ⚠ 这是纯展示坐标：连线与可达性走 MAP_TOPOLOGY / ROOM_KEYS_ORDER，与数字无关。
-   ⚠ IT 横向跨度 0..8 = 9 格，房屋步长 12（TH_MAP_HOUSE_X）留 4 格缝。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_MAP_ROOM_POS = [
   ['living',   0, 12],
   ['kitchen',  3, 12],
@@ -2355,36 +2355,36 @@ var TH_MAP_ROOM_POS = [
   ['room_br',  0, 18]
 ];
 var TH_MAP_GRID = {};
-/* ══ ★★ 2026-11-16：**户型块** —— 每户的房间真的画在地图上了 ══════════
-   玩家原话：「其他人房子里的其他房间呢我操你妈啊，不是叫你改了啊，
-             你改你妈去了啊，对齐他妈白坂结奈家的其他房间啊」
-              「不是他妈房子，不是号房，是房间」
-   ──────────────────────────────────────────────────────────────────────
-   ── 需求与约束的冲突，先说清楚 ──
-   7 户 × 各自 4~8 间房 = **35 个房间节点**。
-   全摊在公寓片区（19 格宽）里，一间房至少要 3×2 格才不压字 ⇒ 需要 200+ 格，
-   而公寓现在只有 19×17。硬摊的后果就是回到「字糊成一片」那个状态。
-   ──────────────────────────────────────────────────────────────────────
-   ── 解法：户型图是「进谁家看谁家」，不是「七户全摊」──
-   真实的地产图册就是这么做的：楼栋剖面图上一户一个方块，
-   想看户型就翻到那一户的图。语义上也更对：
-   你站在 301 客厅，本来就不该同时看见 303 的主卧。
-   ──────────────────────────────────────────────────────────────────────
-   ── 实现：**房间坐标共用一个「户型槽」，按当前户投影** ──
-   每户的 `XXX室-客厅` 都登记在自己的槽位（房号右下方的固定 3×3 格），
-   渲染时只画**当前所在那一户**的房间（见 thMapVisibleRooms）。
-     · 坐标表里 7 户的房间**都有坐标** ⇒ thMapUnitOf 判定「有格子」⇒ 不折
-     · 图上同时只出现 1 户 ⇒ 35 个节点变 8 个，不会糊
-     · 站在走廊/门外时，显示**最近那一户**（301，玩家自己家）
-   ⚠ 槽位是「每户独立的一组坐标」，不是同一组坐标被 7 户共享 ——
-     共享会让 303 的客厅和 301 的客厅叠在同一格，连线全乱。
-     这里每户占自己的一列，彼此不重叠，只是渲染时过滤掉非当前的。 */
-/* 每户真实存在的房间（照世界书《地点总表 公寓篇》）。
-   ⚠ **必须是内联常量，不能引用后面的 APARTMENT_PLACES** ——
-     那张表在 1.8 万行才赋值，这里建 TH_MAP_GRID 时还是 undefined，
-     引用它等于「所有房间都不登记」，房间又一次全部消失（踩过）。
-   ⚠ 与 APARTMENT_PLACES 的一致性由 _t_mapfit.mjs 守着：
-     这里多一个 = 凭空造房间，少一个 = 那间房没有格子。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var APARTMENT_ROOM_SET = {
   '301室-门口': 1, '301室-客厅': 1, '301室-厨房': 1, '301室-主卧': 1,
   '301室-次卧1': 1, '301室-浴室': 1, '301室-杂物间': 1, '301室-阳台': 1,
@@ -2395,64 +2395,64 @@ var APARTMENT_ROOM_SET = {
   '405室-门口': 1, '405室-客厅': 1, '405室-主卧': 1, '405室-浴室': 1,
   '407室-门口': 1, '407室-客厅': 1, '407室-主卧': 1, '407室-浴室': 1, '407室-阳台': 1
 };
-/* ══ ★★ 2026-11-16：**户型块** —— 每户的房间真的画在地图上了 ══════════
-   玩家原话：「其他人房子里的其他房间呢我操你妈啊，不是叫你改了啊，
-             你改你妈去了啊，对齐他妈白坂结奈家的其他房间啊」
-              「不是他妈房子，不是号房，是房间」
-   ──────────────────────────────────────────────────────────────────────
-   ── 需求与空间的冲突，先说清楚 ──
-   7 户 × 各自 4~8 间房 = **35 个房间节点**。
-   一间房至少要 3×2 格才不压字，35 间要 200+ 格，
-   而公寓片区现在只有 19×17。硬摊的后果就是回到「字糊成一片」那个状态。
-   ──────────────────────────────────────────────────────────────────────
-   ── 解法：户型图是「进谁家看谁家」，不是「七户全摊」──
-   真实的地产图册就是这么做的：楼栋剖面图上一户一个方块，
-   想看户型就翻到那一户的图。语义上也更对：
-   你站在 301 客厅，本来就不该同时看见 303 的主卧。
-   ⚠ 但**绝不靠「折成一个点」来省** —— 那正是玩家骂的那件事。
-     坐标表里 7 户的房间**一个个都登记了**，只是渲染时按当前户过滤。
-   ──────────────────────────────────────────────────────────────────────
-   ── 坐标怎么给 ──
-   每家一个**槽位原点**，房间按 TH_MAP_ROOM_SHAPE 的相对位置铺开。
-   槽位沿 y 方向彼此错开 2 格（房号 y 差 2），横向从房号 x+2 开始：
-     房号(58,y) → 门口(57,y) 客厅(60,y) 厨房(63,y) 浴室(66,y)
-   最右 66 ⇒ 公寓框 x1 必须 ≥ 66，所以框从 65 扩到 67。
-   ⚠ 槽位之间**会重叠**（301 的主卧 y=7 与 303 的浴室 y=4 不同户，不冲突）——
-     因为同时只画一户，重叠在视觉上不存在；但 thMapPerRow 会看到它们，
-     所以那个函数要跳过「不属于当前户」的房间（见调用处）。
-   ⚠ 只改坐标，不改拓扑：连线与可达性走 MAP_TOPOLOGY。 */
-/* ══ ★★ 2026-11-16：户型图 —— **进门看户型，在走廊看楼栋** ══════════
-   玩家原话：「其他人房子里的其他房间呢我操你妈啊，不是叫你改了啊，
-             你改你妈去了啊，对齐他妈白坂结奈家的其他房间啊」
-              「不是他妈房子，不是号房，是房间」
-   ──────────────────────────────────────────────────────────────────────
-   ── 先说为什么不能"楼栋 + 7 户户型同屏"──
-   7 户 × 每户 6~8 间 = 35 个房间。一间房要 3×3 格才不压字 ⇒ 需 300+ 格。
-   而公寓片区（47~65 × 0~18）只有 19×19 = 361 格，**还要装走廊/门牌/房号**。
-   这不是排版没排好，是**两种尺度塞一张图**，物理上装不下。
-   我试过三版：① 折成一个点（玩家骂的那版，房间直接消失）
-             ② 每户一个槽位（35 点互压，报出 40+ 处碰撞）
-             ③ 共用一组槽位（楼栋的房号仍会和户型块互压）
-   全都不行，因为病根是"同一张图里画两个比例"。
-   ──────────────────────────────────────────────────────────────────────
-   ── 图册本来就这么做 ──
-   楼栋剖面图：一栋楼一个方块，看"我在几楼、往哪走"。
-   户型图：进门之后单独一页，"这是主卧、这是浴室"。
-   两张图各有各的比例，永远不会画在一起。
-   ──────────────────────────────────────────────────────────────────────
-   ── 现在 ──
-   `thMapInUnitPlan()` 判当前是不是"在某人家里"：
-     · 是 ⇒ 小地图只画**那一户的户型**（房间铺满整个片区，字大、不挤）
-     · 否 ⇒ 照旧画楼栋剖面（走廊 / 门牌 / 房号）
-   ⚠ 这是**显示层**的分页，不是删房间：
-     每个房间都是独立节点，有名字、有坐标、有自己的边。
-     进 303 就能看见 303 的客厅/主卧/厨房，一间不少。
-   ──────────────────────────────────────────────────────────────────────
-   ── 户型图的 8 个位置（3×3 网格，客厅居中当枢纽）──
-     主卧   厨房   浴室
-     门口   客厅   阳台
-     次卧1        杂物间
-   座标铺满 47~65 × 0~18 的整个片区，所以字能写大、连线全直。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_MAP_PLAN_POS = {
   '主卧': [50, 2], '厨房': [56, 2], '浴室': [62, 2],
   '门口': [50, 9], '客厅': [56, 9], '阳台': [62, 9],
@@ -2477,27 +2477,27 @@ var TH_MAP_ROOM_SLOTS = ['301室', '303室', '305室', '201室', '203室', '405�
     var pos = TH_MAP_PLAN_POS[rm];
     for (hu = 0; hu < TH_MAP_ROOM_SLOTS.length; hu++) {
       nm = TH_MAP_ROOM_SLOTS[hu] + '-' + rm;
-      /* ⚠ 只登记 APARTMENT_ROOM_SET 里真有的房间 —— 否则会给
-         `201室-厨房` 这种不存在的房间凭空造一个格子（世界书里 201 没有厨房）。 */
+      
+
       if (!APARTMENT_ROOM_SET[nm]) continue;
       TH_MAP_GRID[nm] = [pos[0], pos[1]];
     }
   }
 })();
 
-/* ══ ★★★ 2026-11-18 20:2x：把地图**数据**导出给文字版状态栏 ══════════════
-   作者原话：「我需要直接同步照搬游戏版的地图，而不是另外绘制」。
 
-   ── 以前为什么是"两张图"────────────────────────────────────────────
-   游戏版的地图数据是本文件的 `TH_MAP_AREAS` + `TH_MAP_GRID`（110×29，含每户 7 间房）；
-   文字版状态栏里那张是**手抄的一份老副本**（100×29），坐标、片区框、房间全都是另一份。
-   于是同一个地点在两边位置不一样，游戏版新加的房间文字版根本没有 —— 名副其实的「另外绘制」。
 
-   ── 现在 ──────────────────────────────────────────────────────────
-   这里把游戏版唯一真源序列化到 localStorage（同源，状态栏 iframe 直接读）：
-       { cols, rows, cell, areas, nodes[] }
-   文字版那张图退化成**纯渲染器**，数据全从这份来。一份数据，两个界面。
-   写两处（自己 window + HOST）是因为脚本可能跑在 iframe 里，宿主那份更保险。 */
+
+
+
+
+
+
+
+
+
+
+
 function thExportMapData() {
   try {
     var areas = [], i, a;
@@ -2534,77 +2534,77 @@ try {
   setTimeout(function () { try { thExportMapData(); } catch (eMapY) {} }, 3000);
 } catch (eMapZ) {}
 
-/* ★ 2026-11-16：房间级别名。地图上每户只画「303室」这一个节点，
-   但玩家所在 / 连携目的地往往是「303室-客厅」这种房间名。
-   查坐标时统一折到房号节点，否则地图找不到 → 回落到「春日大平家·前院」。
-   ⚠ 这里**不能**引用 APARTMENT_PLACES：它定义在整个文件靠后的位置（1.7 万行），
-     这里建表时还没赋值。纯正则推导，任何时刻都成立。
-   ────────────────────────────────────────────────────────────────────
-   ★★ 2026-11-16：**门牌不再折进屋里** ★★
-   玩家指着截图问：「来，告诉我，407 和走廊的 407 房有什么他妈区别！！」
-   区别是：`公寓4楼走廊-407号门` 在**门外**（站在走廊看那扇门），
-   `407室` / `407室-客厅` 在**门内**（已经进屋）。
-   这两处是不同地点、取不同图、世界书里三十多处按它分流 ——
-   但旧版这个函数把「门」也折成 `407室`，等于在地图上宣布「门里门外是一回事」，
-   于是图上只剩一个孤零零的 407室，跟走廊毫无关系，看着就像重复点。
-   现在**门牌折到自己**（TH_MAP_GRID 里给它留了独立格子），
-   只有房间（带 `室-` 后缀）才折到房号。
-   ⚠ 老存档的 `号房` 写法照旧认，同样**不折**（它就是门外那个点）。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thMapUnitOf(name) {
   var t = String(name == null ? '' : name);
   var m = /^(\d{3})室(?:-|·|$)/.exec(t);
   if (m) {
-    /* ══ ★★ 2026-11-16：**房间有自己格子时，不许再折到房号** ══════════
-       玩家原话：「其他人房子里的其他房间呢我操你妈啊，不是叫你改了啊，
-                 你改你妈去了啊，对齐他妈白坂结奈家的其他房间啊」
-       ──────────────────────────────────────────────────────────────────
-       ── 上一版为什么房间全消失了 ──
-       这里原本无条件 `return m[1] + '室'` —— 于是
-       `301室-客厅` / `303室-主卧` / `407室-浴室` 全部折成 `301室` / `303室` / `407室`，
-       地图上一户只剩一个点。我当时还在注释里给这行为找了理由
-       （「合并成一个点」），但那是**玩家从没同意过的改动**。
-       ──────────────────────────────────────────────────────────────────
-       ── 现在的判据 ──
-       `TH_MAP_GRID` 里有没有这个房间的**精确格子**：
-         · 有 ⇒ 它自己就是地图上的点，返回空串（不折）；
-         · 没有 ⇒ 才折到房号（兜底，保证任何 `XXX室-YYY` 都能取到坐标）。
-       这样「地图上画不画」由**坐标表**决定，不由名字规则决定 ——
-       加房间就是加坐标，删房间就是删坐标，只有一处真相。
-       ⚠ 这个函数同时被 thMapGraph 的 add() 用，改它等于改「图上连哪些边」：
-         房间不折之后，「客厅 ⇄ 厨房」这类室内边才第一次真正出现在图上。 */
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (TH_MAP_GRID[t]) return '';
     return m[1] + '室';
   }
-  /* 门牌 / 走廊不折：它们自己就是地图上的点（门外）。
-     这里显式返回空串，而不是把 `号门` 也折到房号 —— 那正是旧版的错。 */
+  
+
   return '';
 }
-/* ★★ 2026-11-16：**纯名字推导的「这属于哪一户」**，不看坐标。
-   为什么不能直接用 thMapUnitOf：上面刚改成「有格子就不折」，
-   于是房间名会返回空串，没法用来判归属。
-   而小地图/大地图都要按「当前所在户」过滤房间（见渲染循环），
-   所以另给一个只读名字的函数 —— 两个职责分开，别混用。 */
+
+
+
+
+
 function thMapUnitKey(name) {
   var m = /^(\d{3})室(?:-|·|$)/.exec(String(name == null ? '' : name));
   return m ? m[1] + '室' : '';
 }
-/* ══ ★★ 2026-11-16：**当前在看哪一张图** —— 楼栋剖面 ⇒ 还是 ⇒ 某户户型 ══
-   玩家原话：「其他人房子里的其他房间呢我操你妈啊，不是叫你改了啊，
-             你改你妈去了啊，对齐他妈白坂结奈家的其他房间啊」
-   ──────────────────────────────────────────────────────────────────────
-   ── 为什么必须分两张图（不是偷懒，是尺度冲突）──
-   楼栋剖面（走廊/门牌/房号）一个尺度，户型（客厅/主卧/浴室）另一个尺度。
-   两者画在同一片 19×19 格里，必然互相压字。
-   我试过三版都压：折成一个点（房间消失，玩家骂的那版）、
-   每户一个槽位（35 点，40+ 处碰撞）、共用槽位（楼栋房号和户型块互压）。
-   病根是"同一张图里画两个比例"，图册从来不这么干。
-   ──────────────────────────────────────────────────────────────────────
-   ── 返回 ──
-     进去（当前地点是某户的房间 / 裸房号）⇒ `{ unit: '301室', plan: true }`
-     在走廊 / 门外 / 楼下                 ⇒ `{ unit: '',       plan: false }`
-   ⚠ plan 为 true 时：**只画这一户的房间**，楼栋节点（走廊/门牌/房号）全部不画。
-     因为玩家已经进屋了，"走廊在图的左边"对他没意义；他要的是"主卧在哪"。
-   ⚠ 判据用**当前地点自身**，不看坐标 —— 所以房间坐标可以随便铺。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thMapView() {
   var here = '';
   try { here = String(thMapHere() || ''); } catch (e) { here = ''; }
@@ -2616,15 +2616,15 @@ function thMapView() {
 function thMapFocusUnit() {
   return thMapView().unit || '301室';
 }
-/* 一个地图节点是否该出现在当前这一页上。
-   ────────────────────────────────────────────────────────────────────
-   四条规则，缺一不可 —— 每一条都对应一次实测出来的互压：
-     ① 在户型页（plan）：房间名只有**当前户**的画；楼栋名一律不画。
-     ② 在户型页（plan）：`XXX室` 裸房号也不画（它是楼栋上的门牌，不是房间）。
-     ③ 在楼栋页：公寓的房间名一律不画（它们属于户型页）。
-     ④ 楼栋页里，非公寓节点（村落/神社/后山）照常全部显示。
-   ⚠ 这是**分页**，不是删房间。房间节点、坐标、边都真真实实存在，
-     只是"不同时出现在同一页"。 */
+
+
+
+
+
+
+
+
+
 function thMapNodeVisible(name, view) {
   view = view || thMapView();
   var u = thMapUnitKey(name);
@@ -2695,24 +2695,24 @@ if(kxqGame)return null;
   }
   return null;
 }
-/* 换行位置按「·」和「-」折，**每行都限长**。
-   ★ v165O：修掉第三行不限长的 bug。
-     旧写法 `while (rest.length > 4 && rows.length < 2)` 只折到第 2 行就停，
-     剩下的全部塞进第 3 行 —— 「乡村小路-春日大平家通往山上左寻家」17 字
-     会被切成 ["乡村小路","-春日大","平家通往山上左寻家"]，
-     最后一行 9 个字，宽 2.7 单位 ≈ 3 个格子，横着糊穿三排邻居。
-     现在改成通用折行：一直折到够短为止，再按 maxRows 截断。 */
+
+
+
+
+
+
+
 function thMmWrapLabel(txt, perRow, maxRows) {
   var t = String(txt == null ? '' : txt);
   if (!t) return [];
   perRow = Math.max(4, perRow | 0 || 4);
   maxRows = Math.max(1, maxRows | 0 || 3);
-  /* ★ v165O：短词绝不折。「春日前院」5 个字、只比 perRow 多 1，
-     旧逻辑会硬切成「春日前 / 院」，把一个词劈成两半 —— 读起来比压字更难受。
-     ★ 2026-11-16：宽容量从 +2 收到 0。perRow 现在下限是 4，
-       4~6 个字的地名（301 / 405室 / 楼下 / 便利店前）本来就该一行；
-       留 +2 会让「公寓对面公园」这种 6 字名在 perRow=4 时整行不折（3.4 单位宽）。
-       现在：≤ perRow 一行，超出按分隔符折，只有真的折不动才放宽。 */
+  
+
+
+
+
+
   if (t.length <= perRow) return [t];
   var rows = [];
   var rest = t;
@@ -2724,15 +2724,15 @@ function thMmWrapLabel(txt, perRow, maxRows) {
       var at = rest.lastIndexOf(seps[si], perRow);
       if (at > 0 && at + 1 < rest.length) { cut = at + 1; break; }
     }
-    /* ══ ★★ 2026-11-16：**不许把数字串从中间劈开** ══════════════════════
-       玩家截图里那个方块上写着「公寓3楼走 / 廊-301号 / 门」——
-       房号 `301` 被劈成 `30` 和 `1号`。
-       perRow=2 时甚至连 `301` 三个数字都放不进一行，劈成「30 / 1」。
-       名字被劈碎不只是难看：门牌号是玩家认路的唯一线索，
-       劈开了就等于「这一格没有编号」。
-       所以裸切之前先看落点是不是落在数字串中间，是就退到数字串开头。
-       ⚠ 退到开头后如果一行空了（cut===0），说明整个词就是长数字串，
-         那只能原样切，否则会死循环。 */
+    
+
+
+
+
+
+
+
+
     if (cut < 0) {
       cut = perRow;
       if (/\d/.test(rest.charAt(cut - 1)) && /\d/.test(rest.charAt(cut))) {
@@ -2763,24 +2763,24 @@ function thMapAbbr(s) {
 
 /* 格子的短名 / 图标 / 配色， purely 展示用 */
 function thMapLook(name) {
-  /* ★ v156：icon 从左边的彩色 emoji 改成单字（'驿' '径' '家' …），
-     读起来像路牌或印章上的一个字，和村历面板同一套语言。 */
-  /* ══ ★ v165L：short 一律返回**地点自己的名字**，不再缩写 ═══════════════
-     玩家原话：「不要檐廊啊，就他妈地点叫啥就显示啥啊，别他妈一边一个显示啊。」
-     ──────────────────────────────────────────────────────────────────
-     这里原来是一整套缩写规则，每一条都是为了让字塞进 54px 的格子：
-       后山·苔庭与石组   → 苔庭石组
-       神龛佛堂外       → 神龛佛堂
-       乡村小路-A通往B   → 至B
-       2楼走廊-201号门   → 201号门
-     规则本身没错，错的是**它造出了第二套地名**：
-     变量里写「后山·苔庭与石组」，地图格子写「苔庭石组」；
-     状态卡写「神龛佛堂外」，小地图页脚写别的。玩家看到两套名字，
-     就以为「这么多场景名字都不一样」，以为是 bug。
-     这不是 bug，是我为了让字挤进小格子而自己造的别名。
-     ──────────────────────────────────────────────────────────────────
-     现在：short = 地点原名。格子装不下就**换行 / 放大格子 / 悬停看 title**，
-     绝不改名字。名字只存在一处 —— 就是地点自己。 */
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var a = thMapAreaOf(name), t = String(name || '');
   var kind = 'hub', icon = '驿', short = t;
   /* 后山 19 处只保留「单字注记」，名字用全名 */
@@ -2810,8 +2810,8 @@ function thMapLook(name) {
   }
   if (t === '开场白') { return { kind: 'start', icon: '始', short: t }; }
   if (/·前院$/.test(t)) { kind = 'yard'; icon = '家'; }
-  /* ★ v156：补「房间」—— TH_MAP_ROOM_POS 的 room_tl/tr/bl/br 经 ROOM_NAMES
-     全映射成「房间」，四户人家各一个，是地图上真实存在的 4 个节点。 */
+  
+
   else if (/家·(客厅|厨房|浴室|主卧|次卧[123]|房间)$/.test(t)) { kind = 'indoor'; icon = '门'; }
   else if (/^乡村小路-|^林间小路通往|^林间小溪通往/.test(t)) { kind = 'road'; icon = '径'; }
   else if (/小卖铺里|便利店里|神社小铺里/.test(t)) { kind = 'shop'; icon = '铺'; }
@@ -2821,54 +2821,54 @@ function thMapLook(name) {
   else if (/小卖铺前|村口大门|林间|大坝|伐木场|公园|小溪/.test(t)) { kind = 'hub'; icon = /庙宇/.test(t) ? '庙' : (/林间|大坝|伐木场|溪/.test(t) ? '林' : '村'); }
   if (a === '神社' && kind === 'hub') { kind = 'shrine'; icon = '社'; }
   if (a === '公寓' && kind === 'hub') { kind = 'apart'; icon = '楼'; }
-  /* ══ ★ v165O：小地图专用短标签 mini ══════════════════════════════════════
-     玩家原话（第三次提同一件事）：「小地图里面的地图某些挨得还是太近了，
-     比如夏日乡间的房子，7宫格挨得很近，字体全部重叠，
-     字体不仅重叠和字体之间还和其他的格子重叠」
-     ──────────────────────────────────────────────────────────────────────
-     为什么必须另给一个短标签，而不是继续改换行：
-       小地图画布只有 112px，夏日乡间范围内 20+ 个节点，
-       一格的边长 0.86 单位 ≈ 4.4px。而「乡村小路-春日大平家通往山上左寻家」
-       有 17 个字 —— 就算折成 3 行，每行还有 6 个字，
-       6 × lblFs 在 3× 下是 2.3 单位 = 2.7 格，横着必穿两三个邻居。
-       这跟 P 图没关系，是**信息密度物理超限**：17 个字放不进 1 个格子。
-     ──────────────────────────────────────────────────────────────────────
-     所以小地图上只放「够认出这是哪儿」的最少字数，全名留给：
-       · 格子 <title>（悬停 / 长按可见）
-       · 大地图（空间大，写全名没有压力）
-       · 页脚那行当前地点
-     这不是「造第二套地名」—— v165L 反对的是同一处场所两种叫法；
-     这里是**同一个名字在不同尺度下的缩写**，像地图册的分级标注。
-     规则一共三条：
-       ① 路名「乡村小路-A通往B」→「A→B」（用已有 TH_MAP_ABBR 的 2 字简称）
-       ② 屋内「春日大平家·次卧1」→「次卧1」，前院「春日大平家·前院」→「春日前院」
-          （前院要保留房子归属，否则四个前院在图上同字）
-       ③ 其余短名（≤4 字）原样，长的再交给换行。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var mini = thMapMiniLabel(t);
   return { kind: kind, icon: icon, short: short, mini: mini };
 }
-/* ══ ★★ 2026-11-16：**每行能放几个字，由「离邻居多远」逐点算** ══════════
-   玩家原话：「格子隔太远了，当初只是贴的太近而已，结果你反耳一下子搞这么远」
-            「而且地图相隔还是很远啊，你这咋绘制的」
-   ──────────────────────────────────────────────────────────────────────
-   ── 为什么不能用一个全局常数 ──
-   我先后试过两个常数，**两个都错**，而且错的方向相反：
-     · perRow = 2（按方块宽算）⇒「301」被劈成「30 / 1」，
-       「公寓对面公园」折 3 行 ⇒ 行距需求顶到 4.45 格 ⇒ 整张图被迫放大；
-     · perRow = 8（按固定 3.4 单位算）⇒ 夏日乡间「林间庙宇里」5 个字一行宽 4.14 单位，
-       而它离隔壁「春日大平家·次卧3」只有 **2 格**（1.66 单位）⇒ 直接压上去。
-   ──────────────────────────────────────────────────────────────────────
-   ── 真相 ──
-   一个地名**能写多宽**，取决于它旁边有多空，跟「图纸设计者觉得应该多宽」无关。
-   公寓那边三列间距 5 格，就能写 5 个字；
-   村里林间庙宇离房屋块只有 2 格，就只能写 2 个字、往下折。
-   **同一张图上这两个值本来就该不一样。**
-   ──────────────────────────────────────────────────────────────────────
-   所以：逐点算 —— 找「纵向可能撞上」的邻居（dy ∈ [-1, 3]，因为标签只往下长），
-   取最近的横向距离 dx，perRow = floor((dx - 0.25) / 字宽)。
-   查不到邻居（孤零零一个点）就给上限 8，让它一行写完。
-   ⚠ 这个值**只影响折几行**，不改字号、不改名字 —— 别拿它当缩写用。
-   ⚠ 缓存跟 TH_MAP_GRID 同生命周期；改坐标务必清 thMapPerRow._c。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thMapPerRow(x, y, lblFs, view) {
   var charW = Math.max(0.05, lblFs * 0.92);
   var key = x + ',' + y + ',' + lblFs + ',' + (view ? (view.plan ? 'P' + view.unit : 'B') : '');
@@ -2877,10 +2877,10 @@ function thMapPerRow(x, y, lblFs, view) {
   var minDx = 99, k, p;
   for (k in TH_MAP_GRID) {
     if (!Object.prototype.hasOwnProperty.call(TH_MAP_GRID, k)) continue;
-    /* ★★ 2026-11-16：**只量当前这一页上真会显示的邻居**。
-       7 户的户型坐标是共用的（同时只画一户），
-       不按页过滤就会把"别的户的房间"和"楼栋的房号"算成邻居 ——
-       量到的不是屏幕上那张图，perRow 会被压成 2，字又被劈碎。 */
+    
+
+
+
     if (view && !thMapNodeVisible(k, view)) continue;
     p = TH_MAP_GRID[k];
     if (!p) continue;
@@ -2909,7 +2909,7 @@ function thMapMiniLabel(name) {
   if (m) return '→' + thMapAbbr(m[1]);
   m = /^(.+?)通往(.+)$/.exec(t);
   if (m) return thMapAbbr(m[1]) + '→' + thMapAbbr(m[2]);
-  /* ② 屋内：房子·房间 —— 前院保留房子，其余只留房间名（格子就在房子块里，不会认错） */
+   
   m = /^(.+?)·(.+)$/.exec(t);
   if (m) {
     var house = m[1], room = m[2];
@@ -2917,33 +2917,33 @@ function thMapMiniLabel(name) {
     /* 房间名已经够短（≤4 字）就原样：次卧1 / 客厅 / 厨房 */
     return room;
   }
-  /* ③ 公寓那一串「公寓3楼走廊-201号门」—— 门牌号单独写。
-     ★ 2026-11-16：楼号对读图的人是废话，小地图一次只画一层，
-       整张图所有门牌都带「3楼」只会挤。直接给「201号门」，悬停有全名。
-     ★ 2026-11-16：**再去掉「号门」**，只留门牌号「201」。
-       理由：小地图一格只有 0.86 单位，而字宽 ≈ 0.85 单位 ——
-       一格装一个字。「201号门」5 个字要折 3 行，把行距需求从 2.6 顶到 4.45，
-       这就是玩家说的「格子隔太远了」的**真正源头**（不是坐标，是标签高度）。
-       而「201」这三个数字在地图上的语义毫无歧义：这一格是一扇门。
-       全名「公寓2楼走廊-201号门」仍在 <title> 悬停与大地图里，一个字没丢。 */
+  
+
+
+
+
+
+
+
+
   m = /^公寓(\d)楼走廊-(\d{3})号[门房]$/.exec(t);
   if (m) return m[2];
   m = /^公寓(\d)楼走廊-(.+)$/.exec(t);
   if (m) return m[2];
   m = /^公寓(\d)楼走廊$/.exec(t);
   if (m) return m[1] + '楼';
-  /* ★ 2026-11-16：原来写死 `301室-`，别的房号一个都不缩 ——
-     玩家进了紫苑家，「407室-客厅」在小地图上还是 6 个字，一格放不下。
-     现在任意房号都取房间名（客厅 / 主卧 / 浴室 / 阳台）。 */
+  
+
+
   m = /^\d{3}室-(.+)$/.exec(t);
   if (m) return m[1];
-  /* ★ 2026-11-16：神社那两组「里 / 外」。
-     原名「神龛佛堂里」「神龛佛堂外」各 5 字，一格一字 ⇒ 折 3 行 ⇒ 行距被顶到 4.45 格。
-     小地图上它们本来就挨着，前两个字「神龛」是**重复的前缀**，删掉不丢信息：
-       神龛佛堂里 → 佛堂里      神社小铺里 → 小铺里
-       神龛佛堂外 → 佛堂外      神社小铺外 → 小铺外
-     全名照旧，只影响这一处显示 —— 和 thMapMiniLabel 存在的理由一致
-     （同一名字在不同尺度下的缩写，不是另造一套地名）。 */
+  
+
+
+
+
+
+
   m = /^(?:神龛佛堂|神社小铺|神社主卧|神社客房)([里外])$/.exec(t);
   if (m) return { 神龛佛堂: '佛堂', 神社小铺: '小铺', 神社主卧: '主卧', 神社客房: '客房' }[t.replace(/[里外]$/, '')] + m[1];
   return '';
@@ -2958,33 +2958,33 @@ function thMapGraph() {
   if (thMapGraph._c) return thMapGraph._c;
   var g = {}, k, i, hk, hn, rs, t;
   for (k in TH_MAP_GRID) if (Object.prototype.hasOwnProperty.call(TH_MAP_GRID, k)) g[k] = {};
-  /* ══ ★ 2026-11-16：房间名也要建节点，否则**边被静默丢掉** ══════════
-     玩家原话：「其他人房间的房间呢，你到底在搞几把毛，我说房间啊，
-               不是他妈房子，不是号房，是房间」
-     ──────────────────────────────────────────────────────────────────────
-     ── 这里原来为什么等于没有房间 ──
-     上面那行只把 TH_MAP_GRID 的键建成节点，而 `407室-客厅` 这类**房间名
-     不在网格里**（它们折到 `407室` 那一个点，见 thMapUnitOf）。
-     于是 add() 的第一句 `if (!g[a] || !g[b]) return;` 直接把边吞了 ——
-     不报错、不告警，拓扑写了跟没写一样。
-     更隐蔽的是下面那句 `if (... || !g[k]) continue;`：
-     整条 `407室-客厅` 的邻接表连读都没被读。
-     结果：白名单 APARTMENT_PLACES 里有房间名、世界书写了房间名、
-     变量里也存着房间名，**只有地图这一层当它们不存在**。
-     ──────────────────────────────────────────────────────────────────────
-     现在按**地图上的归属**建节点：房间名虽然不占自己的格子，
-     但它归到 `XXX室` 那一点 —— 所以先给它一个节点，
-     连线时再统一折到 thMapUnitOf() 的落点（见下面 add 的改造）。
-     这样「407室-客厅 ⇄ 407室-主卧」在图上就是同一个点自连 —— 没有意义，
-     所以**室内边在折完之后自动跳过**（a === b 那条），
-     图上看不出多余线，但**可达性表（thMapReach）仍然是全的**。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   function ensure(n) {
     if (!n || g[n]) return;
     g[n] = {};
   }
   for (k in MAP_TOPOLOGY) if (Object.prototype.hasOwnProperty.call(MAP_TOPOLOGY, k)) ensure(k);
-  /* add 仍然只在「图上两个不同的点」之间连边 —— 折到同一格的室内边不进图，
-     但也不会被当成非法边丢掉（合法性由 ensure 保证）。 */
+  
+
   function add(a, b) { if (!g[a] || !g[b] || a === b) return; g[a][b] = 1; g[b][a] = 1; }
   for (k in MAP_TOPOLOGY) {
     if (!Object.prototype.hasOwnProperty.call(MAP_TOPOLOGY, k)) continue;
@@ -2992,8 +2992,8 @@ function thMapGraph() {
     for (i = 0; i < rs.length; i++) {
       t = String((rs[i] && rs[i].target) || '');
       if (/^indoor-/.test(t)) t = thMapIndoorName(t);
-      /* ★ 折到地图上的落点再连：`407室-客厅 → 407室`、`公寓4楼走廊-407号门 → 407室`。
-         折不出落点的（乡村/神社那些）原样用自己。 */
+      
+
       var ua = thMapUnitOf(k) || k, ub = thMapUnitOf(t) || t;
       ensure(ua); ensure(ub);
       add(ua, ub);
@@ -3006,25 +3006,25 @@ function thMapGraph() {
     for (i = 0; i < TH_MAP_ROOM_POS.length; i++) {
       names.push(hn + '·' + ROOM_NAMES[TH_MAP_ROOM_POS[i][0]]);
     }
-    /* ══ ★ v165P：屋内连线改成**真实路线**，不再画星形 + 环形 ═══════════
-       玩家原话：「一个地点只能前往上下左右，而不是斜着走，斜着走玩家还咋判断。」
-       ──────────────────────────────────────────────────────────────────
-       ── 旧实现错在哪 ──
-       这里原来是两句：
-         for (每个房间) add(yard, 房间);            // 前院连全部 7 个房间（星形）
-         for (i) add(names[i], names[i+1]);         // 房间之间首尾相连（环形）
-       画出 7 + 7 = 14 条边。
-       但真实的室内移动走 getIndoorRoutes()，它只给三个选项：
-         ▶ 前进 · 下一个房间 / ◀ 后退 · 上一个房间 / 🚶 走到前院
-       也就是说「客厅直通浴室」在图上画着，玩家真去点，得先经厨房。
-       图上画的路和实际能走的路不一致 —— 这正是玩家说的「咋判断」。
-       ──────────────────────────────────────────────────────────────────
-       ── 现在只画两种边 ──
-         ① 前院 ⇄ 客厅      （进宅 / 出宅的唯一口）
-         ② ROOM_KEYS_ORDER 上**相邻**的两个房间（前进 / 后退）
-       且环形要断开：ROOM_KEYS 首尾（yard 与 room_br）不连 ——
-       室内没有「从次卧3直接回前院」这个选项，画了就是假的。
-       ⚠ ROOM_KEYS_ORDER 是唯一真相，和 getIndoorRoutes 用的是同一个数组。 */
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     var living = hn + '·' + (ROOM_NAMES['living'] || '客厅');
     if (names.length) {
       /* ① 前院 → 客厅 */
@@ -3057,62 +3057,62 @@ function thMapEdges() {
   thMapEdges._c = out;
   return out;
 }
-/* ══ ★ v165P：连线一律走横平竖直 —— 不许出现斜线 ═══════════════════════════
-   玩家原话：「很多格子之间的路径居然有斜着的，这是不对的，也就是，
-             一个地点只能前往上下左右，而不是斜着走，斜着走玩家还咋判断。」
-   ──────────────────────────────────────────────────────────────────────
-   ── 斜线是怎么来的 ──
-   旧实现只有一行：
-     <line x1="a.x" y1="a.y" x2="b.x" y2="b.y">
-   两个格子只要不同行也不同列，SVG 就连一条斜线。实测 155 条边里 63 条斜。
-   ──────────────────────────────────────────────────────────────────────
-   ── 为什么不能只把线「掰直」──
-   玩家要的不是「线看起来直」，是「往哪走」能一眼判断。
-   所以线必须**真的走格子**：a → 拐点 → b，横一段竖一段，
-   每一段都沿网格走。玩家顺着线看，看到的就是他真实要走的路。
-   ──────────────────────────────────────────────────────────────────────
-   ── 拐点怎么定（关键：和箭头必须同源）──
-   ★ 这里有一个陷阱：如果线的拐法和 thDirByPos 的箭头不一致，
-     玩家会看到「线先往右再往下，但选项写着 ↑」，那就是两个真相打架。
-   v162 那次返工（上楼标成 ↓）就是栽在同一个坑里。
-   所以：
-     · 第一段方向 = thOrthoFirstStep()，箭头也读同一个函数 → 永远同源；
-     · 拐点放在「先沿第一段方向走到目标列/行，再垂直过去」，
-       即先横后竖（水平优先），与 thDirByPos 的「dx 优先」逐字对应。
-   ──────────────────────────────────────────────────────────────────────
-   ── 为什么不真的拆成一格一格的折线 ──
-   155 条边、平均跨 5 格，逐格折线会画出 700 多段小折，
-   在 112px 的小地图上就是一团蛛网，比斜线更难读。
-   所以折成「一段横 + 一段竖」两段 —— 语义上也是「先往 X 走，再往 Y 走」，
-   正好等于玩家脑子里的一句话。
-   ──────────────────────────────────────────────────────────────────────
-   返回 [{x1,y1,x2,y2}, ...]，坐标是**格子坐标**，调用方自己乘 CELL。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thOrthoRoute(ax, ay, bx, by) {
   ax = Number(ax) || 0; ay = Number(ay) || 0;
   bx = Number(bx) || 0; by = Number(by) || 0;
   if (ax === bx && ay === by) return null;
   var man = Math.abs(bx - ax) + Math.abs(by - ay);
   var occNear = (man <= 28) ? thOrthoOccupancy() : null;
-  /* 同行 / 同列：先看中间有没有别的格子挡着。
-     ★ v165P：这一条是必须的 —— 前院 (16,14) 和次卧2 (16,20) 同列，
-       但中间 (16,17) 正坐着「客厅」，直接画直线就从客厅正中穿过去。
-       落到下面的 A* 去绕，绕不过再认命走直线。 */
+  
+
+
+
   if (ax === bx || ay === by) {
     if (!occNear || thOrthoScore([{ x1: ax, y1: ay, x2: bx, y2: by }], ax, ay, bx, by, occNear) === 0) {
       return [{ x1: ax, y1: ay, x2: bx, y2: by }];
     }
   }
-  /* ★ v165P：先在空位上绕行，绕不过再退回 L 形。
-     ──────────────────────────────────────────────────────────────────
-     为什么 L 形不够：即使「两种折法择优」，仍实测 42/150 条会从
-     别的格子正中穿过去。原因是**布局本身是密排网格** ——
-     后山就是 3 列 × 8 行的棋盘，横竖都排满点，任何 L 形都必然压人。
-     这时候唯一办法是绕：走格子之间的空地，像真的绕开房子走。
-     ──────────────────────────────────────────────────────────────────
-     ⚠ 距离上限放宽到 60：原来写 28，但「通往小卖铺前 (14,6) →
-       西村太郎家·前院 (40,14)」曼哈顿距离是 34，被这个阈值挡在
-       绕行之外，直接退回 L 形 —— 结果正好从「小卖铺前」正中穿过。
-       跨片区传送通道本来就不画全程（只画端口段），所以不用担心浪费。 */
+  
+
+
+
+
+
+
+
+
+
+
   var occFar = (man <= 60) ? thOrthoOccupancy() : null;
   if (occFar) {
     var path = thOrthoFind(ax, ay, bx, by, occFar);
@@ -3121,8 +3121,8 @@ function thOrthoRoute(ax, ay, bx, by) {
       if (segs.length && segs.length <= 5) return segs;   /* 绕得太花就宁可走 L */
     }
   }
-  /* 兜底：两种 L 折法择优 —— 谁穿过的格子少用谁。
-     平手时取横先，与 thOrthoFirstStep 的默认一致，保证箭头同源。 */
+  
+
   if (!occFar) return [{ x1: ax, y1: ay, x2: bx, y2: ay }, { x1: bx, y1: ay, x2: bx, y2: by }];
   var cands = [
     [{ x1: ax, y1: ay, x2: bx, y2: ay }, { x1: bx, y1: ay, x2: bx, y2: by }],   /* 横先 */
@@ -3133,9 +3133,9 @@ function thOrthoRoute(ax, ay, bx, by) {
   if (s1 < bestScore) best = cands[1];
   return best;
 }
-/* 在空格上找一条只走上下左右、不穿过任何节点的路。
-   带转弯惩罚（每个弯折 +3 格代价），否则会走出很碎的小折。
-   量很小（全图 104 个节点、3200 格），用朴素 Dijkstra 足够。 */
+
+
+
 function thOrthoFind(ax, ay, bx, by, occ) {
   var W = (typeof TH_MAP_COLS === 'number' ? TH_MAP_COLS : 100);
   var H = (typeof TH_MAP_ROWS === 'number' ? TH_MAP_ROWS : 32);
@@ -3231,19 +3231,19 @@ function thOrthoScore(segs, ax, ay, bx, by, occ) {
   }
   return n;
 }
-/* 正交路由下「第一步往哪边」。箭头与连线共用，保证两张嘴说同一句话。
-   注意：这里**不复用** thDirByPos 的「dy>0 就是 ↓」——
-   因为竖先路由时纵向那一段是先画的，必须按实际选中的那段判，
-   否则会出现「线先竖着走、箭头却指左右」的两份真相。 */
+
+
+
+
 function thOrthoFirstStep(ax, ay, bx, by) {
-  /* ★ v165P：一律问路由本身，不许自己另算一套。
-     ──────────────────────────────────────────────────────────────────
-     旧写法开头就 `if (ax === bx) return ↓` —— 那是假设「同列必走直线」。
-     但路由现在会绕行：公寓楼下 (62,19) → 便利店前 (64,19) 被
-     「301室-阳台」挡住，实际是先竖着绕出去再横过去，
-     而箭头还按旧假设报「→」，正好和图上第一段（↓）打架。
-     这类「两个真相」正是玩家抱怨「咋判断」的根源，必须在源头掐掉。
-     现在唯一的判据是 thOrthoRoute() 的第一段 —— 图上画什么，箭头就说什么。 */
+  
+
+
+
+
+
+
+
   var segs = thOrthoRoute(ax, ay, bx, by);
   var s0 = segs && segs[0];
   if (!s0) return '↑';
@@ -3268,7 +3268,7 @@ function thMapPath(from, to) {
   }
   return null;
 }
-/* 成本：每格 10 分钟 / 1 精力（作者 2026-11-24：移动一次掉 1 点）；跨片区通道（搭车 / 山道 / 石阶）每道额外 20 分钟 */
+ 
 function thMapCost(path) {
   var steps = Math.max(0, (path ? path.length : 1) - 1), cross = 0, i, per = 10, ep = 1;
   for (i = 1; i < (path ? path.length : 0); i++) if (thMapAreaOf(path[i - 1]) !== thMapAreaOf(path[i])) cross++;
@@ -3302,43 +3302,43 @@ function thMapHere() {
   return a === '神社' ? '鸟居长廊' : (a === '公寓' ? '公寓楼下' : '春日大平家·前院');
 }
 
-/* ══ 地点显示名：**一律用地点自己的名字，不做任何别名** ══════════════
-   玩家原话（v165L，最终口径）：
-     「不要檐廊啊，就他妈地点叫啥就显示啥啊，别他妈一边一个显示啊。」
 
-   ── 这里曾经做过什么，为什么全部拆掉 ──
-   v165g 我加了一层「显示别名」，把内部地名换成我以为是玩家常用叫法的词：
-     神龛佛堂外 → 神社大院      神社主卧外 → 主卧檐廊
-     神龛佛堂里 → 正殿          神社主卧   → 巫女寝室
-   本意是让界面好读，结果正好反过来 ——
-     · 变量里存的是「神龛佛堂外」，界面写着「神社大院」，
-       玩家在状态卡看到的和正文/变量里说的**永远是两个词**；
-     · 「主卧檐廊」更是雪上加霜：玩家原话「檐廊是他妈啥」——
-       他根本不认这个词，是我从世界书里搬出来的建筑术语。
-   这就是「一边一个显示」的真正来源：**同一件事有两套名字，其中一套还是我编的**。
 
-   ── 现在的规矩（唯一口径）──
-   地点叫什么，界面就显示什么。TH_PLACE_ALIAS 恒为空表，
-   thPlaceLabel 就是个恒等函数。留着这个函数是因为调用点遍布地图/状态卡/选项，
-   改成恒等最安全 —— 以后要显示什么，就去改**地点本身的名字**，
-   不许在显示层再套一层皮。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_PLACE_ALIAS = {};
-/* 内部名 → 界面名：现在就是原样返回。
-   保留函数名是为了不动那十几个调用点；语义已经从「翻译」变成「取原值」。 */
+
+
 function thPlaceLabel(name) {
   var t = String(name == null ? '' : name).trim();
   if (!t) return '';
   if (TH_PLACE_ALIAS[t]) return TH_PLACE_ALIAS[t];
   return t;
 }
-/* 时间推进：优先用 setupInteractions 里那一份（跨天会顺手换天气），拿不到就自己写变量 */
+ 
 function thMapAdvance(minutes) {
   try { if (HOST && typeof HOST.__thMapAdvanceClock === 'function') { HOST.__thMapAdvanceClock(minutes); return; } } catch (e1) {}
   try { if (typeof window !== 'undefined' && typeof window.__thMapAdvanceClock === 'function') { window.__thMapAdvanceClock(minutes); return; } } catch (e2) {}
   try {
-    /* ★ v164：跨天 / 跨月 / 跨年全部交给 thTimeAdvance 处理。
-       旧写法自己算 dayPlus 再「第几天 + dayPlus」，
-       遇到 7月31日 + 2天 就会变成「第 N+2 天」而月日还是 7 月，跨月直接错。 */
+    
+
+
     var before = thTimeRead();
     var patch = { stat_data: { 时间: {} } };
     var after = thTimeAdvance(minutes, patch);
@@ -3363,25 +3363,25 @@ function thMapRecentJump() {
 }
 try { HOST.__thMapRecentJump = thMapRecentJump; } catch (eHost2) {}
 
-/* ══ ★ v165S：世界地图的片区初值改成「跟着玩家走」══════════════════════════
-   原来是写死 area: '全部' —— 玩家从夏日乡间点开地图，看到的是整张世界图，
-   得自己找到自己那格在哪。thMapFitArea() 早就写好了，但初值是「全部」，
-   所以那个函数在实际使用里一次都没被初值触发过（只有手点片区 chip 才会走）。
-   ──────────────────────────────────────────────────────────────────────
-   下面改成空串哨兵：真值在**打开的那一刻**算（thMapOpen 里已经有
-   `thMapFitArea(TH_MAP_STATE.area || '全部', ...)` 的兜底），
-   而 thMapSyncMinimap 里会把它填成当前片区。
-   为什么不能在这里直接调 thMapHere()：这个 var 在文件顶部求值，
-   那时 MAP_TOPOLOGY / TH_MAP_GRID 还没定义，调用会直接 TypeError。
-   ⚠ 空串是**故意**的：'全部' 会被当成「用户明确要求看全图」，
-     而空串的语义是「还没选过，随玩家所在片区」。 */
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_MAP_STATE = { sel: '', path: null, open: false, tx: 0, ty: 0, scale: 1, area: '', dragMoved: false, miniSig: '' };
 
-/* ══ ★ v155：小地图折叠 ══
-   点头部 = 折叠 / 展开；展开态点画布 = 打开世界地图；
-   折叠态点徽章 = 展开。状态存 localStorage，下次进来记得。
-   ★ v165d：跟缩放一样加内存兜底 —— localStorage 在沙箱 iframe 里会抛 SecurityError，
-     try/catch 吞掉之后「点折叠永远没反应」，这种沉默失败最难查。 */
+
+
+
+
+
 var TH_MM_FOLD_MEM = null;
 function thMmIsFolded() {
   if (TH_MM_FOLD_MEM !== null) return TH_MM_FOLD_MEM;
@@ -3395,15 +3395,15 @@ function thMmSetFolded(v) {
   try { localStorage.setItem('thMmCollapsed', v ? '1' : '0'); } catch (e) {}
   thMmApplyFolded();
 }
-/* ★ v171：**不写 localStorage** 的折叠。
-   给 13-gal.js 的沉浸式观看用 —— 沉浸态把地图强折起来是「临时效果」，
-   不是玩家改了偏好。用上面那个 thMmSetFolded 会把 '1' 写进 localStorage，
-   玩家中途刷新一次，地图就永久折着回不来了（他自己的设置被我们覆盖掉）。
-   这里只动内存兜底 + 视觉，localStorage 一个字不碰；
-   退出沉浸时由调用方把他原来的值还回去。
-   ⚠ 必须同时改 TH_MM_FOLD_MEM：只改 class 的话，
-     thMmIsFolded() 下次仍读内存那份旧值，界面和状态就分家了
-     （点击判定按「展开」处理，可画面是折着的 —— 点了没反应）。 */
+
+
+
+
+
+
+
+
+
 function thMmPreviewFold(v) {
   TH_MM_FOLD_MEM = !!v;
   thMmApplyFolded();
@@ -3416,14 +3416,14 @@ function thMmApplyFolded() {
   var c = hud.querySelector('.th-mm-caret');
   if (c) c.style.transform = fold ? 'rotate(-90deg)' : '';
 }
-/* ★ v171：把折叠接口暴露出去 —— 13-gal.js 的沉浸式观看要驱动它。
-   为什么必须由 10-core 出这个口子：折叠状态有两份（localStorage + TH_MM_FOLD_MEM
-   内存兜底），13-gal 自己改 class 只动视觉，内存兜底那份会对不上，
-   于是「点折叠没反应」。
-   · thMmIsFolded    —— 读当前折叠态
-   · thMmPreviewFold —— 临时折/展（不写玩家偏好），沉浸态专用
-   · thMmSetFolded   —— 正式改（写偏好），玩家自己点折叠时走这条
-   外面请优先用前两个，别直接动 class。 */
+
+
+
+
+
+
+
+
 try { window.thMmIsFolded = thMmIsFolded; } catch (eMm1) {}
 try { window.thMmSetFolded = thMmSetFolded; } catch (eMm2) {}
 try { window.thMmPreviewFold = thMmPreviewFold; } catch (eMm4) {}
@@ -3436,30 +3436,30 @@ try {
   }
 } catch (eMm3) {}
 
-/* ══ ★ v165d：小地图「里面那张图」的缩放 ══
-   玩家原话：「然后小地图的里面大小可以调节，注意，别和展开的地图搞混了，
-             地图是地图，小地图是小地图，也注意，是里面，不是小地图大小，
-             是小地图里面的地图的大小。」
 
-   所以严格区分三层：
-     · 世界地图（.th-gal-mapmodal / #th-map-viewport）
-       —— 有自己独立的 thMapZoom()、TH_MAP_STATE.scale，全套不动。
-     · 小地图外框（.th-gal-minimap）
-       —— 宽度恒定 128px（折叠 40px），**永远不缩放**。
-     · 小地图里画的那张图（.th-mm-canvas 里的 SVG）
-       —— 就是这里在调：改 viewBox 窗口。
 
-   为什么用 viewBox 而不是 transform:scale：
-     SVG 是矢量的，缩小 viewBox 等于「凑近了看」，网格线、地点块、字
-     全部按新窗口重排，放大到 3 倍也还是锐的。
-     用 CSS transform:scale 只是把 112px 的位图般拉伸，会糊边。
-   窗口以「当前地点」为中心，缩放时不会把人看丢。
 
-   范围 0.6× ~ 3.0×（1.0× = 原来那个整片区视野）。存 localStorage。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_MM_ZOOM_MIN = 0.6, TH_MM_ZOOM_MAX = 3.0, TH_MM_ZOOM_STEP = 1.25;
-/* 内存兜底：某些宿主（iframe sandbox / about:blank / 隐私模式）
-   读 localStorage 会直接抛 SecurityError。以前这里 try/catch 吞掉后返回 1，
-   于是「点加减号毫无反应」—— 加一层内存缓存，localStorage 不可用也能正常缩放。 */
+
+
+
 var TH_MM_ZOOM_MEM = null;
 
 function thMmZoomGet() {
@@ -3487,33 +3487,33 @@ function thMmPaintZoomLabel() {
   } catch (e) {}
 }
 
-/* ══ ★ v155：左上角小地图 ══
-   旧版画的是「以玩家为中心的 7×7 局部网格」。问题不是配色，是信息密度：
-   开场白在 (0,8)，7×7 框里只圈得到 5 个地点，96px 画布摊出去就是
-   「一个小黑框里几个碎方块」—— 玩家原话「太丑了」。
-   现在改成画**整个片区**（夏日乡间 21×19 / 神社 12×8 / 公寓 12×11），
-   缩放到 112px。同一张图里 30~40 个点，才看得出这是张地图。
 
-   节点带 data-th-mapnode —— 点它直接预选中并打开世界地图，
-   底部立刻算出「几格 / 多久 / 多少精力」。旧版节点没有这个属性，
-   点下去只会命中父级的 [data-th-mapopen]，然后 sel 被清空，等于什么都没点。 */
-/* ══ ★ v165M：小地图上「这个格子里有人」 ══════════════════════════════
-   玩家原话：「小地图上的格子有人，就显示一个粉色的发光原点。」
-   ──────────────────────────────────────────────────────────────────
-   数据从哪来：不是从界面文案里猜，是**直接读变量**。
-     sd.主要角色列表[姓名] = { 地点: '神社主卧外', 在场状态: true, ... }
-     sd.苦主列表[姓名]     = { 地点: '家里·客厅',   在场状态: true, ... }
-   判据只有一条：在场状态 === true 且 地点 非空。
-   ──────────────────────────────────────────────────────────────────
-   为什么只看「在场状态」不看别的：
-     地点 是**上一轮结束时的位置**，人走了地点会更新，但只有
-     在场状态 才代表「这一轮他真的在那儿、能被碰到」。
-     把「不在场」的人也算进去，小地图就会满地点亮 —— 那不叫有人，
-     那叫「所有地方都曾经有人待过」。玩家要的是**现在谁在哪儿**。
-   ──────────────────────────────────────────────────────────────────
-   返回 { 地点名: [人名, …] }。地点名可能不在 TH_MAP_GRID 里
-   （比如变量写了「檐廊」这类没登记的旧值），绘制端会用
-   TH_MAP_GRID[k] 逐格比对，对不上的自然不画，不会错位。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* 地点名归一：全角/半角点号、连字符、空格全部统一，只用于**比对**，不改任何显示。 */
 function thMmNormPlace(x) {
   return String(x == null ? '' : x)
@@ -3536,19 +3536,19 @@ function thMmPeopleByPlace() {
       if (!Object.prototype.hasOwnProperty.call(tbl, who)) continue;
       var v = tbl[who];
       if (!v || typeof v !== 'object') continue;
-      /* ★ 2026-11-19：作者「小地图上好像看不到其他人」。
-         以前要求 `在场状态 === true` **且** 地点名逐字相等 —— 模型写 true/"true"/1、
-         或者地点写成「301室·客厅」（点号不同）就一个点都不画，玩家以为没人。
-         现在：在场判宽松（true / "true" / 1 / "是"），地点名归一化后比对。 */
+      
+
+
+
       var _on = v.在场状态;
       var _present = (_on === true || _on === 1 || _on === 'true' || _on === '是' || _on === '在场');
       if (!_present) continue;
       var locRaw = String(v.地点 == null ? '' : v.地点).trim();
       var loc = locRaw;
       try { loc = thMmNormPlace(locRaw); } catch (eN) {}
-      /* ★ 2026-11-19：**两个 key 都存** ——
-         大地图是拿网格名直接查 MAP_PEOPLE[k]，
-         只存归一名的话它查不到 ⇒ 人只在小地图出现、大地图一个点都没有。 */
+      
+
+
       if (locRaw && locRaw !== loc) {
         if (!out[locRaw]) out[locRaw] = [];
         if (out[locRaw].indexOf(who) < 0) out[locRaw].push(who);
@@ -3561,9 +3561,9 @@ function thMmPeopleByPlace() {
   return out;
 }
 
-/* 把「有人的地点」压成一行签名，塞进 miniSig。
-   不这么做的话：人从 A 走到 B、当前地点没变 → sig 没变 → 直接 return
-   → 小地图上的粉点永远停在 A。 */
+
+
+
 function thMmOccupancySig(map) {
   var ks = [];
   for (var k in map) { if (Object.prototype.hasOwnProperty.call(map, k)) ks.push(k); }
@@ -3602,10 +3602,10 @@ function thMapSyncMinimap() {
   var pad = 1;
   var fx0 = box.x0 - pad, fy0 = box.y0 - pad, fx1 = box.x1 + pad, fy1 = box.y1 + pad;
 
-  /* ★ v165d：把「整片区视野」按 zoom 收窄成实际窗口。
-     zoom > 1 → 窗口变小（凑近看，图变大）；zoom < 1 → 窗口变大（看到更多）。
-     窗口中心钉在当前地点上，缩放时不会把玩家甩到画外。
-     同时夹住窗口边界，不让它滑出片区太远露出空白。 */
+  
+
+
+
   var fxW = fx1 - fx0 + 1, fxH = fy1 - fy0 + 1;
   var vW = fxW / zoom, vH = fxH / zoom;
   var vx = p[0] + 0.5 - vW / 2, vy = p[1] + 0.5 - vH / 2;
@@ -3615,8 +3615,8 @@ function thMapSyncMinimap() {
   var x0 = vx, y0 = vy, x1 = vx + vW - 1, y1 = vy + vH - 1;
   var W = vW, H = vH;
 
-  /* 绘制范围仍按整个片区裁：比窗口大的部分让它自然被 viewBox 裁掉，
-     这样放大时边缘不会突然断线。 */
+  
+
   var dx0 = fx0, dy0 = fy0, dx1 = fx1, dy1 = fy1;
   function inBox(g) { return g && g[0] >= dx0 - 0.5 && g[0] <= dx1 + 0.5 && g[1] >= dy0 - 0.5 && g[1] <= dy1 + 0.5; }
 
@@ -3629,17 +3629,17 @@ function thMapSyncMinimap() {
   for (gi = dy0; gi <= dy1; gi++) {
     html += '<line x1="' + dx0 + '" y1="' + gi + '" x2="' + (dx1 + 1) + '" y2="' + gi + '" stroke="rgba(0,0,0,.32)" stroke-width="0.04"/>';
   }
-  /* 道路线：只画两端都在框内的
-     ★ v165P：斜线改 L 形折线。玩家原话：
-       「很多格子之间的路径居然有斜着的，这是不对的，也就是，
-         一个地点只能前往上下左右，而不是斜着走，斜着走玩家还咋判断。」
-     旧实现直接 <line a → b>，异行异列就是斜线，实测 63/155 条。
-     现在走 thOrthoRoute()（先横后竖），几何上不可能再出斜线。
-     ⚠ 折线与箭头共用 thOrthoFirstStep()，两处永远说同一句话。 */
+  
+
+
+
+
+
+
   var edges = thMapEdges();
-  /* ★★ 2026-11-16：连线按页过滤，判据与节点**同一个函数**（thMapNodeVisible）。
-     不过滤的话，「301室 ⇄ 301室-客厅」这类边的两端都在户型页、
-     楼栋页上一个点都没有，线却还画着 —— 玩家看到的就是凭空一条线。 */
+  
+
+
   var miniView = thMapView();
   for (i = 0; i < edges.length; i++) {
     if (!thMapNodeVisible(edges[i][0], miniView) || !thMapNodeVisible(edges[i][1], miniView)) continue;
@@ -3651,15 +3651,15 @@ function thMapSyncMinimap() {
     for (si = 0; si < segs.length; si++) if (inBox([segs[si].x1, segs[si].y1]) || inBox([segs[si].x2, segs[si].y2])) { anyIn = true; break; }
     if (!anyIn) continue;
     var crossEdge = edges[i][2];
-    /* ★ v165P：跨片区长通道只画「端口那一段」。
-       玩家选择：「只画端口那一段（推荐）」。
-       ──────────────────────────────────────────────────────────────
-       原因：像「村口大门 (51,14) ⇄ 鸟居长廊 (70,4)」跨 19 格，
-       从夏日乡间一路画到神社，会横穿中间所有格子和地名 ——
-       在 112px 的小地图上就是一条压住半个村子的长杠。
-       现在只在出发端画 1.2 格长的短线段 + 箭头感（虚线），
-       语义是「从这一格出发，去别的片区」，和选项栏对得上，
-       又不占别人的地方。 */
+    
+
+
+
+
+
+
+
+
     if (crossEdge) {
       var cs = thOrthoRoute(g1[0], g1[1], g2[0], g2[1]);
       var c0 = cs[0];
@@ -3678,40 +3678,40 @@ function thMapSyncMinimap() {
       ' stroke-linecap="round" stroke-linejoin="round"/>';
   }
   /* 地点块 */
-  /* ★ v165g：格子里要写地名。玩家原话：
-     「小地图的里面的地图，我要格子里写名字啊，就跟展开一样，
-       看不看得到我放大应该能看到。」
-     ──────────────────────────────────────────────────────────────
-     为什么不能无条件画：小地图画布固定 112×112px，一个片区 20 多格，
-     一格的边长只有 4.87px（112 ÷ 23 单位）。中文地名最少 3 个字，
-     塞进 4.87px 里就是一团墨点 —— 那不是「字小」，是把整张图糊成噪点。
-     所以按缩放分档（★ v165L：门槛从 1.45× 降到 1.12×）：
-       · zoom < 1.12：只画方块，字不画（默认 1× 视野确实塞不下字）；
-       · zoom ≥ 1.12：开始写字，字号随缩放**连续**变大，不再分档跳。
-     ──────────────────────────────────────────────────────────────
-     为什么降门槛：玩家要的是「看不看得到我放大应该能看到」——
-     他点一次放大（1× → 1.25×）就应该看见名字，而不是要点两次三次。
-     旧门槛 1.45× 落在第一次和第二次放大之间，等于「点了放大还是没字」，
-     看起来就像这个功能根本不存在。
-     字号改成 **0.62 × zoom 的反比补偿**：视图放大后可用单位变少，
-     字在用户单位里必须同步变小才不互相压；乘回来屏幕上看起来一样大，
-     但格与格之间的间距是真实变大的 —— 所以能读清了。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var showLabel = (zoom >= 1.12);
-  /* 屏幕上的目标字号 ≈ 6.6px；换算成用户单位要除以 zoom 的平方根，
-     这样 1.2× 时约 0.78 单位、3× 时约 0.49 单位，
-     画到 112px 画布上始终是 6~7px 的可读字号，不会糊成一片。 */
+  
+
+
   var lblFs = 0.9 / Math.sqrt(Math.max(1, zoom));
-  /* ★ v165M：粉点先收集、循环结束后统一画。
-     为什么不边遍历边画：地名文字（<text> + paint-order:stroke）是在
-     循环里逐个输出的，一个 3 行地名会往下探进下一格 ——
-     先画的粉点会被后画的暗色描边糊掉半个。收集起来最后画，
-     粉点就永远压在最上层。 */
+  
+
+
+
+
   var peopleDots = [];
-  /* ★★ 2026-11-16：分页显示 —— 在屋外看楼栋剖面，在屋里看这一户的户型。
-     详见 thMapView / thMapNodeVisible 上面的长注释（为什么不能画一起）。 */
+  
+
   var view = thMapView();
-  /* ★ 2026-11-19：小地图**原来一个区域框都没有** —— 玩家只看到一堆方块，分不清村 / 公寓 / 神社。
-     按 TH_MAP_AREAS 先铺一层虚线框（同一套坐标，天然对齐）。 */
+  
+
   try {
     for (var _ai = 0; _ai < TH_MAP_AREAS.length; _ai++) {
       var _ar = TH_MAP_AREAS[_ai];
@@ -3727,15 +3727,15 @@ function thMapSyncMinimap() {
     if (!inBox(q)) continue;
     if (!thMapNodeVisible(k, view)) continue;   /* 不属于这一页的节点不画 */
     var look = thMapLook(k), isHere = (k === here);
-    /* ★ v156：和风配色。当前地点用朱红（像盖了一方印），其余按类型上墨色。
-       不再用会发光的青蓝 —— 那套是科幻 HUD，跟神社稻田不搭。
-       ★ v156b：室内点原先是紫 #9b86b8 —— 整张图上唯一一块冷色，
-       在一片墨褐金里像掉了颗紫葡萄。改成暖褐（偏红一档），
-       靠明度差而不是色相差来区分，跟世界地图的 k-indoor 边线也对得上。 */
+    
+
+
+
+
     var col = isHere ? '#c8503c' : (look.kind === 'yard' ? '#c9a227' : (look.kind === 'road' ? '#8a7a63' : (look.kind === 'indoor' ? '#9c6b52' : '#a89878')));
-    /* ★ v156：0.52 在 112px 画布里只有 2.5px —— 是碎屑不是地点。
-       量过：viewBox 23 单位宽 / 112px = 4.87px 每单位，
-       普通点要 4px 才看得见 → 0.86；当前地点 1.15 让朱印更醒目。 */
+    
+
+
     var sz = isHere ? 1.15 : 0.86;
     html += '<rect class="th-mm-node' + (isHere ? ' is-here' : '') + '" data-th-mapnode="' + thMapEsc(k) + '"' +
       ' x="' + (q[0] - sz / 2).toFixed(3) + '" y="' + (q[1] - sz / 2).toFixed(3) + '"' +
@@ -3743,32 +3743,32 @@ function thMapSyncMinimap() {
       ' fill="' + col + '" fill-opacity="' + (isHere ? 1 : 0.88) + '">' +
       '<title>' + thMapEsc(k) + '</title></rect>';
     if (showLabel) {
-      /* 描边 + paint-order:stroke 先画描边再填字 —— 地名要压在方块和道路线上，
-         没有这圈暗边，浅灰字压在金褐色块上会糊成一团。
-         字放方块正下方，text-anchor 居中：地名读的是「这一格叫什么」，
-         放右边会让相邻两格的字挤在一起分不清归属。
-         ══ v165L：这里写的是**地点自己的名字**（thPlaceLabel 现在是恒等）══
-         SVG 的 <text> 不会自动换行，9 字地名横排会横跨四五个格子、
-         把邻居的字全压住。所以长名字按「·」和字数折成最多 3 行，
-         用一个 <tspan> 列表纵向排开 —— 名字一个字都不改，只是换行位置变了。 */
-      /* ★ v165O：小地图用 mini 短标签（路名「A→B」、屋内只留房间名），
-         全名留在 <title> 和大地图里。理由见 thMapMiniLabel 上面那段。 */
+      
+
+
+
+
+
+
+
+      
+
       var lblTxt = thPlaceLabel(look.mini || look.short);
-      /* ★ v165O：换行交给 thMmWrapLabel，每行都限长。
-         旧写法只折两行，第三行可以长到 9 个字（宽 2.7 单位 ≈ 3 格），
-         一张 112px 的图里就是三道墨，把格子本身都盖住了。
-         ══ ★★ 2026-11-16：perRow 改成**逐点算**，不再是一个全局常数 ══
-         ──────────────────────────────────────────────────────────────
-         前两版都是常数，两个都错，方向还相反：
-           · perRow=2（按方块宽）⇒「301」劈成「30 / 1」、
-             「公寓对面公园」折 3 行 ⇒ 行距需求 4.45 格 ⇒ 整张图被迫放大
-             —— 这就是玩家说的「格子隔太远」的根；
-           · perRow=6~8（按固定 3.4 单位）⇒ 夏日乡间「林间庙宇里」一行 3.5 单位，
-             而它离「春日大平家·次卧3」只有 2 格 ⇒ 直接压字。
-         真相：**能写多宽取决于旁边有多空**。公寓列距 5 格可写 5 字，
-         村里庙宇离房屋块 2 格就只能写 2 字往下折。同一张图两个值，
-         所以这里问 thMapPerRow(x, y, lblFs) —— 它现场量最近的横向邻居。
-         ⚠ 这个数**只影响折几行**，不改字号、不改名字。 */
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       var perRow = thMapPerRow(q[0], q[1], lblFs, view);
       var lblRows = thMmWrapLabel(lblTxt, perRow, 3);
       var lblStartY = q[1] + sz / 2 + lblFs * 0.92;
@@ -3777,8 +3777,8 @@ function thMapSyncMinimap() {
         tspans += '<tspan x="' + q[0].toFixed(3) + '" dy="' + (ri === 0 ? 0 : (lblFs * 1.1)).toFixed(3) + '">' +
           thMapEsc(lblRows[ri]) + '</tspan>';
       }
-      /* ★ 2026-11-19：作者「地图需要加图标，房子就是🏠，野外就是树林，一眼就能看到」。
-         图标画在方块**里面**（比方块略小），只在写字那一档出现，不挤占标签位置。 */
+      
+
       var _ico = thMapEmoji(k);
       if (_ico) {
         html += '<text x="' + q[0].toFixed(3) + '" y="' + (q[1] + sz * 0.34).toFixed(3) + '"'
@@ -3793,9 +3793,9 @@ function thMapSyncMinimap() {
         ' stroke="rgba(8,7,5,.92)" stroke-width="0.17" paint-order="stroke"' +
         ' style="pointer-events:none">' + tspans + '</text>';
     }
-    /* ★ v165M：这一格有人 → 记一笔，稍后统一画粉点。
-       判据是**地点名逐字相等**（occupied 的 key 就是变量里的 地点 原文），
-       不做任何模糊匹配：名字对不上就是不画，宁可少画也不错位。 */
+    
+
+
     var _occKey = null;
     if (occupied[k]) _occKey = k;
     else { try { var _nk = thMmNormPlace(k); for (var _ok in occupied) { if (thMmNormPlace(_ok) === _nk) { _occKey = _ok; break; } } } catch (eOk) {} }
@@ -3803,24 +3803,24 @@ function thMapSyncMinimap() {
       peopleDots.push({ x: q[0], y: q[1], sz: sz, n: occupied[_occKey].length, who: occupied[_occKey].join('、') });
     }
   }
-  /* ── 粉色发光原点：格子有角色在场 ─────────────────────────────────────
-     玩家原话：「小地图上的格子有人，就显示一个粉色的发光原点。」
-              「而且他妈的这个发光球也没在格子里啊，显示在他妈文字上」
-     ────────────────────────────────────────────────────────────────────
-     ★ v165N：上一版为什么跑到文字上去了 —— 算错了尺寸。
-       光晕半径写了 1.05 **用户单位**，直径 2.1；
-       而一个格子的边长只有 0.86（当前格 1.15）。
-       也就是说光晕比格子本身大了三倍多，中心还偏上 0.30 ——
-       光晕下缘一路盖到 y+0.75，而地名文字从 y+0.43 就开始写。
-       所以玩家看到的不是「格子里一个点」，是「一团粉雾糊在地名上」。
-     ────────────────────────────────────────────────────────────────────
-     现在：
-       · 圆心钉在**格子正中**（q[0], q[1]），不再偏上；
-       · 所有半径都按格子边长 sz 算，光晕最大 0.72×sz —— 溢不出格子；
-       · 光晕改用 radialGradient（中心亮、边缘全透明），
-         这才是「发光」；纯色圆填再小也是一块硬边贴纸。
-     当前地点那颗朱红光环仍在最后画，会盖在这颗上面 ——
-     这是对的：玩家自己站的地方永远最优先。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   if (peopleDots.length) {
     html += '<defs><radialGradient id="thPplGlow">' +
       '<stop offset="0%" stop-color="#ffe3f0" stop-opacity="0.92"/>' +
@@ -3846,9 +3846,9 @@ function thMapSyncMinimap() {
   html += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.15" fill="rgba(200,80,60,.18)"/>';
   html += '<circle class="th-mm-here-ring" cx="' + p[0] + '" cy="' + p[1] + '" r="0.85" fill="none" stroke="rgba(216,110,80,.85)" stroke-width="0.15"/>';
   html += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="0.3" fill="#fff6e0"/>';
-  /* ★ v165d：N 标记要钉在**当前可视窗口**的右上角，不能再用片区外框 x1 ——
-     放大后片区外框在窗口外，N 会跑到看不见的地方。
-     字号也跟着窗口宽度等比缩，否则放大 3 倍时那个 N 会大得像标题。 */
+  
+
+
   var nFs = Math.max(0.3, W * 0.028);
   html += '<text x="' + (x1 - nFs * 0.9).toFixed(3) + '" y="' + (y0 + nFs * 1.25).toFixed(3) +
     '" font-size="' + nFs.toFixed(3) + '" font-weight="900" fill="#b8574a" text-anchor="middle" opacity="0.85">N</text>';
@@ -3858,8 +3858,8 @@ function thMapSyncMinimap() {
 
 /* ── 全图：区域色块 + 道路线 + 格子 ── */
 
-/* ══════════ 2026-12-06：方案 A · 场景卡选择 ══════════
-   点卡直接跳目的地；不含任何“通往”路段。 */
+
+
 var TH_SCENE_CARD_OPEN = '';
 function thSceneEsc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -3914,8 +3914,8 @@ if(kxqGame)return summerData.places.slice();
   return out;
 }
 function thSceneCardGroupName(area, k) {
-  /* ★ 2026-12-07 神社篇：三间主卧 + 主卧外是一体（同一组、同一张卡）；
-     后山 4 处并进了神社片区，仍归「后山」一组。 */
+  
+
   if (area === '神社') {
     if (/^神社主卧·/.test(k) || k === '神社主卧外') return '神社主卧';
     if (/^(后山|山中|神山)/.test(k)) return '后山';
@@ -4002,8 +4002,8 @@ if(kxqGame){var gr=summerData.groups.find(function(g){return g.keys.includes(her
 function thNavVenueList(here) {
 if(kxqGame){var gr=summerData.groups.find(function(g){return g.keys.includes(here)});return gr&&gr.keys.length>1?gr.keys:summerData.groups.map(function(g){return g.keys[0]});}
   var h = String(here || '');
-  /* ★ 2026-12-07 神社篇住处：三间主卧 + 主卧外是一体，◀▶ 只在这四处之间转。
-     光秃秃的「神社主卧」是旧存档写法，算在凛音那间的位置上。 */
+  
+
   var UNITS = [['神社主卧·凛音', '神社主卧·澪', '神社主卧·若叶', '神社主卧外']];
   for (var ui = 0; ui < UNITS.length; ui++) {
     if (UNITS[ui].indexOf(h) >= 0 || (h === '神社主卧' && UNITS[ui].indexOf('神社主卧·凛音') >= 0)) {
@@ -4183,9 +4183,9 @@ function thNavInstall() {
   thNavUpdateLabel();
 }
 try { if (!window.__thNavHeal) { window.__thNavHeal = setInterval(function () { try { thNavInstall(); } catch (eH) {} }, 2000); } } catch (eHT) {}
-/* ★ 2026-12-07：th-boot-mask 孤儿清扫 —— 加载提醒的 iframe 可能被酒馆回收，
-   它挂的遮罩和定时器一起死，遮罩就永远转圈。这里在常驻的核心里补一道清扫：
-   遮罩存在且（就绪信号已满足 / 超过 15 秒）就摘掉。只挂一份，挂在 top 上。 */
+
+
+
 try {
   if (window.top && !window.top.__thBootMaskSweep) {
     window.top.__thBootMaskSweep = setInterval(function () {
@@ -4199,7 +4199,7 @@ try {
         /* ★ 只要遮罩持有者仍在活跃心跳（10s 内刷过 data-hb），绝不提前误杀！ */
         if (hb && (now - hb) < 10000) return;
         if (owner === 'hot-loader' && window.top.__TH_LOADER_STATE__ === 'loading' && (!hb || (now - hb) < 12000)) return;
-        /* 心跳停跳 >= 10s（iframe 被回收）或无心跳的老遮罩超时 15s ⇒ 孤儿清扫 */
+         
         var t0 = Number(bm.getAttribute('data-t0') || 0);
         var _rd = false;
         try { _rd = !!(d.getElementById('th-gal-shell-root') || d.querySelector('.hb-tabs')); } catch (eR0) {}
@@ -4220,8 +4220,8 @@ if(kxqGame)return summerData.groups;
     });
     return _g;
   }
-  /* 2026-12-06：前/里成对的场所合并成一张卡 —— 小卖铺、林间庙宇、便利店。
-     卡片只给一个动作：人在外面就“进去”，人在里面就“出来”。 */
+  
+
   var PAIRS = [];
   if (area === '夏越村') PAIRS = [
     { name: '小卖铺', out: '小卖铺前', in: '小卖铺里' },
@@ -4258,7 +4258,7 @@ if(kxqGame)return summerData.groups;
     if (pk.length) groups.push({ name: p.name, keys: pk, pair: p });
   });
   if (area === '神社') {
-    /* ★ 2026-12-07：神社篇卡片的阅读顺序：进门的路线 → 住处 → 小铺 → 后山 */
+     
     var SO = ['鸟居长廊', '神龛佛堂', '樱花巨树下', '神社主卧', '神社客房', '神社温泉', '神社小铺', '后山'];
     groups.sort(function (x, y) {
       var ix = SO.indexOf(x.name), iy = SO.indexOf(y.name);
@@ -4291,7 +4291,7 @@ function thSceneCardRoomLabel(area, group, k) {
 if(kxqGame&&summerData.areas[k])return summerData.areas[k].label;
   if (area === '公寓' && group.name === k) return k;
   if (area === '神社' && group.name === '后山') return k;
-  /* ★ 2026-12-07 神社主卧组：凛音的主卧 / 澪的主卧 / 若叶的主卧 / 主卧外 */
+   
   if (area === '神社' && group.name === '神社主卧') {
     var mr = /^神社主卧·(.+)$/.exec(k);
     if (mr) return mr[1] + '的主卧';
@@ -4355,8 +4355,8 @@ if(kxqGame){var bg=summerBg(k);return {a:bg,b:bg}}
   try {
     var _ov = '';
     try { _ov = String(localStorage.getItem('SPR_OPEN_VER') || ''); } catch (e0) {}
-    /* 2026-12-07：文字版两个核心同时在场，不能只看 SPR_OPEN_VER；
-       以当前作品模式（sprWorkModeNow / SPR_CONTENT_MODE）为准。 */
+    
+
     var _springWork2 = false;
     try { var _wm2 = (window.top && window.top.sprWorkModeNow) || window.sprWorkModeNow; if (typeof _wm2 === 'function' && _wm2() === 'spring') _springWork2 = true; } catch (eW2) {}
     if (!_springWork2) { try { if (String(localStorage.getItem('SPR_CONTENT_MODE') || '') === 'spring') _springWork2 = true; } catch (eC2) {} }
@@ -4372,8 +4372,8 @@ if(kxqGame){var bg=summerBg(k);return {a:bg,b:bg}}
       }
     }
   } catch (eSThumb) {}
-  /* ★ 2026-12-06：卡片封面跟游戏正文用同一套场景解析（getSceneBgUrl）。
-     像素占位场景已全部删除；解析不到就留空，绝不用“乡间小路”之类错图顶替。 */
+  
+
   var a = '';
   try { if (typeof getSceneBgUrl === 'function') a = String(getSceneBgUrl(k) || ''); } catch (e0) { a = ''; }
   var b = '';
@@ -4425,7 +4425,7 @@ var html='';
     if (!openGroup) { openName = ''; TH_SCENE_CARD_OPEN = ''; }
   }
 
-  /* ★ 兜底：若弹层所在 document 还没注入核心样式（TT酒馆跨文档/先开弹层时），立即补注 */
+   
   try {
     var _md = m.ownerDocument || document;
     if (_md && _md.head && !_md.getElementById('th-gal-shell-style') && typeof STYLE === 'string') {
@@ -4518,8 +4518,8 @@ if(kxqGame&&host.dataset.kxqGroup!==openName){host.dataset.kxqGroup=openName;hos
         im.setAttribute('src', src);
         return;
       }
-      /* ★ 统一走 thImgBind(cache:false)：带 no-referrer + 5镜像自动切换 + 5秒卡住看门狗，
-         且避免 TT酒馆 iframe/跨文档下 blob: URL 无法解码。加载成功后双写 background-image 兜底。 */
+      
+
       if (typeof thImgBind === 'function') {
         thImgBind(im, src, {
           silent: true,
@@ -4575,13 +4575,13 @@ function thMapRender() {
 
   var w = thEl('th-map-world');   /* ★ v155 */
   if (!w) return;
-  /* ★ v165N：先把「谁在哪一格」算出来，节点渲染时直接查表。
-     走的是 thMmPeopleByPlace —— 和小地图**同一个函数**，
-     两处永远不可能对不上。 */
+  
+
+
   var MAP_PEOPLE = {};
   try { MAP_PEOPLE = thMmPeopleByPlace(); } catch (eMP) { MAP_PEOPLE = {}; }
   var W = TH_MAP_COLS * TH_MAP_CELL, H = TH_MAP_ROWS * TH_MAP_CELL, i, k, q, html = '';
-  /* ★ 2026-12-04：文字版只画「原作夏日」这一片，别把春日 100+ 个点和几百条线全塞进 DOM。 */
+   
   var _areaOnly = null;
   try {
     if ((kxqGame||thUiIsTextMode()) && TH_MAP_STATE.area && TH_MAP_STATE.area !== '全部') {
@@ -4620,48 +4620,48 @@ var edges=(_areaOnly&&_areaOnly.key==='原作夏日')?summerEdges:thMapEdges();
 
 
 
-  /* ★★ 2026-11-16：连线也要分页，判据与节点**同一个函数**。
-     不然会出现「两个节点都没画，中间却连着一条线」——
-     那正是玩家说的「线乱画」。 */
+  
+
+
   var edgeView = thMapView();
   for (i = 0; i < edges.length; i++) {
     if (!thMapNodeVisible(edges[i][0], edgeView) || !thMapNodeVisible(edges[i][1], edgeView)) continue;
     var p1 = TH_MAP_GRID[edges[i][0]], p2 = TH_MAP_GRID[edges[i][1]];
     if (!p1 || !p2) continue;
     if (_areaOnly && (!_inAreaOnly(p1) || !_inAreaOnly(p2))) continue;
-    /* ★ v165P：同小地图 —— 斜线改 L 形折线，一律横平竖直。
-       玩家原话：「一个地点只能前往上下左右，而不是斜着走」。
-       两处用**同一个** thOrthoRoute()，不许各写一套。 */
+    
+
+
     var mSegs = thOrthoRoute(p1[0], p1[1], p2[0], p2[1]);
     var mD = 'M' + (mSegs[0].x1 * TH_MAP_CELL + TH_MAP_CELL / 2) + ' ' + (mSegs[0].y1 * TH_MAP_CELL + TH_MAP_CELL / 2);
     for (var mi = 0; mi < mSegs.length; mi++) {
       mD += 'L' + (mSegs[mi].x2 * TH_MAP_CELL + TH_MAP_CELL / 2) + ' ' + (mSegs[mi].y2 * TH_MAP_CELL + TH_MAP_CELL / 2);
     }
     html += '<path d="' + mD + '" fill="none"' +
-      /* ★ v156：跨片区 朱红虚线 / 普通 细金实线。
-         原来普通连线是 rgba(125,211,252,.3) 天蓝 —— 那是最典型的科技风描边；
-         跨片区是 rgba(250,204,21,.62) 纯亮黄，跟地图整体的暗褐底打得很冲。
-         朱红是卡里已经在用的印章色（.th-map-node.is-here 就是这个 #c8503c），
-         直接复用它，图例「朱红虚线＝跨片区通道」也才对得上。 */
+      
+
+
+
+
       ' stroke="' + (edges[i][2] ? 'rgba(220,38,38,.85)' : 'rgba(0,0,0,.55)') +
       '" stroke-width="' + (edges[i][2] ? 3 : 2.2) + '" stroke-dasharray="' + (edges[i][2] ? '7 5' : '0') +
       '" stroke-linejoin="round"/>';
   }
   html += '</svg>';
-  /* ★ v165L：全图格子里的地名也必须过 thPlaceLabel。
-     ──────────────────────────────────────────────────────────────
-     玩家原话：「为什么他妈的这么多场景名字都不一样，你想干什么，
-               神龛佛堂外为什么他妈显示神社大院，能不能统一点」
-     根子就在这里：小地图、左上角状态卡、选项栏都过了 thPlaceLabel，
-     唯独**这张全图**裸用了 look.short（内部名）——
-     于是同一片院子，小地图写「神社大院」，点开大地图写「神龛佛堂外」，
-     玩家当然觉得「这么多场景名字都不一样」。
-     现在一张表管到底：凡是露给玩家看的地名，一律走 thPlaceLabel。 */
-  /* ★★ 2026-11-16：大地图也要分页 —— 和小地图**同一条规则**（thMapNodeVisible）。
-     不分页的后果：35 个房间全铺在公寓那一片 19×19 里，
-     每户都重叠（户型图坐标是全户共用的），图上就是 7 个"客厅"叠在一起。
-     ⚠ 两处必须共用同一个判断函数，不许各写一套 ——
-       否则会出现「小地图有主卧、大地图没有」，玩家以为图坏了。 */
+  
+
+
+
+
+
+
+
+
+  
+
+
+
+
   var mapView = thMapView();
   for (k in TH_MAP_GRID) {
     q = TH_MAP_GRID[k];
@@ -4669,12 +4669,12 @@ var edges=(_areaOnly&&_areaOnly.key==='原作夏日')?summerEdges:thMapEdges();
     if (!thMapNodeVisible(k, mapView)) continue;
     var look = thMapLook(k);
     var kLabel = thPlaceLabel(look.short || k);
-    /* ★ v165N：大地图也要标出「谁在这一格」。
-       玩家原话：「你他妈大地图怎么不做主要人物所在格子的发光显示！」
-       ─────────────────────────────────────────────────────────────
-       和小地图共用同一个数据源（thMmPeopleByPlace），不另算一套 ——
-       两处对不上就是灾难：小地图有粉点、大地图没有，玩家会以为
-       「人已经走了」。带人的格子挂 is-ppl，呼吸光晕交给 CSS 做。 */
+    
+
+
+
+
+
     var pplHere = (MAP_PEOPLE && MAP_PEOPLE[k]) ? MAP_PEOPLE[k] : null;
     if (!pplHere) { try { pplHere = MAP_PEOPLE[thMmNormPlace(k)] || null; } catch (ePN) {} }
     var pplAttr = pplHere ? ' data-th-ppl="' + thMapEsc(pplHere.join('、')) + '"' : '';
@@ -4683,9 +4683,9 @@ var edges=(_areaOnly&&_areaOnly.key==='原作夏日')?summerEdges:thMapEdges();
       '" data-th-mapnode="' + thMapEsc(k) + '"' + pplAttr +
       '" title="' + thMapEsc(kLabel + pplTip) + '" style="left:' + (q[0] * TH_MAP_CELL + 4) + 'px;top:' + (q[1] * TH_MAP_CELL + 4) +
       'px;width:' + (TH_MAP_CELL - 8) + 'px;height:' + (TH_MAP_CELL - 8) + 'px">' +
-      /* ★ 2026-11-19：作者「emoji 别光做小地图，大地图呢」。
-         大地图原来那颗小符号是 look.icon（8px、45% 透明，基本看不见）。
-         现在优先走 thMapEmoji()：房子 🏠 / 林 🌲 / 神社 ⛩️ / 温泉 ♨️ … */
+      
+
+
       '<span class="i">' + (thMapEmoji(k) || look.icon || '') + '</span><span class="t">' + thMapEsc(kLabel) + '</span>' +
       (pplHere ? '<span class="th-map-ppl-dot" aria-hidden="true"></span>' : '') +
       '</button>';
@@ -4694,9 +4694,9 @@ var edges=(_areaOnly&&_areaOnly.key==='原作夏日')?summerEdges:thMapEdges();
   try { thMapRefreshPeople(); } catch (eMP1) {}
   thMapPaintSelection();
 }
-/* ══ … 重算人物点（不重建整张图）══════════════════════
-   大地图的 MAP_PEOPLE 是**建图那一瞬间**算的；变量晚到 / 剧情推进后不会自己变，
-   于是「人只在小地图、大地图没有」。现在每次开图都重算一遍。 */
+
+
+
 function thMapRefreshPeople() {
   try {
     var w = thEl('th-map-world');
@@ -4730,8 +4730,8 @@ function thMapRefreshPeople() {
   } catch (e) {}
 }
 
-/* ★ 2026-11-20 作者：「大地图里点某个格子，当里面有主要角色时，在格子旁边有个小框显示有谁」。
-   数据源 = thMmPeopleByPlace()（和小地图粉点、在场判定同一份），不另算一遍。 */
+
+
 function thMapHidePplBox() {
   try {
     var d = getDoc();
@@ -4789,9 +4789,9 @@ function thMapPaintSelection() {
   var cost = thEl('th-map-cost'), go = thEl('th-map-btn-go');   /* ★ v155 */
   if (!cost) return;
   if (!sel) {
-    /* ★ v164：底栏不再复述图例（图例已收进顶栏「?」）。
-       这里只留一句状态播报 —— 它回答的是「我现在该干嘛」，
-       而不是「各种颜色是什么意思」，两件事本来就不该挤在同一个位置上。 */
+    
+
+
     cost.innerHTML = '<b>点格子选目的地</b>';
     if (go) go.disabled = true;
     return;
@@ -4804,8 +4804,8 @@ function thMapPaintSelection() {
   var c = thMapCost(path), en = 100;
   try { en = EnergyManager.ensure(); } catch (eEn) {}
   var ok = c.energy <= en;
-  /* ★ v156：去掉 🎯⏱⚡ —— emoji 在这张暗色和风地图上像贴纸。
-     改用「耗时」「耗力」两个词，中文本身已经说清楚了，不需要图标。 */
+  
+
   cost.innerHTML = thMapEsc(sel) + '　跨越 <b>' + c.steps + '</b> 格' +
     (c.cross ? '（跨片区 ' + c.cross + ' 道）' : '') +
     '　耗时 <b>' + thMapFmtMin(c.minutes) + '</b>　耗力 <b>-' + c.energy + '</b>' +
@@ -4831,17 +4831,17 @@ function thMapCenterOn(key, noScaleReset) {
   TH_MAP_STATE.ty = vp.clientHeight / 2 - (p[1] * TH_MAP_CELL + TH_MAP_CELL / 2) * sc;
   thMapApplyView();
 }
-/* ★ v155：加一个 preselect —— 从小地图上点某个地点进来时，
-   直接把这个点选中、底部立刻算出路线与消耗，玩家只需再点一次确认。
-   旧版这里无条件 `TH_MAP_STATE.sel = ''`，等于把「点的是哪个地点」这条信息抹掉，
-   所以点小地图上的任何一点，看到的都是同一张空地图。 */
+
+
+
+
 function thMapOpen(preselect) {
 if(kxqGame)TH_SCENE_CARD_OPEN='';
   try { thMapRefreshPeople(); } catch (eMP0) {}
   var m = thEl('th-gal-mapmodal');   /* ★ v155：跨 document 找 */
-  /* ★ 2026-11-25：文字版没有游戏壳 ⇒ 地图 modal 也不存在，按钮点了没反应。
-     这里按同一份 HTML 造一个 body 级浮层（fixed + 100vw/100vh，
-     避开宿主 html 上的 transform 导致的 0 高包含块）。 */
+  
+
+
   if (!m) {
     try {
       var _d = getDoc();
@@ -4857,7 +4857,7 @@ if(kxqGame)TH_SCENE_CARD_OPEN='';
         m = _el;
       }
     } catch (eMkMap) { m = null; }
-    /* ★ 浮层自己再绑一次点击委托 —— 不依赖 iframe 里的 document 级捕获 */
+     
     try {
       if (m && window.__thMapOnClick) m.addEventListener('click', window.__thMapOnClick, true);
     } catch (eBindFloat) {}
@@ -4867,31 +4867,31 @@ if(kxqGame)TH_SCENE_CARD_OPEN='';
   if (keep && !TH_MAP_GRID[keep]) keep = '';
   m.removeAttribute('hidden');
   TH_MAP_STATE.open = true;
-  /* ★ 关图时 thMapClose 设了 display:none !important，开图必须重置回 flex（否则关一次就再也开不出来） */
+   
   try { var _mmo = thEl('th-gal-mapmodal'); if (_mmo) { _mmo.removeAttribute('hidden'); _mmo.style.setProperty('display', 'flex', 'important'); } } catch (eShow) {}
   TH_MAP_STATE.sel = keep;
-  /* ★ v164：每次开图都把图例浮层收起来 —— 图例是「第一次看才需要」的东西，
-     不该每次打开都先糊一层在上面挡地图。 */
+  
+
   try { var hp0 = thEl('th-map-help'); if (hp0) hp0.hidden = true; } catch (eHelp0) {}
   try { if (window.__thMapBindView) window.__thMapBindView(); } catch (eBindOpen) {}
-  /* ★ 不在确定 TH_MAP_STATE.area 前预渲染一次场景卡（下面 line 4624 会统一 thMapRender），避免 TT酒馆里刚建好的 <img> 被立刻重建中断加载 */
+   
   thMapCenterOn(keep || thMapHere());
-  /* ★ v165S：第一次开图时把 area 填成「玩家当前所在片区」。
-     以前初值是写死的 '全部'，于是下面这行永远拿 '全部' 去算倍率 ——
-     5700px 宽的世界图硬塞进 978px 视口，玩家一开图只看到夏日乡间一角，
-     自己那格在哪得自己找。现在空串会被这里填上，真正按片区取景。
-     ⚠ 顺序很重要：必须在 thMapRender() 之后 —— 渲染会重建片区 chip，
-     ⚠ 而 chip 的选中态读的就是 TH_MAP_STATE.area。 */
+  
+
+
+
+
+
   if (!TH_MAP_STATE.area) {
     try {
       var _ao = thMapAreaOf(thMapHere());
       try { var _wfn0 = window.sprWorkModeNow || (window.top && window.top.sprWorkModeNow) || (window.parent && window.parent.sprWorkModeNow); if (typeof _wfn0 === 'function' && _wfn0() === 'summer') _ao = '原作夏日'; } catch (eAoText) {}
       if (_ao && _ao !== '全部') {
         TH_MAP_STATE.area = _ao;
-        /* ⚠ 选择器是 .th-map-tab[data-th-mapact]，不是「片区 chip」那种写法。
-           ⚠ 属性值带前缀：`area:夏日乡间`、`area:全部` —— 不带前缀比对永远不相等，
-             会表现为「area 算对了、但顶栏没有任何一个是亮的」（第一版就踩了这个）。
-           这里跟事件委托里那段（点 tab → toggle is-on）保持同一套字符串格式。 */
+        
+
+
+
         var _tabs = document.querySelectorAll('.th-map-tab');
         for (var _ci = 0; _ci < _tabs.length; _ci++) {
           _tabs[_ci].classList.toggle('is-on', _tabs[_ci].getAttribute('data-th-mapact') === 'area:' + _ao);
@@ -4899,8 +4899,8 @@ if(kxqGame)TH_SCENE_CARD_OPEN='';
       }
     } catch (eAreaInit) {}
   }
-  /* ★ 2026-12-04：文字版开图固定落在「原作夏日」。
-     小地图 sync 可能已经把 area 填成春日片区，不能只在 area 为空时覆盖。 */
+  
+
   try {
     var _sprWorkFn = window.sprWorkModeNow || (window.top && window.top.sprWorkModeNow) || (window.parent && window.parent.sprWorkModeNow);
     if (typeof _sprWorkFn === 'function' && _sprWorkFn() === 'summer') TH_MAP_STATE.area = '原作夏日';
@@ -4914,15 +4914,15 @@ if(kxqGame)TH_SCENE_CARD_OPEN='';
       _tabsSync[_ts].classList.toggle('is-on', _tabsSync[_ts].getAttribute('data-th-mapact') === 'area:' + _areaNow);
     }
   } catch (eTabSync) {}
-  /* ★ 2026-12-04：area 定下来后必须再渲染一次，节点/连线才会按当前片区过滤。 */
+   
   try { thMapRender(); } catch (eAreaRender) {}
-  /* ★ v165P：开图时自动缩放到「当前片区刚好铺满视口」。
-     ──────────────────────────────────────────────────────────────
-     画布从 52×20 扩到 100×41（必须扩 —— 不扩的话神社/公寓/后山
-     有一半格子落在画布外，压根画不出来）。但 scale 默认是 1 时，
-     5400px 宽的图塞进 978px 的视口，只能看到夏日乡间的一角。
-     所以按片区框算一次合适倍率：既能看到整个片区，格子也不至于小到
-     看不清字。仍然可以用 − / + 手动调。 */
+  
+
+
+
+
+
+
   try {
     var _fitFocus = keep || thMapHere();
     try {
@@ -4933,9 +4933,9 @@ if(kxqGame)TH_SCENE_CARD_OPEN='';
   } catch (eFit) {}
   if (keep) { try { thMapPaintSelection(); } catch (eSel) {} }
   try { PixelAudio.playPageBlip(); } catch (e) {}
-  /* ★ 2026-11-26（作者：文字版地图三按钮关不掉）：每次开图给浮层里所有
-     [data-th-mapact] 按钮直接绑一次点击（onclick 覆盖），不靠 document 委托 ——
-     iframe 里 document 级捕获常收不到浮层点击，直接绑最稳。 */
+  
+
+
   try {
     var _mm = thEl('th-gal-mapmodal');
     if (_mm && window.__thMapOnClick) {
@@ -4943,8 +4943,8 @@ if(kxqGame)TH_SCENE_CARD_OPEN='';
       for (var _bi = 0; _bi < _bts.length; _bi++) {
         try { _bts[_bi].onclick = window.__thMapOnClick; } catch (eB2) {}
       }
-      /* ★ 2026-12-04：主处理器只切 is-on、不 fit 视野（旧 inline onclick 抢先 stopPropagation）。
-         这里给每个片区 tab 再挂一个独立 click，只负责把视野 fit 到该片区。 */
+      
+
       try {
         var _fitTabs = _mm.querySelectorAll('.th-map-tab');
         for (var _ft = 0; _ft < _fitTabs.length; _ft++) {
@@ -4971,24 +4971,24 @@ if(kxqGame)TH_SCENE_CARD_OPEN='';
     }
   } catch (eSM) {}
 }
-/* 按片区框算一个「刚好看全这片」的缩放倍率。
-   ══ ★ v165P ══════════════════════════════════════════════════════════════
-   为什么需要这个：全图是 100格 × 30格 = 5400px 宽。
-   ──────────────────────────────────────────────────────────────────────
-   ── 100 格宽是怎么来的，能不能压 ──
-   夏日乡间 55 格是**玩家自己要求的**「7 宫格必须拉开」的必然结果：
-     4 户人家 × 9 格宽的房屋块（客厅/厨房/浴室三列，间距 4）
-     → 横向步长必须 > 9，取 12 → 4 × 12 = 48 格起步。
-   再压回去就等于回到 v165N 之前那个「字全叠一起」的状态。
-   所以「把整张图压小」这条路是走不通的。
-   ──────────────────────────────────────────────────────────────────────
-   ── 能走通的是「别一开图就看全图」──
-   玩家 90% 的时间只关心自己所在的那一片。开图时按**当前片区**的框
-   算倍率，夏日乡间是 55×30 格，视口 978×549 → 0.42~0.6 倍，
-   字够大；想看全貌点顶栏「全部」。
-   ──────────────────────────────────────────────────────────────────────
-   ⚠ scale 上限 1.9 / 下限 0.42 保持原样 —— 这两个数是 thMapZoom()
-     一直在用的，改了会让拖动缩放的手感突变。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thMapFitArea(areaKey, focusKey) {
   var vp = thEl('th-map-viewport');
   if (!vp || !vp.clientWidth) return;
@@ -5012,8 +5012,8 @@ function thMapFitArea(areaKey, focusKey) {
 }
 function thMapClose() {
   var m = thEl('th-gal-mapmodal');   /* ★ v155 */
-  /* ★ 2026-11-26（作者：地图关不掉）：文字版浮层内联 display:flex !important，
-     光 setAttribute('hidden') 压不掉它 ⇒ 强制 display:none。 */
+  
+
   if (m) { try { m.setAttribute('hidden', ''); m.style.setProperty('display', 'none', 'important'); } catch (eC) {} }
   TH_MAP_STATE.open = false;
 }
@@ -5033,7 +5033,7 @@ function thMapDoJump() {
   var sel = TH_MAP_STATE.sel, here = thMapHere();
   var path = (sel && sel !== here) ? thMapPath(here, sel) : null;
   if (!path || path.length < 2) { thMapToast('🗺️ 先点一个格子选目的地'); return; }
-  /* ★ 2026-11-26（作者：文字版跳转不是改变量，而是输入框追加「前往XXXX」，并关地图） */
+   
   try {
     if (thUiIsTextMode()) {
       var _ta = getDoc().querySelector('#send_textarea');
@@ -5081,17 +5081,17 @@ function thMapDoJump() {
 try {
   if (!window.__thMapClickBound) {
     window.__thMapClickBound = true;
-    /* ★ v155：这里以前靠单份 document 挂监听，壳要是长在别处就整个失效。
-       现在把候选 document 全挂上（当前页 / top / parent），用一个守卫防重复。
-       同时 .th-mm-node 的分支排到 [data-th-mapopen] 前面，
-       点地点才是「预选中并打开」，而不是被父级吞掉。 */
+    
+
+
+
     var __thMapDoc = document;
     var __thMapOnClick = function (ev) {
       var el = ev.target;
       if (!el || !el.closest) return;
-      /* ★ v165d：小地图的「里面那张图」缩放按钮 —— 必须排在最前面。
-         它长在小地图内部，不拦就会被父级 [data-th-mapopen] 吞掉，
-         变成「点 ＋ 号却弹出了世界地图」，正是玩家警告的「别和展开的地图搞混」。 */
+      
+
+
       var mmZ = el.closest('[data-th-mmzoom]');
       if (mmZ) {
         try { ev.stopPropagation(); ev.preventDefault(); } catch (eZ0) {}
@@ -5101,10 +5101,10 @@ try {
         try { PixelAudio.playPageBlip(); } catch (eZ1) {}
         return;
       }
-      /* ★ v155：小地图上的地点块 —— 必须排在 [data-th-mapopen] **前面**。
-         以前这里没这条，点节点会一路冒泡到父级小地图的 [data-th-mapopen]，
-         然后 thMapOpen() 把 sel 清成 '' —— 点哪个点都一样，这就是「0 交互」。
-         现在：点节点 = 打开世界地图 + 预选中它 + 底部立刻算路线消耗。 */
+      
+
+
+
       var mmNode = el.closest('.th-mm-node[data-th-mapnode]');
       if (mmNode) {
         try { ev.stopPropagation(); ev.preventDefault(); } catch (eMM0) {}
@@ -5146,9 +5146,9 @@ try {
         else if (a === 'zoomout') thMapZoom(1 / 1.2);
         else if (a === 'locate') thMapCenterOn(thMapHere(), true);
         else if (a === 'help') {
-          /* ★ v164：图例从常驻框改成「?」浮层。
-             上下两块常驻说明把画布挤扁了，现在默认都不占位，
-             点「?」才盖一层半透明卡片；点 × 或再点一次「?」收起。 */
+          
+
+
           try {
             var hp = thEl('th-map-help');
             if (hp) hp.hidden = !hp.hidden;
@@ -5179,11 +5179,11 @@ try {
         try { PixelAudio.playPageBlip(); } catch (e3) {}
       }
     };
-    /* ★ 2026-11-25（作者：地图弹层里任何按钮都点不动）：
-       酒馆把文本版脚本塞进 iframe，document 级委托在某些宿主里收不到浮层点击。
-       把这个处理器导出，浮层创建时直接再绑一层，双保险。 */
+    
+
+
     try { window.__thMapOnClick = __thMapOnClick; } catch (eExpClick) {}
-    /* 三个候选 document 全挂（当前 iframe / top / parent），去重 */
+     
     var __thMapDocs = [];
     try { if (document) __thMapDocs.push(document); } catch (eD0) {}
     try { if (window.top && window.top.document && window.top.document !== document) __thMapDocs.push(window.top.document); } catch (eD1) {}
@@ -5191,14 +5191,14 @@ try {
     for (var __dI = 0; __dI < __thMapDocs.length; __dI++) {
       try { kxqLife.on(__thMapDocs[__dI],'click', __thMapOnClick, true); } catch (eD3) {}
     }
-    /* 拖动 / 滚轮缩放：挂在 viewport 上，重建后由 thMapBindView 重新挂 */
-    /* ★ v158：点格子没反应的真因 —— viewport 里调用过 setPointerCapture，
-       pointerup 被强行定向到 viewport，于是浏览器把 click 判给「down/up 的共同祖先」，
-       真实 target 变成 DIV.th-map-viewport。事件委托拿 closest('[data-th-mapnode]')
-       永远找不到节点，选中态 / 确认按钮 / 路线反馈全都不发生。
-       现在：① 不再捕获指针，pointermove/up 改挂 ownerDocument；
-             ② 拖动超过 6px 才算拖，否则一点手抖就把点击吞了；
-             ③ 点空白格子 → 吸附最近的合法地点（1.6 格内），不再点了白点。 */
+     
+    
+
+
+
+
+
+
     function thMapNearestNode(cx, cy) {
       var vp = thEl('th-map-viewport');
       if (!vp) return '';
@@ -5239,8 +5239,8 @@ try {
         doc.removeEventListener('pointerup', onUp, true);
         doc.removeEventListener('pointercancel', onUp, true);
         var wasDrag = TH_MAP_STATE.dragMoved;
-        /* 拖拽标记不能在 click 之前清（否则拖动结束会误触发一次选中），
-           但必须清掉，否则下一次点击被永久吞掉。 */
+        
+
         if (wasDrag) setTimeout(function () { TH_MAP_STATE.dragMoved = false; }, 0);
         if (wasDrag) return;
         /* 落在空白格：吸附最近地点 */
@@ -5294,7 +5294,7 @@ var _kxqSummerDef=[["姑姑家·玄关",116,12],["姑姑家·客厅",116,8],["�
   TH_MAP_COLS = 140;   /* ★ 原作夏日片区在 x=108~132，原 110 列会把整片裁掉 */
   _kxqSummerDef.forEach(function (x) {
     TH_MAP_DEF.push(x);
-    /* ★ 只 push DEF 不建 GRID，渲染循环 for (k in TH_MAP_GRID) 永远看不到它们 */
+     
     TH_MAP_GRID[x[0]] = [x[1], x[2]];
   });
 _kxqSummerDef.forEach(function(x){ MAP_TOPOLOGY[x[0]]=[]; });
@@ -5360,14 +5360,14 @@ try {
   if (window.top && window.top !== window) window.top.__thMapGetData = HOST.__thMapGetData;
 } catch (eMapData) {}
 try { window.__thMapFitArea = thMapFitArea; } catch (eFitExp) {}
-/* ★ 2026-11-25（作者：地图呢）：状态栏脚本在自己的 iframe 里，pickFn 只扫
-   top/window/parent/兄弟 iframe。只挂 HOST 一个作用域会漏 —— 三个作用域全挂。 */
+
+
 try { window.__thMapOpen = thMapOpen; } catch (eMw) {}
 try { if (window.parent && window.parent !== window) window.parent.__thMapOpen = thMapOpen; } catch (eMp) {}
 try { if (window.top && window.top !== window) window.top.__thMapOpen = thMapOpen; } catch (eMt) {}
-/* ★ 2026-11-25（作者：查看历史楼层调用的是回忆的）：游戏版历史楼层导出。
-   必须跟 __thMapOpen 放在同一段 —— 这段是文字版 iframe 里确定执行到的位置；
-   放在 openCheatSheet 旁边那段在文字版里够不到 top，状态栏 pickFn 就抓不到。 */
+
+
+
 try { window.__TH_FLOORS__ = { open: openHistorySheet }; } catch (eFl0) {}
 try { if (window.parent && window.parent !== window) window.parent.__TH_FLOORS__ = window.__TH_FLOORS__; } catch (eFlP0) {}
 try { if (window.top && window.top !== window) window.top.__TH_FLOORS__ = window.__TH_FLOORS__; } catch (eFlT0) {}
@@ -5394,16 +5394,16 @@ var BGM_LISTS = {
   ]
 };
 
-/* ══ ★ v163：现在是不是停在「开始游戏」那张标题屏上 ══
-   ─────────────────────────────────────────────────────────────────────
-   为什么要这个判据：用户要「开始游戏界面默认播放神社篇的第一首」。
-   v153 只改了 bgmList 的兜底（if (!arc) arc = '神社'），
-   但标题页打开时**往往能读到地点** —— 老存档的主角信息.地点 有值，
-   arc 不为空，兜底压根不生效，标题页照旧放村里的曲子。
-   所以判据必须是「标题屏是不是开着」，而不是「读不读得到地点」。
 
-   ⚠ 全卡只有一张标题屏（buildShellDOM 的 #th-gal-title-screen），
-     这里只读它的 hidden 属性，不另造第二份状态（铁律八）。 */
+
+
+
+
+
+
+
+
+
 function thAtTitleScreen() {
   try {
     var d = (typeof getDoc === 'function') ? getDoc() : document;
@@ -5416,44 +5416,44 @@ function thAtTitleScreen() {
   } catch (e) { return false; }
 }
 
-/* ★ v131：歌单跟着【人现在在哪儿】走，不再由 全局.当前篇章 这个开关决定。
-   三个片区连成一个世界之后，从村里走到神社就该换神社的曲子。
-   ★ v163：标题页恒用神社篇歌单（用户要的「开始游戏界面默认播神社篇第一首」）。 */
+
+
+
 function bgmList() {
-  /* ★ 2026-12-03（作者：文字版别播放音乐）：这张卡的夏日核心只在文字版跑，
-     文字版一律没有 BGM —— 歌单直接空，autoStart / syncArc / 按钮全部自然静音。 */
+  
+
   try { if (thUiIsTextMode()) return []; } catch (eNm) {}
   /* 标题屏开着 → 一口气走神社篇，不读地点、不留退路 */
   try { if (thAtTitleScreen()) return BGM_LISTS['神社'] || []; } catch (eT0) {}
   var arc = currentPlaceArea();
-  /* ★ v153：还没进过局（读不到任何地点）时默认走神社。
-     注意：**只要读到了地点**，就一定按地点走，这里只影响「一片空白」那一下。 */
+  
+
   if (!arc) arc = normArc(TH_ARC_HINT || '神社');
   return BGM_LISTS[arc] || [];
 }
 
 var BGM_MODE_KEY = 'thGalBgmMode';
 var BGM_INDEX_KEY = 'thGalBgmIndex';
-/* ★ v118：曲序按【存档 + 篇章】各记一份。
-   以前 thGalBgmIndex 是一颗全局键：夏日乡间听到第 3 首，切到公寓（歌单只有 2 首）
-   就越界回 0；再切回夏日乡间，又从第 1 首开始 —— 玩家听了一晚上永远在头两首。
-   现在每个存档的每个篇章各记自己的曲序：
-     · 切到没去过的篇章 → 从第 1 首开始（用户明确要的「重新开始」）
-     · 切回听过的篇章   → 接上它自己上次那一首（不是上一篇的，也不是别的存档的） */
+
+
+
+
+
+
 function bgmIndexKey() {
   var id = 'default', arc = '夏日乡间';
   try { id = currentChatId(); } catch (e) { id = 'default'; }
-  /* ★ v163：标题页用独立的键 ——
-     以前标题页放的也是存档那一份曲序，玩家在标题页听到第 3 首，进局内就从第 3 首接着放，
-     「开局第一首」永远不成立。现在标题页永远从第一首起，且不写存档的曲序。 */
+  
+
+
   try { if (thAtTitleScreen()) return BGM_INDEX_KEY + '::' + id + '@title'; } catch (eT) {}
   try { arc = thCurrentArcName(); } catch (e2) { arc = '夏日乡间'; }
   return BGM_INDEX_KEY + '::' + id + '@' + arc;
 }
-/* ★ v54：音乐开关的缓存。
-   用 sessionStorage，不是 localStorage：它的寿命就是这一次浏览器会话 ，
-   刷新页面、切聊天、新开聊天都还在，把浏览器关掉（重启）才会清掉。
-   所以「音乐被我关了」这件事，关掉浏览器之前一直算数；重启之后回到默认（开）。 */
+
+
+
+
 var BGM_POWER_KEY = 'thGalBgmPower';
 
 function bgmCacheGet(key) {
@@ -5483,14 +5483,14 @@ var BgmPlayer = {
     } catch (e) {}
     /* ★ v163：标题页起来的那一下必须是第一首（syncArc 可能还没被调用） */
     try { if (thAtTitleScreen()) this.index = 0; } catch (eT3) {}
-    /* ★★ 2026-11-26（作者：音乐还是打不开，第 8 次）★★
-       以前是 `new Audio(url)` —— 元素建在**这个脚本自己的 iframe 文档**里。
-       可点击发生在状态栏那个 iframe（24-statusbar）。Chrome 的自动播放白名单
-       是「按文档」算的：一次点击只激活「被点的 iframe + 它的祖先」，
-       激活不到**兄弟 iframe** ⇒ 从 10-core 的 iframe 里调 play() 一律被拒，
-       表现就是「按钮亮成暂停、一点声音都没有」。
-       改成用 HOST 的 Audio 构造器建元素（元素归属顶层文档）：
-       任何子 iframe 里的点击都会激活顶层文档 ⇒ play() 放行。 */
+    
+
+
+
+
+
+
+
     var _AudioCtor = (HOST && typeof HOST.Audio === 'function') ? HOST.Audio : Audio;
     this.audio = new _AudioCtor(list[this.index] ? list[this.index].url : '');
     this.audio.volume = 0.4;
@@ -5499,7 +5499,7 @@ var BgmPlayer = {
     this.audio.addEventListener('ended', function () {
       if (self.mode === 'single') {
         self.audio.currentTime = 0;
-        /* play() 可能返回 undefined ⇒ 裸 .catch 会抛 TypeError，包一层 */
+         
         try { Promise.resolve(self.audio.play()).catch(function () {}); } catch (eLp) {}
         return;
       }
@@ -5511,9 +5511,9 @@ var BgmPlayer = {
     /* 曲序写到「本存档 · 本篇章」那一条上，别的篇章/存档的曲序一个字节都不动 */
     try { localStorage.setItem(bgmIndexKey(), String(this.index)); } catch (e) {}
   },
-  /* ★ 换篇章时把上一线的歌停掉，换成新篇章的第一首（上一线在放就接着放，关了就继续关着）
-     ★ v118：切到**没听过**的篇章要从第 1 首开始（用户明确要的「重新开始」），
-       切回**听过**的篇章要接上它自己上次那一首 —— 这两件事都靠 bgmIndexKey 办到。 */
+  
+
+
   syncArc: function () {
     var list = bgmList();
     if (!list.length) {
@@ -5527,8 +5527,8 @@ var BgmPlayer = {
     var savedI = -1;
     try { savedI = parseInt(localStorage.getItem(bgmIndexKey()), 10); } catch (e0) { savedI = -1; }
     var wantI = (!isNaN(savedI) && savedI >= 0 && savedI < list.length) ? savedI : 0;
-    /* ★ v163：标题页**恒**第一首。用户原话「开始游戏界面默认播放神社篇的第一首」——
-       不管存档里记着第几首，标题页就是第一首。 */
+    
+
     try { if (thAtTitleScreen()) wantI = 0; } catch (eT2) {}
 
     var cur = this.current();
@@ -5537,15 +5537,15 @@ var BgmPlayer = {
 
     if (!stillThere) {
       /* 音源（audio）里放的那首不属于本篇章 → 换成 wantI 那首 */
-      /* ★ v153：判据从「刚才在放」改成「玩家没手动关过」。
-         以前：var resume = !bgmPowerIsOff() && this.isPlaying;
-         标题页那一次 play() 十有八九被浏览器的自动播放策略拦掉
-         （用户还没和页面交互过），play() 的 catch 把 isPlaying 设成 false。
-         等玩家点了「开始游戏」进局内，syncArc 看到 isPlaying === false，
-         判定「本来就没在放」，于是既不起播、又把按钮刷成「关」——
-         玩家体感就是「一进局内音乐自己关了」。
-         现在：只要玩家没有手动关（bgmPowerIsOff 为 false），
-         换篇章就该把新篇章的第一首放起来。这才是「我正在玩这个游戏」的默认意图。 */
+      
+
+
+
+
+
+
+
+
       var resume = !bgmPowerIsOff();
       this.index = wantI;
       if (this.audio) {
@@ -5562,12 +5562,12 @@ var BgmPlayer = {
       if (this.audio && String(this.audio.src || '').indexOf(list[this.index].url) === -1) {
         try { this.audio.src = list[this.index].url; this.audio.loop = (this.mode === 'single'); } catch (e5) {}
       }
-      /* ★ v153：音源对得上，但可能因为自动播放策略被拦而处于暂停态。
-         玩家没手动关过 → 补一次起播（play() 自己带 unlock 钩子，拦了会等交互）。 */
+      
+
       if (!bgmPowerIsOff() && this.audio && this.audio.paused) {
         var self2 = this;
-        /* ★★ 同 4621 行那处事故：play() 不保证返回 Promise，直接 .then 会抛
-           TypeError 打断调用方（syncArc 在场景切换链上）⇒ 一律 Promise.resolve 包裹 */
+        
+
         var p2 = null;
         try { p2 = this.audio.play(); } catch (eP0) { p2 = null; }
         Promise.resolve(p2).then(function () {
@@ -5625,11 +5625,11 @@ var BgmPlayer = {
     this.savePref();
     updateMusicButtonUI(this.isPlaying);
   },
-  /* ★ v54：开机自动播放。
-     上次把音乐关掉了（关掉浏览器之前都算数）就直接返回 ， 不播放，也不挂「首次交互补放」的钩子，
-     所以新开聊天、刷新页面音乐都不会自己冒出来，按钮老老实实显示「音乐:关」。
-     ⚠ 2026-11-21：整个函数体套 try/catch —— 它是 setUpInteractions 与 thBootTasks
-       都会直接调的入口，自己不许往外抛（见 playWithUnlock 顶部的事故记录）。 */
+  
+
+
+
+
   autoStart: function () {
     try {
       /* ★ 2026-12-03：文字版不自动起播（作者：文字版别播放音乐） */
@@ -5667,25 +5667,25 @@ var BgmPlayer = {
     this.savePref();
     return true;
   },
-  /* ★ v54：能放就放；被浏览器自动播放策略拦下来，就等你下一次点屏幕 / 按键时补放一次
-     ══ ★★ 2026-11-21 事故：这里抛错把整个 setupInteractions 打断，全服「点什么都没反应」 ══
-     作者原话：「点选项完全动不了，场景图全部不加载，地点变量也不变」——三条同时坏，
-     说明不是三个 bug，而是**一个抛错点把后面整段 UI 初始化一起截断了**。
-     真凶就是下面那句 `this.audio.play().then(...)`：
-       · 标准里 HTMLMediaElement.play() 返回 Promise；
-       · 但只要 play() 返回 undefined（旧 WebView / 被策略拦 / audio 还没就绪 /
-         某些手机端把 play 打成同步空函数），`.then` 就是 undefined 上的属性访问
-         ⇒ TypeError: Cannot read properties of undefined (reading 'then')
-       · 而调用它的 autoStart 在 setupInteractions 里（第 25410 行）**没有 try/catch**
-         ⇒ 这个 TypeError 冒到 setupInteractions 顶层 ⇒ 它后面那些
-           「绑选项点击 / 绑场景 / 建选项浮层 / 写地点」的代码**一行都没跑**。
-     所以修两层，缺一不可：
-       ① 这里：把 play() 的返回值用 Promise.resolve() 包一层，无论返回 Promise
-          还是 undefined 都不会抛；整段再套一次 try/catch 兜底。
-       ② 调用点：autoStart 那两处一律 try/catch —— 音乐是锦上添花，
-          绝不许它有资格拦住游戏本体（下面第 25410 行与 thBootTasks 都改了）。
-     ⚠ 反过来做（只包调用点、不包这里）不行：play() 抛错会让 isPlaying 状态失真、
-       按钮显示「音乐:开」但其实没响。两层都要。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   playWithUnlock: function () {
     var self = this;
     var markPlaying = function (on) {
@@ -5694,7 +5694,7 @@ var BgmPlayer = {
     };
     try {
       this.init();
-      /* ★ v98：本篇章没配音乐时，不要去播一个空音频（会 play() 失败，看上去像坏了） */
+       
       if (!bgmList().length) {
         markPlaying(false);
         try { if (this.audio) this.audio.pause(); } catch (e2) {}
@@ -5702,8 +5702,8 @@ var BgmPlayer = {
       }
       this.alignArcTrack();
       if (!this.audio) { markPlaying(false); return false; }
-      /* ★ 关键：Promise.resolve(...) 把「返回 Promise / 返回 undefined / 同步抛错」
-         三种形态统一成一种。绝不再直接 .then。 */
+      
+
       var p = null;
       try { p = this.audio.play(); } catch (ePlay) { p = null; }
       return Promise.resolve(p).then(function () {
@@ -5733,8 +5733,8 @@ var BgmPlayer = {
         try {
           kxqLife.on(window,'pointerdown', unlockOnce, true);
           kxqLife.on(window,'keydown', unlockOnce, true);
-          /* ★ 2026-11-26（音乐第 8 次）：状态栏在**另一个 iframe** 里，它的点击
-             到不了本 iframe 的 window ⇒ 解锁监听永远等不到。顶层文档也挂一份。 */
+          
+
           try {
             if (HOST && HOST.document && HOST.document !== document) {
               kxqLife.on(HOST.document,'pointerdown', unlockOnce, true);
@@ -5758,7 +5758,7 @@ var BgmPlayer = {
       /* ★ v54：关掉就写进缓存，新开聊天 / 刷新页面都不会自己开 */
       setBgmPower(false);
     } else {
-      /* ★ v54：打开也写缓存；被拦了 playWithUnlock 会纠正状态并挂补放钩子 */
+       
       setBgmPower(true);
       this.isPlaying = true;
       this.playWithUnlock();
@@ -5840,21 +5840,21 @@ var PixelAudio = {
     } catch (e) {}
   },
 
-  /* ══ ★ v146：节日过场音 · 都节音阶（日本传统调式）═════════════════════
-     用户要「类似于牛哥日本传统音乐的一小段」。
+  
 
-     都节音阶（Miyako-bushi）：D Eb G A Bb —— 阴郁、带着物哀的日本味，
-     正是三味线 / 尺八 / 筝曲常用的那一套。全部 WebAudio 现场合成，
-     不依赖任何外部音频文件（图床只放图，不放音频，省一次请求）。
 
-     结构（总长约 4.2 秒，跟着过场正文一起铺开）：
-       ① 寺钟：D3 基频 + 上方小三度泛音，慢衰减，起手一声压场
-       ② 筝音：三角波 + 极短 attack，走都节音阶上行 D→Eb→G→A→Bb
-       ③ 尺八：正弦 + 4.6Hz 颤音，A4 长音铺底 2.2 秒
-       ④ 余韵：A5 + E5 五度叠音，慢慢淡出
 
-     音量压得很低（峰值 0.03），不抢正文。
-     没交互时 ctx 建不出来就静默返回，不报错、不阻塞过场。 */
+
+
+
+
+
+
+
+
+
+
+
   playFest: function () {
     try {
       this.init();
@@ -5945,14 +5945,14 @@ function startFloorEliminator() {
 
   function eliminateFloors() {
     var allMes = chatContainer.querySelectorAll('.mes');
-    /* ★ 2026-11-25（作者：文字版吞全部正文 / 只显示开场白0 / 滚回第0层）：
-       这个函数是游戏版专用的「只留含壳那一楼」。文字版根本没有游戏壳，
-       于是它把第一个 AI 楼（开场白0）当宿主，把其余所有楼层 inline 设成
-       display:none!important;height:0 —— 正文被整片吞掉、状态栏（挂在最新楼）
-       也跟着消失；再叠加 MutationObserver 反复跑，手机端就疯狂往上滚回第0层。
-       ⇒ 文字版一律不藏楼层，并清掉以前残留的 inline 样式。 */
+    
+
+
+
+
+
     try { if (thUiIsTextMode()) {
-      /* CSS 里 body.th-gal-shell-live 也会藏楼层 —— 文字版必须把这个 class 摘掉 */
+       
       try { var _b = getDoc().body; if (_b && _b.classList) _b.classList.remove('th-gal-shell-live'); } catch (eB) {}
       allMes.forEach(function (el) {
         try {
@@ -5971,8 +5971,8 @@ function startFloorEliminator() {
     var shellAnywhere = null;
     try { shellAnywhere = getDoc().getElementById('th-gal-shell-root'); } catch (eS) {}
     var hostMes = chatContainer.querySelector('.mes:has(#th-gal-shell-root)');
-    /* 壳已经搬到楼层外的专用锚点 → 所有楼层都藏；
-       只有连壳都还没造出来的时候，才先把第一楼当占位宿主 */
+    
+
     if (!hostMes && !shellAnywhere && allMes.length > 0) {
       for (var i = 0; i < allMes.length; i++) {
         if (!allMes[i].classList.contains('is_user') && allMes[i].getAttribute('is_user') !== 'true') {
@@ -6544,6 +6544,10 @@ var STYLE = `<style id="th-gal-shell-style">
     /* ★ v39：两张并排居中，中间留固定间隔（与脚本里的 FIG_GAP 必须一致）；槽宽跟着图走，不再写死 48% */
   .th-gal-standing-stage.is-duo { justify-content: center !important; align-items: flex-end !important; gap: 6% !important; padding: 0 !important; }
   .th-gal-standing-stage.is-duo .th-gal-standing-slot { width: auto !important; max-width: none !important; flex: 0 0 auto !important; }
+  .th-gal-standing-stage.is-group { justify-content: center !important; align-items: flex-end !important; gap: 2% !important; padding: 0 2% !important; box-sizing: border-box !important; }
+  .th-gal-standing-stage.is-group .th-gal-standing-slot { flex: 1 1 0 !important; width: auto !important; max-width: none !important; min-width: 0 !important; height: 100% !important; align-items: flex-end !important; justify-content: flex-end !important; }
+  .th-gal-standing-stage.is-group .th-gal-standing-char { align-items: flex-end !important; justify-content: flex-end !important; }
+  .th-gal-standing-stage.is-group .th-gal-standing-img { height: auto !important; max-height: 70% !important; max-width: 100% !important; width: auto !important; margin: 0 auto !important; transform: none !important; object-fit: contain !important; object-position: bottom center !important; }
   .th-gal-standing-slot {
     position: relative !important;
     height: 100% !important;
@@ -6567,7 +6571,7 @@ var STYLE = `<style id="th-gal-shell-style">
   .th-gal-standing-char:hover { transform: translateY(-4px) scale(1.02) !important; }
   /* ★ v39：去掉 max-width，高度交给每张图自己的 h；超出的部分全是透明留白 */
   .th-gal-standing-img {
-    height: 86% !important;
+    height: 70% !important;
     /* ★ v165Q：纵向兜底 —— 以前只有 height、没有 max-height。
        height:93% 在 550px 舞台上算出 510.6px，浏览器整数排版后
        双人右位落到 43.4..553.9，比视口多出 5px，被 overflow:hidden 切掉脚。
@@ -11758,8 +11762,9 @@ var STYLE = `<style id="th-gal-shell-style">
 
 #th-gal-shell-root .th-gal-shell-viewport {container: summerfield / inline-size;min-width:0!important}
 #th-gal-shell-root .th-gal-shell-viewport img.th-gal-shell-bg-img {object-fit:cover!important}
-#th-gal-shell-root .kxq-area-layer {position:absolute!important;inset:10% 3% 5%!important;pointer-events:none!important;z-index:1;display:flex;justify-content:center}
+#th-gal-shell-root .kxq-area-layer {position:absolute!important;inset:0!important;pointer-events:none!important;z-index:1;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
 #th-gal-shell-root .kxq-area-layer img,.th-scene-card .thumb img.kxq-area-thumb{width:100%!important;height:100%!important;object-fit:contain!important;pointer-events:none!important;filter:drop-shadow(0 5px 7px rgba(18,16,10,.28))}
+#th-gal-shell-root .kxq-area-layer > img{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important;flex:0 0 auto!important}
 .th-scene-card .thumb img.kxq-area-thumb{position:absolute!important;inset:0!important;z-index:1!important}
 #th-gal-shell-root.th-gal-cg-on .kxq-area-layer,#th-gal-shell-root .kxq-area-layer:empty{display:none!important}
 #th-gal-shell-root .th-gal-shell-viewport img[data-kxq-frame="wide"]{transform:scale(1.24)!important}
@@ -11777,13 +11782,16 @@ var STYLE = `<style id="th-gal-shell-style">
 @container summerfield (max-width:365px) {
  #th-gal-shell-root .th-gal-status-card{zoom:.68}
 }
+@media (orientation: portrait) {
+ #th_stage_portal-overlay.active .th-gal-shell-root .th-gal-shell-single-room-layer .th-gal-standing-stage.is-solo .th-gal-standing-img{max-height:60%!important;max-width:82%!important}
+}
 
 </style>`;
 
-/* ══════════════════════════════════════════════════════════════
-   ★ v31 变量读写：背包 / 商店 / 零花钱 / 村里热议 / 时间
-   路径按你给的来，另外顺手兼容 玩家信息 这个写法。
-   ══════════════════════════════════════════════════════════════ */
+
+
+
+
 function safeObj(v) { return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
 
 function statePlayer() {
@@ -11803,48 +11811,48 @@ function stateTime() {
   return safeObj(sd.时间);
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   ★ v164 / v165c：时间底座 —— 年份 / 月份 / 日期 / 精确时间 四件套
 
-   用户原话：「第几天这个变量就去掉吧，不要了。」
-   用户原话（否决拆字段）：「你他妈为什么要搞时，分，你不能合在一起搞成精确时间吗，多此一举」
 
-   ── 为什么必须动这一层 ──
-   旧结构是「季节 + 第几天 + 精确时间(HH:MM 字符串)」，月日是**算出来**的：
-   季节决定一个锚点 DOY，第几天再加偏移。这套设计的每个下游都很难受：
 
-     · 没法表示「年份」—— 玩家问「今年是哪年」，卡里没有答案。
-     · 月日只能靠季节锚点反推，玩家手改「第几天」时月日会跟着乱跳。
-     · 「月」和「日」不是独立事实，跨月只能靠 365 取模硬推。
-     · AI 写时间经常写成 "8:00" / "8：00" / "08:00"，字符串解析天天打架。
 
-   现在直接存四个值：年份、月份、日期、精确时间（"HH:MM" 五字符字符串）。
-   季节不再单独存 —— 由月份推导（3-5 春 / 6-8 夏 / 9-11 秋 / 12-2 冬），
-   一个事实只存一份，不会出现「七月配冬天」这种自相矛盾的状态。
 
-   ── 为什么时刻只有一条 ──
-   v164 一度拆成「时」「分」两个数字字段，是多余的两份真相：
-   拆开之后每次推进都要同时算两个数、同时进位、同时写回，
-   任何一处漏写就会出现「时 23 分 95」这种非法状态。
-   时刻本来就是一个量，所以只存一条 "HH:MM" —— 解析/格式化各一个函数，
-   内部要算的时候临时拆成 h/mi，落库永远只有这一条。
 
-   ── 兼容 ──
-   旧存档里还是 {第几天, 精确时间} 或 v164 过渡的 {时, 分}。
-   thTimeRead() 读到它们会自动换算成新四件套（旧结构用季节锚点，
-   和旧版 thCalDateOf 的算法完全一致），
-   所以老存档打开后月日和以前一模一样，只是从此按新结构存。
-   ══════════════════════════════════════════════════════════════════════════ */
 
-/* 默认值：和落库结构完全一致的四个字段，没有任何仅供兜底的影子字段。
-   解析失敗时一律回落到这里，所以这里写什么，卡就默认从什么时候开始。 */
-/* ══ 时间兜底值 ══════════════════════════════════════════════════════
-   ★ v165i：这段注释以前写「默认夏 / 7月26日」，现在依然如此，但**只是兜底**。
-     真正开局的月日由 arcInitPatch 按玩家选的季节写（见 SEASON_START_DATE）——
-     选冬就是 1 月 6 日，读不到的极老存档才落到这里的 7 月 26 日。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_TIME_DEFAULT = { 年份: 2018, 月份: 7, 日期: 26, 精确时间: '07:40' };
 
-/* 公历月天数；1/3/5/7/8/10/12 = 31，4/6/9/11 = 30，2 月看闰年 */
+ 
 function thMonthDays(y, m) {
   var mm = parseInt(m, 10);
   if (mm === 2) return thIsLeapYear(y) ? 29 : 28;
@@ -11882,9 +11890,9 @@ function thLegacyDayToMD(day, season) {
   if (!(d >= 1)) d = 1;
   var doy = (((anchor - 1 + (d - 1)) % 365) + 365) % 365 + 1;
   var acc = 0, m = 1;
-  /* ★ 这里不查 TH_CAL_MDAYS（那是旧卡自己的月长表，2 月固定 28），
-     而是走公历的 thMonthDays —— 两者在 1..12 月长度上完全一致，
-     只有闰年 2 月差一天，用公历更准。 */
+  
+
+
   for (m = 1; m <= 12; m++) {
     var len = thMonthDays(2018, m);   /* 回填用平年，和旧算法逐位对齐 */
     if (doy <= acc + len) return { m: m, d: doy - acc };
@@ -11893,14 +11901,14 @@ function thLegacyDayToMD(day, season) {
   return { m: 12, d: 31 };
 }
 
-/* ── 读：永远返回四件套，永远合法 ──
-   ★ v165c：用户原话「你他妈为什么要搞时，分，你不能合在一起搞成精确时间吗，多此一举」。
-     v164 我把「精确时间」这个 HH:MM 字符串拆成了 时 / 分 两个数字字段，纯属自找麻烦：
-     变量表多一行、JSONPatch 多一条 op、AI 每次要写两个字段、写歪一个就时间错。
-     现在合回去：**年份 / 月份 / 日期 / 精确时间（"07:40"）**。
-     内部算时间仍然用小时+分钟两个数，但那只是局部变量，不落库。
-   ★ 兼容：老存档里如果是 时 / 分 两件套，读的时候自动拼成 "HH:MM"；
-     年份 / 月份 / 日期 之外什么都没有的极老存档（季节+第几天），走旧换算。 */
+
+
+
+
+
+
+
+
 function thTimeRead(src) {
   var t = src;
   if (!t || typeof t !== 'object') {
@@ -11908,13 +11916,13 @@ function thTimeRead(src) {
   }
   t = safeObj(t);
 
-  /* 判定顺序很重要。
-     · 有 年份/月份/日期 任一个 → 新结构（日期齐全的那种）
-     · 没有日期、但有 第几天 → 极老存档，走旧换算
-     · 日期和 第几天 都没有，只有 精确时间 / 时 / 分 → 当"只有时刻"，日期落默认
-     ★ v165c 踩过的坑：不能把 精确时间 直接算进 hasNew ——
-       旧存档是 { 第几天: 1, 精确时间: '07:40' }，那样会被误判成新结构，
-       日期取不到就落成 1 月 1 日，一天都不对。 */
+  
+
+
+
+
+
+
   var hasDate = (t.年份 !== undefined || t.月份 !== undefined || t.日期 !== undefined);
   var hasLegacyDay = (t.第几天 !== undefined);
   var hasSplit = (t.时 !== undefined || t.分 !== undefined);     /* v164 的过渡结构 */
@@ -11977,8 +11985,8 @@ function thTimeRead(src) {
   if (!(mi >= 0)) mi = defHM.mi;
   if (mi > 59) mi = 59;
 
-  /* 补零写成函数内部的小工具，thTimeRead 不依赖任何外部 helper
-     （v165c 教训：一旦依赖外部函数，单测切片就抽不到，白报 ReferenceError） */
+  
+
   var z2 = function (n) { n = parseInt(n, 10); if (!(n >= 0)) n = 0; return (n < 10 ? '0' : '') + n; };
   return { 年份: y, 月份: mo, 日期: d, 精确时间: z2(h) + ':' + z2(mi) };
 }
@@ -11986,19 +11994,19 @@ function thTimeRead(src) {
 /* 两位补零（时间格式化到处要用）。 */
 function thPad2(n) { n = parseInt(n, 10); if (!(n >= 0)) n = 0; return (n < 10 ? '0' : '') + n; }
 
-/* "07:40" → { h, mi }。解析失败给 NaN，交给调用方兜底。
-   同样刻意做成自包含，不依赖别的函数。 */
+
+
 function thHMParse(s) {
   var m = /^\s*(\d{1,2})\s*[:：]\s*(\d{1,2})/.exec(String(s == null ? '' : s));
   if (!m) return { h: NaN, mi: NaN };
   return { h: parseInt(m[1], 10), mi: parseInt(m[2], 10) };
 }
 
-/* ── 写：整块覆盖 /时间 ──
-   写的是 年份 / 月份 / 日期 / 精确时间 四件套，顺手把 v164 留下的 时 / 分 清掉，
-   免得一个存档里同时存在两种写法、读到一半新一半旧。
-   注意：调用方拿到的是 patch.stat_data.时间 这个引用时，
-   不要直接在原对象上改，走 thTimeApply()。 */
+
+
+
+
+
 function thTimeWrite(t, patch) {
   var v = thTimeRead(t);
   function fill(target) {
@@ -12027,17 +12035,17 @@ function thTimeWrite(t, patch) {
   return v;
 }
 
-/* ── 推进：唯一允许改时间的地方 ──
-   minutes 可以是负数（回拨）。内部把「精确时间」拆成小时+分钟当纯分钟数算，
-   溢出就进位到日，日溢出就进位到月，月溢出就进位到年，年份变了就按新年判闰年。
-   这样跨月、跨年、闰年 2 月 29 日全都不用特判。
-   ★ 拆出来的小时/分钟只在函数内部用，落库的永远是 "HH:MM" 一条。 */
+
+
+
+
+
 function thTimeAdvance(minutes, patch) {
   var add = Math.round(Number(minutes) || 0);
-  /* ★ 07:09：这段闸门改过两版，第一版没闸（读不到就凭空造 07:40 再 +10 → 变 07:50），
-     第二版闸太死（patch 里没带「精确时间」就整轮不推进 → 时间永远卡在 07:40）。
-     正确做法是**合并**：时刻优先用 patch 里的，patch 没带就用当前存档里的；
-     日期同理。合并之后再推进，既不凭空造时间，也不会不动。 */
+  
+
+
+
   var _stateT = {};
   try { _stateT = stateTime() || {}; } catch (eST) { _stateT = {}; }
   var _patchT = (patch && patch.stat_data && patch.stat_data.时间) || null;
@@ -12047,12 +12055,12 @@ function thTimeAdvance(minutes, patch) {
   var _hmRaw = '';
   try { _hmRaw = String(_merged.精确时间 || ''); } catch (eM3) { _hmRaw = ''; }
   if (!/^\s*\d{1,2}\s*[:：]\s*\d{1,2}/.test(_hmRaw)) {
-    /* ★ 07:17：这里是"移动也不改写时间"的原因 —— 时间对象存在、但里面只有日期没有时刻
-       （schema 默认给了 07:40，模型常常不回写时刻），我上一版直接 return 了。
-       现在分两种情况：
-         · 时间对象整体存在（有年/月/日）→ 用默认 07:40 当起点照常推进，
-           这跟玩家屏幕上看到的时刻是一致的，不会"凭空"；
-         · 连时间对象都没有 → 才真的不写。 */
+    
+
+
+
+
+
     var _hasDate = (_merged.年份 !== undefined || _merged.月份 !== undefined || _merged.日期 !== undefined);
     if (!_hasDate) {
       try { console.warn('[时间] 存档和补丁里都没有时间对象，本轮不推进'); } catch (eM4) {}
@@ -12103,16 +12111,16 @@ function thTimeAdvance(minutes, patch) {
   return out;
 }
 
-/* ── 展示 ──
-   style: 'full'   2018年7月26日 周四 07:40
-          'date'   2018年7月26日
-          'md'     7月26日
-          'hm'     07:40
-          'mdhm'   7月26日 07:40
-          'ymd'    2018-07-26
-          'w'      周四
-   月日不补零（7月26日 而不是 07月26日），时刻补零（07:40）。
-   这是中文的常规写法，也和玩家自己说话的方式一致。 */
+
+
+
+
+
+
+
+
+
+
 function thTimeLabel(t, style) {
   var v = thTimeRead(t);
   var s = style || 'full';
@@ -12140,26 +12148,26 @@ function thTimeDateKey(t) { return thTimeLabel(t, 'ymd'); }
 function thTimeSeason(t) { return thSeasonByMonth(thTimeRead(t).月份); }
 
 function getBag() { return safeObj(statePlayer().背包 || statePlayerAlias().背包); }
-/* ★ v165e：背包的**显示**版本 —— 过滤掉已下架的专人道具。
-   注意：只过滤显示，不去改写存档变量（改存档是另一个量级的动作，
-   万一玩家将来想找回某件东西，原始数据还在）。买东西、用道具、看面板都走这个。 */
+
+
+
 function getBagVisible() { return thFilterRemovedItems(getBag()); }
 function getStock() { return safeObj(stateGlobal().商店); }
 
-/* ★ v45：钱花光了就没处去 ， 每跨一天发一次零花钱。
-   想做别的数额改 DAILY_ALLOWANCE 就行。 */
+
+
 var DAILY_ALLOWANCE = 200;
 
 function allowanceStorageKey() {
-  /* ★ v118：同 energy / link，改用 currentChatId()（按【存档】分）。
-     以前用 ctx.chatId（角色 id）：A 存档第 3 天领过零花钱，B 存档第 3 天就领不到。 */
+  
+
   var id = 'default';
   try { id = currentChatId(); } catch (e) { id = 'default'; }
   return 'thGalAllowanceDay::' + id;
 }
 
-/* ★ v164：日期序数（1970-01-01 起的天数）。
-   只用来算「隔了几天」，不做任何显示，所以不追求历法精度之外的严谨。 */
+
+
 function thDaySerial(y, m, d) {
   y = Number(y) || 1970; m = Number(m) || 1; d = Number(d) || 1;
   /* 用 Date.UTC 保证闰年 / 月末边界正确 */
@@ -12170,8 +12178,8 @@ function thDaySerial(y, m, d) {
   }
 }
 
-/* 日期变大就发一次；第一次进入只记下当天，不补发。
-   ★ v164：key 从「第几天」数字改成「YYYY-MM-DD」，隔几天用日期序数算。 */
+
+
 function checkDailyAllowance(sd) {
   try {
     var tv = null;
@@ -12200,8 +12208,8 @@ function checkDailyAllowance(sd) {
     if (lastSerial !== null) steps = Math.min(Math.max(todaySerial - lastSerial, 1), 3);
     var gain = DAILY_ALLOWANCE * steps;
     setMoney(getMoney() + gain);
-    /* ★ v131：日结出处按【当下所在片区】写，不再读篇章变量当开关。
-       三处的人都在同一片世界里，只是这一夜人在哪儿就跟哪儿的口气说。 */
+    
+
     var arcNow = '夏日乡间';
     try { arcNow = currentPlaceArea() || '夏日乡间'; } catch (eArc) {}
     /* ★ v164：文案里的「第 N 天」换成月日 */
@@ -12223,16 +12231,16 @@ function getMoney() {
   return isNaN(n) ? 0 : n;
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v142：村历与年中行事
-   第 1 天由季节锚定，一天一步；节日按「月-日」查表。
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
 var TH_CAL_ANCHOR = { '春': 91, '夏': 201, '秋': 274, '冬': 10 };
 var TH_CAL_MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 var TH_CAL_MNAME = ['睦月', '如月', '弥生', '卯月', '皐月', '水無月', '文月', '葉月', '長月', '神無月', '霜月', '師走'];
 
-/* ── 年中行事表：m/d 月日，key 节名，icon，level 大小节，sum 一句话，
-      v 夏日乡间本地怎么过（正文取材用），c 习俗细节 ── */
+
+
 var TH_FESTIVALS = [
   { m: 1, d: 1, key: '元日', icon: '🎍', level: 'major',
     sum: '一年之始。初诣、御节料理、杂煮、门松与注连绳。',
@@ -12381,15 +12389,15 @@ function thCalFirstDoy(m) {
   for (var i = 0; i < m - 1; i++) s2 += TH_CAL_MDAYS[i];
   return s2 + 1;
 }
-/* ══ ★ v164：日历换算不再从「第几天」推 ══
-   旧版是 thCalDateOf(day, season) —— 拿季节锚点 + 第几天算 DOY 再切月日。
-   现在月日是变量里的一等公民，直接读就行，不需要反推。
-   保留同名函数只为不破坏外部调用点（HOST.__thCalDateOf 导出给 07 脚本用）：
-   传数字参数时按旧算法换算（兼容老存档 / 老代码），不传参数时读当前时间。
 
-   返回结构刻意保留了旧字段（doy / day / season / oldName / label），
-   因为「本季度节日」「今天是什么节」「月历高亮」这些地方都还在读它们。
-   doy 现在由月日反算（年内第几天），语义不变。 */
+
+
+
+
+
+
+
+
 function thCalDateOf(day, season) {
   if (day === undefined || day === null) {
     var v = thTimeRead();
@@ -12438,9 +12446,9 @@ function thCalToday() {
   r.fest = TH_FEST_MAP[r.m + '-' + r.d] || null;
   return r;
 }
-/* 接下来 n 个节日（不含今天）
-   ★ v164：不再用「DOY + i 取模 365」的写法 —— 那套在闰年会把 12 月之后的
-   日期算错一天，而且 365 取模本身就把 2月29日 抹掉了。现在直接按年月日推进。 */
+
+
+
 function thCalUpcoming(cnt) {
   var out = [], t = thCalToday();
   var y = t.year, mo = t.m, d = t.d;
@@ -12681,10 +12689,10 @@ try {
 
 
 function timeLabel() {
-  /* ★ v164：改成 年/月/日 + 周几 + 时刻，不再有「第 N 天」。
-     用户原话：「第几天这个变量就去掉吧，不要了。」
-     顶栏那行现在长这样：2018年7月26日 周四 07:40
-     节日当天再带节名（平时不带，免得顶栏太长）。 */
+  
+
+
+
   var out;
   try {
     out = thTimeLabel(null, 'full');
@@ -12700,33 +12708,33 @@ function timeLabel() {
   return out;
 }
 
-/* 深度合并，用来拼 patch
-   ══ ★ v165T：空对象 = 清空，不再是「什么都没做」═════════════════════════════
-   ⚠ 这是个真 bug，害了整整一个版本，记在这儿：
-     原来 `deepMergeInto({苦主列表:{A:1,B:2}}, {苦主列表:{}})` 的结果是
-     **原封不动** —— 因为 Object.keys({}) 是空数组，forEach 一圈都没跑。
-     于是 `{苦主列表:{}}` 这个 patch 的语义变成了「不碰这张表」。
 
-     而全卡「唯一」清空苦主的地方（arcInitPatch 里纯爱模式的
-     `{op:'replace', path:'/苦主列表', value:{}}`）正是靠这个路径落库的：
-       applyInitPatch → 拼成 {苦主列表:{}} → writeVars → deepMergeInto
-     所以**纯爱模式从来没有真正删过苦主** —— patch 内容一直是对的
-     （探针测 arcInitPatch 内容时全是绿的），错的是落库那一步。
 
-     语义约定（改这里必须三个入口一起看）：
-       · `{}`     → 清空该表 / 该节点（本条新增）
-       · `{a:1}`  → 合并，a 覆盖，其它保留
-       · 显式 null → 删该 key（bagConsume 在用，别动这条分支）
-     ⚠ 为什么不是「{} 就删掉这个 key」：玩家看到的应该是「苦主列表还在、
-       但是空的」，不是「苦主列表这个变量没了」。空表更稳 —— 读的人
-       `sd.苦主列表 || {}` 拿到两个空，行为一致。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function deepMergeInto(target, patch) {
   Object.keys(patch || {}).forEach(function (k) {
     var v = patch[k];
     if (v && typeof v === 'object' && !Array.isArray(v)) {
       if (!Object.keys(v).length) {
-        /* ★ 空对象 = 清空。target[k] 已经是空对象时也不必重建，
-           省一次引用替换（有些地方拿着旧引用在轮询）。 */
+        
+
         if (!target[k] || typeof target[k] !== 'object' || Object.keys(target[k]).length) {
           target[k] = {};
         }
@@ -12741,9 +12749,9 @@ function deepMergeInto(target, patch) {
   return target;
 }
 
-/* ★ v43：以前只调 insertOrAssignVariables，在你这套环境里精力/时间/地点全都写不进去。
-   照《开局》脚本那套来：先找到 MVU 实例 → getMvuData 拿整份数据 → 合并改动 → replaceMvuData 写回。
-   insertOrAssignVariables 只留作兜底。 */
+
+
+
 function findMvuGlobal() {
   var cands = [];
   try { cands.push(window); } catch (e) {}
@@ -12773,9 +12781,9 @@ if(kxqBlocked())return false;
   var mvu = null;
   try { mvu = findMvuGlobal(); } catch (e) {}
   if (mvu && typeof mvu.getMvuData === 'function' && typeof mvu.replaceMvuData === 'function') {
-    /* ★ v51：chat 层 + **最新一条 AI 消息**层。
-       以前写「聊天最后一条」，最后一条是玩家消息时等于写到了错误的楼层，
-       AI 下一次从自己那条消息往下推演，脚本刚写的 精力值 / 地点 就丢了。 */
+    
+
+
     var targets = [{ type: 'chat' }];
     try {
       var ids = latestAiMessageIds(1);
@@ -12844,13 +12852,13 @@ function bagConsume(key) {
   return true;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   ★ v31 通用面板
-   ══════════════════════════════════════════════════════════════ */
-/* ★ 2026-11-25：文字版没有游戏壳 ⇒ 以前 Sheet.open 直接 return，
-   功能页「修改器 / 背包 / 主角信息」在文字版里全是死按钮。
-   这里加一个 body 级浮层兜底：position:fixed + inset:0，永远贴着可视区居中，
-   不会再跟着楼层滚到屏幕外（手机端作者报的就是这个）。 */
+
+
+
+
+
+
+
 function thSheetFloat() {
   var doc = getDoc();
   var old = doc.getElementById('th-sheet-float');
@@ -12912,8 +12920,8 @@ var Sheet = {
       var closeBtn = host.querySelector('.th-gal-sheet-close');
       host.insertBefore(span, closeBtn);
     }
-    /* ★ 18:55：每次打开先清掉「铺满」标记 —— 否则看完历史楼层再开背包，
-       背包也会被撑成整屏。要铺满的面板自己打开后再加回来。 */
+    
+
     node.classList.remove('is-history');
     node.removeAttribute('hidden');
     if (node.id === 'th-sheet-float') node.style.display = 'flex';
@@ -12947,20 +12955,20 @@ function infoCell(key, value, wide) {
        + '</div>';
 }
 
-/* ★ 11-14 18:10：「切换展示」用的两份共享状态。
-   TH_LIVE_OCCUPANTS = 本轮 updateContainer 算出来的在场人物（弹层列名单用）；
-   TH_SWITCH_OVERRIDE = 玩家在弹层里选中的人，由 updateContainer 消费一次即清空。
-   为什么不让弹层直接改立绘 DOM：窄屏只画左位、宽屏画左右两位，还有定位/图床自愈
-   一整套逻辑都收在 updateContainer 里。绕过它就会出现「弹层说换了、画面没换」。 */
+
+
+
+
+
 var TH_LIVE_OCCUPANTS = [];
 var TH_SWITCH_OVERRIDE = '';
 
-/* ══ ★ 11-14 18:10：切换展示 —— 独立弹层 ══════════════════════════════
-   玩家原话：「点击人物，有个按钮叫切换展示，点后弹出弹层显示其他在场人物，
-             点击其他人、选择、确定，然后玩家自己关掉弹窗，就看到切换成某人了。」
-   ⚠ 确定后**不自动关弹窗** —— 这是作者明确要的顺序：关掉弹窗那一刻才看到换人。
-   ⚠ 弹层不碰任何立绘 DOM。只写 TH_SWITCH_OVERRIDE，再触发一次 updateContainer，
-     由原本的渲染分支统一重画（窄屏单人 / 宽屏双人 / 定位 / 图床自愈全都照顾到）。 */
+
+
+
+
+
+
 function thSwitchModalClose() {
   var doc = getDoc();
   var shell = doc.querySelector('#th-gal-shell-root');
@@ -13027,7 +13035,7 @@ function thOpenSwitchShow(who) {
            +   '<span class="th-switch-tag">在场</span>'
            + '</button>';
     }).join('');
-    /* 名字一律用 textContent 写：人物名可能带引号 / 尖括号，拼进 innerHTML 会破结构 */
+     
     qa('.th-switch-item', listEl).forEach(function (b, i) {
       var nm = b.querySelector('.th-switch-name');
       if (nm) nm.textContent = String(list[i].name || '');
@@ -13078,7 +13086,7 @@ function thOpenSwitchShow(who) {
 
 var CharMenu = {
   current: null,
-  /* ★ v116：正在跟谁说话（doSend 要用）。空字符串 = 普通发送，不加说话人标记。 */
+   
   talkTo: '',
   open: function (char) {
     var doc = getDoc();
@@ -13086,14 +13094,14 @@ var CharMenu = {
     if (!node || !char) return;
     this.current = char;
     this.talkTo = '';
-    /* ★ v32：紧凑四宫格。标题只留名字，详情全部挪到「查看信息」里
-       ★ v116：四宫格 → 五宫格。「💬 与她说话」占满整行放最上面。
-         注意 v42 是把原来的「进行交谈」**换成**了「观察身材」，
-         这次是**新增**一个，不是把谁换掉 —— 四个老的都还在。 */
+    
+
+
+
     node.querySelector('.th-gal-sheet-title').innerHTML = '👤 ' + char.name;
-    /* ★ v152：这个人的立绘池有几张？
-       ≥2 才多出「🖼 更换立绘」这一颗（占整行，放最后，不动老五颗的位置）。
-       只有 1 张时界面跟以前一模一样 —— 不给玩家一颗按了没反应的按钮。 */
+    
+
+
     var standN = 0;
     try { standN = thStandingList(char.name).length; } catch (eSN) { standN = 0; }
     /* ★ 18:10：只有「还有别的在场人物」才给这颗按钮，别给玩家一颗按了没反应的键 */
@@ -13108,8 +13116,8 @@ var CharMenu = {
     /* 说话小框默认是收着的：点到「与她说话」才展开 */
     var oldBox = node.querySelector('.th-gal-talk-box');
     if (oldBox && oldBox.parentNode) oldBox.parentNode.removeChild(oldBox);
-    /* ★ v163：换立绘已经改成独立弹层。重新打开角色菜单（换了个人）时，
-       上一个人的立绘弹层必须收掉 —— 否则它会盖在菜单上，玩家还以为点错了。 */
+    
+
     try { thStandModalClose(); } catch (eSC) {}
     try { thSwitchModalClose(); } catch (eSC2) {}
     node.removeAttribute('hidden');
@@ -13138,7 +13146,7 @@ var CharMenu = {
         else if (kind === 'talk') { self.openTalk(); }
         else if (kind === 'standing') { self.openStanding(); }
         else if (kind === 'switchshow') {
-          /* 先把名字取出来：openSwitchShow 会关掉本菜单，之后再读 current 不稳 */
+           
           var _who = String((self.current && self.current.name) || '');
           thOpenSwitchShow(_who);
         }
@@ -13147,27 +13155,27 @@ var CharMenu = {
     });
   },
 
-  /* ══════════════════════════════════════════════════════════════════
-     ★ v163：更换立绘 —— 独立弹层
-     ──────────────────────────────────────────────────────────────────
-     玩家原话：「更换立绘显示有误，改成新增弹层显示选择。」
+  
 
-     ★ v152 的做法为什么不行（截图里那个毛病）：
-       它把整个角色菜单加上 .is-picking，缩到右上角 min(178px, 48vw)，
-       然后在菜单里塞一块 118px 高的 .th-gal-stand-box（缩略图 + 两个 20px 箭头）。
-       结果：立绘被压进一条一百来像素宽的窄格里，◀ ▶ 又各吃掉 20px，
-       剩给图的不到 100px —— 玩家根本看不出换的是哪一张，还容易点错。
 
-     ★ 现在：单独开一层 .th-gal-standmodal（挂在壳里，跟村历 / 世界地图同构）：
-       · 整屏大图预览（竖版立绘按高度铺满）
-       · 底部一排缩略图，点哪张换哪张，选中的盖一枚朱印
-       · 左右两个大箭头浮在图上，键盘 ← → 也能翻
-       · 换完立刻重绘画面里的立绘（thRepaintStandingNow），当场看得见效果
 
-     ★ 为什么不用 <img src> 直出而是走 thImgBind：
-       立绘图走的是同一套图床自愈链路（失败换镜像 / 5 秒看门狗 / 熔断），
-       这里绕过它就等于给自己留一条「弹层里是破图、画面里是好的」的裂缝。
-     ══════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   openStanding: function () {
     var c = this.current;
     if (!c) return;
@@ -13292,8 +13300,8 @@ var CharMenu = {
       var url = n ? String(list[idx] || '') : '';
       if (preview && url) {
         try {
-          /* 换图统一走 thImgBind：它会处理 soft swap（旧图留着、新图读到才换），
-             直接改 src 会在加载那一下让整块闪空，看着像坏了。 */
+          
+
           if (forceImg || preview.__thImgUrl !== thImgClean(url)) {
             preview.__thImgUrl = '';
             thImgBind(preview, url, {});
@@ -13383,9 +13391,9 @@ var CharMenu = {
 
     box = doc.createElement('div');
     box.className = 'th-gal-talk-box';
-    /* ★ v120：原来这里挂一块「发出去会是【user与XX说话】换行接地点与动作」的说明带。
-       玩家要求删掉 —— 那句话又长又啰嗦，每次点人都要重读一遍，纯属挡路。
-       现在整块说明带都不建了（不是只清空文字，否则会留一条空白带）。 */
+    
+
+
     var ta = doc.createElement('textarea');
     ta.className = 'th-gal-talk-input';
     ta.placeholder = '想对 ' + c.name + ' 说什么 / 做什么…（Enter 发送，Shift+Enter 换行）';
@@ -13442,12 +13450,12 @@ var CharMenu = {
     var node = doc.querySelector('#th-gal-shell-root .th-gal-char-menu');
     if (node) {
       node.setAttribute('hidden', '');
-      /* ★ v163：换立绘是独立弹层，关角色菜单不必然要关它（玩家可能只是回去看画面）。
-         但 close() 一律意味着「结束这次交互」，所以还是一起收掉，避免叠加两层。 */
+      
+
       try { thStandModalClose(); } catch (eSC2) {}
     }
-    /* ★ v116：关面板 = 不再跟谁说话，标记必须清掉，
-       否则下一次在底部输入框打字也会莫名带上【user与XXX说话】。 */
+    
+
     this.talkTo = '';
     this.current = null;
   },
@@ -13478,8 +13486,8 @@ var CharMenu = {
     if (!c) return;
     var got = charVars(c.name);
     var r = got.row || {};
-    /* ★ v69：名单上标着 source==='ded' 的人（不在场的）地点 / 正在做 / 具体正在做 / 心里话 全都以推演为准，
-       变量只当兜底，免得被没更新的旧值挡住。 */
+    
+
     var pickD = function (dedVal, varVal) { return (c.source === 'ded') ? (dedVal || varVal) : (varVal || dedVal); };
     var cells = '';
     if (got.kind === 'main') {
@@ -13489,8 +13497,8 @@ var CharMenu = {
       cells += infoCell('被偷拍照片', r.被偷拍照片 == null ? 0 : r.被偷拍照片);
       cells += infoCell('好感度档', r.好感度 == null ? '—' : (r.好感度 >= 60 ? '心甘情愿' : (r.好感度 >= 30 ? '开始上心' : '客气')));
       cells += infoCell('恶堕档', (r.好感度 != null && r.好感度 >= 30) ? '（好感已够，不看这栏）' : (r.恶堕值 == null ? '—' : (r.恶堕值 >= 60 ? '照做但躲你' : (r.恶堕值 >= 30 ? '为难照做' : '无'))));
-      /* ★ v59：身材那一组（穿着 / 奶子 / 小穴 / 大腿 / 足部）不在「查看信息」里重复了，
-         它们归「👀 观察身材」那个面板；这里是状态向的信息。 */
+      
+
       cells += infoCell('正在做', pickD(c.doing, r.正在做) || '—');
       cells += infoCell('心里话', pickD(c.mind, r.心里话) || '—', true);
       cells += infoCell('具体正在做', pickD(c.detail, r.具体正在做) || '—', true);
@@ -13500,7 +13508,7 @@ var CharMenu = {
         cells += infoCell('变量里写的是', c.varLoc + '（变量没跟上，下一轮正文会按推演改）', true);
       }
     } else if (got.kind === 'villain') {
-      /* ★ v59：苦主的「心里话 / 具体正在做」归「👀 观察身材」那个面板，这里不重复。 */
+       
       cells += infoCell('心理阶段', normPeerStage(r.心理阶段));
       cells += infoCell('正在做', pickD(c.doing, r.正在做) || '—');
       cells += infoCell('地点', pickD(c.loc, r.地点) || '未记录', true);
@@ -13522,9 +13530,9 @@ var CharMenu = {
   }
 };
 
-/* ══ ★ v163：收起立绘弹层 ══
-   只有一个出口：拆 DOM、摘掉壳上的标记、把键盘监听摘掉。
-   索引已经写进 thStandingPickSet 了，所以「关掉」不需要保存任何东西。 */
+
+
+
 function thStandModalClose() {
   var doc = getDoc();
   var shell = doc.querySelector('#th-gal-shell-root');
@@ -13539,10 +13547,10 @@ function thStandModalClose() {
   try { if (shell) shell.classList.remove('th-stand-open'); } catch (eS) {}
 }
 
-/* ★ v163：弹层开着的时候把壳的点击 / 键盘拦住一部分 ——
-   立绘弹层是 z 903 的全屏层，底下的选项浮层 / 对话框按钮不该还能点。
-   用 CSS 的 pointer-events 做不到（它只挡得到自己的子树），所以靠这里。
-   ⚠ 只拦「弹层开着」这一种情况，别拦别的弹层。 */
+
+
+
+
 function thStandModalIsOpen() {
   try {
     var doc = getDoc();
@@ -13551,13 +13559,13 @@ function thStandModalIsOpen() {
   } catch (e) { return false; }
 }
 
-/* 把一句话按统一格式发出去
-   ★ v116：talkTo 不为空时，在最前面多一行【user与XXX说话】：
-     用户原话：「推进前的消息追加一个，【user与xxx说话】：....。
-               本质上和输入到输入框的区别就是多了个追加文本而已。」
-     · user 就写 user 两个字（用户要求），不用 {{user}}、不用玩家名 ——
-       这行是给 AI 认说话人的标记，不是给玩家看的。
-     · [动作]: 那一行**原样保留**，说话人标记只是多出来的一行，不替换任何东西。 */
+
+
+
+
+
+
+
 function buildSendText(text, talkTo) {
   var who = String(talkTo || '').trim();
   var body = '[{{user}}当前所在地点]:' + currentPlaceLabel() + '\n[动作]:' + text;
@@ -13572,8 +13580,8 @@ function sendAction(text, talkTo) {
   if (shell) { /* 发完由事件驱动刷新 */ }
 }
 
-/* 背包面板；targetName 不为空时，点击道具 = 对这个人使用
-   ★ v165e：用 getBagVisible()，已下架的专人道具在老存档背包里也不显示 */
+
+
 function openBag(targetName) {
   var bag = getBagVisible();
   var keys = Object.keys(bag);
@@ -13614,11 +13622,11 @@ function openBag(targetName) {
 
 /* 商店 */
 /* ★ v42：主角信息面板（背包之外的一切） */
-/* ══════════════════════════════════════════════════════════════
-   ★ v68 修改器：想改就改，改完立刻生效
-   精力值 / 零花钱 走 EnergyManager 与 setMoney（跟日常消耗同一条路），
-   好感度 / 恶堕值 / 心理阶段 直接 writeVars 写进变量（chat 层 + 最新 AI 消息层）。
-   ══════════════════════════════════════════════════════════════ */
+
+
+
+
+
 var 阶段档位 = ['阶段一-无敌意', '阶段二-初见端倪', '阶段三-醋意大发', '阶段四-发现真相'];
 
 function cheatSelect(id, options, now) {
@@ -13793,8 +13801,8 @@ function openCheatSheet() {
 /* ★ 2026-11-25：导出给文字版状态栏「功能 → 修改器」用 */
 try { window.__TH_CHEAT__ = { open: openCheatSheet }; } catch (eCheat) {}
 try { if (window.top && window.top !== window) window.top.__TH_CHEAT__ = { open: openCheatSheet }; } catch (eCheatT) {}
-/* ★ 2026-11-25（作者：查看历史楼层调用的是回忆的）：游戏版那套「历史楼层」
-   独立导出；文字版状态栏只准认 __TH_FLOORS__，不再误抓 __TH_RECALL__。 */
+
+
 try { window.__TH_FLOORS__ = { open: openHistorySheet }; } catch (eFl) {}
 try { if (window.parent && window.parent !== window) window.parent.__TH_FLOORS__ = window.__TH_FLOORS__; } catch (eFlP) {}
 try { if (window.top && window.top !== window) window.top.__TH_FLOORS__ = window.__TH_FLOORS__; } catch (eFlT) {}
@@ -13819,9 +13827,9 @@ function openHeroSheet() {
   Sheet.open('🧍 主角信息', '<div class="th-gal-info-grid">' + cells + '</div>', '');
 }
 
-/* ══════════════════════════════════════════════════════════════
-   ★ v52 历史楼层：看得到、改得动、删得掉
-   ══════════════════════════════════════════════════════════════ */
+
+
+
 function escapeHtml(text) {
   return String(text == null ? '' : text)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -13831,10 +13839,10 @@ function escapeHtml(text) {
 /* 这一条楼层现在真正显示的那段文本（有 swipe 就按当前这张算） */
 function messageTextOf(m) {
   if (!m || typeof m !== 'object') return '';
-  /* ★ v141：**m.mes 才是权威** —— 酒馆的消息编辑框保存的就是它。
-     以前把 swipe_info / swipes 放在最前面读，手动编辑后若那边没同步（很常见），
-     拿到的还是旧副本：旧变量块完好无损，于是「明明把 JSON 删了，检测还说格式正常」。
-     swipe 只在 mes 真的空掉时才当兜底（老存档 / 极端情况）。 */
+  
+
+
+
   if (typeof m.mes === 'string' && m.mes) return m.mes;
   var swId = m.swipe_id != null ? m.swipe_id : 0;
   if (m.swipe_info && m.swipe_info[swId] && typeof m.swipe_info[swId].mes === 'string') return String(m.swipe_info[swId].mes);
@@ -13846,7 +13854,7 @@ function messageTextOf(m) {
   return String(m.mes || '');
 }
 
-/* 把聊天记录列成一份简单的数组：{ id, isUser, text, swipeId } */
+ 
 function chatHistory() {
   var out = [];
   try {
@@ -13954,10 +13962,10 @@ function historySheetHtml() {
 
 function openHistorySheet() {
   Sheet.open('🕘 历史楼层', historySheetHtml(), '');
-  /* ★ 18:55：只有历史楼层铺满整个游戏界面（背包 / 身材 / 主角信息仍居中）。
-     Sheet.open 刚把 is-history 清掉，这里紧接着加回来。
-     ★ 2026-11-18：顺手清掉 is-editing —— 这是「重新打开列表」的唯一入口，
-     编辑态如果不清，上一次编辑的布局会被带到下一次打开。 */
+  
+
+
+
   try {
     var _hNode = getDoc().querySelector('#th-gal-shell-root .th-gal-sheet');
     if (_hNode) { _hNode.classList.add('is-history'); _hNode.classList.remove('is-editing'); }
@@ -14017,9 +14025,9 @@ function startEditHistoryRow(id) {
     + '</div>';
   var ta = row.querySelector('.th-gal-hist-input');
   if (ta) ta.value = item.text;
-  /* ★ 2026-11-18：进入编辑态 —— 其余楼层让位，这一行铺满整屏。
-     sheet 与 row 各加一个类：sheet 负责「藏别人」，row 负责「自己撑开」。
-     两个类必须同时加（少一个就是「别人藏了、自己还是小框」，下半屏空着）。 */
+  
+
+
   try {
     row.classList.add('is-editing');
     var _sh = null;
@@ -14069,21 +14077,21 @@ function popToast(text, ms) {
   } catch (e) {}
 }
 
-/* ══ ★ v98：公寓篇专属 24H便利店现货清单 ══
-   绝不串夏日乡间（不卖麦芽糖/小黄书/迷魂散），全部为都市生活与邻里暧昧道具
 
-   ★ v165e：**下架了「专为某个角色设计」的道具**。
-     玩家原话：「还鸡巴修水管呢，反正专用于某个角色的道具下架了就行」。
-     上一次我只把用途文案里的人名换成「她」，被玩家当场否掉 —— 他说得对：
-        · 「多功能螺丝刀与工具箱」的用途从头到尾就是「她借口水管松了找你上门」，
-          换掉人名之后这句话依然只对一个人成立，等于把专供道具改成了看不懂的道具。
-        · 判断标准不是「文案里有没有出现名字」，而是「这个道具离开那个桥段还剩不剩意义」。
-     按这条标准下架三件（整条删除，不是注释掉 —— 留着迟早被人手滑放回来）：
-       · 多功能螺丝刀与工具箱 —— 整个用途就是「上门修水管」这一场戏
-       · 卡通创可贴与喷雾       —— 整个用途就是「帮画画划破手指的她」这一场戏
-       · 降噪遮光眼罩           —— 整个用途就是「送给需要补觉的她」这一场戏
-     留下的都是「谁都能用」的：咖啡、饮料、大福、关东煮、浴室垫、
-     香薰蜡烛、果酒、润滑凝胶 —— 递给谁都成立，好感度按在场的人结算。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var APARTMENT_CONVENIENCE_STOCK = {
   '热罐装微糖咖啡': {
     物品名: '热罐装微糖咖啡',
@@ -14211,14 +14219,14 @@ function getActiveShopStock() {
   return getStock();
 }
 
-/* ══ ★ v165e：已下架的「专人道具」黑名单 ══════════════════════════════
-   为什么需要这张表，而不是把道具从上面那些库存里删掉就够了：
-     商店的现金货架走的是静态表（删掉就没了），但**背包和存档变量**不归静态表管。
-     老存档的 全局.商店 / 背包 里可能还躺着「多功能螺丝刀与工具箱」这种一旦
-     写进变量就永久存在的东西。玩家升级卡之后还会看见它、还能买、还能送，
-     等于没下架。
-   所以这里再挡一层：无论是逛店、翻背包、还是二手回收，见到这些名字一律不显示。
-   这样一来新旧存档表现一致，不需要玩家自己清变量。 */
+
+
+
+
+
+
+
+
 var TH_REMOVED_ITEMS = {
   '多功能螺丝刀与工具箱': '专属剧情道具，已下架',
   '卡通创可贴与喷雾': '专属剧情道具，已下架',
@@ -14427,7 +14435,7 @@ function openMusicSheet() {
   });
 }
 
-/* 轻提示（★ v97：可传第二参数指定停留毫秒数，缺省仍是 1800ms —— 老调用点不受影响） */
+ 
 var _toastTimer = null;
 function showToast(message, ms) {
   var doc = getDoc();
@@ -14444,12 +14452,12 @@ function showToast(message, ms) {
   _toastTimer = setTimeout(function () { try { node.remove(); } catch (e) {} }, _ms);
 }
 
-/* ══════════════════════════════════════════════════════════════
-   ★ v31 真全屏
-   ， 黑底铺满整个视口（连酒馆的输入框一起吞掉）
-   ， 舞台严格保持 2844 : 1600，算最大内接矩形，多出来的地方留黑边
-   ， 绝不拉伸：图片是 object-fit: cover 铺在 2844:1600 的画布上
-   ══════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
 var STAGE_W = 2844;
 var STAGE_H = 1600;
 
@@ -14546,7 +14554,7 @@ var FullscreenMode = {
   toggle: function () { if (this.active) this.exit(); else this.enter(); }
 };
 
-/* 全屏按钮的两种内联外观（进入 / 退出全屏）—— 内联 !important，任何样式表都盖不掉。 */
+ 
 var TH_FS_STYLE_OFF = ' style="width:32px!important;height:32px!important;min-width:32px!important;border-radius:9px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:linear-gradient(160deg,rgba(122,94,28,.92),rgba(58,44,12,.94))!important;border:1px solid rgba(226,184,87,.62)!important;color:#fef3c7!important;font-size:11px!important;font-weight:800!important;letter-spacing:.06em!important;line-height:1!important;cursor:pointer!important;flex-shrink:0!important;box-shadow:0 2px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)!important;"';
 var TH_FS_STYLE_ON = ' style="width:32px!important;height:32px!important;min-width:32px!important;border-radius:9px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:linear-gradient(160deg,rgba(185,28,28,.95),rgba(127,29,29,.96))!important;border:1px solid rgba(255,150,150,.72)!important;color:#ffe4e6!important;font-size:11px!important;font-weight:800!important;letter-spacing:.06em!important;line-height:1!important;cursor:pointer!important;flex-shrink:0!important;box-shadow:0 2px 12px rgba(120,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)!important;"';
 /* 状态一变就把内联样式重写一遍（is-on 也留着，双保险） */
@@ -14584,11 +14592,11 @@ var TH_MAP_MODAL_HTML =
         '</div>' +
         '<div class="th-map-viewport" id="th-map-viewport">' +
           '<div class="th-map-world" id="th-map-world"></div>' +
-          /* ★ v164：图例整块删掉（原来这里有个 .th-map-legend 常驻左下角，两行说明）。
-             玩家原话：「把上下两个框给老子去掉啊，搞得地图就显示一点点，手机端怎么看地图」。
-             手机端 375×667 下，顶栏约 72px + 底栏约 60px + 图例 44px ≈ 176px 全被吃掉，
-             真正能看能点的画布只剩 490px 高里的 300 出头。
-             图例文案没有丢 —— 收进了顶栏标题旁那颗「?」里，点开才盖一层浮层，不占地。 */
+          
+
+
+
+
           '<div class="th-map-help" id="th-map-help" hidden>' +
             '<div class="th-map-help-card">' +
               '<div class="th-map-help-hd">图例 <button type="button" class="th-map-help-x" data-th-mapact="help">×</button></div>' +
@@ -14615,8 +14623,8 @@ var TH_MAP_MODAL_HTML =
     '</div>';
 
 function buildShellDOM() {
-  /* ★ v148：首帧就带 is-hud-fold —— 否则要等 setupHudFold 跑完才折，
-     玩家会看到「顶栏底栏先闪一下再消失」。 */
+  
+
   return '<div class="th-gal-shell-root is-hud-fold" id="th-gal-shell-root" data-scene="开场白" data-current-house="bl" data-floor="1" data-room="">' +
     '<div class="th-gal-shell-topbar is-hid">' +
       /* ★ v35：地点挪到场景图左上角去了，这里只留时间 */
@@ -14626,22 +14634,22 @@ function buildShellDOM() {
         '<span class="th-gal-gen-badge" style="display:none;margin-left:8px;padding:1px 9px;border-radius:9px;background:rgba(127,29,29,0.92);color:#fecaca;font-size:11px;font-weight:700;letter-spacing:0.5px;">⏳ 生成中…</span>' +
       '</div>' +
       '<div class="th-gal-topbar-right">' +
-        /* ★ v116：篇章扁框（原悬浮胶囊内置到顶栏）。文字/配色由 updateContainer 每轮刷新，
-           点击由「篇章切换控制器」委托处理 —— 这里只负责先长出来。 */
+        
+
 '<span style="color:#f4d694">夏日乡间</span>' +
         /* ★ v135：季节 / 天气，点一下循环切换，切换后立刻重画场景图 */
         '<button type="button" class="th-gal-btn-season" data-th-season="1" title="当前季节（点击切换）">☀️ 夏</button>' +
         '<button type="button" class="th-gal-btn-weather" data-th-weather="1" title="当前天气（点击切换）">☀️ 晴朗</button>' +
-        /* ★ v136：插图版本，点一下在 旧插图→新插图→新旧融合 之间循环
-           ★ v165L：初始文字不许写死「旧插图」。
-           玩家原话：「还有，默认新插图，而不是旧的。」
-           ────────────────────────────────────────────────────────────
-           底层 thNormArt('') 早就默认到新插图了，但这行 HTML 是**壳一建出来就能看见的字**，
-           它排在 thUpdateSeasonHud() 之前 —— 于是在那几十毫秒里（慢机器上更久），
-           玩家看到的就是「🖼️ 旧插图」，看起来就像默认值根本没改。
-           现在初始文字直接问 thArtOf() 要真实值；万一壳建得比常量表还早
-           （TH_ART_META 是 var，赋值在文件后半段），就兜底成新插图 ——
-           绝不再退回「旧插图」这个错字面量。 */
+        
+
+
+
+
+
+
+
+
+
         '<button type="button" class="th-gal-btn-art" data-th-art="1" title="当前插图（点击切换）">' +
           (function () {
             try { var _av0 = thArtOf(); return TH_ART_META[_av0].icon + ' ' + _av0; }
@@ -14654,27 +14662,27 @@ function buildShellDOM() {
         '<button type="button" class="th-gal-btn-bag" title="打开背包">🎒 背包</button>' +
         '<div class="th-gal-energy-indicator">⚡ 精力: <span class="th-gal-energy-val">100</span>/100</div>' +
         '<button type="button" class="th-gal-btn-mvu-heal" title="MVU 变量自愈监控：实时嗅探，点击可查看状态或手动补算">🩺 变量自愈</button>' +
-        /* ★ v115：正文修复单独一颗，紧挨变量自愈（用户要求「放在变量补全的旁边」）
-           ★ 2026-11-18：名字从「格式补全」改成「正文修复」——作者要求。
-             功能没变（本楼读不出正文时调 AI 补 &lt;content&gt;），只是名字讲人话。 */
+        
+
+
         '<button type="button" class="th-gal-btn-format-fix" title="正文修复：本楼读不出正文时，点这里调 AI 补上 &lt;content&gt;">🩹 正文修复</button>' +
         '<button type="button" class="th-gal-btn-home" title="直接回家（免消耗）">🏠 回家</button>' +
-        /* ★ 2026-11-18：全屏按钮（作者要求）——「全屏」两个字、圆角正方形、契合主题金棕色。
-           以前功能面板里那颗 ⛶ 全屏 已删除，只留这一颗常驻入口。 */
-        /* ★ 2026-11-18 21:5x：作者第三次说「全屏按钮你改了吗」——
-           外部 CSS 显然没落到这颗按钮上（可能被别的 !important 盖掉 / 样式表没进这份文档）。
-           ⇒ 干脆内联写死：圆角方块 + 金棕渐变 + 细金边，谁也盖不掉。
-           激活态由 thPaintFsBtn() 换色（inline !important 会压过 .is-on 的样式表规则）。 */
+        
+
+        
+
+
+
         '<button type="button" class="th-gal-btn-fs" data-th-fs="1" title="进入 / 退出全屏"' + TH_FS_STYLE_OFF + '>全屏</button>' +
       '</div>' +
     '</div>' +
 
     /* 2844 / 1600 原版比例舞台 */
     '<div class="th-gal-shell-viewport">' +
-      /* ★ v153：这一块搬到左上角地点名（.th-gal-scene-label）**下面**去了，
-         而且**删掉了地点** —— 地点在左上角已经有一个，这里再来一个就是重复。
-         现在这里只剩「时间 · ⚡精力」两条信息，做成小竖排贴在场景名下方。
-         DOM 顺序保留在这里（位置由 CSS 决定），不影响任何 JS 取值。 */
+      
+
+
+
       '<div class="th-gal-mini-hud is-on">' +
         '<span class="mh-time">--:--</span>' +
         '<span class="mh-energy-wrap"><span class="mh-bolt">⚡</span><span class="mh-energy">100</span></span>' +
@@ -14718,14 +14726,14 @@ function buildShellDOM() {
 
             '</div>' +
           '</div>' +
-          /* ══ ★ v1.27：开局第一屏 —— 选「游戏版 / 文字版」══
-             作者原话：「开始游戏的第一页就弄出来，选择玩游戏还是文字版，
-             点击游戏版就继续下一个选项。文字版就切换到文字版」。
-             所以它是主菜单和「选篇章」之间多出来的一屏：
-               点【开始游戏】→ 先问玩哪种 → 游戏版 → 原来的选篇章（八步向导照旧）
-                                        → 文字版 → 真去切模式，网页自动刷新
-             ⚠ 这是「游玩形态」，和下面那一屏的「纯爱 / 牛头」是两件完全不同的事，
-               名字容易混，所以这一屏的标题写「用哪种方式玩」，不用「模式」两个字。 */
+          
+
+
+
+
+
+
+
           '<div class="th-gal-title-play-box" id="th-gal-title-play-box" hidden>' +
             '<div class="th-gal-branch-header">✦ 你想用哪种方式玩？ ✦</div>' +
             '<div class="th-gal-branch-cards th-gal-play-cards">' +
@@ -14774,7 +14782,7 @@ function buildShellDOM() {
             '</div>' +
             '<button type="button" class="th-gal-branch-back" id="th-branch-btn-back">返回玩法选择</button>' +
           '</div>' +
-          /* ★ 2026-11-21：模式概念取消 —— 「选模式」这一屏整块删除，选完篇章直接进选季节。 */
+           
           /* ══ ★ v135：选完模式之后还有一步「选季节」 ══ */
           '<div class="th-gal-title-season-box" id="th-gal-title-season-box" hidden>' +
             '<div class="th-gal-branch-header">✦ 起点【<span id="th-season-arc-name">夏日乡间篇</span>】· 请选择季节 ✦</div>' +
@@ -14885,13 +14893,13 @@ function buildShellDOM() {
           '</div>' +
         '</div>' +
       '</div>' +
-      /* ══ ★★ 2026-11-18：这里原来写的是 `src="SCENE_IMGS['开场白']"`。
-         作者要求「开场白不再有场景图」，那个键已删 —— 于是这里会拼出
-         `src="undefined"`（浏览器按相对路径去请求 /undefined，404，控制台一片红）。
-         现在**不要 src**，只留一个空 img 挂在那儿：它是 thImgBind /
-         setViewportBg / fitViewportToImage 的目标节点（第一张真正的场景图
-         进来时由 setViewportBg 写 src），删掉节点会连带砍掉整条图片自愈链。
-         空 img 不请求任何东西，等第一张真图到了再生效。 */
+      
+
+
+
+
+
+
       '<img class="th-gal-shell-bg-img" alt="" />' +
       (kxqGame?'<div class="kxq-area-layer"></div>':'') +
       '<div class="th-custom-curtain" id="th-custom-curtain" hidden>' +
@@ -14900,20 +14908,20 @@ function buildShellDOM() {
           '<div class="th-custom-curtain-sub" id="th-custom-curtain-sub">暗金过渡幕 · 正在推进开场剧情，AI 回复后自动切换至目标落点</div>' +
         '</div>' +
       '</div>' +
-      /* ══ ★★ 2026-11-18：场景图加载遮罩。**必须紧跟 bg-img**（DOM 顺序不影响，
-         但这样读代码的人一眼能看到它盖的是谁）。纯黑 + 「加载中」三个大字，
-         由 thSceneLoadingShow/Hide 控制；细节与理由见 CSS 那段长注释。 */
+      
+
+
       '<div class="th-scene-loading" id="th-scene-loading">' +
         '<span class="th-ld-ring"></span>' +
         '<span class="th-scene-loading-text">场景图加载中</span>' +
       '</div>' +
-      /* ══ ★ 2026-11-21 瘦身（作者：「只保留年月日时间、精力值、钱、季节，多余的删掉」）══
-         原来四行：名字 + 模式 + 节庆 / 地点 + 第几天 + 时刻 / 钱 + 精力 / 季节天气 + 篇章。
-         现在两行：
-           ① 2018年7月26日 · 14:20
-           ② 🌸 春 · ⚡ 90/100 · 💰 800
-         删掉：名字、纯爱/牛头胶囊、节庆、地点标签、篇章、天气、周几。
-         ⚠ 折叠键保留；`.is-folded` 只藏第二行。 */
+      
+
+
+
+
+
+
       '<div class="th-gal-status-card" id="th-gal-status-card">' +
         '<div class="ts-avatar"><span class="ts-avatar-q">?</span></div>' +
         '<div class="ts-body">' +
@@ -14929,8 +14937,8 @@ function buildShellDOM() {
             '<span class="ts-energy" data-ts-energy>⚡ 100 / 100</span>' +
           '</div>' +
         '</div>' +
-        /* ★ 2026-11-21：折叠键挪到 ts-body **外面** —— 折叠时整个 body 藏起来，
-           按钮必须还活着，否则收起来就再也打不开了。 */
+        
+
         '<button type="button" class="ts-fold" id="th-card-fold" title="收起 / 展开状态面板">‹</button>' +
       '</div>' +
       /* 2026-12-06：小地图下架，换成「切换场景」按钮（点开场景卡） */
@@ -14945,13 +14953,13 @@ function buildShellDOM() {
         '</div>' +
         '<div class="th-mm-body">' +
           '<div class="th-mm-canvas" id="th-mm-canvas"></div>' +
-          /* ★ v165d：小地图「里面那张图」的缩放 —— 玩家原话：
-             「然后小地图的里面大小可以调节，注意，别和展开的地图搞混了，
-              地图是地图，小地图是小地图，也注意，是里面，不是小地图大小，
-              是小地图里面的地图的大小。」
-             所以：外框 .th-gal-minimap 的宽高恒定 128px 不变，
-             变的只是 SVG 的 viewBox 窗口 —— 窗口收窄＝图放大，矢量重排，不糊。
-             按钮放底栏右侧，不压在画布上，免得挡住地点格。 */
+          
+
+
+
+
+
+
           '<div class="th-mm-foot">' +
             '<span class="th-mm-place">开场白</span>' +
             '<span class="th-mm-zoom">' +
@@ -15000,8 +15008,8 @@ function buildShellDOM() {
         '</div>' +
       '</div>' +
 
-      /* ★ v116：说话立绘层（默认空着、不显示）。由 DialogueReader.render 单独控制，
-         和现场立绘层是两个东西 —— 现场立绘是"这个地点有谁"，这一层是"现在谁在说话"。 */
+      
+
       '<div class="th-gal-dlg-char-layer">' +
         '<div class="th-gal-standing-stage is-solo">' +
           '<div class="th-gal-standing-slot th-gal-dlg-slot"></div>' +
@@ -15013,9 +15021,9 @@ function buildShellDOM() {
         '<div class="th-gal-dialogue-name" hidden></div>' +
         '<div class="th-gal-dialogue-floating-tools">' +
           '<span class="th-gal-dialogue-page-indicator">1 / 1</span>' +
-          /* ★ v120：回顶 —— 一键回到这一楼的第一页。
-             放在「上页」左边，顺序是 回顶 → 上页 → 关，
-             越靠左越“往回退得更狠”，跟直觉一致。 */
+          
+
+
           '<button type="button" class="th-gal-dialogue-btn th-gal-dialogue-top" title="回到第一页" hidden>⤒ 回顶</button>' +
           '<button type="button" class="th-gal-dialogue-btn th-gal-dialogue-prev" title="返回上一页">⬅ 上页</button>' +
           '<button type="button" class="th-gal-dialogue-btn th-gal-dialogue-close" title="关闭对话框">✕</button>' +
@@ -15023,9 +15031,9 @@ function buildShellDOM() {
         '<div class="th-gal-dialogue-body"></div>' +
       '</div>' +
 
-      /* ★ v145：节日过场层。挂在 viewport 里、对话框之后 ——
-         这样它天然盖在对话框（z 80）之上，跟着壳一起进出全屏。
-         内容全部由 JS 现填，这里只留骨架。 */
+      
+
+
       '<div class="th-gal-fest-scene" id="th-gal-fest-scene" hidden>' +
         '<div class="th-fest-curtain">' +
           '<div class="th-fest-seal th-gal-fest-icon"></div>' +
@@ -15040,40 +15048,40 @@ function buildShellDOM() {
         '</div>' +
       '</div>' +
 
-      /* ★ v120：屏幕右下角的「打开关掉的选项」。
-         必须放在 .th-gal-shell-viewport **里面** —— 用户说的「脚本的显示屏幕」就是这块，
-         放外面会跑到控制栏那一行去，全屏时反而看不见。 */
+      
+
+
       '<button type="button" class="th-gal-choice-recall" title="选项面板被收起来了，点这里重新打开" hidden>🧭 打开关掉的选项</button>' +
     '</div>' +
 
     /* 控制舱 */
     '<div class="th-gal-control-deck is-hid">' +
-      /* ★ v42：观察 / 闲逛 去掉；原来观察的位置换成「主角信息」；
-         对话框按钮改成字号那种蓝框，开着的时候高亮 */
+      
+
       '<div class="th-gal-shell-quick-acts">' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-hero" title="看看自己的状态">🧍 主角信息</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-history" title="查看 / 编辑 / 删除历史楼层">🕘 查看历史楼层</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-cheat" title="修改器：精力值 / 零花钱 / 任何人的好感度与恶堕值">🔧 修改器</button>' +
-        /* ★ 2026-11-18 作者：「推演改为默认关闭」。
-           按钮留在 DOM 里（绑定代码不变），但默认 hidden + display:none ——
-           既不显示、也不占位、也不会被「其它」分组捡走（那个分组已整个删除）。 */
+        
+
+
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-deduce" hidden style="display:none" title="后台推演外置 AI：点开面板（切场景会自动推演）">🎲 推演</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-reopen-dialogue" title="打开或收起剧情对话框">📜 对话框</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-music-toggle is-playing" title="开关背景音乐">🎵 音乐:开</button>' +
         /* ★ 18:55：按钮名字写全 —— 「➕行 / ➖行」玩家看不出是在调对话框。 */
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-dlg-h" title="把对话框加高一行，字会随框高重新排版">对话框高度+1</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-dlg-h-dec" title="把对话框降低一行">对话框高度-1</button>' +
-        /* ★ 18:55：分页模式彻底下架 —— 按钮不显示了，行为保持默认「铺满」。
-           DLG_PAGE_KEY 里若残留旧值仍会被 dlgPageMode() 读到，所以下面把默认口径钉死。 */
-        /* ★ 2026-11-18：分页方式按钮**彻底删除**（作者：「别搞什么铺满和一句一页」）。
-           DOM 里连这颗按钮都不再生成 —— 留着它「其它」分组会把它捡回去显示。 */
+        
+
+        
+
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-font-size" title="放大界面字号：连续调节，没有档位">🔤 字号+</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-font-size-dec" title="缩小界面字号：连续调节，没有档位">🔤 字号-</button>' +
-        /* ★ 21:45：外置生图插件（智绘姬）产出的插图默认不显示，点这里才切过去，再点切回来 */
-        /* ★★ 2026-11-18：作者原话「把关掉的插图打开」「点插图按钮却弹外置插图已打开」。
-           这颗顶栏最显眼的 🖼 以前叫「兼容智绘姬」=开**外置**生图插件，作者一直把它当
-           「打开插图」按钮点，结果开成外置。现在它改为**内置插图开关**（卡里自带图组），
-           点一下就是打开/关闭被关掉的插图。保留 class 名仅为复用 CSS / 镜像 / 分组归属。 */
+         
+        
+
+
+
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-extillust" title="打开 / 关闭内置插图（卡里自带的图组）">🖼 插图：开</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-toggle-options" title="呼出或隐藏当前前往选项">🧭 选项</button>' +
       '</div>' +
@@ -15083,11 +15091,11 @@ function buildShellDOM() {
       '</div>' +
     '</div>' +
 
-    /* ══════════ ★ v148：功能面板（三栏折叠后，所有按钮都搬到这里） ══════════
-       为什么按钮是 data-th-hudmove="类名" 而不是重新写一遍：
-       原按钮留在控制舱 DOM 里不动（事件委托、刷新逻辑全都还认它们），
-       初始化时把它们的**克隆**挪进面板；点克隆 → 转发给原按钮的 .click()。
-       这样新增 / 改名任何按钮都不用同步两处，永远不会漏。 */
+    
+
+
+
+
     '<div class="th-gal-hud-panel" id="th-gal-hud-panel">' +
       '<div class="th-gal-hud-panel-head">' +
         '<span class="th-gal-hud-panel-title">🎛 功能</span>' +
@@ -15100,7 +15108,7 @@ function buildShellDOM() {
       '</div>' +
     '</div>' +
 
-    /* ★ v137：可拖动 / 缩放的世界地图 modal（放在 root 内，覆盖整个舞台） */
+     
     TH_MAP_MODAL_HTML +
     /* ★ v142：村历面板（挂壳内，跟世界地图同构；全屏时随壳一起进 portal） */
     '<div class="th-gal-calmodal" id="th-gal-calmodal" hidden>' +
@@ -15148,9 +15156,9 @@ function buildShellDOM() {
 }
 
 
-/* ══ ★ v143：全屏容器标记心跳（原先寄生在齿轮心跳里，齿轮删了必须搬出来） ══
-   外置《全屏》脚本开/关时会自己给 body 打/撤 th-stage-portal-on；
-   这里再兜一层，防脚本被拦或时序错开导致弹层级不生效。700ms 一次，开销可忽略。 */
+
+
+
 setInterval(function () {
   try {
     var __doc = (typeof getDoc === 'function') ? getDoc() : document;
@@ -15161,21 +15169,21 @@ setInterval(function () {
 }, 700);
 
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v143：图片自愈器
-   ──────────────────────────────────────────────────────────────────────
-   所有卡内图片都过这里。失败 → 退避重试（1s/2s/4s/8s/16s/32s），
-   重试时加 ?_thr=N 绕过缓存里那条失败记录；成功后写回干净 URL。
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
 var TH_IMG_HEAL_MAX = 6;                 /* 最多重试 6 次 */
 var TH_IMG_HEAL_BASE = 1000;             /* 首次退避 1s */
 var TH_IMG_HEAL_STATE = {};              /* url → { tries, ok, timer, lastErr } */
 
-/* ★ v153：失败图熔断名单。
-   同一张 URL 累计失败 ≥ 3 次，就记进本名单，**本次会话不再请求它**。
-   理由：坏图（404 / 图床挂了 / 被墙）重试一万次也不会变好，
-   而每一次重试都要占一个网络槽 + 一次主线程回调，壳里十几张坏图就是十几条。
-   玩家想救回来，点顶栏「🖼 重载图片」——那个入口会清空本名单。 */
+
+
+
+
+
 var TH_IMG_DEAD = {};
 var TH_IMG_DEAD_LIMIT = 3;
 function thImgIsDead(url) {
@@ -15196,14 +15204,14 @@ function thImgReviveAll() { TH_IMG_DEAD = {}; TH_IMG_HEAL_STATE = {}; }
 function thImgClean(url) {
   return String(url || '').replace(/[?&]_thr=\d+/g, '').replace(/[?&]_threload=\d+/g, '');
 }
-/* ★ v161：重试时轮换 CDN 域名。
-   以前重试只是在同一个域名后面加 _thr 参数 —— 如果卡住的是 jsDelivr 的某个边缘节点，
-   加一百个参数也还是那个节点在拒。实测同一条网络里 cdn.jsdelivr.net 20 秒超时、
-   而 fastly / gcore / testingcf 两秒就回 200，所以按次数换镜像最有效。
-   顺序：cdn → fastly → gcore → testingcf → raw（raw 慢且部分地区不通，排最后兜底）。 */
+
+
+
+
+
 var TH_IMG_HOSTS = ['cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'gcore.jsdelivr.net', 'testingcf.jsdelivr.net', 'raw.githubusercontent.com'];
-/* 全局首选镜像下标。某个镜像连续失败两次就整体切到下一个 ——
-   否则每一张图都要先在那家死节点上白等 5 秒超时，394 张图就是半小时。 */
+
+
 var TH_IMG_PREFER = 0;
 var TH_IMG_HOST_FAILS = {};
 
@@ -15236,7 +15244,7 @@ function thImgMirror(url, n) {
   if (m) { user = m[1]; repo = m[2]; ref = m[3]; rest = m[4]; }
   else if (m2) { user = m2[1]; repo = m2[2]; ref = m2[3]; rest = m2[4]; }
   else {
-    /* ★ gh-proxy 正常时首次保留原址；若失败重试或连续失败 >=2 次，自动切 jsdelivr/raw 镜像 */
+     
     if (!step && TH_IMG_PREFER === 0 && (TH_IMG_HOST_FAILS['gh-proxy.com'] || 0) < 2) return clean;
     user = m3[1]; repo = m3[2]; ref = m3[3]; rest = m3[4];
     if (step > 0) step = step - 1;
@@ -15261,13 +15269,13 @@ function thImgStat(url) {
   return TH_IMG_HEAL_STATE[k];
 }
 
-/* 把一张图挂到指定 <img> 上，失败自愈。
-   ★ 关键：不再用 img.onload = ... 裸写 —— 那样每换一次图就把上一张的
-     回调冲掉，而且失败后没有任何人接手。这里统一 ownership。 */
+
+
+
 function thImgBind(img, url, opts) {
   if (!img || !url) return;
   opts = opts || {};
-  /* ★ TauriTavern (TT酒馆) WebView 发送 tauri.localhost Referer 会被部分图床/代理拒掉，统一 no-referrer */
+   
   try {
     img.referrerPolicy = 'no-referrer';
     if (img.setAttribute) img.setAttribute('referrerpolicy', 'no-referrer');
@@ -15275,10 +15283,10 @@ function thImgBind(img, url, opts) {
   var clean = thImgClean(url);
   var st = thImgStat(clean);
 
-  /* ★ v159：玩家手动点「重载」= 明确的「这张再来一次」。
-     以前这里会被 thImgIsDead 直接拦下（熔断的图一个请求都不发），
-     而且 __thImgTries 只换 URL 才归零 —— 于是点了重载，那张图永远救不回来。
-     fresh 会把熔断计数 / 重试计数一起清零，并换一个新的 bust 号绕开 HTTP 缓存。 */
+  
+
+
+
   if (opts.fresh === true) {
     try { TH_IMG_DEAD[clean] = 0; } catch (eF) {}
     img.__thImgTries = 0;
@@ -15288,8 +15296,8 @@ function thImgBind(img, url, opts) {
     st.tries = 0; st.ok = false; st.lastErr = '';
   }
 
-  /* ★ v153：坏图熔断 —— 本次会话已经判定放弃的 URL，一个请求都不再发。
-     留一个空壳（class 标成 failed）让排版照常，不塌不闪。 */
+  
+
   if (thImgIsDead(clean)) {
     img.classList.remove('th-img-loading');
     img.classList.add('th-img-failed');
@@ -15302,26 +15310,26 @@ function thImgBind(img, url, opts) {
     return;
   }
   img.__thImgUrl = clean;
-  /* ★ v153：**不要**把 __thImgTries 归零。
-     以前这一行让「同一张坏图」每 700ms 就被重新给满 6 次重试预算
-     （1s/2s/4s/8s/16s/32s 一整轮），壳里同时挂着的任何一张失败图
-     都在无休止地重试，主线程与网络一起被拖死 —— 这就是「疯狂闪」的燃料。
-     现在：换了 URL 才归零；同一张 URL 的重试次数跨调用累计，
-     到顶之后走 th-img-failed 分支安静下来，等玩家手动点「重载图片」。 */
+  
+
+
+
+
+
   if (img.__thImgUrlPrev !== clean) { img.__thImgTries = 0; img.__thImgUrlPrev = clean; }
   if (opts.silent !== true) img.classList.add('th-img-loading');
 
-  /* ★ v163：每次绑定领一个序号。查缓存是异步的 ——
-     如果 200ms 内玩家又换了场景，旧那张的缓存结果回来时必须作废，
-     否则会把「已经切走的上一个场景」重新贴回 img 上（经典竞态）。 */
+  
+
+
   var bindSeq = (img.__thBindSeq || 0) + 1;
   img.__thBindSeq = bindSeq;
 
-  /* ══ ★ v159：和批次预取统一成同一套「超时即重载」══
-     以前 DOM 里这张图只有 onerror 才会重试。图床半开连接时既没有 load
-     也没有 error，图片就永远挂着 —— 重载按钮对它完全无效，
-     这就是「批次有 5 秒看门狗、绑定这条路什么都没有」的由来。
-     现在：5 秒没 load 也没 error → 换 burst URL 立刻重来，最多 TH_IMG_STALL_MAX 次。 */
+  
+
+
+
+
   var watch = null;
   function clearWatch() { if (watch) { clearTimeout(watch); watch = null; } }
   function bustNo() {
@@ -15348,9 +15356,9 @@ function thImgBind(img, url, opts) {
     img.classList.remove('th-img-failed');
     st.ok = true; st.tries = 0; st.lastErr = '';
     if (st.timer) { clearTimeout(st.timer); st.timer = null; }
-    /* ★ v163：缓存命中后这张图的 src 是 blob: URL。
-       位图已经解码进内存，**这时候 revoke 不会让画面消失**（标准行为），
-       但能立刻把几十 MB 的 blob 引用放掉 —— 不 revoke 就是每张图泄漏一份。 */
+    
+
+
     if (img.__thObjUrl) {
       try { URL.revokeObjectURL(img.__thObjUrl); } catch (eRv) {}
       img.__thObjUrl = '';
@@ -15362,10 +15370,10 @@ function thImgBind(img, url, opts) {
   };
   img.onerror = function () {
     clearWatch();
-    /* ★ v163：blob: 解码失败 ≠ 图床坏了。
-       缓存里可能存了一条损坏的响应（下载被中途 abort 时写过半截）。
-       这时候绝对不能记「图床失败」（会把整个 CDN 切走），
-       而是删掉这条坏缓存，立刻走网络重下一次。 */
+    
+
+
+
     if (img.__thObjUrl) {
       try { URL.revokeObjectURL(img.__thObjUrl); } catch (eRb) {}
       img.__thObjUrl = '';
@@ -15403,13 +15411,13 @@ function thImgBind(img, url, opts) {
     armWatch();
   }
 
-  /* ══ ★ v163：真正的缓存命中路径 ══
-     以前这里**只有** goNet 一条路 —— CacheStorage 里就算存满了整卡素材，
-     渲染也永远绕开它，每次换场景都是重新下 0.5~3MB。
-     这就是玩家说的「素材加载完全就是骗人的，一丁点缓存都没有」。
-     现在：先 thCacheGet（本地磁盘，2~10ms）→ 命中就 img.src = objectURL；
-           未命中 / 超过 TH_CACHE_PROBE_MS / 环境不支持 → 落回 goNet，行为与旧版一致。
-     fresh（玩家手动点「重载」）故意不读缓存 —— 重载就该是真的重新下。 */
+  
+
+
+
+
+
+
   var cacheWanted = (opts.cache !== false)
     && (opts.fresh !== true)
     && thCacheSupported()
@@ -15443,25 +15451,25 @@ function thImgBind(img, url, opts) {
   });
 }
 
-/* 预加载一张图（不进 DOM，只用来占浏览器缓存）。
-   resolve(true/false)，永远不 reject，带同样的退避重试。 */
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v149：素材磁盘缓存（CacheStorage）
-   ──────────────────────────────────────────────────────────────────────
-   玩家要的「下载到浏览器缓存、不进相册、能秒加载」= 这个。
 
-   为什么是 Cache API 而不是 localStorage：
-     localStorage 配额 5MB 且只能存字符串（还要 base64 膨胀 33%），
-     67MB 的图库一张都装不下。CacheStorage 是按 origin 给的磁盘配额，
-     存 Blob 原样，读的时候直接喂给 <img> 的 blob URL 或直接设 src。
 
-   为什么读缓存比走网络快一个数量级：
-     走网络 = DNS + TLS + CDN 节点 + 67MB 传输（首开）
-     读缓存 = 本地磁盘 + 解压，几十毫秒，且不占并发连接数。
 
-   缓存键：图 URL 去掉所有 ?_thr= / ?v= 之类的破缓存参数。
-     不加这一步，每次重试都会生成新键，缓存永远命中不了。
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_CACHE_NAME = 'th-gal-img-v1';
 var TH_CACHE_BUDGET = 320 * 1024 * 1024;   /* 320MB 预算，超了按最旧清 */
 var _thCacheReady = null;                  /* Promise<cache|null> */
@@ -15489,7 +15497,7 @@ function thCacheKey(url) {
   try {
     var u = String(url || '').trim();
     if (!u) return '';
-    /* 只剥 ?_thr= / ?v= / ?t= 这几个我们自己加的，别的参数（如果有）保留 */
+     
     u = u.replace(/([?&])_thr=\d+(&?)/g, function (m, p1, p2) { return p2 ? p1 : ''; });
     u = u.replace(/([?&])(v|t|_)=\d+(&?)/g, function (m, p1, p2, p3) { return p3 ? p1 : ''; });
     /* 清掉尾部残留的 ? 或 & */
@@ -15514,28 +15522,28 @@ function thCacheGet(url) {
   }).catch(function () { _thCacheStats.err++; return ''; });
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v157：单张 5 秒闸门 —— 「卡在某一张超过 5 秒就立马重载这一张」
-   ──────────────────────────────────────────────────────────────────────
-   TH_IMG_STALL_MS  单张等待上限（毫秒）
-   TH_IMG_STALL_MAX 单张最多重载几次（不含首次）。3 次 = 首次 + 3 次重载，
-                    最坏 20 秒后判失败，落到「重试」按钮，不会无限拖。
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
 var TH_IMG_STALL_MS = 5000;
 var TH_IMG_STALL_MAX = 3;
-/* ★ v163：查本地缓存的时间上限。CacheStorage 正常 2~10ms 就回，
-   但隐私模式 / 磁盘忙的时候偶尔会拖到几百毫秒 —— 不能让整个画面为它排队。
-   超过这个值就放弃缓存、直接走网络（晚到的缓存结果会被丢弃）。 */
+
+
+
 var TH_CACHE_PROBE_MS = 160;
 var TH_IMG_STALL_STAT = { stalls: 0, reloaded: 0, gaveUp: 0, aborts: 0 };
 
-/* 带硬超时的 fetch：
-   ① 有 AbortController → 真 abort，把挂住的连接从浏览器连接池里放出来
-      （只 race 不 abort 是不够的：挂住的连接仍占着每域 6 个槽，
-        并发里挂够 6 张，后面的图全部排队，看起来还是卡死）
-   ② 没有 AbortController → 用 Promise.race 兜底，至少让 Promise 能 settle
-   ③ 超时一律抛 Error('STALL')，和真正的 404 / CORS 错误区分开，
-      调用方据此决定「重载」还是「直接判失败」 */
+
+
+
+
+
+
+
 function thFetchDeadline(url, opts, ms) {
   var lim = ms || TH_IMG_STALL_MS;
   var ctl = null, timer = null;
@@ -15566,11 +15574,11 @@ function thCachePut(url) {
     if (!cache) return false;
     return cache.match(key).then(function (hit) {
       if (hit) { _thCacheStats.hit++; return true; }
-      /* ★ v157：原来是裸 fetch，图床半开连接会让整个闸门永久卡住。
-         换成 5 秒硬超时；超时会真 abort 掉连接，再由批次层重载这一张。
-      ★ 补丁 B：缓存键用 key（剥干净，不产生重复条目），
-        网络请求用 netUrl（带 _thr=N 时绕开卡住的 CDN 边缘节点）。
-        两者分开，才叫真的「重载」。 */
+      
+
+
+
+
       var netUrl = String(url || key);
       return thFetchDeadline(netUrl, { mode: 'cors', credentials: 'omit' }, TH_IMG_STALL_MS).then(function (res) {
         if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
@@ -15648,27 +15656,27 @@ function thCacheInfo() {
   }).catch(function () { return { supported: true, ready: false }; });
 }
 
-/* ★ v149 引入、★ v150 精简：预加载统一走 thImgPreloadNet。
-   ─────────────────────────────────────────────────────────────────────
-   v149 的写法是「thImgPreload 先 thCacheGet 解码一次 → 命中就返回；
-   未命中再 thImgPreloadNet，而它内部又 thCachePut → thCacheGet → 再解码一次」。
-   结果：**缓存命中时要解码两遍**（两个 blob URL + 两次 Image 解码）。
-   一张 2848×1600 的 JPEG 解码约 15~40ms，几十张叠起来就是几百毫秒到 1 秒的
-   纯浪费 —— 闸门那条进度条就是被这些"看不见的重复"拖长的。
 
-   v150 把「查缓存 / 联网 / 存缓存 / 解码确认」全部收进 thImgPreloadNet
-   一处：命中就直接用那份 blob 解码一次，未命中 fetch 一次、存一份、解码一次。
-   这里只留一个入口，别再往里加第二套判断。 */
+
+
+
+
+
+
+
+
+
+
 function thImgPreload(url, tries) {
   var clean0 = thImgClean(url);
   if (!clean0) return Promise.resolve(false);
   /* 内存里已经确认过的，直接过（零 IO） */
   var st0 = thImgStat(clean0);
   if (st0.ok) return Promise.resolve(true);
-  /* ★ v157：这里原来传 clean0，把批次层重载时加的 _thr=N 抹掉了，
-     4 次「重载」其实都请求同一个 URL。改传原始 url ——
-     thImgStat / thCacheKey 内部本来就会 clean，状态与缓存键仍然稳定，
-     但走到 fetch 那一层时能换一条路，绕开卡住的 CDN 边缘节点。 */
+  
+
+
+
   return thImgPreloadNet(url, tries);
 }
 
@@ -15683,24 +15691,24 @@ function thCacheDelete(url) {
 }
 
 /* 走网络那一支（就是老版本的逻辑，但超时/重试都收紧了，成功后写缓存） */
-/* ★ v150：网络预加载改成「一次 fetch 同时完成下载 + 解码确认 + 存缓存」。
-   ─────────────────────────────────────────────────────────────────────
-   ★ 之前为什么慢（真凶，玩家从 v147 骂到 v150 就是这个）：
-     ① thImgPreloadNet 用 new Image() 下载一次 → onload
-     ② onload 里再调 thCachePut(clean) → **又 fetch 一次同一张图**
-     ③ fetch 是另一条连接（不同 PU 优先级、不同连接池），
-        而 Image 已经吃掉了浏览器 HTTP 缓存命中率 —— 等于每张图下两遍。
-     50 张 × 平均 0.5MB × 2 遍 = 50MB，这才是"要加载特别久"的账。
 
-   ★ 现在：直接 fetch → 拿到 Response → ① clone 一份进 CacheStorage
-                                    ② 原 response 转 blob 喂 Image 解码确认
-   一次网络请求干完三件事，磁盘/HTTP 缓存只有一个入口。
-   失败（CORS / 404）才回落到老的 new Image() 路径 —— 那条路径至少还能出图。
-   ───────────────────────────────────────────────────────────────────── */
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thImgPreloadNet(raw, tries) {
-  /* ★ v157：参数改叫 raw —— 它可能带 _thr=N（重载），不能在这里 clean。
-     thImgStat / thCacheGet / thCacheDelete 内部都会自己 clean，
-     只有 thCachePut 需要拿到原始串去发网络请求。 */
+  
+
+
   var clean = thImgClean(raw);
   var st = thImgStat(clean);
   if (st.ok) return Promise.resolve(true);
@@ -15760,8 +15768,8 @@ function thImgPreloadImg(clean, tries) {
       if (ok) { st.tries = 0; st.lastErr = ''; }
       resolve(ok);
     };
-    /* ★ v157：9s → 5s，和单张闸门一致。批次层看门狗也会在 5 秒时把它作废重载，
-       这里再留一层，保证单张调用（不走 prefetch 的路径）也不会挂死。 */
+    
+
     var timer = setTimeout(function () { if (!done) { try { probe.src = ''; } catch (eC) {} retry(); } }, TH_IMG_STALL_MS);
     function retry() {
       if (done) return;
@@ -15785,8 +15793,8 @@ function thImgPreloadImg(clean, tries) {
   });
 }
 
-/* 收集「本篇章当前会用到」的全部图片 URL —— 重载按钮 / 后台预热用。
-   注意：**开局闸门不再等这一整份清单**（见 thImgUrlsCritical）。 */
+
+
 function thImgUrlsForArc(arc) {
 if(kxqGame)return Object.values(summerData.urls);
   var a = normArc(arc || '夏日乡间');
@@ -15798,8 +15806,8 @@ if(kxqGame)return Object.values(summerData.urls);
     if (out.indexOf(c) >= 0) return;
     out.push(c);
   };
-  /* ① 季节底图（标题屏用的那张按季节走的图；**开场白自己不再有场景图**，
-        见 SCENE_IMGS 顶部注释） */
+  
+
   try { push(seasonSceneUrl('开场白')); } catch (e1) {}
 
   /* ② 场景图：按篇章挑 */
@@ -15813,15 +15821,15 @@ if(kxqGame)return Object.values(summerData.urls);
         push(g.day); push(g.dusk); push(g.night);
       });
       push(APARTMENT_EXTERIOR_IMG); push(CONVENIENCE_STORE_IMG); push(APARTMENT_CORRIDOR_IMG);
-      /* ★ v165f：便利店整套 15 张也进预热池。
-         为什么整批推而不是只推当下这一张：玩家在公寓篇会一直走动，
-         季节换、天黑了、进出店都要换图，只预一张等于每次换都要现拉，
-         第一次进店必然白一下。15 张压完才 2.44MB，一次推完更划算。
-         （push 自带去重，重复推不会重复加载。） */
+      
+
+
+
+
       try {
-        /* ★ 05:58 玩家反馈：图太多、白白加载其他三个季节。
-           现在只预载**当前季节**那一套；其余季节等真的换季了再拉
-           （换季是月份驱动的，一年最多三次，现拉一张的代价远小于常驻三倍）。 */
+        
+
+
         var _seNow0 = thSeasonForPreload();
         var _gConv = CONVENIENCE_FRONT_SETS[_seNow0];
         if (_gConv) { push(_gConv.day); push(_gConv.dusk); push(_gConv.night); }
@@ -15832,10 +15840,10 @@ if(kxqGame)return Object.values(summerData.urls);
       Object.keys(SHRINE_IMG_SETS || {}).forEach(function (k) {
         var g = SHRINE_IMG_SETS[k];
         if (!g) return;
-        /* ★ 05:58：四季档以前是**四季全推**，神社十几个场景 × 3 档 × 3 季
-           = 上百张图，玩家一进神社就在后台拉几十 MB。
-           现在只推当前季节那一档；没这个季节的档才退回基础档。
-           其他季节真的到了当场再拉（不会白屏，只是那一下要等图）。 */
+        
+
+
+
         var _seNow1 = thSeasonForPreload();
         var _sub = (g.seasons && g.seasons[_seNow1]) || null;
         if (_sub) {
@@ -15852,7 +15860,7 @@ if(kxqGame)return Object.values(summerData.urls);
       Object.keys(VILLAGE_ROOM_IMGS).forEach(function (k) { push(VILLAGE_ROOM_IMGS[k]); });
       Object.keys(SCENE_IMG_SETS).forEach(function (k) {
         var g = SCENE_IMG_SETS[k];
-        /* 乡村篇只用这几组：玄关 / 客厅 / 厨房 / 浴室 / 主卧 / 次卧 / 杂物 / 阳台 / 公园 / 商店 */
+         
         if (!/^(entry|living|kitchen|bath|room_main|room_2nd|storage|balcony|park|shop_front|shop_in)$/.test(k)) return;
         push(g.day); push(g.dusk); push(g.night);
       });
@@ -15879,31 +15887,31 @@ if(kxqGame)return Object.values(summerData.urls);
   return out;
 }
 
-/* ★ v154：全量素材清单 —— 开局必须把这些**全部**下载完才准进游戏。
-   ══════════════════════════════════════════════════════════════════════
-   玩家原话：「这么多图，就加载四十有鸡巴用，开局必须百分百，
-   一定要全部所有插图和立绘和场景图全部下载完才能玩。」
 
-   以前走的是 thImgUrlsCritical —— 只等首屏 8~12 张，剩下的进游戏后慢慢补，
-   于是玩家一进场就看见一堆空洞 / 半张图 / 换季时才蹦出来。
 
-   这个函数不挑篇章，把三份图源摊平。**但它有两种模式**，别混用：
 
-     `thImgUrlsEverything()`        —— **开局闸门用**。场景图只取当前季节，
-                                        插图完全不进（见下面 pushSet / ③ 的注释）。
-     `thImgUrlsEverything('all')`   —— **「🖼 重载全部」按钮用**。真·全量：
-                                        四季全推 + 插图全推。玩家主动点的，等得起。
 
-   ⚠ 2026-11-15 之前这里只有一种行为（全量），开局闸门直接吊在它上面，
-     于是每个玩家开局都要下 300+ 张、光插图就上百 MB。玩家原话
-     「别鸡巴加载这么多」「以他妈当前季节为主」。加 opts 就是为这件事。
 
-     ① 场景图：SCENE_IMGS + SCENE_IMG_SETS 每一档 + SHRINE_IMG_SETS
-                + SEASON_SCENE_IMGS + SEASON_WEATHER_IMGS + NIGHT_IMGS
-                + VILLAGE_ROOM_IMGS + 常量底图
-     ② 立绘：CHAR_STANDINGS_MULTI / NEW_ART_STANDINGS / CHAR_STANDINGS
-     ③ 插图：只在 'all' 模式下才扫（GALLERY_POOLS / NEW_ART_GALLERY_POOLS）
-   去重后返回。不认识的键一律跳过，绝不抛错把开局卡死。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thImgUrlsEverything(opts) {
   var wantAll = (opts === 'all' || (opts && opts.all === true));
   var out = [];
@@ -15919,26 +15927,26 @@ function thImgUrlsEverything(opts) {
   };
   var pushSet = function (g) {
     if (!g || typeof g !== 'object') return;
-    /* ══ ★ 2026-11-15 23:55：**只取当前季节那一套，不再四季全推** ════════
-       玩家原话：「别鸡巴加载这么多」「以他妈当前季节为主」。
+    
 
-       ── 原来错在哪 ──────────────────────────────────────────────────
-       旧实现是：先 push 基础档的 day/dusk/night，再把 seasons 下的
-       **每一季**递归进去全 push。而神社后山那 19 个场景的基础档
-       本身就是「夏」那套（shrine_summer），seasons 里又放了春/秋/冬 ——
-       ⇒ 不管玩家选哪个季节，**夏 + 春 + 秋 + 冬四套全被装进开局清单**。
-       19 场景 × 3 档 × 4 套 = 228 张，一张 0.5~1MB，开局直接几百 MB 起。
 
-       ── 现在怎么取 ──────────────────────────────────────────────────
-       有 seasons 的组：
-         · 当前季有图 ⇒ 只用当前季那三档（**基础档连同它的夏图一起丢掉**）
-         · 当前季没图 ⇒ 退回基础档三档
-       没有 seasons 的组：照旧用基础档三档。
-       判据统一走 thSeasonForPreload() —— 和 thImgUrlsForArc 用同一个季节，
-       不许这里一套那里一套（判据必须单一）。
 
-       ⚠ 别为了「保险」把别的季节也塞回来。换季是月份驱动的，一年最多三次，
-         真换季了现拉那几张，代价远小于每个玩家开局都多下三倍。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     var seNow = '夏';
     try { seNow = thSeasonForPreload() || '夏'; } catch (eSe) { seNow = '夏'; }
 
@@ -15965,8 +15973,8 @@ function thImgUrlsEverything(opts) {
       push(g.day); push(g.dusk); push(g.night);
     }
 
-    /* 组里其它非季节的散装键（暂时没有，留着兜住以后新加的字段）。
-       ⚠ 这里**必须跳过 seasons**，否则又把四季扫回来了。 */
+    
+
     for (var k in g) {
       if (k === 'name' || k === 'day' || k === 'dusk' || k === 'night' || k === 'seasons') continue;
       var v = g[k];
@@ -16006,22 +16014,22 @@ function thImgUrlsEverything(opts) {
   try { pushDeep(NEW_ART_STANDINGS); } catch (e21) {}
   try { pushDeep(CHAR_STANDINGS); } catch (e22) {}
 
-  /* ── ③ 插图（07 脚本的两个池，跨脚本读 HOST） ──
-     ══ ★ 2026-11-15 23:58：**插图不再进开局清单** ═══════════════════════
-     玩家原话：「别鸡巴加载这么多」。插图和场景图性质完全不同：
+  
 
-       · 场景图：一进场就要画面，没有就是黑底 ⇒ 必须预载
-       · 插图：只在模型写出插图标签时才弹，**开局几分钟内通常一张都不出**
 
-     而插图池是这两个池里最大的一块（旧池 496 张、新池另算），
-     一张 0.6~1MB ⇒ 光插图就上百 MB。开局把它全下完，纯属白等。
 
-     现在插图交给 thImgWarmBoot（进游戏后后台慢慢灌，一次 6 张不抢带宽），
-     真要用某张时它大概率已经在缓存里；没赶上就现拉那一张，
-     代价远小于「所有人开局先等几百张」。
-     「🖼 重载全部」按钮照旧能拉全量 —— 那是玩家主动点的，等得起。
 
-     ⚠ 别看到这里空着就"顺手补回来"。这是本次改动的正题，不是漏写。 */
+
+
+
+
+
+
+
+
+
+
+
   if (wantAll) {
     try {
       var gp = (typeof GALLERY_POOLS !== 'undefined' && GALLERY_POOLS) ? GALLERY_POOLS
@@ -16038,28 +16046,28 @@ function thImgUrlsEverything(opts) {
 
   return out;
 }
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v150：开局闸门的「首屏必看」子集
-   ──────────────────────────────────────────────────────────────────────
-   玩家从 v147 骂到 v150：「开局前拉取场景图和立绘要加载特别久，甚至会卡住」。
 
-   根因不是网络慢，是**清单太大**：实测夏日乡间 50 张 / 公寓 41 张 / 神社 30 张，
-   闸门非要全部下完才放行。按 0.5MB 一张算就是 25MB，CDN 再快也得几十秒；
-   中间只要有一张卡 9 秒超时，进度条就肉眼可见地停住 —— 这就是"卡住"。
 
-   但开局那一屏真正需要什么？
-     · 当前篇章第一屏的场景图（**开场白那一屏已经不再有场景图** ——
-       2026-11-18 作者要求删掉，它只剩 CSS 暗和纸底，所以这里也不等它了）
-     · 当前篇章会先开口的 1~2 个人（有立绘才不像 PPT）
-     · 季节底图（标题页背景用）
 
-   其余（其它场景、其它时段、其它人的立绘）进游戏后**根本不会立刻用上** ——
-   thImgWarmBoot 已经在后台慢慢灌缓存了（30 秒后开始，一次 6 张不抢带宽）。
-   所以闸门只等这一小撮，剩下的全部推给后台。
 
-   实测这套下来闸门清单从 50 张降到 8~12 张，**进入时间从几十秒压到 3~6 秒**，
-   而且命中过缓存的玩家（第二次以后）基本是秒进。
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thImgUrlsCritical(arc) {
   var a = normArc(arc || '夏日乡间');
   var out = [];
@@ -16071,11 +16079,11 @@ function thImgUrlsCritical(arc) {
     out.push(c);
   };
 
-  /* ① 标题屏底图（按季节走；**开场白自己不再有场景图**，见 SCENE_IMGS 顶部注释） */
+   
   try { push(seasonSceneUrl('开场白')); } catch (e1) {}
 
-  /* ② 当前时段会立刻出现的场景（不多拿，只拿"此刻"那一档）
-     —— 进游戏后玩家第一眼看的就是这些，别的时段等真到了再说。 */
+  
+
   try {
     var b = (typeof timeBucket === 'function') ? timeBucket() : 'day';
     var pickB = function (g) {
@@ -16092,13 +16100,13 @@ function thImgUrlsCritical(arc) {
       pickB(SCENE_IMG_SETS['apartment_gate']);
       pickB(SCENE_IMG_SETS['apartment_hall']);
       push(APARTMENT_EXTERIOR_IMG); push(APARTMENT_CORRIDOR_IMG);
-      /* ★ v165f：开局闸门只等**当下这一张**便利店图（不是 15 张）。
-         理由跟上面立绘一样：闸门是为了「第一屏不白」，不是把整个仓库搬下来。
-         当下是夏天白天就只等 summer_day，冬天黑夜就只等 winter_night。 */
+      
+
+
       try {
-        /* ★ 06:47：以前这里读的是 thSeasonOf()（入局后才有的变量），
-           开局闸门跑在入局**之前**，读不到就回落夏 —— 于是永远在拉夏天那套。
-           现在改用 thSeasonForPreload()（开局页选中就记下了）。 */
+        
+
+
         var seNow = thSeasonForPreload();
         var fset = CONVENIENCE_FRONT_SETS[seNow] || CONVENIENCE_FRONT_SETS['夏'];
         pickB(fset); pickB(CONVENIENCE_INNER_SETS);
@@ -16106,16 +16114,16 @@ function thImgUrlsCritical(arc) {
     } else if (a === '神社') {
       /* 神社篇第一屏是鸟居长廊 / 大院 */
       var g1 = (SHRINE_IMG_SETS || {})['tunnel'], g2 = (SHRINE_IMG_SETS || {})['yard'];
-      /* ★ 06:47 关键：这里以前直接把 g1 丢给 pickB —— 那是**基础档**（夏天）。
-         神社的场景图是「基础档=夏 + seasons 里放春/秋/冬」，
-         所以无论玩家选哪个季节，闸门都会去拉夏天的图。
-         现在先按当前季节取子档，没有子档才退回基础档。 */
+      
+
+
+
       var _seC = thSeasonForPreload();
       var _s1 = (g1 && g1.seasons && g1.seasons[_seC]) || g1;
       var _s2 = (g2 && g2.seasons && g2.seasons[_seC]) || g2;
       pickB(_s1); pickB(_s2);
     } else {
-      /* 夏日乡间第一屏是乡村小路 / 自家前院（**开场白那一屏已经不再有图**，见 SCENE_IMGS 顶部注释） */
+       
       push(SCENE_IMGS['乡村小路']);
       push(SCENE_IMGS['西村太郎家·前院']);
       pickB(SCENE_IMG_SETS['entry']);
@@ -16123,9 +16131,9 @@ function thImgUrlsCritical(arc) {
     }
   } catch (e3) {}
 
-  /* ③ 立绘：只等**头两个人**，不是全员
-     开局第一屏不可能七个人一起出场；先把最可能开口的一两位备好，
-     剩下的等玩家真遇到她时，thImgBind 自己会拉（那条链路本来就有自愈）。 */
+  
+
+
   try {
     var first2 = [];
     if (a === '公寓') first2 = ['神谷奈绪', '桃崎千鹤'];
@@ -16140,23 +16148,23 @@ function thImgUrlsCritical(arc) {
 
 /* ══ 加载层（开局闸门 / 手动重载共用） ══ */
 function thImgGateDoc() { try { return (typeof getDoc === 'function') ? getDoc() : document; } catch (e) { return document; } }
-  /* ══ ★★ 2026-11-18：挂载点的唯一真相 —— **游戏壳**，不是 body ══════════
-     作者原话：「加载素材的弹层没有在游戏界面里，而是超出屏幕外」。
+  
 
-     ── 挂在 body 上为什么会飞出去 ─────────────────────────────────
-     脚本跑在酒馆助手的隐藏 iframe 里时，`body` 的高度 = iframe 的内容高度
-     （随楼层数增长，几千 px）。`position: fixed; inset: 0` 在这份 document 里
-     铺满的是**那整张 iframe**，`align-items: center` 于是把弹层居中到
-     iframe 的正中 —— 而玩家屏幕只看见 iframe 顶部的一小块。
-     另一半情况：宿主给某个祖先套了 `zoom` / `transform`，
-     fixed 的包含块被那个祖先逮住，同样偏移。
 
-     ── 现在 ────────────────────────────────────────────────────
-     壳在就挂进壳（`position: absolute; inset: 0`，包含块 = 壳，跟画面完全重合，
-     全屏时壳被搬家、弹层作为子节点自动跟着走）；
-     壳还没有（极早期 / 开局前点重载）才退回 body，这时那个 fixed 兜底才有用。
-     ⚠ 幂等：每次都重新确认一遍父节点。壳被重建 / 被全屏搬家之后，
-       弹层如果还挂在旧 body 上就又飞了 —— 所以**每次 open 都重新挂一次**。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thImgGateHost(el) {
   try {
     var doc = thImgGateDoc();
@@ -16221,8 +16229,8 @@ function thImgGateSet(p) {
 function thImgGateOpen(sub, title) {
   var el = thImgGate();
   if (!el) return;
-  /* 全屏搬运 / 壳重建之后，弹层可能还挂在旧父节点上 —— 每次开都重新归位。
-     这是「第一次修好了、第二次全屏后又飞出屏幕」的根治点。 */
+  
+
   try { thImgGateHost(el); } catch (eH) {}
   el.removeAttribute('hidden');
   thImgGateDoc().body.classList.add('th-img-gate-on');
@@ -16245,8 +16253,8 @@ function thImgGateBusy() {
   return !!(el && !el.hasAttribute('hidden') && el.classList.contains('is-on'));
 }
 
-/* 并发拉一批（限速 6，别把图床打爆）。
-   onTick(done, total, failedList) 每次完成一张就回调。 */
+
+
 function thImgPrefetch(urls, onTick, concurrency) {
   var list = (urls || []).slice();
   var total = list.length;
@@ -16269,13 +16277,13 @@ function thImgPrefetch(urls, onTick, concurrency) {
       }
     }
 
-    /* ★ v157：单张看门狗。
-       每张图有自己独立的 5 秒计时；到点没结果就把「这次尝试」作废，
-       立刻换 bust URL 重载这一张，最多 TH_IMG_STALL_MAX 次。
+    
 
-       作废机制是关键：被作废的那次 Promise 迟早会 resolve（比如底层 abort 后
-       终于返回了），必须用「每次尝试各自一个 dead 标志」把迟到的结果丢掉，
-       否则 done 会 +2、running 会 -2，进度条直接乱掉。 */
+
+
+
+
+
     function loadOne(u) {
       var attempt = 0;
       var finished = false;          /* 整张是否已交付结果 */
@@ -16300,17 +16308,17 @@ function thImgPrefetch(urls, onTick, concurrency) {
           dead = true;
           if (timer) clearTimeout(timer);
           if (ok) { deliver(true); return; }
-          /* 明确失败（404 / CORS / 解码失败）也立刻重载 —— 图床临时抽风很常见，
-             换 URL 再要一次往往就回来了，别让玩家去点「重试」。 */
+          
+
           if (attempt >= TH_IMG_STALL_MAX) { TH_IMG_STALL_STAT.gaveUp++; deliver(false); return; }
           attempt++;
           TH_IMG_STALL_STAT.reloaded++;
           tryOnce();
         }
 
-        /* ★ 看门狗必须在 tryOnce 同步开头就设好，
-           底下「删缓存 + 发请求」整条异步链都归它管。
-           放到 fire() 里会导致重载分支没人计时。 */
+        
+
+
         timer = setTimeout(function () {
           if (dead || finished) return;
           dead = true;                       /* ★ 作废这次，迟到的 resolve 一律丢弃 */
@@ -16325,10 +16333,10 @@ function thImgPrefetch(urls, onTick, concurrency) {
           tryOnce();                        /* ★ 立马重载，不等待、不排队 */
         }, TH_IMG_STALL_MS);
 
-        /* ★ v157 补丁 B：重载前先删掉这张的缓存条目。
-           不删的话，第一次若返回坏内容并写进 CacheStorage，
-           后续重载全部 cache.match 命中坏数据、直接返回 true，重载白费。
-           删除失败也继续（Cache API 偶尔不可用），外面还有看门狗兜着。 */
+        
+
+
+
         function fire() {
           if (finished || dead) return;
           try {
@@ -16360,26 +16368,26 @@ function thImgGateRun(urls, onPass, opts) {
   var list = (urls || []).slice();
   _thImgGatePending = onPass;
   var title = opts.title || '载 入 素 材';
-  /* ★ v154：全量下载。开场就把所有插图 / 立绘 / 场景图拉进缓存，
-     下载完才准进 —— 玩家明确要求「一定要全部下载完才能玩」。 */
+  
+
   thImgGateOpen('正在下载全部素材…（0 / ' + list.length + '）');
   thImgGateSet({ sub: '正在下载全部素材…（0 / ' + list.length + '）', pct: 0, num: '0 / ' + list.length, show: [] });
 
   var started = Date.now();
-  /* ══ ★ 2026-11-16 00:03：**硬总时限 45 秒** ══════════════════════════════
-     玩家原话：「有玩家被卡了10分钟，别他妈让这种事情再发生」。
+  
 
-     为什么光有「失败就跳过」还不够：
-       单张图的上限是 5 秒 × 4 次尝试 ≈ 20 秒（TH_IMG_STALL_MS × (1+STALL_MAX)）。
-       并发只有 16。如果图床整体抽风、几乎所有图都在超时，
-       258 张 ÷ 16 并发 × 20 秒 ≈ 5 分钟以上 —— 那张「正在载入」的屏就这么挂着。
-       「失败就跳过」只在**结果回来**时才生效，而结果迟迟不回来时它一个也救不了。
 
-     所以加这一道：到点直接放行，没下完的统统记成「跳过」。
-     45 秒是这么定的：正常网速下 82 张（当前季）大约 10~20 秒，
-     留一倍余量让慢网也能走完；再慢就说明这条路今天不通，硬等没有意义。
 
-     ⚠ 这个定时器**必须**在闸门结束时清掉，否则会重复 pass / 闭包留住 DOM。 */
+
+
+
+
+
+
+
+
+
+
   var GATE_MAX_MS = 45000;
   var gateTimer = setTimeout(function () {
     if (!_thImgGatePending) return;      /* 已经放行过了 */
@@ -16394,15 +16402,15 @@ function thImgGateRun(urls, onPass, opts) {
     } catch (eS) {}
     thImgGatePass();
   }, GATE_MAX_MS);
-  /* 把句柄挂到模块级，thImgGatePass 里负责清 —— 否则放行后定时器还在，
-     45 秒后又会跑一遍（虽然 _thImgGatePending 已空会早退，但句柄不该泄漏）。 */
+  
+
   _thImgGateTimer = gateTimer;
 
   thImgPrefetch(list, function (done, total, failed, ok) {
     var pct = total ? Math.round(done / total * 100) : 100;
     var bad = failed.length;
-    /* ★ v157：ok === null 是「某张卡住、正在立刻重载」的信号。
-       给玩家一句看得见的话，别让进度条停在那里像死了。 */
+    
+
     var stallMsg = (ok === null)
       ? '有一张卡住了，5 秒没回来 · 正在立刻重载这一张（已重载 ' + TH_IMG_STALL_STAT.reloaded + ' 次）'
       : (bad
@@ -16417,22 +16425,22 @@ function thImgGateRun(urls, onPass, opts) {
     var cost = Date.now() - started;
     var bad = r.failed.length;
 
-    /* ══ ★ 2026-11-16 00:02：**拉不到的一律跳过，绝不把人卡在门外** ══════════
-       玩家原话：「加载不出来的可以跳过，有玩家被卡了10分钟，别他妈让这种事情再发生」。
+    
 
-       ── 原来有多坏 ──────────────────────────────────────────────────
-       旧逻辑是「有失败就不放行」，只给「重试」和「取消」两个按钮。
-       于是只要有一张图挂在某个抽风的图床上（jsDelivr 抖一下、某张 404），
-       玩家就会卡在开局那一屏，点多少次重试都还是那几张 —— 有人卡了十分钟。
-       一张图换玩家十分钟，这是绝对不能接受的交易。
 
-       ── 现在的规则 ──────────────────────────────────────────────────
-       **只要没有「还在下载中」的，就直接放行。** 失败的记一笔、给个提示，
-       进游戏后那张图现拉；拉不到就是个空底色，不影响玩。
-       重试按钮还在，但它是**可选**的，不再是唯一出路。
 
-       ⚠ 不许再加回「失败就不放行」的守卫。真要保画面，正确做法是
-         在 thImgBind 那一层做占位/渐变兜底，不是拿开局闸门当人质。 */
+
+
+
+
+
+
+
+
+
+
+
+
     if (bad) {
       try {
         console.warn('[素材] ' + bad + ' 张没拉下来，已跳过（不影响进入）：'
@@ -16463,17 +16471,17 @@ function thImgGatePass() {
   if (typeof fn === 'function') { try { fn(); } catch (e) {} }
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v149：素材预热（进游戏后在后台慢慢灌缓存）
-   ──────────────────────────────────────────────────────────────────────
-   为什么不干脆一次全灌：67MB 全下完玩家要等，而且他这篇可能只用其中一部分。
-   折中：
-     · 进游戏后 30 秒（等画面稳住）开始，按当前篇章的图片清单往后灌
-     · 一次 6 张，每张之间歇 260ms，绝不和正文流抢带宽（生成中直接暂停）
-     · 命中已缓存就跳过（thCachePut 内部会 match 一次）
-     · 玩家切篇章 / 点重载时也可以手动触发一次
-   这样玩到第二个场景时，那张图通常已经在缓存里了，切过去是秒开。
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
 var _thWarmBusy = false;
 var _thWarmTimer = null;
 function thImgWarmStart(arc, delay) {
@@ -16501,13 +16509,13 @@ function thImgWarmRun(arc) {
   var list = [];
   try { list = thImgUrlsForArc(arc) || []; } catch (eU) { list = []; }
 
-  /* ══ ★ v163：只预热「当前篇章」等于没预热 ══
-     旧版只跑 thImgUrlsForArc(arc) —— 100 来张。玩家换个场景（另一个篇章的
-     地点 / 立绘 / 插图），那张图不在缓存里，照样当场下 0.5~3MB，
-     观感就是「一丁点缓存都没有」。
-     现在：当前篇章排前面（玩家马上要用的先热），紧接着把全卡剩余全部排上。
-     全卡约 400~500 张 × 平均 0.6MB ≈ 300MB，正好卡在 TH_CACHE_BUDGET 内；
-     超预算的由 thCacheTrim 按最旧清 —— 淘汰的永远是玩家很久没去的篇章。 */
+  
+
+
+
+
+
+
   try {
     var all = thImgUrlsEverything() || [];
     if (all.length) {
@@ -16529,8 +16537,8 @@ function thImgWarmRun(arc) {
     function step() {
       if (i >= total) {
         _thWarmBusy = false;
-        /* ★ v163：让「缓存」这件事有据可查 —— 玩家/我在控制台能看见
-           这一轮灌了多少张、总命中率多少。 */
+        
+
         try {
           thCacheInfo().then(function (ci) {
             try {
@@ -16554,8 +16562,8 @@ function thImgWarmRun(arc) {
       var batch = list.slice(i, i + 6);
       i += 6;
       Promise.all(batch.map(function (u) {
-        /* ★ v163：已经在缓存里的，thCachePut 内部 match 一下就返回 true，
-           零网络请求。所以「第二次预热」几乎不耗流量，只是确认一遍。 */
+        
+
         return thCachePut(u).then(function (ok) { if (ok) okN++; return ok; });
       }).map(function (p) {
         /* 单张失败不拖累整批（原来 Promise.all 一个 reject 就整批丢） */
@@ -16568,12 +16576,12 @@ function thImgWarmRun(arc) {
   });
 }
 
-/* 进游戏后自动预热一次。
-   ★ v150：延迟 30 秒 → 3 秒。
-   为什么改：闸门现在只等首屏那 8~12 张（见 thImgUrlsCritical），
-   剩下 40 张全靠这条预热链路补。等 30 秒才开始，玩家头半分钟换场景
-   照样撞上没缓存的图，等于白改。3 秒是「首屏已渲染完、不抢那几张的带宽」
-   的最小安全值。 */
+
+
+
+
+
+
 function thImgWarmBoot() {
   try {
     var shell = (typeof getDoc === 'function' ? getDoc() : document).querySelector('#th-gal-shell-root');
@@ -16596,9 +16604,9 @@ function thImgReloadAll(silent) {
   var btn = doc.querySelector('.th-gal-btn-reloadimg');
   /* 清状态：所有图重新从 0 次算 */
   TH_IMG_HEAL_STATE = {};
-  /* ★ v159：熔断名单必须在① ② ③ 重新绑定**之前**清掉。
-     以前这句在 ④ 里，排在三次 thImgBind 后面 —— 而死图会被
-     thImgIsDead 直接挡住、连请求都不发，于是「点重载，那张图还是不回来」。 */
+  
+
+
   try { thImgReviveAll(); } catch (eRv0) {}
   _thReloadBusy = true;
   if (btn) btn.classList.add('is-busy');
@@ -16630,8 +16638,8 @@ function thImgReloadAll(silent) {
       var nm = im.getAttribute('alt') || '';
       var u = '';
       try { u = thStandingUrl(nm); } catch (eS) {}
-      /* ★ v163：src 现在可能是缓存命中留下的 blob: URL，
-         它已经不是有效地址了 —— 优先用 thImgBind 记下的原始 URL。 */
+      
+
       if (!u) { u = im.__thImgUrl || im.getAttribute('src') || ''; }
       if (/^blob:/i.test(String(u))) u = im.__thImgUrl || '';
       if (u) { im.__thImgUrl = ''; thImgBind(im, u, { silent: true, fresh: true }); }
@@ -16653,13 +16661,13 @@ tu=summerData.urls.海边;
     }
   } catch (e3) {}
 
-  /* ④ ★ v158：全量重拉，不再只拉「当前篇章」。
-     旧实现走 thImgUrlsForArc(当前篇章)：只重下这一篇的 100 来张，
-     立绘、插图、别篇场景图纹丝不动 —— 玩家原话「只重载一点点」。
+  
 
-     ★ 2026-11-15：这里必须传 'all' —— 这是玩家**主动点**的重载按钮，
-       要的就是「连别的季节、连插图一起重拉」。开局闸门那边才用默认的省流模式，
-       两者共用同一个函数但模式不同，别把这里也改成省流（那按钮就废了）。 */
+
+
+
+
+
   var urls = [];
   try { urls = thImgUrlsEverything('all'); } catch (e5) {}
   if (!urls.length) {
@@ -16671,13 +16679,13 @@ tu=summerData.urls.海边;
   }
   var __reloadLabel0 = btn ? btn.textContent : '';
   var __lastTick = 0;
-  /* ★ v158：重载也走开局那套「载入素材」遮罩，不再只弹一条 toast。
-     玩家能看见进度条和 x / y 数字，知道真的在拉全量，而不是「只重载一点点」。 */
+  
+
   if (!silent) { try { thImgGateOpen('正在重载全卡素材（场景 / 立绘 / 插图）…', '重 载 素 材'); } catch (eG0) {} }
   thImgPrefetch(urls, function (done, total, failed, ok) {
     if (silent) return;
     var now = Date.now();
-    /* ★ v159：卡住的信号（ok === null）不能被节流吞掉，否则玩家看不到「它在重载」 */
+     
     if (now - __lastTick < 120 && done < total && ok !== null) return;
     __lastTick = now;
     if (btn) btn.textContent = '重载中 ' + done + ' / ' + total;
@@ -16741,7 +16749,7 @@ try {
   }
 } catch (eBind) {}
 
-/* ══ 加载层按钮：取消 / 仍然进入（enter 已在 thImgGateRun 内绑，这里兜 cancel） ══ */
+ 
 try {
   if (!window.__thImgGateBound) {
     window.__thImgGateBound = true;
@@ -16761,7 +16769,7 @@ try {
 } catch (eBind2) {}
 
 /* ══ 自由文本字段的归一化小工具（变量层不再用枚举硬拦，改由这里收拾） ══ */
-/* ══ ★ v98：三个篇章的归一化。自由文本写歪（「神社篇」「鸟居」「幸福公寓」…）也认。 ══ */
+ 
 function normArc(v) {
 return '夏日乡间';
 
@@ -16785,20 +16793,20 @@ function arcHomePlace(arc) {
   if (a === '公寓') return '公寓楼下';
 return '姑姑家·玄关';
 }
-/* ══ ★ v132：游戏模式（纯爱 / 牛头）══════════════════════════════════
-   主存储 = stat_data.全局.游戏模式（MVU 变量，随聊天存档一起保存）；
-   备用   = 酒馆局部变量 thGameMode（世界书 EJS 探测的通道之一）。
-   **读不到一律「纯爱」** —— 这就是「开新聊天默认关闭苦主模式」的实现，
-   不依赖任何清理逻辑，新聊天没跑过 init patch 时天然就是纯爱。          */
-/* ★ 2026-11-21：纯爱模式**彻底下架**（作者：「以后只有牛头模式」）。
-   归一化直接恒返回「牛头」—— 老存档里残留的『纯爱』也一并被纠正，
-   所有  分支从此都是死代码，不会再有纯爱行为。 */
+
+
+
+
+
+
+
+
 function thNormGameMode(m) { return '牛头'; }
 function thGameModeOf() {
-  /* ★ 内存优先。thSetGameMode 刚把 MVU 写完那一刻，getSD() 走的是
-     collectMvuState（消息层），落库还没反映出来，读回来会是上一局的旧值 ——
-     表现就是「明明选了牛头，开局还是纯爱」。内存是本次会话的真相，先认它；
-     重启之后它没了，自然往下读 MVU，行为不变。 */
+  
+
+
+
   try { if (window.__thGameMode) return thNormGameMode(window.__thGameMode); } catch (e0) {}
   try {
     var sd = getSD() || {};
@@ -16816,27 +16824,27 @@ function thGameModeOf() {
 function thSetGameMode(m, opts) {
   opts = opts || {};
   var gm = thNormGameMode(m);
-  /* ══ ★ v165T：切模式 = 连苦主一起切 ══════════════════════════════════════
-     用户原话：「牛头模式下，我们的公寓篇没弄写入苦主的角色变量。
-               纯爱模式下，我们没弄删除苦主的角色变量。」
+  
 
-     以前这个函数只干一件事：把 `全局.游戏模式` 写进去。苦主列表一动不动，
-     于是「切到牛头」和「切到纯爱」对变量来说完全没有区别 —— 唯一的补人/清人
-     发生在 startArc（要改开局）和 thRosterEnsure（要换地点）里，
-     而这两条都**不是模式切换**。玩家在标题界面重选模式时，
-     只要不跨篇章、light 换线，苦主就不会动。
 
-     ★ 为什么清空放这里而不是只靠 arcInitPatch：
-       arcInitPatch 只有「重写开场白」那条开局路才跑。`thSetGameMode` 是所有
-       模式变更的必经之路（标题向导 beginGameConfirmed / 待开局恢复 /
-       以后任何新入口），放在这里才不漏。
-     ★ 为什么补人还要靠 thRosterEnsure：
-       这里只知道模式，不知道玩家在哪个片区。补人要按片区取种子，
-       所以交给 thRosterEnsureForPlace(currentPlaceArea())。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var before = '纯爱';
   try { before = thGameModeOf(); } catch (eB) {}
-  /* ① 酒馆局部变量：chat_metadata.variables 正是 {{getvar::}} / getLocalVariable 读的地方，
-     随聊天存档保存；世界书 EJS 的宏兜底通道读的就是它。 */
+  
+
   try {
     var ctx = getStContext();
     if (ctx && ctx.chatMetadata) {
@@ -16859,8 +16867,8 @@ function thSetGameMode(m, opts) {
   if (before !== gm) {
     try {
       if (gm === '纯爱') {
-        /* 纯爱：苦主列表必须干净。**显式发空表**，靠 deepMergeInto 的
-           「空对象 = 清空」语义落库（v165T 之前那条路是空操作，所以一直删不掉）。 */
+        
+
         var sdP = {};
         try { sdP = getSD() || {}; } catch (eSP) {}
         var hadPeer = Object.keys(sdP.苦主列表 || {}).length;
@@ -16869,13 +16877,13 @@ function thSetGameMode(m, opts) {
           try { popToast('💔 已切到纯爱模式：移除 ' + hadPeer + ' 位苦主'); } catch (eTP) {}
         }
       } else {
-        /* 牛头：把「玩家现在站的地方」那个片区的苦主补进来。
-           神社片区种子是空的，thRosterEnsure 自己会返回 0，不用在这里特判。
-           ⚠ 开局向导里 startArc 紧接着会跑 arcInitPatch（那份 patch 按**目标篇章**
-             补人，比这里按「当前地点」猜更准），所以这条补人要跳过开局路径，
-             否则「选公寓开局 → 先按旧地点补 9 位村里的 → 再被公寓 patch 覆盖」，
-             白写一轮，还可能把玩家看到的第一条 toast 弄成村里的名字。
-           opts.skipPeerSync 由开局路径自己传。 */
+        
+
+
+
+
+
+
         if (!opts.skipPeerSync) {
           var areaNow = '';
           try { areaNow = currentPlaceArea(); } catch (eCA) {}
@@ -16893,13 +16901,13 @@ function thSetGameMode(m, opts) {
   return gm;
 }
 
-/* ══ ★ v135：季节 / 天气 ══════════════════════════════════════════════
-   季节：开局在「选模式」之后选一次，写进存档；顶栏随时可换。
-   天气：按季节概率、每跨一天自动刷新（同一天同季节结果固定），顶栏也能手动切。
-   存储与游戏模式同构：stat_data.全局.季节 / .天气（MVU 主存储）
-   + chat_metadata.variables.thSeason / thWeather（宏 / getLocalVariable 通道）
-   + window.__thSeason / __thWeather（写入空窗期的内存兜底）。
-   **读不到一律「夏 / 晴朗」** —— 原卡本来就是夏天，新聊天没跑 init patch 也不违和。 */
+
+
+
+
+
+
+
 var TH_SEASONS = ['春', '夏', '秋', '冬'];
 var TH_WEATHERS = ['晴朗', '阴天', '下雨'];
 var TH_SEASON_META = {
@@ -16908,22 +16916,22 @@ var TH_SEASON_META = {
   '秋': { icon: '🍁', desc: '落叶与丰收 · 长袖、金黄、凉风' },
   '冬': { icon: '❄️', desc: '雪与暖炉 · 厚衣、白气、早暗的天' }
 };
-/* ══ ★ v165i：季节 → 开局月日 ══════════════════════════════════════════
-   玩家原话：「开局都是七月，这和四季不合理，真实一点，选择冬季，就一月起步，
-              夏季就七月多，其他同理。」
 
-   以前三份 INIT_PATCH 全写死 月份:7，选冬天也是 7 月 26 日。
-   v164 起「季节由月份推导」（thSeasonByMonth），于是 7 月会反过来
-   把玩家选的「冬」盖成「夏」—— 这就是「四季像摆设」的真凶。
 
-   现在每季给自己一个开局月日，开局时按玩家选的季节写进去：
-     · 冬 1/6   小寒前后，雪最实、白气最清楚，也最像「进山迷路」的天气
-     · 春 4/5   樱花满开那几天，花开到最盛、也落得最快
-     · 夏 7/26  **保持原值不动** —— 原开场白写的就是盛夏，
-                改这个日子等于改正文，那是另一件事
-     · 秋 10/20 稻刈，全村最忙、颜色最好看的一段
-   ★ 月份区间与 thSeasonByMonth 必须一致（3-5 春 / 6-8 夏 / 9-11 秋 / 12-2 冬），
-     否则又会出现「日期说是春、季节变量说是冬」的分裂。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var SEASON_START_DATE = {
   '春': { 月份: 4,  日期: 5  },
   '夏': { 月份: 7,  日期: 26 },
@@ -16982,26 +16990,26 @@ function thSetSeason(x, manual) {
 }
 function thSetWeather(x, manual) { try { thUpdateSeasonHud(); } catch (e) {} return '晴朗'; }
 
-/* ══ ★ v136：插图版本 ══════════════════════════════════════════════
-   开局在「选季节」之后选一次（旧插图 / 新插图），写进存档；顶栏随时可切。
-   存储与游戏模式 / 季节同构：stat_data.全局.插图版本（MVU 主存储）
-   + chat_metadata.variables.thArtSet（宏 / getLocalVariable 通道）
-   + window.__thArtSet（写入空窗期的内存兜底）。
-   **读不到一律「旧插图」** —— 新聊天和旧存档都保持原版画面，不白屏。
-   三态：旧插图（只用原版） / 新插图（新套图优先、缺的回退旧图） /
-        新旧融合（同一个动作的新旧两组拼成一条队列，翻页时两套图都能看到）。
 
-   ★ 归档说明：本次更新把卡里**所有插图资源**统一登记为「旧插图」：
-     · 动作插图库 GALLERY_POOLS（07 脚本「Galgame界面与动态图床」内，57 组 / 102 张）
-     · 人物立绘 CHAR_STANDINGS（13 位女主 + 苦主 / 巫女等）
-     · 场景单图 SCENE_IMGS、时段组 SCENE_IMG_SETS、神社 SHRINE_IMG_SETS、
-       乡村屋内 VILLAGE_ROOM_IMGS、夜景 NIGHT_IMGS、道路 ROAD_IMG
-     · 四季 / 天气场景图属于**季节系统**，两套插图版本共用，不随版本切换（见下）
-   「新插图」是三只留空的新池，收到链接直接往里填，代码一行不用改：
-     · NEW_ART_GALLERY_POOLS —— 在 07 脚本里：'人物名|动作键': ['URL', ...]
-     · NEW_ART_STANDINGS    —— '人物名': 'URL'
-     · NEW_ART_SCENES       —— '地点全名' 或 seasonSceneKeyOf() 的场景键: 'URL'
-   新池缺哪个键就**单键回退旧图**，所以哪怕只给一半链接也不会出现空画面。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_ART_SETS = ['旧插图', '新插图', '新旧融合'];
 var TH_ART_META = {
   '旧插图': { icon: '🖼️', desc: '原版全套 · 57 组动作插图 / 立绘 / 场景图' },
@@ -17011,33 +17019,33 @@ var TH_ART_META = {
 /* ★ 新插图资源池：全部留空等 Administrator 给图床链接 */
 var NEW_ART_STANDINGS = {};
 var NEW_ART_SCENES = {};
-/* ★ v153：空值（新存档、还没选过）默认落到「新插图」。
-   用户明确要求「有的角色已经有立绘了的，替换成新的」—— 新图必须开箱即用，
-   不能再让玩家先去顶栏点一下才看见。只有明确选了「旧插图」才给旧图。 */
+
+
+
 function thNormArt(x) { return x === '旧插图' ? '旧插图' : (x === '新旧融合' ? '新旧融合' : '新插图'); }
-/* ══ ★★ 2026-11-16 15:2x：**存档纠偏** —— 把欠费期间被写坏的「插图版本」洗掉 ══
-   作者原话：「早期的时候我们欠费过一次，但是后面我明明充钱了。」
-   玩家的疑问是「充值了为什么还退回去」—— 根因不在钱，在存档里那个值。
 
-   ── 事故链（完整走一遍，别再猜）──
-     ① COS 欠费 ⇒ 所有脚本 451 ⇒ 浏览器跑**本地缓存里的旧脚本**
-     ② 旧脚本的 thNormArt 读不到值就落「旧插图」，并**主动写回存档**
-        （thWriteGlobal 会同时写 MVU 变量 / chat_metadata / 内存三处）
-     ③ 充值恢复 ⇒ 新脚本回来了，但它**如实按存档渲染** ⇒ 玩家看到旧插图
-     ④ 于是「充了钱还是旧版」。代码没错，数据脏了。
 
-   ── 纠偏规则（故意保守：只纠一种情况）──
-     · 存档里是 `旧插图`
-     · **且**这段存档从没记录过「玩家自己切过插图版本」
-     ⇒ 判为欠费污染，就地改成 `新插图`
-   为什么要那个标记：玩家**真心想用旧插图**是他的自由，不能替他改。
-   所以 thSetArt（玩家点的每一个入口都走它）会写一个 `__thArtManual` 戳，
-   打过戳的存档一律不碰。
 
-   ⚠ 只纠「读出来的值」，**不主动重写整个存档**：
-     纠完之后如果值和存档不一致才写回（写一次，第二次读到就一致了，不会每拍都写）。
-   ⚠ 判据方向按铁律：**默认不动**，只认「明确是旧插图 + 明确没手动过」这一种。
-     拿不准（读不到戳、写失败）就保持原样 —— 判不出来就别判。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_ART_MANUAL_KEY = 'thArtManual';
 function thArtManualFlag() {
   try {
@@ -17071,26 +17079,26 @@ function thArtSceneUrl(name) {
   } catch (eA) {}
   return '';
 }
-/* ★ 局内切换：写三通道 → 刷 HUD → 重画背景 / 立绘 → 让 07 脚本重建插图队列 */
+ 
 function thSetArt(x) {
   var v = thNormArt(x);
   thWriteGlobal('插图版本', 'thArtSet', '__thArtSet', v);
-  /* ★★ 2026-11-16：玩家**亲手**切过，就打个戳 —— 以后 thArtOf 的存档纠偏
-     不再碰这段存档。这是「尊重玩家选择」与「洗掉欠费污染」的唯一边界：
-     打过戳 = 你自己选的，永远不动；没打戳 = 多半是脚本替你写的，可以纠。 */
+  
+
+
   try { thWriteGlobal('插图版本手动', TH_ART_MANUAL_KEY, '__thArtManual', '1'); } catch (eM) {}
   try { thUpdateSeasonHud(); } catch (e1) {}
   try { thRefreshSceneBg(); } catch (e2) {}
   try {
     if (typeof updateContainer === 'function') updateContainer();
   } catch (e3) {}
-  /* 07 脚本把版本号写进队列签名，切版本后下一拍（≤1 秒）就会换图；
-     这里直接催一拍，不用等。 */
+  
+
   try { if (HOST.__galBeat) HOST.__galBeat(); } catch (e4) {}
   try { if (window.__galBeat) window.__galBeat(); } catch (e5) {}
   return v;
 }
-/* 导出给 07 脚本读版本（两个脚本各自在 iframe / 宿主作用域里，靠 HOST 传） */
+ 
 try {
   HOST.__thArtOf = thArtOf;
   window.__thArtOf = thArtOf;
@@ -17098,13 +17106,13 @@ try {
   window.__thSetArt = thSetArt;
   HOST.__thNewArtScenes = NEW_ART_SCENES;
 } catch (eExpArt) {}
-/* ══════════ ★ v139：玩家信息 / 开局类型 ══════════
-   玩家信息四项（玩家姓名 / 玩家外貌身材 / 玩家年龄 / 玩家性格）全部**可空**：
-     留空 = u 不可被定义（v124 铁律），模型严禁替 u 补写；只有玩家亲手填的才算数。
-   开局类型：正常开局 / 梦幻开局（梦幻＝所有女角色好感 100），读不到一律「正常开局」。
-   与模式 / 季节 / 插图同构：stat_data（MVU 主存储）+ chat_metadata.variables（宏通道）
-   + window（写入空窗期内存兜底）。
-*/
+
+
+
+
+
+
+
 var TH_PLAYER_KEYS = ['玩家姓名', '玩家外貌身材', '玩家年龄', '玩家性格'];
 var TH_START_TYPES = ['正常开局', '梦幻开局'];
 function thNormStartType(x) { return (x === '梦幻开局') ? '梦幻开局' : '正常开局'; }
@@ -17115,37 +17123,37 @@ function thSetStartType(x) {
   return v;
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v165i：好感度「起步值」的唯一判决处 —— thFavSeed()
-   ─────────────────────────────────────────────────────────────────────
-   玩家原话：「看看梦幻开局有没有更优解，不用弄其他新开场白的」
 
-   ── 改之前的病根（实测出来的，不是推测）──
-   梦幻开局本来**不是**纯摆设，但只在「开局向导按确认」那一刻真生效：
 
-     ✓ arcInitPatch()  确实把当前篇章所有人的好感改成了 100，
-                       另两篇的人也补进榜给 100；
-     ✗ thRosterEnsure()（走到别的地点自动补人）**从头到尾没读过开局类型**，
-                       它直接从 TH_ARC_ROSTER_SEED 复制，好感是 20 / 90；
-     ✗ 志藤理惠 / 志藤上林 / 白坂结奈 / 智本大和 这四位只活在种子里，
-                       任何一个 INIT_PATCH 都没有她们 ⇒ 连开局那一次都没满。
 
-   于是玩家会遇到最迷惑的形状：**开局界面晃一下全是 100，走两步就掉回 20**。
 
-   ── 为什么不去加 3 个开场白（方案 A）──
-   开场白的正文一模一样，只有内嵌补丁的 20 要改成 100。加完的代价是：
-     开场白 3 → 6 条、正文内嵌缓存 3 → 6 份、每次改正文要同步六处，
-     而且**只修开局那一次**，上面两个漏洞原样留着 —— 还是「摆设」，只是好看了点。
 
-   ── 现在的做法（方案 B）──
-   把「这个角色该从多少起步」收敛到这一个函数，三个写入点全部走它：
-     ① arcInitPatch()      开局那一次
-     ② thRosterEnsure()    走到新地点 / 换篇章自动补人
-     ③ thRosterEnsureAll() 自愈：发现是梦幻开局但有人没满，补上
-   开场白一个字不动，还是 3 条。
 
-   ★ 边界：只碰「好感度」，别的字段（恶堕值 / 警惕值 / 剧情线 / 地点）原来多少就是多少。
-     梦幻开局的语义从 v139 起一直是「只改好感」，这里不改它。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thFavSeed(v, startType) {
   if (!v || typeof v !== 'object') return v;
   var st = (startType === undefined || startType === null || startType === '')
@@ -17229,9 +17237,9 @@ function thSetPlayerInfo(o) {
   } catch (e3) {}
   try { writeVars({ stat_data: { 主角信息: p } }); } catch (e4) {}
   try { window.__thPlayerInfo = p; } catch (e5) {}
-  /* ★ 左上角那个玩家名字读的是酒馆的 persona 名（context.name1），
-     不是我们自己的 主角信息.玩家姓名。只写变量不改它，那里就永远是 user。
-     只在玩家真的填了名字时同步；留空不动，免得把人家自己的 persona 冲掉。 */
+  
+
+
   try {
     var _nm = p['玩家姓名'];
     if (_nm) {
@@ -17285,11 +17293,11 @@ function thRollWeather(day, season) {
 }
 function thEnsureDailyWeather(day, force) {
   try {
-    /* ★ v164：day 参数现在接受三种形态：
-         ① 数字（年内第几天，旧调用点还在用）
-         ② 'YYYY-MM-DD' 日期 key（新调用点传这个）
-         ③ 不传 → 读当前时间
-       种子统一换成「年内第几天」，保证「同一天同一季 → 同一天气」这条铁律不变。 */
+    
+
+
+
+
     var doy, se;
     if (day === undefined || day === null || day === '') {
       var cal0 = thCalToday();
@@ -17334,8 +17342,8 @@ function thUpdateSeasonHud() {
       bA.textContent = am.icon + ' ' + av;
       bA.title = '当前插图：' + av + '（点击依次切换 旧插图→新插图→新旧融合）';
     }
-    /* ★ v153：标题页背景固定神社（data-title-bg="shrine"），
-       不再跟着季节图变 —— 否则玩家每换一季，开局画面就变成村里的图。 */
+    
+
     var tbg = doc.querySelector('.th-gal-title-bg-img');
     if (tbg) {
 var want=summerData.urls.海边;
@@ -17402,8 +17410,8 @@ try {
   }
 } catch (eBind) {}
 
-/* ★ v139：开局向导「说明」按钮 —— 每个环节一个，说明面板默认全部折叠。
-   捕获阶段委托 + 一次性绑定，标题屏 / 壳被酒馆重画之后监听也不丢（v129 的教训）。 */
+
+
 try {
   if (!window.__thHelpClickBound) {
     window.__thHelpClickBound = true;
@@ -17428,34 +17436,34 @@ try {
   }
 } catch (eHelpBind) {}
 
-/* 篇章 → 初始变量补丁（三个篇章各一份，绝不串篇）
-   ★ v132：末尾追加 /全局/游戏模式。没传 gameMode（轻换线不调这里）＝ 纯爱。 */
+
+
 function arcInitPatch(arc, gameMode, season, art, startType, playerInfo) {
   var a = normArc(arc);
   var base = (a === '神社') ? SHRINE_INIT_PATCH_JSON
            : ((a === '公寓') ? APARTMENT_INIT_PATCH_JSON : VILLAGE_INIT_PATCH_JSON);
-  /* ★ 20:05：gameMode 没传时**读当前模式**，不再默认纯爱。
-     以前这里 thNormGameMode(undefined) 恒等于 '纯爱'，一次「选篇章」就把牛头档
-     改成纯爱，而且纯爱分支还会 push 一条「清空苦主列表」——玩家报的
-     「点了一下公寓就从牛头人变成纯爱、找不到苦主」就是这两件事叠在一起。 */
+  
+
+
+
   var gm = gameMode
     ? thNormGameMode(gameMode)
     : (function () { try { return thGameModeNow(); } catch (eGmP) { return '牛头'; } })();
   try {
     var arr = JSON.parse(base);
-    /* ★ v134：小孩也算苦主。
-       纯爱：三份 init patch 里任何 /苦主列表 的 op 都不许落库（夏日乡间原来会塞 8 位苦主，
-             其中好几位就是小孩，等于把纯爱模式污染了），并显式清空苦主列表。
-       牛头 + 公寓：补六位苦主进 /苦主列表，含幼儿园生冈坂太郎；
-             ★ v138：浅间茉由下架，田中大辉一并下架，公寓苦主 7 → 6 位；
-             不补的话公寓篇苦主列表是空表，推演与《苦主阶段》都读不到人。 */
+    
+
+
+
+
+
     if (gm === '纯爱') {
       arr = arr.filter(function (op) { return String(op.path || '').indexOf('/苦主列表') !== 0; });
       arr.push({ op: 'replace', path: '/苦主列表', value: {} });
     } else if (a === '公寓') {
-      /* ★ v165：苦主种子不再在这里另写一份，直接用 TH_ARC_ROSTER_SEED['公寓'].peer 那一份
-         （两处各存一份 = 两个真相，改一个忘一个就是"某个人永远不出现"）。
-         这个函数在运行时才被调用，那时 TH_ARC_ROSTER_SEED 已经建好了。 */
+      
+
+
       var APT_PEER_SEED = Object.keys((TH_ARC_ROSTER_SEED['公寓'] || {}).peer || {}).map(function (nm) {
         return TH_ARC_ROSTER_SEED['公寓'].peer[nm];
       });
@@ -17473,14 +17481,14 @@ function arcInitPatch(arc, gameMode, season, art, startType, playerInfo) {
     var se = thNormSeason(season);
     arr.push({ op: 'insert', path: '/全局/季节', value: se });
     arr.push({ op: 'insert', path: '/全局/天气', value: thRollWeather(1, se) });
-    /* ══ ★ v165i：开局日期按季节走，不再写死 7 月 ══════════════════════
-       玩家原话：「开局都是七月，这和四季不合理，真实一点，选择冬季，就一月起步，
-                  夏季就七月多，其他同理。」
+    
 
-       三份 INIT_PATCH 里都有 replace /时间/月份 = 7。选冬天开局时它是错的，
-       而且更糟：v164 起「季节由月份推导」，7 月会把玩家选的「冬」当场盖成「夏」。
-       所以这里在 patch 之上**再压一次**，保证「选的季节」和「写进去的月日」永远自洽。
-       ★ 只覆盖月日，年份与精确时间照旧（各篇的早晨 / 夜里时刻是正文写定的）。 */
+
+
+
+
+
+
     (function () {
       var sd0 = thSeasonStartDate(se);
       arr = arr.filter(function (op) {
@@ -17499,17 +17507,17 @@ function arcInitPatch(arc, gameMode, season, art, startType, playerInfo) {
     TH_PLAYER_KEYS.forEach(function (pk) {
       arr.push({ op: 'insert', path: '/主角信息/' + pk, value: pi[pk] });
     });
-    /* ★ 梦幻开局：所有女角色好感 100。
-       ① 当前篇章在榜的：好感度改 100，其余字段原样。
-       ② 另外两篇的女角色也一并进榜（v131 三处连通、名单常开），好感 100、
-          在场状态强制 false（免得一开局把别篇的人当成同场，界面画出一堆立绘）。
-       ③ 只动好感度：恶堕值 / 警惕值 / 剧情线 / 苦主 / 地点 / 其它字段一律照原样。
-       ④ ★ v165h：两位神社非人（白蔵主 / 御神木之灵）**就在主要角色列表里**，
-          梦幻开局照常给她们好感度 100 —— 玩家明确要求「她们是主要角色」。
-          她们只是永远不进苦主列表（神社片区两种模式都没有苦主）。
-       ⑤ ★ v165i：改走 thFavSeed()，「该给多少」只有那一个判决处。
-          这里原来是自己写 `op.value.好感度 = 100`，和 thRosterEnsure 各写一份 ——
-          两份不一致正是「开局满、走两步掉回去」的来源。 */
+    
+
+
+
+
+
+
+
+
+
+
     if (st === '梦幻开局') {
       var __thSeen = {};
       arr.forEach(function (op) {
@@ -17518,10 +17526,10 @@ function arcInitPatch(arc, gameMode, season, art, startType, playerInfo) {
         __thSeen[mm[1]] = 1;
         if (op.value && typeof op.value === 'object') op.value = thFavSeed(op.value, st);
       });
-      /* ★ v165i：种子（TH_ARC_ROSTER_SEED）里的四个人（志藤理惠 / 志藤上林 /
-         白坂结奈 / 智本大和）只活在种子里，任何 INIT_PATCH 都没有她们。
-         以前这一轮扫三份 INIT_PATCH 自然扫不到，她们连开局都没满 —— 现在连种子一起扫。
-         注意顺序：先扫 INIT_PATCH 收集 __thSeen，再扫种子，种子只补「还没见过」的。 */
+      
+
+
+
       var __thSources = [];
       [VILLAGE_INIT_PATCH_JSON, APARTMENT_INIT_PATCH_JSON, SHRINE_INIT_PATCH_JSON].forEach(function (raw) {
         try { __thSources.push(JSON.parse(raw)); } catch (eSrc) {}
@@ -17558,36 +17566,36 @@ try {
   if (window.top && window.top !== window) window.top.__TH_ARC_SEED_OPS__ = window.__TH_ARC_SEED_OPS__;
 } catch (eSeed) {}
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v165：篇章角色变量补全（用户原话）
-     「切换篇章之后因为没有人物变量，导致那些人没见。改为：点击切换篇章，
-       或检测到在某个篇章的地点里时，自动写入该篇章的所有角色的人物变量。」
 
-   ── 病根 ──
-   v131 之后三个篇章是**连通**的（一个世界，不隔离），所以轻换线
-   （点顶栏篇章按钮 → startArc(rewriteGreeting:false)）**故意不调 applyInitPatch**：
-   那会重置时间/零花钱，等于把玩家的进度冲掉。
-   代价是：换到公寓/神社时，那一段的 `insert /主要角色列表/xxx` 从来没落库，
-   名单里只有开局那篇的人 → 玩家到了公寓，五个女主一个都"不在"。
 
-   ── 解法 ──
-   把三份 INIT_PATCH 里**纯角色**的那部分抽出来当种子（TH_ARC_ROSTER_SEED），
-   写成「补齐」而不是「重置」：
-     · 只 insert 名单里**没有**的人；已经在的（哪怕数值被玩过）**一个字都不改**。
-     · 不碰时间 / 零花钱 / 精力 / 地点 / 背包 / 商店 —— 换篇章不该改这些。
-     · 幂等：跑多少次结果都一样，所以可以随时、反复触发。
 
-   三个触发点：
-     ① 点顶栏篇章按钮换线（switchArcTo → startArc 末尾）
-     ② 玩家走/被送到某篇章的地点时（switchSceneLocation / setSingleRoom 里按地点判）
-     ③ 进场与每轮刷新时兜底（thRosterEnsureFor(当前地点所在片区)）
 
-   ⚠ 铁律：苦主只在「牛头」模式补；神社篇一个苦主都不补。
-   ══════════════════════════════════════════════════════════════════════ */
 
-/* 三篇章的角色种子：{ arc: { main: {名:字段}, peer: {名:字段} } }
-   直接从三份 INIT_PATCH 派生，**不另抄一份数据** —— 抄一份就是两个真相，
-   以后改某个角色的初始地点只改一处、另一处忘了改，就是又一个"图串篇"。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_ARC_ROSTER_SEED = (function () {
   var out = {};
   function take(raw) {
@@ -17668,26 +17676,26 @@ function thGameModeNow() {
       if (lv) return thNormGameMode(lv);
     }
   } catch (e2) {}
-   /* ★ v165T：加内存兜底，和 thGameModeOf 保持一致。
-      ⚠ 这条不是可选的：thSetGameMode 写完 MVU 之后、GET 回来之前有个空窗，
-        这段时间 getSD() 返回的还是旧模式。以前 thGameModeNow 不看
-        window.__thGameMode，于是「刚切牛头 → 立刻 thRosterEnsure」
-        会读到旧值「纯爱」→ 走 v165T 新加的删除分支 → **把刚补的苦主又删掉**。
-        两个读模式的函数必须看同一批来源，否则就是两套判据。 */
+   
+
+
+
+
+
   try { if (window.__thGameMode) return thNormGameMode(window.__thGameMode); } catch (e3) {}
   return '牛头';
 }
-/* ★ 2026-11-18：模式读取**导出**给文字版状态栏（24-statusbar 的「功能」页要显示它）。
-   ⚠ 文字版是另一个 iframe，只能靠 HOST 上的引用去调；
-     绝不各写一份判据 —— 两处显示不同步比不显示更糟。 */
+
+
+
 try { HOST.__thGameModeNow = thGameModeNow; } catch (eGX1) {}
 try { window.__thGameModeNow = thGameModeNow; } catch (eGX2) {}
 
-/* ══ 核心：把某篇章里**还没有**的人写进变量 ══
-   返回值：{ main: 补了几个主要角色, peer: 补了几个苦主, total: 一共几个 op }
-   · 只 insert 不存在的；已存在的连一个字段都不改（玩家的好感度不会被打回 20）
-   · 苦主：纯爱模式一律不补；神社篇永不补
-   · 幂等：叫多少次都一样 */
+
+
+
+
+
 function thRosterEnsure(arc, opts) {
 if(kxqGame&&kxqBlocked())return {total:0};
   opts = opts || {};
@@ -17712,10 +17720,10 @@ if(kxqGame&&kxqBlocked())return {total:0};
     if (haveMain[nm]) { res.skipped++; return; }
     if (!mainPatch) mainPatch = {};
     var v = JSON.parse(JSON.stringify(seed.main[nm]));
-    /* ★ v165i：补进来的人也要按开局类型定好感 ——
-       这里以前**从头到尾没读过开局类型**，照抄种子里的 20 / 90。
-       于是梦幻开局「开局满 100 → 走到公寓补进两个人 → 他们只有 20」，
-       玩家看到的就是「梦幻开局是摆设」。现在走同一个 thFavSeed。 */
+    
+
+
+
     thFavSeed(v);
     /* 不在场的先归位：补进来的人绝不允许默认就在玩家眼前 */
     if (v.在场状态 !== true) v.在场状态 = false;
@@ -17728,27 +17736,27 @@ if(kxqGame&&kxqBlocked())return {total:0};
       if (havePeer[nm]) { res.skipped++; return; }
       if (!peerPatch) peerPatch = {};
       var v = JSON.parse(JSON.stringify(seed.peer[nm]));
-      /* 苦主没有好感度字段，thFavSeed 对它们是个无害的空操作；
-         留在里面只是为了「所有进榜的人走同一条路」，以后加字段不用回来改。 */
+      
+
       thFavSeed(v);
       if (v.在场状态 !== true) v.在场状态 = false;
       peerPatch[nm] = v;
       res.peer++;
     });
   } else if (gm === '纯爱' && Object.keys(havePeer).length) {
-    /* ══ ★ v165T：纯爱模式要**主动删**，不能只是「不补」════════════════════
-       用户原话：「纯爱模式下，我们没弄删除苦主的角色变量。」
-       这里以前就是 `wantPeer=false` → 整段跳过 → 一个 op 都不产生，
-       于是纯爱模式跑过一百遍，老存档里的苦主还是原样躺着。
+    
 
-       ⚠ 只在真正的纯爱模式删：`opts.forcePeer` 调进来的（脚本想临时补人）
-         不算纯爱；神社篇两种模式都不该有苦主，但种子本来就空，
-         真有残留也一并清掉（下面 total 仍记 0，别让调用方以为是"补了人"）。 */
+
+
+
+
+
+
     res.peerCleared = Object.keys(havePeer).length;
     res.peer = 0;
-    /* ⚠ total 只算「补人」。清空不是补人 —— 若把清空计成 1，
-       thRosterEnsureForPlace 会弹「补了 1 人」这种看不懂的提示，
-       startArc 那边也会误报。清空只体现在 peerCleared 里。 */
+    
+
+
     res.total = res.main;
     stat = {};
     if (mainPatch) stat.主要角色列表 = mainPatch;
@@ -17764,27 +17772,27 @@ if(kxqGame&&kxqBlocked())return {total:0};
   if (mainPatch) stat.主要角色列表 = mainPatch;
   if (peerPatch) stat.苦主列表 = peerPatch;
 
-  /* ★ 只写「该篇章」这件事本身不写：篇章变量归 startArc 管，
-     这里只补人。写太多字段 = 又一次"顺手把别人东西改坏"。 */
+  
+
   try { res.wrote = writeVars({ stat_data: stat }); } catch (eW) { res.wrote = false; }
   return res;
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v165i：梦幻开局自愈 —— thDreamFavHeal()
-   ─────────────────────────────────────────────────────────────────────
-   上面两个入口（arcInitPatch / thRosterEnsure）修好之后，新开局已经不会掉回 20 了。
-   但这个 bug 已经在**老存档**里留下了痕迹：玩家的存档里 `全局.开局类型` 写着
-   「梦幻开局」，而列表里某些人还是 20/90 —— 那是旧代码写进去的，不会再被覆盖。
 
-   这个函数就是给这种存档补的：梦幻开局时，把列表里所有**好感度不满 100** 的
-   女角色改成 100。正常开局一个字节都不动（只读不写，代价可忽略）。
 
-   ★ 为什么只升不降：好感度已经超过 100 的（理论上不会有）也不动 ——
-     「自愈」的语义是把漏掉的补上，不是把人家的进度按回去。
-   ★ 为什么不去补「不在列表里的人」：补人归 thRosterEnsure 管，
-     这里只处理「已经在列表里、但好感没满」这一种。两件事混在一起，
-     以后再排查「某个人怎么忽然出现了」就找不到边界了。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thDreamFavHeal() {
   var res = { healed: 0, total: 0, dream: false };
   try {
@@ -17811,8 +17819,8 @@ function thDreamFavHeal() {
   return res;
 }
 
-/* ══ 给地点判片区，然后补那个人 ══
-   opts.quiet = true 时不弹提示（进场兜底用，免得一刷新就一堆 toast） */
+
+
 function thRosterEnsureForPlace(loc, opts) {
 if(kxqGame&&(!summerData.places.includes(loc)||kxqBlocked()))return {total:0};
   opts = opts || {};
@@ -17843,14 +17851,14 @@ function arcGreetingIndex(arc) {
   if (a === '公寓') return 2;
   return 1;
 }
-/* ══ 换线时把另一条篇章的人从名单里清掉 ══
-   不然切到公寓篇之后，修改器与名单里还挂着夏日乡间那 19 个人（反之亦然）。
 
-   ★ v165：这份名单改成**从 TH_ARC_ROSTER_SEED 派生**，不再手写一份。
-     手写名单和实际种子对不上是「切了篇章有些人不见」的一半病因 ——
-     旧名单写「夏日乡间 19 人」，但 INIT_PATCH 只给了 15 个人，
-     白坂结奈 / 智本大和 / 志藤理惠 / 志藤上林 四位从头到尾就没有变量。
-     现在两边同一个来源，谁被加进种子，名单自动跟上。 */
+
+
+
+
+
+
+
 var ARC_ROSTER = (function () {
   var out = {};
   Object.keys(TH_ARC_ROSTER_SEED).forEach(function (arc) {
@@ -17859,10 +17867,10 @@ var ARC_ROSTER = (function () {
   });
   return out;
 })();
-/* ★ ★ v131：三个场景连成一个世界，所有角色同时在场。
-   这个函数以前是「换线就把别的篇章的人从名单里删掉」—— 那正是篇章开关的运行时实现。
-   现在保留接口（篇章切换控制器 / startArc 都会调它），但**一个都不删**。
-   想找旧逻辑看 _v116_core.bak-v131。 */
+
+
+
+
 function purgeOtherArcRoster(targetArc) {
   try {
     var sdNow = getSD() || {};
@@ -17870,14 +17878,14 @@ function purgeOtherArcRoster(targetArc) {
   } catch (e) { return { 主要角色列表: {}, 苦主列表: {} }; }
 }
 
-/* ★ v131：当前所在片区 —— 按【地点】判断，不再是读篇章变量当开关。
-   三个片区互通之后，玩家走到神社就该放神社的歌、看到神社的图，
-   哪怕 全局.当前篇章 这个变量还停在「夏日乡间」。 */
+
+
+
 function placeAreaOf(loc) {
   var t = String(loc || '').trim();
   if (!t) return '';
-  /* ★ v157：后山是独立片区（小地图第四格），但地名判定仍归「神社」篇章 ——
-     变量与推演里没有「后山篇」，只有神社篇的 28 个固值。 */
+  
+
   if (/后山|山中·|神山|末社|遥拜|石佛|注连|云海|苔庭|溪谷|竹林|老杉|瀑布/.test(t)) return '神社';
   if (/神社|鸟居|神龛|佛堂|檐廊|温泉|巫女|参道|樱花巨树/.test(t)) return '神社';
   if (/公寓|301|便利店|号门|号房|走廊|阳台|对面公园|小区/.test(t)) return '公寓';
@@ -17898,29 +17906,29 @@ function currentPlaceArea() {
   return placeAreaOf(loc);
 }
 
-/* ══ ★ v165e：走进别的片区，就把「当前篇章」跟着改掉 ══════════════════
-   用户的 bug 原话：
-     「如果我通过小地图的方式跳转到其他篇章的地点，人物变量写入了但是，
-       后台推演没变，只有点击按钮页的篇章，后台推演才会变化，
-       然后，用选项前往某个篇章后台推演也不会改变提示词。」
 
-   病根：以前只有 startArc（点顶栏篇章按钮）会写 全局.当前篇章。
-   而小地图跳转 thMapDoJump、选项点击 item.onclick 走的都是
-   switchSceneLocation —— 它只切场景、只按地点补人物变量，
-   **从没碰过 全局.当前篇章**。于是出现最迷惑的表现：
-     · 画面在公寓、人也是公寓那五位（地点判据生效）
-     · 但 全局.当前篇章 还停在「夏日乡间」
-     · 后台推演读的是 全局.当前篇章 → 提示词整篇还是村里的
-   也就是「人到了，剧本没到」。
 
-   为什么修在这里而不是在 thMapDoJump：
-     小地图跳转、选项点击、正文标签自动跟随、读档恢复位置 —— 全都收敛到
-     switchSceneLocation 这一个出口。只修地图就等于只修了三个入口中的一个。
-     这一条必须放在「唯一的那个出口」上（铁律八：判据单一）。
 
-   ⚠ 只在**真的跨片区**时才写：在夏日乡间里从「村口大门」走到「春日大平家·前院」
-     不该把篇章重新写一遍（那是同一篇，白写一次变量、白触发一轮重排）。
-*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thSyncArcToPlace(locName) {
 if(kxqGame)return false;
   var t = String(locName == null ? '' : locName).trim();
@@ -17934,8 +17942,8 @@ if(kxqGame)return false;
   try { writeVars({ stat_data: { 全局: { 当前篇章: area } } }); } catch (e1) {}
   /* ② 本地提示：变量落地有延迟，这段空窗期 UI 别闪回旧篇章的颜色和名字 */
   try { thSetArcHint(area); } catch (e2) {}
-  /* ③ 歌单：以前切篇章靠 startArc 里的 BgmPlayer.syncArc()，
-        走地图这条路没人调它 —— 于是「人在公寓，放的是村里的曲子」 */
+  
+
   try { BgmPlayer.syncArc(); } catch (e3) {}
   /* ④ 顶栏那颗篇章按钮：它每 700ms 才刷一次，先手动催一下，别让玩家看见旧名字 */
   try {
@@ -17952,16 +17960,16 @@ try {
   window.__thSyncArcToPlace = thSyncArcToPlace;
 } catch (eSyncExp) {}
 
-/* ══ ★ v165e：只读「探针出口」══════════════════════════════════════════
-   为什么要在**模块顶层**再挂一份，而不是只挂在 setupInteractions 里：
-     setupInteractions 是「UI 装起来之后」才跑的。用脚本/测试去问
-     「结奈现在用的是哪张图」「便利店前该配哪张底图」时，UI 不一定已经装完，
-     那时候出口还没挂上，取到的是 undefined —— 于是测试红、玩家却看着一切正常，
-     排查方向被带偏到「功能坏了」。
-   这四个出口全是**纯读**的：给个名字，返回一个字符串或一个对象，不改任何状态，
-   重复调一万次也不会让游戏走样。所以放这里绝对安全。
-   ⚠ 别再删这一块。删掉之后「功能有没有真的生效」就只剩 grep 源码一种验证方式，
-     而 grep 只能证明「我写了」，证明不了「浏览器里跑起来是对的」。 */
+
+
+
+
+
+
+
+
+
+
 try {
   if (typeof getSceneBgUrl === 'function') {
     HOST.__thGetSceneBgUrl = getSceneBgUrl;
@@ -17987,9 +17995,9 @@ try {
 
 try {
   HOST.__thPurgeRoster = purgeOtherArcRoster;
-  /* ★ v165i：梦幻开局的两个对外出口，控制台可直接验：
-       __thFavSeed({好感度:20})   → 梦幻开局时返回 {好感度:100}，正常开局原样返回
-       __thDreamFavHeal()         → {dream, total, healed} 当场补漏 */
+  
+
+
   HOST.__thFavSeed = thFavSeed;
   window.__thFavSeed = thFavSeed;
   HOST.__thIsDreamStart = thIsDreamStart;
@@ -17999,7 +18007,7 @@ try {
   window.__thPurgeRoster = purgeOtherArcRoster;
   HOST.__thBgmSyncArc = function () { return BgmPlayer.syncArc(); };
   window.__thBgmSyncArc = HOST.__thBgmSyncArc;
-  /* ★ 2026-11-26（作者：音乐切换按钮没有）：给文字版状态栏用的 BGM 控制接口 */
+   
   /* TH_TEXT_BGM_WATCHDOG 2026-12-04：文字版硬静音。
      不管哪个核心/哪个按钮把 BGM 起播，只要当前是文字版，1.2 秒内 pause 掉；
      同时清掉 src，防止浏览器把旧音源续播。 */
@@ -18050,8 +18058,8 @@ try {
     },
     next: function () { try { BgmPlayer.next(true); } catch (e) {} },
     info: function () {
-      /* ★ 2026-11-26：状态以**元素真实 paused** 为准，不再用乐观标志 ——
-         以前 play() 被自动播放策略拒了，按钮照样显示「播放中」，玩家听不到声音还以为坏了。 */
+      
+
       try {
         var a = BgmPlayer.audio;
         var c = BgmPlayer.current() || {};
@@ -18059,12 +18067,12 @@ try {
       } catch (e) { return {}; }
     }
   };
-  /* ★ v165：角色变量补全的对外出口。
-     —— 篇章切换控制器 / 外部脚本 / 控制台都可以直接调，不必自己判谁能补。
-     · __thRosterEnsure(arc)        指定篇章补齐
-     · __thRosterEnsureForPlace(loc) 按地点补齐（走动时用这个）
-     · __thRosterSeed(arc)          看某篇章种子里有谁（调试用）
-     · __thRosterHave(arc)          看某篇章还缺谁（调试用） */
+  
+
+
+
+
+
   HOST.__thRosterEnsure = thRosterEnsure;
   window.__thRosterEnsure = thRosterEnsure;
   HOST.__thRosterEnsureForPlace = thRosterEnsureForPlace;
@@ -18110,10 +18118,10 @@ function normPeerStage(v) {
   return '阶段一-无敌意';
 }
 
-/* ══ 让游戏框按图片自身的比例变形 ══
-   以前框是写死的 2844:1600 + object-fit:cover，立绘/场景图比例不一样就被切掉两边，看不全。
-   现在每换一张图就读它的 naturalWidth/Height，把游戏视口的宽高比改成一样的（带上下限，
-   免得极端长图把框拉成一条线），配合 object-fit: contain 就能整张看到。 */
+
+
+
+
 var VIEWPORT_RATIO_MIN = 1.15;
 var VIEWPORT_RATIO_MAX = 2.6;
 function fitViewportToImage(img) {
@@ -18122,8 +18130,8 @@ function fitViewportToImage(img) {
     var vp = (img.closest ? img.closest('.th-gal-shell-viewport') : null);
     if (!vp) return;
     var w = img.naturalWidth || 0, h = img.naturalHeight || 0;
-    /* ★ v161：小于 64px 的一律当占位图 / 破图，不参与比例计算。
-       图床抽风时经常返回 1×1 的透明 gif，按它算比例会把壳撑成一条竖长条。 */
+    
+
     if (w < 64 || h < 64) return;
     var ratio = w / h;
     ratio = Math.min(VIEWPORT_RATIO_MAX, Math.max(VIEWPORT_RATIO_MIN, ratio));
@@ -18131,21 +18139,21 @@ function fitViewportToImage(img) {
     vp.style.maxHeight = '72vh';
   } catch (e) {}
 }
-/* ══ ★★ 2026-11-18：场景图加载遮罩 —— 显示 / 隐藏 ══════════════════════════
-   作者原话：「当场景图没加载时，不要显示前面的场景图，而是显示加载中三个大字，
-             任何背景一片黑。这样至少不会误导玩家」
 
-   ── 为什么必须做，而不是"图晚一点到无所谓"──────────────────────────
-   切场景时左上角的地点名**立刻**变成新地方，而旧场景图还挂在 <img> 上，
-   要等新图下载 + 解码完才被替换。这段时间（图床慢的时候好几秒）玩家看到的是
-   「地点写着便利店，画面却是公寓走廊」—— 这就是他说的"误导"。
 
-   ── 三处调用点，缺一不可 ────────────────────────────────────────
-   ① setViewportBg()   → show（准备换图，立刻黑屏）
-   ② thImgBind onReady → hide（新图真的解码完了）
-   ③ onFail / 熔断     → hide（放弃了就别再装"加载中"，露出 v161 的占位渐变）
-   ⚠ 别用「等 N 毫秒没 load 就放弃」当判据 —— 那是本项目踩过的老坑（会全服白屏）。
-     这里只做"被动隐藏"，超时交给 thImgBind 自己的看门狗，它比我更清楚几次重试。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thSceneLoadingEl() {
   try {
     var doc = getDoc();
@@ -18156,7 +18164,7 @@ function thSceneLoadingShow() {
   try {
     var el = thSceneLoadingEl();
     if (!el) return;
-    /* 优先级：插图 ＞ 场景图 —— 插图加载器亮着时，这边只当黑幕，不再重复打「加载中」。 */
+     
     var quiet = false;
     try {
       var cg = getDoc().getElementById('gal-cg-loading');
@@ -18181,38 +18189,38 @@ if(kxqGame){
   if(known)img.dataset.kxqFrame=park?'park':'wide';else delete img.dataset.kxqFrame;
 }
   try {
-    /* ★ 2026-11-18：换图之前先遮住 —— 否则「旧图 + 新地点名」会被玩家当成走错地方。
-       ★ 但**同图不重遮**：thImgBind 内部遇到「同一 URL 且已经解码完」会直接 return，
-         那时候如果我们已经 show 了，就再也没有人 hide（onReady 不会被调用）
-         ⇒ 画面永久黑屏「加载中」。所以这里先判一次是不是同一张、且已就绪。 */
+    
+
+
+
     var _sameReady = false;
     try {
       var _clean = (typeof thImgClean === 'function') ? thImgClean(url) : url;
       _sameReady = (img.__thImgUrl === _clean) && img.complete && (img.naturalWidth || 0) > 0;
     } catch (eSame) { _sameReady = false; }
-    /* ⛔ 还有一条会让遮罩永久挂住的死路：这张图**已经进了熔断名单**。
-       thImgBind 开头 `if (thImgIsDead(clean)) { ...add('th-img-failed'); return; }`
-       —— 它不发请求、**也不调 onFail**，于是我们刚 show 的遮罩再没人 hide。
-       所以这里自己先问一次：已熔断就根本不要遮。 */
+    
+
+
+
     var _dead = false;
     try { if (typeof thImgIsDead === 'function') _dead = !!thImgIsDead(_clean); } catch (eDead) { _dead = false; }
     if (!_sameReady && !_dead) thSceneLoadingShow();
     else if (_dead) thSceneLoadingHide();
 
-    /* ★ v143：交给自愈器统一管 onload / onerror / 重试。
-       以前这里只写 onload，请求失败后既没人重试也没人记状态，
-       再切回同一场景又因为 src 相等被直接 return —— 图就永远黑着。 */
+    
+
+
     if (typeof thImgBind === 'function') {
       thImgBind(img, url, {
         onReady: function (im) {
           try { fitViewportToImage(im); } catch (eF) {}
-          /* 新图已经解码进内存 —— 这一刻才允许露出来。
-             onReady 是 thImgBind 的 onload 里调的，晚于浏览器完成解码，用作"可以显示了"最准。 */
+          
+
           thSceneLoadingHide();
         },
         onFail: function () {
-          /* 自愈器判定放弃（thImgBind 里 TH_IMG_HEAL_MAX / 熔断）：别再挂"加载中"，
-             露出 v161 那层暗和纸占位渐变 —— 那至少是"这个场景没图"，不是"还在转"。 */
+          
+
           thSceneLoadingHide();
         }
       });
@@ -18245,14 +18253,14 @@ function decodeEntities(s) {
     .replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 }
 
-/* ★★ 2026-11-18：这里原来是 `async function` —— 而函数体**全是同步逻辑**（无 await）。
-   后果：所有调用方都当它是同步函数用（`String(x)` / `x.length` / `x || ''`），
-   拿到的却是 Promise ⇒ `"[object Promise]"`（长度 16）或 `undefined`。
-   现场表现：变量嗅探把「有正文的楼层」判成空、流式基线长度恒为 16、
-   对话框拿 `[object Promise]` 去渲染。**一个字都不报错，只是全都不对。**
-   ⚠ 把它改回普通函数即可 —— 唯一一个 `await getLatestAIRawText()` 的地方
-     对非 Promise 值也完全合法（await 直接返回原值），不用改调用方。
-   ⚠ 以后要加异步能力（比如远程读），必须**同时**改所有调用方，不许只加 async。 */
+
+
+
+
+
+
+
+
 function getLatestAIRawText() {
   try {
     var stCtx = getStContext();
@@ -18264,11 +18272,11 @@ function getLatestAIRawText() {
           if (m.swipe_info && m.swipe_info[swId] && typeof m.swipe_info[swId].mes === 'string') {
             return String(m.swipe_info[swId].mes);
           }
-          /* ★ v46：重 roll 时新 swipe 是空的 ，
-             以前这里写 if (m.swipes[swId]) 才返回，空字符串是 falsy，
-             于是掉到 m.mes（= 第一张 swipe = 上一轮那份旧正文），
-             游戏里就弹出「旧的最新楼正文」。现在只要 swipe 数组在，就老老实实返回当前这张，
-             空就空着，等新正文流出来再刷。 */
+          
+
+
+
+
           if (m.swipes && m.swipes.length) {
             var cur = m.swipes[swId];
             if (cur && typeof cur === 'object') return String(cur.mes != null ? cur.mes : '');
@@ -18293,36 +18301,36 @@ function getLatestAIRawText() {
   return '';
 }
 
-/* ══ ★ v165Q：正文纯净化 —— **必须保留换行** ══════════════════════════════
-   ── 这是一条把「对话立绘全灭」直接钉死的硬 bug ──
-   老实现是 v30 写的：
-     .replace(/[\r\n\t\u3000\u00a0]+/g, '')     ← 换行全删
-   注释写的是「对话框是多大就显示多少字，只有挤成一段才装得下」——
-   在 v30 那个「一页塞满一整段」的时代，删换行确实看不出问题。
-   ──────────────────────────────────────────────────────────────────────
-   ── 但分页器的整个切分逻辑**建立在换行上** ──
-   splitPagesForGalInner 的切分次序是：
-     raw.split(/\n\s*\n/)  → 段落
-       → paragraphs.split(/\n/)  → 行
-         → 每行用 /\{([^{}\n]{1,24})\}\s*([\s\S]*)$/ 抓说话人
-   换行被删光以后，全部正文只剩**一行**。于是第 15477 行那个正则
-   `[\s\S]*$` 从第一个 {神代凛音} 一路吞到文末 ——
-   9 句台词合成 1 个 unit，其余 8 位说话人从此不存在。
-   ──────────────────────────────────────────────────────────────────────
-   ── 实测证据（神社篇开场白，5601 字） ──
-     进 parseContentWithLayer 前：原文 9 处 {名字}
-     出 parseContentWithLayer 后：raw.length = 1695、换行数 = 0
-     splitPagesForGal 产出：15 页，其中台词页 **1** 页（应为 9 页）
-     DOM 上看到的就是「只有神代凛音一个人有立绘」。
-   ──────────────────────────────────────────────────────────────────────
-   ── 修法 ──
-   · <br> 换成 \n（原来直接删，同样破坏行结构）
-   · 制表 / 全角空格 / 不换行空格 → 普通空格（不删，当前后空白压掉）
-   · **连续的 \n 最多留两个**（段落边界）；单个 \n（行内换行）原样保留
-   · 行首行尾空白全清掉 —— 否则 `\{名字\}` 认不出「行首」
-   · 连续空格压成一个
-   这样「一页塞满」的观感不变（分页器仍然把旁白挤满整框），
-   但说话人、段落边界这些**结构信息**不再被销毁。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function compactProse(text) {
   return String(text || '')
     .replace(/<br\s*\/?>/gi, '\n')
@@ -18331,12 +18339,12 @@ function compactProse(text) {
     .replace(/[ ]{2,}/g, ' ')
     .replace(/ *\n */g, '\n')
     .replace(/\n{3,}/g, '\n\n')
-    /* ★ 剥离行内换行。玩家原话：「它是根据了分行，我需要你剥离分行。」
-       模型写的正文经常一句话一行（硬折行），分页器按 \n 切段 → 每段就短一截，
-       框再大也只显示那几行。这里把行内换行压成空格，让文字自然折行。
-       两种换行必须留：
-         · 下一行以 { 开头 —— 说话人边界，删了会把九句台词并成一句（v30 踩过）；
-         · 空行 —— 段落边界，留着才有段落感。 */
+    
+
+
+
+
+
     .replace(/\n(?![{\n])/g, ' ')
     .trim();
 }
@@ -18348,44 +18356,44 @@ function stripInnerTags(text) {
     .replace(/<[^>]+>/g, '');
 }
 
-/* ══ ★ v147：对话框改回**穷举法** ══════════════════════════════════════════
-   用户原话：「我决定还是改回去穷举法吧，我认栽了，玩家反应总是他妈掉格式。」
 
-   v107~v146 走的是「只认 <对话框显示>」这条路 —— 契约干净，但模型一旦漏写
-   就整个对话框空白，玩家实际体验是「又掉格式了」。现在改成**尽量读出内容**：
 
-     第一层（穷举 6 个正文标签，按顺序取第一个命中的）：
-       <content> <gametext> <game> <maintext> <正文> <text>
-       命中后 → 把里面「所有标签 + 它们包裹的内容」整块吞掉，只留纯文字。
 
-     第二层（一个正文标签都没有）：
-       找 <think> / <thinking> / <thought> 的**最靠后**的那个收尾标签，
-       它**之后**的全部内容当正文（同样吞标签）。
 
-     第三层（连思维链标签都没有）：
-       返回空，交给说明条。
 
-   ⚠ <对话框显示> 正式下架：不再当锚点。老存档里残留它也不报错 ——
-     它就是个普通标签，会被下层「吞标签」逻辑一并处理掉。 */
 
-/* 正文标签优先级：content 最优先（09 补全也补它），text 最后（最泛，容易误吞） */
-/* ★ v153：把「对话框显示」也列进正文标签。
-   它是本卡开场白 / 历史楼层最常用的容器，以前只当「普通成对标签」被吞掉；
-   现在既保留内容，也可以在没有 <content> 的外层包裹时直接被认成正文。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
 var V147_TEXT_TAGS = ['content', '对话框显示', 'gametext', 'game', 'maintext', '正文', '正文内容', 'text',
                       'galgame', 'game_text', 'narrative', 'story', 'scene', '对话'];
 
 /* 思维链收尾标签：取「最靠后」的那一个之后的全部内容 */
 var V147_THINK_CLOSERS = ['</thought>', '</thinking>', '</think>'];
 
-/* 把一段文本里「所有标签 + 其包裹的内容」整块吞掉，只留纯文字。
-   反复剥成对标签（多轮直到剥不动，覆盖嵌套），再剥残余单标签。 */
-/* ★ v153：**只脱壳、不吞内容**的容器标签白名单。
-   开场白 / 正文的写法是 <content><对话框显示>…正文…</对话框显示></content>。
-   v147 的剥标签规则是「成对标签 → 连同内容整块删掉」，于是「对话框显示」
-   这个成对标签把**里面所有正文**一起吃掉了，解析器读到空串，
-   界面上就报「没有检测到正文」—— 但原文好好的，是剥标签剥没了。
-   这些标签的语义就是「框住内容」，剥的时候只去掉壳，内容必须留下。 */
+
+
+
+
+
+
+
+
 var V153_KEEP_INNER_TAGS = ['对话框显示', '正文显示', 'gametext', 'maintext', '正文', 'content', 'text', 'game'];
 
 function v147StripAllTags(inner) {
@@ -18394,77 +18402,77 @@ function v147StripAllTags(inner) {
   var guard = 0;
   while (prev !== out && guard < 24) {
     prev = out;
-    /* ★ v153：先把白名单标签的**壳**脱掉（只删开/闭标签本身，保留中间的内容），
-       再做「成对标签连内容一起删」的老动作。顺序不能反：
-       反过来的话白名单标签已经被当成普通标签吞掉了，再脱壳就晚了。 */
+    
+
+
     for (var _ki = 0; _ki < V153_KEEP_INNER_TAGS.length; _ki++) {
       var _kt = V153_KEEP_INNER_TAGS[_ki];
-      /* 标签名只含字母/汉字，直接拼正则最安全；
-         这里**不**做正则转义（那两行转义写法在补丁里翻车过两次），
-         因为白名单里的标签名本来就不含元字符。 */
+      
+
+
       out = out.replace(new RegExp('<' + _kt + '(?=[\\s>])[^>]*>', 'gi'), '');
       out = out.replace(new RegExp('<\\/' + _kt + '\\s*>', 'gi'), '');
     }
     out = out.replace(/<([a-zA-Z0-9_\u4e00-\u9fa5]+)(?:\s[^>]*)?>[\s\S]*?<\/\1\s*>/gi, '');
     guard++;
   }
-  /* 未闭合的开标签：只砍「已知的非正文块」。
-     ★ 旧写法是 /<([a-zA-Z0-9_\u4e00-\u9fa5]+)(?:\s[^>]*)?>[\s\S]*$/ —— 无差别匹配任意 <tag>，
-     正文里只要有一个没闭合的 <br> / <i> / <b>，从这里到结尾的字全被砍掉，
-     对话框只剩前半段，玩家还看不出为什么少了。
-     正文标签和普通 HTML 标签一律不砍，交给下面的「脱壳」和孤立尖括号清理。 */
-  /* ★★★ 2026-11-17 03:10：**这里原来会把正文从标签处一路砍到结尾**。
-     作者原话：「你再他妈在内置思维链里写一个<或者>试试看」。
-     ────────────────────────────────────────────────────────────────
-     验证过：正文里单独一个 `<` 或 `>` 是安全的，但**只要出现下面这些标签名**：
-        她说：<后台推演> 里的东西不算。然后继续。
-     旧规则就从这个 `<` 砍到结尾 ⇒ 对话框只剩「她说：」。
-     而《内置思维链》里恰好把这些名字全写着当示例（后台推演 / 重要记忆 /
-     插图 / UpdateVariable …），模型照着写就中招，而且**不报错、看不出为什么少了**。
-     ────────────────────────────────────────────────────────────────
-     为什么敢改成「只删标签、保留内容」：
-       这条规则要防的是「模型写了 <UpdateVariable> 但忘了闭合」——
-       那种情况下，标签后面的内容本来就是残缺的换行/空格，
-       删掉标签、留下内容，最坏结果是多显示几个字；
-       而砍到结尾，最坏结果是**正文没了**。两害相权，显然是前者。
-       真正未闭合的收尾块由上面那条「成对标签整块吞」和多轮剥离处理。
-     ⚠ 只删开标签本身（含属性），不吃内容。 */
+  
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   out = out.replace(/<\s*(后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点|thinking|think|thought|reasoning|cot|scratchpad|antmlThinking)(?=[\s>-])[^>]*>/gi, '');
   /* 未闭合的正文标签：只去掉标签本身，后面的内容保留 */
   for (var _ku = 0; _ku < V153_KEEP_INNER_TAGS.length; _ku++) {
     out = out.replace(new RegExp('<' + V153_KEEP_INNER_TAGS[_ku] + '(?=[\\s>])[^>]*>', 'gi'), '');
   }
-  /* 残余的孤立尖括号。
-     ★★★ 2026-11-17 03:12：**原来写的是 `/<[^>]*>/g`，它会吃掉正常的比较号**。
-     ────────────────────────────────────────────────────────────────
-     实测：`她歪头：a < b 这个式子才对，a > b 是错的。`
-       旧规则从 `a <` 一路吃到 `a >`，中间「b 这个式子才对，」全没了。
-       模型写「好感 < 30」「体力 > 50」这种判断句、或者颜文字 `<3`，都中招。
-     ────────────────────────────────────────────────────────────────
-     现在只删「长得像标签」的：`<` 后面**紧跟字母/斜杠**，且标签体里
-     不含空格分隔的自然语言（HTML 属性形如 `a="b"` 那种仍保留支持）。
-     具体：`<` 后面必须是可选斜杠 + 英文字母开头，接着只允许
-       [A-Za-z0-9_:\-./ ="'] —— 出现中文、逗号、句号就说明不是标签。
-     ⚠ 中文标签（`<对话框显示>`）走的是上面 V153_KEEP_INNER_TAGS 那条路，
-       这里只兜底「残余」，不需要再管中文。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
   out = out.replace(/<\/?[A-Za-z][A-Za-z0-9_:\-.]*(\s+[A-Za-z0-9_:\-.]+(\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?)*\s*\/?>/g, '');
   /* 中文标签的残余：只认「纯中文名 + 可选斜杠」这种，且不许夹标点 */
   out = out.replace(/<\/?[\u4e00-\u9fa5]{1,12}\s*\/?>/g, '');
-  /* 残缺到没有 > 的标签尾巴（例如 "</content" 后面就断了），否则会当正文显示出来。
-     ★★★ 2026-11-17 03:40：**这条也是砍到结尾的**，而且更容易中招。
-     ────────────────────────────────────────────────────────────────
-     旧写法 `<\/?[a-zA-Z0-9_\u4e00-\u9fa5]+[^>]*$`：
-       · `她说「去死 <3」，然后笑了。` → `<3` 里的 **3 是数字，进了字符类**
-         ⇒ 从 `<3` 一路吃到句号，对话框只剩「她说「去死 」。
-       · `她笑：<对话框显示`（模型写漏了 `>`）→ 同样砍到结尾。
-     而 `<3` 是模型最常用来写颜文字的写法，等于每几张卡就少一段正文。
-     ────────────────────────────────────────────────────────────────
-     现在两条口子都收死：
-       ① 标签名**不能以数字开头**（HTML 标签本来也不行）；
-       ② 标签名后面只允许「属性长相」的字符 —— 一出现中文、逗号、句号、
-          」》 这些正文标点，就说明这不是标签，一个字节都不删。
-     正确性：`</content`（真的断了）→ 删；`<span class="x"`（断了）→ 删；
-            `<3」，然后笑了。` → 原样保留。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   out = out.replace(/<\/?[a-zA-Z\u4e00-\u9fa5][a-zA-Z0-9_\u4e00-\u9fa5]*[\w:\-.\/ ="']*$/g, '');
   return out;
 }
@@ -18495,9 +18503,9 @@ function v147FirstTagBlock(decoded) {
   return null;
 }
 
-/* 第二层：思维链收尾标签**之后**的内容。
-   ★ 取「最靠后」的那个收尾标签 —— 模型可能写好几次思维链，
-     只有最后一次收尾之后才是正文。 */
+
+
+
 function v147AfterLastThinkClose(decoded) {
   var best = -1;
   var lower = String(decoded).toLowerCase();
@@ -18517,59 +18525,59 @@ function v147AfterLastThinkClose(decoded) {
   return txt && txt.trim() ? txt : '';
 }
 
-/* ★ v103：思维链标签**连里面的内容一起剥掉**。
-   旧版只取「思维链收尾标签**之后**」的部分 —— 意味着思维链本身不进对话框，
-   但模型如果把思维链放在正文后面就会被收进去。新契约下思维链一律不进。 */
+
+
+
 var RE_THINK_BLOCK = /<\s*(think|thinking|thought|Interleaving|reasoning|cot|scratchpad|antmlThinking)(?=[\s>])[^>]*>[\s\S]*?(?:<\s*\/\s*\1\s*>|$)/gi;
 
-/* ★ v64：这些块不是正文，先剥掉再认。
-   主 AI 的回复里常常带着 <后台推演>、<UpdateVariable>（里面还有 <Analysis>/<JSONPatch>），
-   以前第一层（认 <content>）天然把它们排除在外；一旦这一楼没写 <content>，
-   第二、三层就会把它们当正文塞进对话框。现在一律先剥。
-   正则一律写成字面量，不拼字符串（拼字符串容易把反斜杠层数算错）。 */
+
+
+
+
+
 var RE_NON_PROSE = /<\s*(后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点)(?=[\s>-])[^>]*>[\s\S]*?<\s*\/\s*\1[^>]*>/gi;
 var RE_NON_PROSE_OPEN = /<\s*(后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点)(?=[\s>-])[^>]*>[\s\S]*$/i;
 var RE_ANY_TAG = /<[^>]+>/g;
 
 function stripNonProse(text) {
   var out = String(text || '');
-  /* ★★ 09:1x：`<开门>角色名|303<开门>` —— 作者给的写法里**闭合标签也是开标签**。
-     上面那些正则只认 `</开门>`，对这种写法一个都匹配不到，
-     于是标签会原样漏进对话框，玩家看到「<开门>神谷奈绪|203<开门>」。
-     这里先把它统一成真闭合，再走正常剥离。 */
+  
+
+
+
   out = out.replace(/<\s*开门\s*>([^<>]{1,80})<\s*开门\s*>/gi, '<开门>$1</开门>');
   out = out.replace(RE_NON_PROSE, '');          /* 完整的一对标签，连里面的一起剥 */
   out = out.replace(RE_NON_PROSE_OPEN, '');     /* 只有开标签（流式中 / 模型忘了收尾）：从这里砍到结尾 */
   return out;
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v165i：正文标签「内外双向剔除」——thStripOutsideBody()
-   ─────────────────────────────────────────────────────────────────────
-   玩家原话：「识别到正文标签时，此时，不仅正文标签内的其他标签及其内容完全剔除，
-              而且正文标签外的其他标签及其内容也完全剔除。」
 
-   ── 先分清两件事（以前只有前半件做对了）──
-   ① **标签内**：v147StripAllTags 对非白名单的成对标签是「连内容一起删」，
-      所以 <content>正文<状态>不该出现</状态></content> 早就只剩「正文」。✅
-   ② **标签外**：v147PickTag 只截取标签里面那一段，**原始文本**这条路也是对的。✅
-      但有一条旁路会把它整个推翻 —— 见下面 setRawText 里的 renderedProseFromDom。
 
-   ── 这个函数做什么 ──
-   在拿到正文之后，**把「整条原文里属于正文标签之外的部分」逐段剪掉**，
-   保证任何地方都不可能出现「标签外的字漏进对话框」。
 
-   实现取「最靠外的正文标签」：
-     · 有多个 <content> 时取**第一个非空**的（模型偶尔会写两段）
-     · 同一层嵌套（<content><对话框显示>…</对话框显示></content>）取最外层，
-       内层由 v147StripAllTags 的白名单脱壳处理，不会把正文吃掉
-     · 标签外的任何内容（前后的段落、别标签里的字）一律不参与
 
-   ★ 为什么整段剪而不是只认第一个匹配：
-     只认第一个匹配的话，「<content>正文</content> 后面跟着一大段说明」
-     里的后一段仍然留在原文里，后面任何一处误用整条原文的地方都会把它带出来。
-     剪干净之后，原文里**只剩正文本身**，谁都漏不出去。
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thStripOutsideBody(decoded, tagName) {
   var d = String(decoded == null ? '' : decoded);
   var tags = (tagName ? [tagName] : V147_TEXT_TAGS);
@@ -18595,28 +18603,28 @@ function thStripOutsideBody(decoded, tagName) {
     if (endInner < 0) continue;                    /* 没闭合：交给流式那套处理 */
     var inner = rest.slice(0, endInner);
     if (!inner.trim()) continue;                   /* 空的 <content></content>，试下一个 */
-    /* ★ 只保留里面这一段的副本，外面的一切（包括闭合标签之后的全部）都丢掉。
-       但要把闭合标签保留下来，便于上层判断结构完整。 */
+    
+
     return '<' + tag + '>' + inner + '</' + tag + '>';
   }
   return d;    /* 一个正文标签都没有：原样返回，交给后面的层去判 */
 }
 
-/* ★ 11-14：认不出名字也认内容。
-   穷举永远追不上模型自造的容器名（<对话正文>、<正文输出>、<galgame正文>、
-   <narrative_text>…）。既然玩家明确说「我写了正文标签」，
-   那就不该因为名字不在名单里就整楼判死。
-   做法：扫出**所有成对标签**，排除确定不是正文的那几个，取「内部文字最多」的一个。
-   返回 null 表示真的一个像正文的标签都没有，交给下一层。 */
+
+
+
+
+
+
 function v147AnyTagBlock(decoded) {
   var d = String(decoded == null ? '' : decoded);
-  /* 只匹配「名字 2~12 个字、成对闭合」的标签；单标签（<br>/<img>）天然不匹配 */
+   
   var re = /<([a-zA-Z0-9_\u4e00-\u9fa5]{2,20})(?=[\s>])[^>]*>([\s\S]*?)<\/\1\s*>/g;
   /* 确定不是正文的：脚本/样式、思维链、变量补丁、推演块、以及纯排版空标签 */
   var BLACK = /^(script|style|br|img|hr|input|meta|link|think|thinking|thought|reasoning|cot|scratchpad|antmlThinking|后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点)$/i;
-  /* ★ 11-14 17:10：穷举黑名单一辈子追不上模型自造的思维链名字。
-     <think_nya> / <think_nya_2> / <antml_thinking> 之前全被当成正文容器。
-     改成「前缀命中即否」，跟 thStripThinkChains 同源。 */
+  
+
+
   var BLACK_PREFIX = /^(?:think|thinking|thought|reasoning|cot|scratchpad|antml|analysis|interleaving|内心独白|思考过程)/i;
   var best = null, m;
   while ((m = re.exec(d)) !== null) {
@@ -18631,17 +18639,17 @@ function v147AnyTagBlock(decoded) {
   return null;
 }
 
-/* ══ ★ 11-14 17:10：思维链一律折叠成「</think> 哨兵」 ═══════════════════
-   现场：模型把整段格式推演写在 <think_nya>…</think_nya><!--</think>--> 里，
-   而 v147AnyTagBlock 的黑名单只列了 think/thinking/thought ——
-   「自造容器名」那一层就把这段推演认成正文容器，取「内部文字最多」的一段
-   返回，对话框于是整屏在念「**格式顺序**：…」，真正的正文反而看不见。
-   为什么是折叠而不是删空：第二层 v147AfterLastThinkClose 靠「最靠后的
-   思维链闭合标签」定位正文，删空会让老格式（只有 </think> 没写 <content>）
-   直接掉进兜底原文。折成一个闭合哨兵，两层语义都保住。
-   ★ 顺序是铁律：必须在 stripNonProse / thStripOutsideBody / 任何兜底之前。
-     推演里常自带 <game><content>…</content></game> 这种「举例用的字面标签」，
-     不先剥掉，它就会被当成正文锚点，剪出来的还是推演。 */
+
+
+
+
+
+
+
+
+
+
+
 var TH_THINK_OPEN = /<\s*(think(?:_[A-Za-z0-9]+)*|thinking|thought|reasoning|cot|scratchpad|antmlThinking|analysis|Interleaving|内心独白|思考过程)(?=[\s>])[^>]*>/gi;
 var TH_THINK_CLOSE = /<\s*\/\s*(think(?:_[A-Za-z0-9]+)*|thinking|thought|reasoning|cot|scratchpad|antmlThinking|analysis|Interleaving|内心独白|思考过程)\s*>/gi;
 var TH_BODY_ANCHOR = /<\s*(?:content|game|gametext|maintext|正文|正文内容|text|对话框显示)(?=[\s>])[^>]*>/i;
@@ -18650,18 +18658,18 @@ var TH_THINK_SENTINEL = '\n</think>\n';
 function thStripThinkChains(text) {
   var s = String(text == null ? '' : text);
   if (!s) return s;
-  /* 注释先整块删：<!--</think>--> 这种假闭合会让「最靠后的闭合标签」判断错位 */
+   
   s = s.replace(/<!--[\s\S]*?-->/g, '');
 
-  /* ★ 11-14 18:18：只有闭合标签、开标签那截不在了的「推演尾巴」。
-     现场原样：一大段格式推演 + `</think_nya><!--</think>-->` + `<game><content>正文`。
-     酒馆预设会吃掉 <think_nya> 开标签 / 模型流式截断 / 玩家从中间贴起，都会造成这种形态。
-     旧版 while 只认开标签 ⇒ 一个字都没剥；更要命的是推演里那句举例
-     `&lt;game&gt;&lt;content&gt;...&lt;/content&gt;&lt;/game&gt;` 会被 decodeEntities
-     解成真标签，v147FirstTagBlock 就把这个假 <content> 当正文容器，
-     玩家看到的就是一整段「里面**只放正文…等等！看清楚：…」。
-     判据不猜内容：格式铁律下思维链恒在正文之前，所以「最靠后的 think 类闭合标签」
-     就是正文的起点，它之前整段折成一个哨兵。 */
+  
+
+
+
+
+
+
+
+
   TH_THINK_OPEN.lastIndex = 0;
   if (!TH_THINK_OPEN.test(s)) {
     TH_THINK_CLOSE.lastIndex = 0;
@@ -18705,7 +18713,7 @@ function thHasThinkChain(text) {
   return TH_THINK_OPEN.test(String(text == null ? '' : text));
 }
 
-/* 总闸：返回 { text, layer, tag }。layer 1=正文标签 2=思维链尾部 0=没读到 */
+ 
 function parseContentWithLayer(rawText) {
   var decoded = decodeEntities(rawText);
   if (!decoded || !decoded.trim()) return { text: '', layer: 0, tag: '' };
@@ -18713,13 +18721,13 @@ function parseContentWithLayer(rawText) {
   /* ★ 11-14 17:10：第一件事就是剥思维链，先于所有锚点/兜底。 */
   var noThink = thStripThinkChains(decoded);
 
-  /* ★ v147：再把「明显不是正文」的块整块剥掉（后台推演 / UpdateVariable 等），
-     否则第一层的 <content> 若不存在、第二层会把它们当正文塞进对话框。 */
+  
+
   var cleaned = stripNonProse(noThink);
 
-  /* ★ v165i：**标签外一律剪掉**。剪完的字符串里只剩「<正文标签>…</正文标签>」，
-     这样后面不管谁再拿这段去用（包括从 DOM 读回来的那条旁路），
-     都不可能把标签外的内容带进对话框。 */
+  
+
+
   var onlyBody = thStripOutsideBody(cleaned);
 
   /* 第一层：6 个正文标签（用剪过的那份，保证取到的就是标签里那段） */
@@ -18729,9 +18737,9 @@ function parseContentWithLayer(rawText) {
     if (packed1) return { text: packed1, layer: 1, tag: hit.tag };
   }
 
-  /* ★ 11-14 第一·五层：名字不认识，但只要它是成对标签、里面有字，就认。
-     模型自造的容器名（<对话正文> 之类）以前会一路掉到兜底，
-     玩家看到的就是「明明有正文标签，却报没检测到」。 */
+  
+
+
   var anyTag = null;
   try { anyTag = v147AnyTagBlock(onlyBody); } catch (eAny) { anyTag = null; }
   if (!anyTag && onlyBody !== cleaned) {
@@ -18743,8 +18751,8 @@ function parseContentWithLayer(rawText) {
     if (packed15) return { text: packed15, layer: 1, tag: anyTag.tag };
   }
 
-  /* 第二层：思维链尾部之后（cleaned 里推演已被折成 </think> 哨兵，
-     这一层照样能靠「最靠后的闭合标签」定位正文，且绝不会念出推演内容） */
+  
+
   var tail = v147AfterLastThinkClose(cleaned);
   if (tail) {
     var packed2 = compactProse(tail);
@@ -18760,16 +18768,16 @@ function parseContent(rawText) {
   return parseContentWithLayer(rawText).text;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   ★ v60 外置推演：《后台推演外置AI》那个脚本的产物
-   它每次（玩家切场景）推演出场外 NPC 的动向，放在两个地方：
-     window.__thGalExternalDeduction / localStorage['thGalDeduction::<chatId>']
-   这里把它取出来，解析成跟主 AI 那段 <后台推演> 一样的结构，用来盖住旧的那份。
-   ══════════════════════════════════════════════════════════════ */
-/* ★ 2026-11-20：推演记录的键**只能有一份实现**。
-   03-deduce 写的是 `thGalDeduction::<chatId>@<篇章>`，
-   而这里以前自己拼 `thGalDeduction::<chatId>`（少了 @篇章）⇒ **永远读不到**，
-   玩家看到的就是「推演结果没存档缓存」。现在优先向 03-deduce 要键。 */
+
+
+
+
+
+
+
+
+
+
 function thDeduceLastKey() {
   try {
     var w = window;
@@ -18816,8 +18824,8 @@ function externalDeductionRecord() {
     } catch (e3) {}
   }
   if (!rec || !rec.text) return null;
-  /* ★ v84：窗口里那份可能是**上一条聊天**留下的（换聊天不刷新页面，窗口是全局的）。
-     记录里带着 chatId，对不上就直接丢掉，顺手把窗口清空。 */
+  
+
   try {
     var curCid = currentChatId();
     var recCid = rec.chatId != null ? String(rec.chatId) : '';
@@ -18853,49 +18861,49 @@ function mergeExternalDeductions(base) {
   return out;
 }
 
-/* ★ v46：正文里的地点标签。
-   这个函数在 v27 里是有的，后面几轮改造把「定义」弄丢了、只留下调用 ，
-   于是每次 DialogueReader.render() 都抛 ReferenceError，
-   updateContainer 从那一行往后全部不执行（立绘、多按钮、名牌条都不刷新）。
-   现在补回来：优先认新写法 ，旧写法 <大位置> 留一手。 */
-/* ══ ★★ 2026-11-16：**地点归一化的唯一入口** ══════════════════════════════
-   作者原话：「剧情连携移动有bug，对方不会跟着过去」。
 
-   ── 死因 ──────────────────────────────────────────────────────────────
-   场景值（data-scene / 标题 / 立绘匹配 / 地图）走的是**归一化后**的地名：
-       模型写「3楼走廊」        → switchSceneLocation 归一化 → '公寓3楼走廊'
-       模型写「303室的客厅」    → 归一化 → '303室-客厅'
-       模型写「公寓大门口」      → 归一化 → '公寓楼下'
-   但连携移动写进变量的却是**模型原文**：
-       patch.stat_data[table][who] = { 地点: info.dest, 在场状态: true }
-   ⇒ 变量里躺着 '303室的客厅'，场景里是 '303室-客厅'。
-   ⇒ 立绘匹配那条判据（公寓/户外场景）是
-        matchLoc = (!item.locHouse && item.loc === curScene)
-      逐字比较 ⇒ false ⇒ **人明明到了，画不出来、名单里也当他不在这**。
-   ⇒ 玩家看到的就是「对方不会跟着过去」。
 
-   实测 23 条模型常见写法里 14 条归一化后和原文不同（「3楼走廊」「303室的客厅」
-   「公寓大门口」「301室主卧」全中）。所以这不是偶发，是必然。
 
-   ── 修法 ──────────────────────────────────────────────────────────────
-   写变量之前一律过这个函数，**和 switchSceneLocation 用同一套归一化**。
-   认不出（返回空）就退回原文 —— 宁可存原文，也不要存空串把人扔到未知地点。
 
-   ⚠ 宅邸（春日大平家·客厅）不走这两个 normalize：它由 parseLocation + 场景属性
-     表达（data-scene='single-room' + data-room），原文本身就是合法值，原样返回。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thPlaceCanon(label) {
   var t = String(label == null ? '' : label).trim();
 if(kxqGame)return isKnownPlace(t)?t:'';
   if (!t) return '';
   var out = '';
-  /* ★ 神社｜公寓都**先直接试归一化**，不拿 isXxxScene 当前置闸。
-     理由（实测踩过）：isApartmentScene 只认「公寓 / 便利店 / 三位房号」，
-     而 normalizeApartmentPlace 明明认得「3楼走廊」→'公寓3楼走廊'、
-     「3楼303号房」→'公寓3楼走廊-303号门'。
-     先问 isApartmentScene 就等于把这两种写法挡在门外 ⇒ 归一化没做，
-     变量里留着原文、场景里是固值 ⇒ 人还是不会跟着过去。
-     ⚠ 两个 normalize 内部各有篇章排除名单，串篇安全的（「春日大平家·前院」
-       不会被神社归一化成神社前院；它会返回空，然后落到原文）。 */
+  
+
+
+
+
+
+
+
   try {
     if (typeof normalizeShrinePlace === 'function') out = normalizeShrinePlace(t) || '';
   } catch (eSh) { out = ''; }
@@ -18904,49 +18912,49 @@ if(kxqGame)return isKnownPlace(t)?t:'';
       if (typeof normalizeApartmentPlace === 'function') out = normalizeApartmentPlace(t) || '';
     } catch (eAp) { out = ''; }
   }
-  /* 归不出来 / 不是上面两类 ⇒ 原文。宅邸与户外地名本来就该原样。
-     ⚠ 这里**绝不返回空串**：空串等于「没有地点」，立绘与地图全对不上。 */
+  
+
   return out || t;
 }
 
-/* ★ v47：这个标签解析出来的地名到底合不合法。
-   流式生成到一半的 <地点>地点:春 不能算，否则会拿着一堆半截字符串乱切场景。 */
+
+
 function isKnownPlace(label) {
 if(kxqGame)return label==='开场白'||label==='自定义开局'||summerData.places.includes(label);
   var txt = String(label || '').trim();
   if (!txt) return false;
-  /* ══ 公寓篇：必须能拉回 21 个固值之一才算合法 ══
-     以前只要含「公寓」二字就放行，模型随手写「公寓走廊」也会被当成合法地点切过去，
-     结果选项面板是空的、人卡在无名场景里。现在认不出就不认。 */
+  
+
+
   /* ══ ★ v98：神社篇：必须能拉回 8 个固值之一才算合法 ══ */
   if (isShrineScene(txt)) return normalizeShrinePlace(txt) !== '';
   if (isApartmentScene(txt)) return normalizeApartmentPlace(txt) !== '';
   try {
     var parsed = parseLocation(txt);
-    /* ★ v47：宅邸名必须带房间（含前院）才算数 ， 「春日大平家」这种光秃秃的写法已经不存在了 */
+     
     if (parsed.house && parsed.room) return true;
     if (!parsed.house) {
       var flat = txt.replace(/[\s\u3000]/g, '');
       if (isOutdoorPlace(flat)) return true;    /* 整块户外地名、路段名 */
     }
     if (SCENE_IMGS[txt]) return true;           /* 开场白之类的已知场景 */
-    /* ★★ 2026-11-18：**「开场白」必须显式放行**。
-       上面那句原来是靠 `SCENE_IMGS['开场白']` 这张图来判的，而本轮
-       按作者要求把开场白那张图删了（见 SCENE_IMGS 顶部的注释）——
-       图一删，这句就**恒假**，于是：
-         · 新聊天（主角信息.地点 = '开场白'）被 restoreSavedPlace 判成
-           「认不出的存档位置」⇒ 当场传送到客厅，玩家一进卡就跳过了开场那一屏；
-         · <地点> 标签写 '开场白' 也整条作废。
-       这是「换地基之后旧判据变恒假」的又一例 —— 依赖一个被删掉的键做判断。
-       现在把这条判据从「有没有图」剥离出来，图归图、合法性归合法性。 */
+    
+
+
+
+
+
+
+
+
     if (txt === '开场白') return true;          /* 开局存档位，永远合法 */
   } catch (e) {}
   return false;
 }
 
-/* 人名准入：角色名只可能是一小段没有空白、没有标点的文字。
-   一旦抓到句子（推演原文 / 正文片段），一律判无效 ——
-   否则这个「名字」会被写进变量、再画到立绘和菜单标题上。 */
+
+
+
 function thLinkNameOk(s) {
   var t = String(s == null ? '' : s).trim();
   if (!t) return false;
@@ -18954,8 +18962,8 @@ function thLinkNameOk(s) {
   if (/[\s。！？；：、，,.!?;:「」『』<>《》()（）"'“”‘’|｜\/\\]/.test(t)) return false;
   return true;
 }
-/* 「变量表里的键名是不是一个真名字」—— 老存档可能已经被脏名字污染过，
-   画之前再过一道，脏名字直接不显示（不删数据，只是不画）。 */
+
+
 function thRosterNameOk(name) {
   var t = String(name == null ? '' : name).trim();
   if (!t) return false;
@@ -18976,7 +18984,7 @@ function thCleanLinkName(s, isPlace) {
     t = t.split(/[\/／]/)[0];
     t = t.replace(/[（(【\[].*$/, '').trim();
   } else {
-    /* 地点：把成对的括号一并剥掉，`(公寓2楼走廊-203号门)` → `公寓2楼走廊-203号门` */
+     
     t = t.replace(/[（(]/g, '').replace(/[）)]/g, '').trim();
   }
   t = strip(t);
@@ -18992,36 +19000,36 @@ function checkPageLocationTag(pageText) {
   return null;
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   ★★ 2026-11-16：**开门 —— 别人家的门不是自动开的**
-   ──────────────────────────────────────────────────────────────────────────
-   作者原话：「进别人家要敲门，不能直接进，然后新增一个标签叫
-   <开门>角色名|房间号<开门>，就相当于这个角色给这个房间的门开门，
-   此时会弹出弹层，跟连携邀请一样，该回合内可以自由进出房子。」
 
-   规则（三层，缺一层就是「照样能直接进屋」）：
-     ① **拓扑层**：别人家的门牌节点，只有「返回走廊」一条边。
-        「🚪 敲门进屋」那一条由 thDoorChoicesFor() 现场算 ——
-        门开着才给；关着就给「🚪 敲门（角色名家）」。点敲门只发一句旁白，
-        不进屋 —— 因为门是里面那个人开的，不是玩家能自己推的。
-     ② **跳转层**：地图 / 连携 / 地点标签任何一条路想把人送进别人家，
-        都必须过 thDoorAllows()。没开门就落到「该户门牌」上（不是客厅、不是玄关）。
-     ③ **正文层**：`<开门>角色名|房间号</开门>` 由 AI 写。
-        解析出来 → 弹【跟连携邀请一样的确认条】→ 玩家点「进屋」才真的开门。
-        门一旦开了，**本回合内**这户随便进出；换一条 AI 消息 / 玩家自己离开这户
-        就自动关（不写 localStorage，刷新即失效 —— 门禁不该跨存档残留）。
-   ──────────────────────────────────────────────────────────────────────────
-   ⚠ 自己家（301）永远不受限。空房（201/405）也永远开着 ——
-     里面没人，没有谁能来给你开门，锁着就等于那两间屋子永远进不去。
-   ══════════════════════════════════════════════════════════════════════════ */
 
-/* 门禁状态：户号 → { by: 开门的人, at: 时间戳, msgKey: 哪条消息开的 } */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
 var TH_DOORS_OPEN = {};
 /* 正在等玩家回答的那一次（内存里，刷新就没了） */
 var thDoorPending = null;
 
-/* 公寓住户 → 房号。只认这一幕真正住在这栋楼里的人；
-   浅间茉由 / 朝仓茜野是留档角色，**不在表里**（她们不指定房号）。 */
+
+
 var TH_APT_TENANTS = {
   '白坂结奈': '301',
   '神谷奈绪': '203',
@@ -19044,16 +19052,16 @@ function thDoorTenantOf(no) {
 function thDoorIsOwnHome(no) {
   return String(no || '').replace(/[^\d]/g, '') === '301';
 }
-/* 空房：201 / 405（浅间茉由已下架、智本大和没搬进来）。
-   没有人住在里面 ⇒ 没有谁能来给你开门 ⇒ 必须默认能进，
-   否则这两间屋子就永远走不进去了（世界书写着「可以进去，里面没有家具也没有人」）。 */
+
+
+
 function thDoorIsVacant(no) {
   var n = String(no || '').replace(/[^\d]/g, '');
   return n === '201' || n === '405';
 }
 
-/* 从任意地点字符串里抠出「户号」：`303室-客厅` / `公寓3楼走廊-303号门` / `303室`
-   → '303'；不是公寓房号返回 ''。 */
+
+
 function thDoorUnitOf(place) {
   var t = String(place || '');
   var m = /(\d{3})\s*(?:室|号门|号房)/.exec(t);
@@ -19063,8 +19071,8 @@ function thDoorUnitOf(place) {
   return '';
 }
 
-/* 这个地点是不是「别人家的门内」（客厅/主卧/浴室…）？
-   注意判据是**带「室」且不是自己家/空房** —— 号门是门外，不算。 */
+
+
 function thDoorIsInsideOthers(place) {
   var t = String(place || '');
   if (t.indexOf('室') < 0) return false;          /* 没有「室」= 门外（号门 / 走廊） */
@@ -19083,9 +19091,9 @@ function thDoorOpen(no) {
   if (thDoorIsVacant(n)) return true;              /* 空房永远开 */
   var d = TH_DOORS_OPEN[n];
   if (!d) return false;
-  /* 只在本条 AI 消息内有效：换楼层 / 玩家重 roll 就自动关。
-     为什么不用时间窗：玩家可能站在门口想很久，也可能一条消息里聊半小时。
-     绑消息比绑时间准 —— 换消息 = 换了一轮剧情。 */
+  
+
+
   var cur = '';
   try { cur = latestAiMessageKey(); } catch (e) {}
   if (d.msgKey && cur && d.msgKey !== cur) { delete TH_DOORS_OPEN[n]; return false; }
@@ -19108,11 +19116,11 @@ function thDoorCloseAll() {
   try { window.__thDoorsOpen = TH_DOORS_OPEN; } catch (e1) {}
 }
 
-/* ══ 跳转闸：任何一条「进屋」的路都要过它 ════════════════════════════════
-   返回 null = 允许原样过去；返回字符串 = **改成这个地点**（门牌）。
-   ⚠ 门关着时落点是「该户门牌」而不是玄关 ——
-     `XXX室-门口` 已经是门内了（世界书里玄关属于屋内）。
-     退到玄关等于「门自己开了」，那就白做了。 */
+
+
+
+
+
 function thDoorGuard(target) {
 if(kxqGame)return target;
   var t = String(target || '');
@@ -19134,11 +19142,11 @@ if(kxqGame)return target;
   return door;                                       /* 兜底也要给一个真能站的地方 */
 }
 
-/* ══ 解析 `<开门>角色名|房间号</开门>` ═════════════════════════════════════
-   作者 09:13 明确：「开门的闭合忘记写了，一律要 /，别管我有没有打/」
-   ⇒ 世界书里教的写法必须写 `</开门>`；代码这边**宽容**：
-     玩家/模型写成 `<开门>…<开门>` 也能认（少打一个斜杠不能就废掉功能）。
-   房间号容忍 `303室` / `303` / `公寓3楼走廊-303号门`，统一抠成三位数字。 */
+
+
+
+
+
 function checkDoorTag(pageText) {
   var text = String(pageText || '');
   if (!text || text.indexOf('开门') < 0) return null;
@@ -19181,7 +19189,7 @@ function checkDoorTag(pageText) {
   return { who: who, no: no, sig: latestAiMessageKey() + '|door|' + no + '|' + who + '|' + String(hit.length) };
 }
 
-/* ══ 开门确认条 —— 复用连携那条的样式和位置，玩家不用学两套 ══════════════ */
+ 
 function doorBar() {
   var doc = getDoc();
   var node = doc.querySelector('#th-gal-shell-root .th-gal-door-confirm');
@@ -19221,10 +19229,10 @@ function thDoorConfirmYes() {
   thDoorPending = null;
   thDoorHideConfirm();
   if (!info) return '';
-  /* ★ 这里才真的开门。开着之后本回合内这户随便进出（thDoorOpen 判 msgKey）。 */
+   
   thDoorSetOpen(info.no, info.who);
-  /* 开门的人写成「在门口、在场」—— 否则下一轮推演会把她写在别处，
-     屋里明明有人却查不到，模型就自己编一个「屋里没人」。 */
+  
+
   var by = info.who || thDoorTenantOf(info.no);
   if (by && thLinkNameOk(by)) {
     try {
@@ -19269,11 +19277,11 @@ function applyDoorTag(info) {
   return 'pending';
 }
 
-/* ══ 敲门：发一句旁白，让模型接这段戏 ══════════════════════════════════
-   为什么用「发消息」而不是本地造一段文字：门开不开是**剧情决定**的，
-   而剧情只有模型能写。玩家敲门 → 模型决定里面的人开不开门 → 开就写
-   `<开门>角色名|303<开门>`，脚本读到就弹确认条。这条链子不能由脚本代办。
-   ⚠ 发不出去（拿不到输入框）也要给一个本地提示，别让"点了没反应"。 */
+
+
+
+
+
 function thDoorKnock(no, who) {
   var n = String(no || '');
   var nm = who || thDoorTenantOf(n) || '';
@@ -19288,118 +19296,118 @@ function thDoorKnock(no, who) {
   try { popToast('（现在发不出消息，请自己输入：敲门）'); } catch (e2) {}
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   ★★ 2026-11-16：**剧情连携移动 —— 翻到哪一页，人就走到哪**
-   ──────────────────────────────────────────────────────────────────────────
-   作者原话：「新出一个功能，叫剧情连携移动。标签为
-   <剧情连携移动>角色名|地点</剧情连携移动>。这是个巨大的更新，加强 gal 感。
-   顾名思义，作用是随着对话框的推进，当对话框显示的这一页里有该标签时，
-   角色和玩家随之瞬间移动到该地点，场景图随之改变，以此达成一种视觉动态叙事，
-   如从下了车，在停车场，走进超市，走到生鲜区。随着叙事而动态背景，一起移动，
-   这样子视觉和鲜活性会加强。」
 
-   ── 和 `<连携移动>` 的区别（这是两件事，别混）──
-     · `<连携移动>`      → 整条消息级，**先问玩家**「跟着走？」，点确认才挪。
-     · `<剧情连携移动>`  → **页级**，不问、不弹条，翻到那一页就当场挪。
-       为什么必须不问：作者要的是「视觉动态叙事」—— 下车 → 停车场 → 生鲜区
-       一口气走过去。中间夹三个确认条，那个镜头感就碎了。
 
-   ── 三个技术要点（少一个就是「功能看着有、实际不生效」）──
-   ① **标签必须活到分页之后**。现有剥离链（RE_NON_PROSE / stripNonProse /
-      thStripOutsideBody / v147StripAllTags）会把它连内容一起删掉，分页器根本
-      看不到它落在哪一段。所以：**在剥之前**先把每个标签换成一颗零宽标记
-      （TH_SL_MARK = U+2063），标记跟着文字走、不占字宽、不进 galWrapLines 的
-      可见字宽计算，分页时自然落进「它原本所在的那一页」。
-   ② **同一页只触发一次**。判据用「消息指纹 + 页序号 + 页文本指纹」，
-      存内存不存 localStorage —— 回翻某一页要能重放（作者要的就是来回翻看
-      时背景跟着来回变），但同一次渲染里不许连打多次。
-   ③ **翻回上一页也要把镜头退回去**。所以不是「触发过就不再管」，而是
-      每一页都算一遍「这一页应该在哪」，跟当前场景不一致就切过去。
-      这就是「动态叙事」：正翻倒翻，背景都跟着剧情走。
 
-   ── 落点安全 ──
-   走的还是 setupInteractions.switchSceneLocation（{free:true, auto:true}），
-   所以自动过门禁闸：别人家关着门 → 只到门牌，不会凭空进屋。
-   ══════════════════════════════════════════════════════════════════════════ */
-/* 零宽标记：U+2063（INVISIBLE SEPARATOR）。选它不选 \u200b 的理由：
-   \u200b 会被某些正则的 \s / 折行逻辑碰到，U+2063 更干净。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_SL_MARK = '\u2063';
 /* 标签名只写一次，别处一律引用它 —— 改名时只改这一处 */
 var TH_SL_TAG = '剧情连携移动';
-/* 标记 → { who, dest }，按出现顺序排。每轮 setRawText 重建，跟着这一楼走。
-   ⚠ 标记本身只是一个 U+2063、不带序号（见下面 thSlStripMarks 的说明），
-     所以「这一页是第几个标签」= **数这一页之前出现过几个标记**。 */
+
+
+
 var TH_SL_MAP = [];
-/* ══ ★★★ 2026-11-16 23:5x：**标记必须在正文被 DOM 覆盖之后还能找到** ══════
-   作者原话：「剧情连携移动还是过不来啊，这回人都没过去了」
 
-   真凶（这次是第三个、也是最后一个）：标记只活在 thSlExtract 的**返回值**里，
-   而 setRawText 拿到返回值之后还要走一整条判别链，最后
-       if (TH_NATIVE_PROJECTION) { content = fromDom; }
-   ——投影模式（本卡默认开启）下 content 被 **DOM 渲染出来的文字** 整片替换。
-   而 DOM 里是「已经渲染好的正文」，U+2063 这种零宽字符在
-   .mes_text 里要么被净化掉、要么根本没进去（标记从来不显示，自然不在 DOM 文本里）。
-   ⇒ 标记 100% 丢失 ⇒ thSlFromPage 永远返回 null ⇒ **连切场景都不执行，
-     更别说写变量**。玩家看到的就是「人根本没过去」，而且一声不响。
 
-   ── 修法 ──────────────────────────────────────────────────────────────
-   不让标记依赖任何一份正文副本。thSlExtract 里额外做两件事：
-     ① 记下每个标记在**纯文本里的大致位置**（它前面有多少个可见字符）；
-     ② 记下这一楼的**指令队列**（TH_SL_MAP）。
-   然后 render 用「这一页的可见文字」去反查它对应到第几条指令（见 thSlFromPageText）。
-   这样即使 content 被 DOM 换掉，只要**正文文字本身**还在，就能定位。
 
-   ⚠ TH_SL_POS 里存的是「第 n 个标记之前有多少可见字」，纯数字，跟副本无关。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_SL_POS = [];
-/* ══ ★★ 每个标记「贴在段首还是段末」════════════════════════════════════════
-   为什么必须有这个数组（2026-11-17 第四个真 bug，兜底路径自己身上的）：
-     TH_SL_POS[i] 只记「标记前面有几个**可见字**」，而 countVisible **不算空白**。
-     于是 `车门开了。\n\n<标签>停车场…` 和 `车门开了。<标签>\n\n停车场…` 两种写法
-     算出来的位置**一模一样**（都是 5）—— 但前者标签属于**下一页**，后者属于**本页**。
-     页边界上那一格永远分不清，兜底就会把「页 0 末尾的标签」算进页 0，
-     玩家还在第一页就被拽走了。
-   ── 判据 ──
-     'head' = 标记后面紧跟实字（标签写在段首）⇒ 归属**包含后面那段字**的页；
-     'tail' = 标记后面只剩空白/到头（标签写在段末）⇒ 归属**包含前面那段字**的页。 */
+
+
+
+
+
+
+
+
+
+
 var TH_SL_EDGE = [];
 
-/* ══ ★★★ 2026-11-17：每个标记「旁边那段字」（锚点）══════════════════════════
-   为什么必须有它 —— 这是「人一步都不动」的**第五个真凶**，也是最隐蔽的一个。
 
-   真实现场的 rawText 从来不是裸正文：
 
-       让我想想这一轮怎么写。角色应该先下车，再走进停车场。   ← 思考前言，几十个字
-       <content>                                            ← 标签字
-       车门开了。
-       <剧情连携移动>桃崎千鹤|地下停车场</剧情连携移动>
-       停车场里没什么人。
-       </content>
 
-   而 TH_SL_POS[i] 记的是「标记在 **rawText 前缀**里有几个可见字」——
-   **思考前言和 `<content>` 这几个标签字全算进去了**。
-   分页用的却是 content（纯正文），thSlPendingOffset 也是按 content 累加的。
-   ⇒ 两个基准差着「正文标签之前那一整段」：
-        实测 pos=[40,58]，而正文总共才 20 多个可见字
-        ⇒ thSlFromPageText 里 `if (p > end) break;` 第一句就收工
-        ⇒ **一条指令都匹配不上** ⇒ 人一步都不动，而且一声不响。
-     这也解释了为什么 `_t_storylink` 一直全绿、线上一直不动 ——
-     那个测试喂的是裸正文，两个基准恰好重合。
 
-   ── 修法 ──
-     thSlExtract 时顺手记下「标记紧邻的一小段实字」（锚点，各取 16 字、不含空白），
-     content 定稿后用 thSlAlignToContent 拿锚点在 content 里 indexOf 找回真实位置，
-     重写 TH_SL_POS。锚点本身就是正文，跟「是哪一份副本」无关 ⇒ 换哪份都能对上。
 
-   ⚠ 前、后**两个锚点都记**，align 时哪个对得上用哪个 ——
-     刻意不依赖 TH_SL_EDGE 的 head/tail 判断：那个判据已经错两回了，
-     能少一个依赖就少一处可能判错的地方。
-   ⚠ 锚点里不许含空白：content 的换行/空行可能与 rawText 不同，
-     带空白的锚点会在 indexOf 上凭空失败。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_SL_ANCHOR = [];
 
-/* 取「挨着标记的那一段实字」。fromEnd=true ⇒ 取前文末尾；false ⇒ 取后文开头。
-   两件事必须做：① 跳过 <…> 这类标签（`<content>` 的字母不是正文）；
-                ② 不许跨空白 —— 锚点必须是一段连续的字。 */
+
+
+
 function thSlEdgeWord(text, fromEnd) {
   var t = String(text == null ? '' : text);
   var i, j, g, nx, mT;
@@ -19426,22 +19434,22 @@ function thSlEdgeWord(text, fromEnd) {
   return t.slice(j, i);
 }
 
-/* ══ 把 TH_SL_POS 从「rawText 基准」搬到「content 基准」 ══════════════════
-   只在**标记真丢了**的时候调用（见 setRawText）：标记还在时 TH_SL_POS 本来就对，
-   再搬一次反而是给对的数动刀。
-   返回 TH_SL_POS（方便测试与调用方直接看结果）。 */
+
+
+
+
 function thSlAlignToContent(content) {
   var t = String(content == null ? '' : content);
   if (!t || !TH_SL_ANCHOR.length) return TH_SL_POS;
   var n = TH_SL_ANCHOR.length;
-  /* ★ 三步：① 逐条找锚点 ② 一条都没找到就整批放弃 ③ 部分找到的补齐成单调序列。
-     ── 为什么要 ② ──
-     一条都对不上，说明 content 与 rawText 的正文**根本不是同一段**
-     （读错楼层 / DOM 读到界面文字 / 模型把正文改了）。
-     这时候「按位置反查」这件事本身就不可信 —— 宁可清空、让兜底不触发（人不动），
-     也不许搬一个错的位置：错位比不动更糟，玩家会被拽到完全无关的地方。
-     （上一版是「保留原值 + clamp 到正文长度」，那等于把所有标签都推到最后一页 ⇒
-       整楼最后一条指令统治所有页，正是我前面花两轮才修掉的那个 bug 的变种。） */
+  
+
+
+
+
+
+
+
   var aligned = new Array(n), i;
   var from = 0;   /* 单调扫描起点：短锚点（如「他说」）重复出现时，靠它咬住顺序 */
   for (i = 0; i < n; i++) {
@@ -19462,8 +19470,8 @@ function thSlAlignToContent(content) {
   var got = 0;
   for (i = 0; i < n; i++) if (aligned[i] != null) got++;
   if (!got) { TH_SL_POS = []; return TH_SL_POS; }
-  /* ③ 没找到的那条：沿用**最近一条找到**的位置（保持单调，不跳）。
-     先往前找、开头的再往后找 —— 绝不 clamp 到末尾（那就是「全推到最后一页」）。 */
+  
+
   var orig = aligned.slice();
   var prev = null, q;
   for (i = 0; i < n; i++) {
@@ -19484,71 +19492,71 @@ function thSlAlignToContent(content) {
   return TH_SL_POS;
 }
 
-/* ── 「这一楼的标记还能不能用」──
-   两个数：thSlMarksExpected = thSlExtract 这一楼**产出**了几条标记；
-           thSlMarksFound    = content 定稿后正文里**还剩**几条（setRawText 回写）。
-   判据：产出了、且一条没少 ⇒ 标记可用 ⇒ thSlFromPageText 的兜底**不许插手**。
-   ⚠ 这两个量必须由 thSlExtract / setRawText **自己**写，不许让调用方代劳：
-     只要有一条调用路径没写，兜底就会在标记明明还在的时候抢跑
-     （实测第 1 页没有任何标签，却被整楼最后一条指令拽去地下停车场）。 */
+
+
+
+
+
+
+
 var thSlMarksExpected = 0;
 var thSlMarksFound = 0;
 var thSlMarksScanned = false;       /* 到底有没有真数过正文（没数过 = 不确定） */
 function thSlMarkUsable() {
-  /* ★ 还没数过 ⇒ 「产出了就算可用」（走老路）。保守选择：
-       老路在「标记确实还在」时是对的；只有明确数过、并且发现全丢，
-       才允许兜底 —— 免得调用顺序上任何疏漏把兜底提前放出来。 */
+  
+
+
   if (!thSlMarksScanned) return thSlMarksExpected > 0;
   return thSlMarksExpected > 0 && thSlMarksFound >= thSlMarksExpected;
 }
 
-/* 已经真正切过的那一页：sig → 落点。同页不重复切（render 一次要算好几遍），
-   但玩家自己走开之后回到这一页要能重放 ⇒ 判据是「落点还等不等于当前地点」。 */
+
+
 var thSlApplied = {};
 var thSlAppliedN = 0;
 
-/* 把正文里的 <剧情连携移动>…</剧情连携移动> 换成零宽标记，返回替换后的文本。
-   ⚠ 必须在**任何**剥离之前调用（setRawText 一进来就调）。
-   ⚠ 这里**必须**自己也认 `<剧情连携移动>…<剧情连携移动>`（少打斜杠）——
-     作者 09:13 定的规矩：「一律要 /，别管我有没有打 /」⇒ 代码必须容错。 */
-/* ★★ 2026-11-16 12:2x：**重写** —— 旧版有三个真 bug，全部修掉。
-   ────────────────────────────────────────────────────────────────────────
-   ① 旧版是「串行 replace」：eat(rePair) 跑完、再 eat(reBad)。
-      reBad 的正文捕获是 [^<>]{1,120} —— 它**会把上一步刚生成的标记（U+2063+数字+U+2063）
-      当成内容吃掉**（U+2063 不是尖括号，正则眼里就是普通字）。
-      实测：`<…>甲|乙<…>丙|丁<…>` 走 reBad 得到 `⁣0⁣BAD[丙|丁]` ⇒ 第一条的标记被吞进第二条。
-      **现在改成单遍扫描、边扫边拼输出** —— 输出串只往后追加，绝不再被自己的正则扫到。
 
-   ② 旧的标记是 `U+2063 + 数字 + U+2063`。剥掉 U+2063 之后**数字会留在正文里**：
-     实测 `正文⁣0⁣继续` → `正文0继续`，对话框里凭空多一个「0」。
-       ⇒ 现在标记**就是一个 U+2063**，不带数字，剥完一个字符都不剩。
 
-   ③ 标记不带数字了，那「这一页是第几个标签」怎么知道？
-      **靠数前面几页有几个标记**（页按顺序切出来，标记位置只跟页有关）。
-      页数最多几十页、每页几百字，扫一遍是线性开销，可忽略；
-      而且它天生抗「标记被分页切开」——一个字符不可能被切成两半。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thSlExtract(text) {
   var out = String(text == null ? '' : text);
   TH_SL_MAP = [];
   TH_SL_POS = [];
   TH_SL_EDGE = [];
   TH_SL_ANCHOR = [];
-  /* ★★ 2026-11-17：**「这一楼产出几条标记」必须在这里记**，不能让调用方记。
-     理由：thSlMarkUsable() 决定「位置兜底能不能插手」，而它读的就是这个数。
-     以前只有 setRawText 一处赋值 ⇒ 任何不经过 setRawText 的调用路径
-     （测试直调、将来别的入口）都会拿到恒 0 或**上一楼的陈旧值** ⇒
-     thSlMarkUsable() 判成 false ⇒ 兜底在标记明明还在的时候抢跑，
-     把「这一页没写标签」也判成有 ⇒ 玩家翻页被整楼最后一条指令拽着走。
-     ────────────────────────────────────────────────────────────────────
-     复位时先清成 0（早期 return 的分支也不许留旧值），
-     扫完再按实际产出的条数写回。scanned 保持 false = 「还没数过」，
-     此时 thSlMarkUsable() 走「产出 > 0 就当可用」的保守分支；
-     真正数过正文里还剩几个标记的是 setRawText（content 定稿之后）。 */
+  
+
+
+
+
+
+
+
+
+
+
   thSlMarksExpected = 0;
   thSlMarksFound = 0;
   thSlMarksScanned = false;
   if (out.indexOf(TH_SL_TAG) < 0) return out;
-  /* 认开口 / 闭口两种写法（`< 剧情连携移动 >`、`</ 剧情连携移动 >` 都能认） */
+   
   var reTag = new RegExp('<\\s*(\\/?)\\s*' + TH_SL_TAG + '\\s*>', 'g');
   var res = '';
   var cursor = 0;      /* 原串里还没搬走的位置 */
@@ -19556,47 +19564,47 @@ function thSlExtract(text) {
   var m;
   while ((m = reTag.exec(out)) !== null) {
     if (bodyStart >= 0) {
-      /* ★ 有待闭合的开口 ⇒ 现在这个是**闭合标签**，中间那段才是标签正文。
-         标准闭合 `</…>` 和少打斜杠的第二个 `<…>` 两种都走这里。
-         ⚠ 这一段**不能**搬进结果 —— 搬了就是「标签内容漏进对话框」。 */
+      
+
+
       var info = thSlParseBody(out.slice(bodyStart, m.index));
       if (info) {
-        /* ★ 记位置：这个标记之前已经搬进 res 的**可见字数**。
-           它跟「content 是哪一份副本」无关 —— 只描述「第几条指令大致在正文的第几个字之后」，
-           DOM 覆盖 content 之后，靠这段文字反查仍然能对上。 */
+        
+
+
         TH_SL_POS.push(countVisible(res));
-        /* ★ 顺手记「挨着这个标记的那两段实字」（前锚点 / 后锚点）。
-           用途见 TH_SL_ANCHOR 的注释：content 被 DOM 换掉、位置基准错位时，
-           靠它在正文里 indexOf 找回真实位置。
-           ⚠ 前锚点取的是**已经搬进 res 的那段**结尾 —— 跟标记真正贴着；
-             不能拿 out 原文算（那里夹着标签，且 res 已经抹掉了标签内容）。 */
+        
+
+
+
+
         TH_SL_ANCHOR.push({
           b: thSlEdgeWord(res, true),
           a: thSlEdgeWord(out.slice(m.index + m[0].length), false)
         });
-        /* ★ 判「标记贴在哪一端」，必须**在看 res 加标记之前**算 ——
-           res 此刻还是纯粹的前文；加了 U+2063 之后它是个非空白字符，
-           `/(^|\n)[\s\u3000]*$/` 立刻不成立，标签在行首也会被判成行中。
-           （这就是第一版改完 edge 仍然全是 tail 的原因。） */
+        
+
+
+
         var atLineStart = /(^|\n)[\s\u3000]*$/.test(res);
         res += TH_SL_MARK;
-        /* ★ 再看一眼标记贴在哪儿，判它归属哪一页（见 TH_SL_EDGE 的说明）。
-           三种写法要分清楚，只有**两边都看**才分得开：
-             ① `甲。\n\n<标签>乙。`      标签在行首、后文黏着 ⇒ head（归后一页）
-             ② `甲。<标签>\n\n乙。`      标签在行中、后面断开 ⇒ tail（归本页）
-             ③ `甲。\n\n<标签>\n乙。`    标签**独占一行**       ⇒ head（归后一页）
-           ③ 就是真实楼层的写法（模型几乎总是把标签单独放一行）。
-           只看「后面有没有换行」会把 ③ 判成 tail ——
-           实测第 1 页就被拽去地下停车场、第 2 页反而不动，人整个错位一页。 */
+        
+
+
+
+
+
+
+
         var afterProbe = out.slice(m.index + m[0].length);
         var firstReal = afterProbe.search(/[^\s\u3000]/);
         var gapHasBreak = (firstReal < 0) ? true : /\n/.test(afterProbe.slice(0, firstReal));
-        /* 后面没断开 ⇒ 跟后文走（head）；后面断开但标签在行首 ⇒ 它是在给下一段起头（head）；
-           只有「后面断开 + 标签在行中」才是贴在段末（tail）。 */
+        
+
         TH_SL_EDGE.push((gapHasBreak && !atLineStart) ? 'tail' : 'head');
         TH_SL_MAP.push(info);
       }
-      /* info 为 null（地点不合法 / 空标签 / 写「无」）⇒ 整条抹掉，一个字都不留 */
+       
     } else {
       /* 没有待闭合的开口：这个标签之前的正文原样搬过去 */
       res += out.slice(cursor, m.index);
@@ -19606,10 +19614,10 @@ function thSlExtract(text) {
     /* 闭口 ⇒ 处理完了；开口 ⇒ 从这里开始等闭合（少打斜杠的写法也一样） */
     bodyStart = (m[1] === '/') ? -1 : cursor;
   }
-  /* 尾巴：有待闭合的开口时（流式生成到一半 / 模型忘了收尾）正文原样保留，
-     但**不生成标记** —— 位置不确定，挪错人比不挪更糟。 */
+  
+
   res += out.slice(cursor);
-  /* ★ 「这一楼产出几条标记」= TH_SL_MAP 的长度，扫完统一写回（见函数开头说明）。 */
+   
   thSlMarksExpected = TH_SL_MAP.length;
   return res;
 }
@@ -19626,23 +19634,23 @@ function countVisible(s) {
   return n;
 }
 
-/* 解析标签内容：`角色名|地点`。也接受全角竖线 / 斜杠。
-   ══ ★★ 2026-11-18 作者要求：**角色名可以留空 = user 自己前往该地** ═══════
-   原话：「剧情连携移动新增机制为可以不写角色名，空出时则＝user自己前往该地。」
-   ── 三种合法写法（以前只有前两种）──
-     `<剧情连携移动>桃崎千鹤|公寓楼下</剧情连携移动>`   某个角色带着走
-     `<剧情连携移动>公寓楼下</剧情连携移动>`            谁都不带，只切场景
-     `<剧情连携移动>|公寓楼下</剧情连携移动>`            ★ 新增：显式「角色名留空」
-        竖线在前、前面一个字都没有 ⇒ 语义就是「我自己走过去」。
-        以前这一条被 `/[|｜]/.test(t) → return null` 判成「漏写目的地」整条作废，
-        玩家写了半天人一步不动，还不报错。
-   ── user 的地点谁写 ──
-     不是这里。切场景走 switchSceneLocation，它里面的 markPlace 会把
-     `主角信息.地点` 写成目标地点 —— 那本来就是 user 的位置，一条路一个作者
-     （这里再写一遍就是同一个量两套算法，迟早对不上）。
-   人名过 thLinkNameOk，地点过 isKnownPlace —— 任一不过关按「能救就救」处理：
-     · 地点不合法 → 整个标签作废（不敢拿乱字符串切场景）
-     · 人名不合法 → 只当没写人名，地点照旧生效（跟 checkLinkTag 同一口径） */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thSlParseBody(body) {
   var t = String(body == null ? '' : body).trim();
   if (!t) return null;
@@ -19655,7 +19663,7 @@ function thSlParseBody(body) {
     who = parts[0];
     dest = parts[parts.length - 1];
   } else if (parts.length === 1) {
-    /* ★ 2026-11-18：`|地点` / `｜地点`（角色名留空）＝ user 自己去 */
+     
     if (/^[|｜\/]/.test(t)) {
       who = '';
       dest = parts[0];
@@ -19670,33 +19678,33 @@ function thSlParseBody(body) {
   if (who && !thLinkNameOk(who)) { who = ''; }
   if (!dest) return null;
   if (dest.length > 40 || /[。！？；]/.test(dest)) return null;
-  /* ★ 地点必须合法。跟 <连携移动> 同一个判据（isKnownPlace）——
-     不合法就不挪人，否则会切到一个没有选项、没有背景的空场景。 */
+  
+
   var okPlace = false;
   try { okPlace = isKnownPlace(dest); } catch (eP) { okPlace = false; }
   if (!okPlace) return null;
   return { who: who, dest: dest };
 }
 
-/* ══ ★★ 2026-11-16：**把一个人挪到某个地点**（两条连携路径共用） ══════════
-   作者报的「剧情连携移动有bug，对方不会跟着过去」有**三层**原因，这个函数管第二层：
 
-   第一层（已在上游修）：写变量的地点是模型原文，场景是归一化值 ⇒ 立绘逐字匹配失败。
-   第二层（这里）：表名/人名匹配不上就**整段不写**。
-       旧写法是
-           if (sd.主要角色列表[info.who]) table = '主要角色列表';
-           else if (sd.苦主列表[info.who]) table = '苦主列表';
-           if (table) { …写… }
-       模型写「御神木之灵 」多一个空格、或写「白藏主」（藏/蔵 字形不同）时，
-       两个表都匹配不上 ⇒ table 空 ⇒ **一个字都不写** ⇒ 场景换了、人没跟。
-       玩家看到的就是「人不会跟着过去」，而且换个人名又好了 —— 极难复现。
-   第三层：`在场状态` 只写 true，没写 `正在做` 之类；这个不影响「跟不跟」，
-       不在这里管（少写字段比写错字段安全）。
 
-   ── 现在的做法 ────────────────────────────────────────────────────────
-   ① 名字先精确找；找不到再**去空白 + 唯一前缀/包含**匹配一次（只认唯一命中）。
-   ② 两张表都试（同一个人理论上只在一张表里，但老存档可能两边都有）。
-   ③ 都找不到 ⇒ 显式弹一句提示，别静默失败 —— 静默失败正是这个 bug 藏了这么久的原因。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thMovePersonTo(who, dest) {
   var nm = String(who == null ? '' : who).trim();
   var place = thPlaceCanon(dest);
@@ -19707,13 +19715,13 @@ function thMovePersonTo(who, dest) {
   try { sd = getSD() || null; } catch (eSd) {}
   if (!sd) return false;
 
-  /* 在某个表里找这个名字真正用的键：精确 → 去空白后逐字相同。
-     ⚠ 2026-11-16：**故意不做前缀 / 包含匹配**。
-       作者原话：「老实写人名，吉川，美穗，吉川美穗」——
-       意思是模型只许写全名，不许写简称。我一开始写过「唯一包含」兜底，
-       结果模型写「美穗」也能匹配到「吉川美穗」⇒ 表面上修好了，
-       实际是在**鼓励模型写简称**；而且村里两个名字都带「美穗」时立刻失效。
-       宁可匹配不上、明确报错，也不要偷偷猜。全名规则由世界书写死。 */
+  
+
+
+
+
+
+
   function resolveKey(table) {
     if (!table || typeof table !== 'object') return '';
     if (table[nm]) return nm;
@@ -19744,23 +19752,23 @@ function thMovePersonTo(who, dest) {
   return written > 0;
 }
 
-/* ══ 从「这一页」取移动指令 ══════════════════════════════════════════════
-   一页里可能写了两个标签（停车场 → 生鲜区）：取**最后一个**，一页走一步就够。
-   ⚠ 标记不带序号，所以必须知道「这一页之前一共有几个标记」才能定位是第几条指令。
-     这个数由调用方（render）整页扫一遍算出来传进来 —— 页是顺序切的，
-     标记位置只跟页有关，扫一遍是线性开销。
-     ★ 为什么不用「标记带序号」：那样剥标记时序号会留在正文里
-       （实测 `正文⁣0⁣继续` → `正文0继续`，对话框凭空多个 0）。 */
+
+
+
+
+
+
+
 function thSlFromPage(pageText, markBase) {
   var t = String(pageText == null ? '' : pageText);
   if (!t) return null;
-  /* ══ ★★★ 2026-11-16 23:5x：**标记丢了也要能定位** ════════════════════════
-     投影模式（本卡默认）下 content 会被 DOM 渲染文字整片替换，U+2063 不在 DOM 文本里
-     ⇒ 页里一个标记都没有 ⇒ 旧代码在这里第一句就 return null
-     ⇒ **切场景和写变量全都不执行** = 作者说的「这回人都没过去了」。
-     ──────────────────────────────────────────────────────────────────────
-     现在两级：① 页里还有标记 → 老路（最准，直接数第几个）；
-               ② 页里没标记 → 按**文字位置**反查（TH_SL_POS 记的是可见字数）。 */
+  
+
+
+
+
+
+
   if (t.indexOf(TH_SL_MARK) >= 0) {
     var base = (markBase | 0) || 0;
     var last = null, k = 0, at = t.indexOf(TH_SL_MARK);
@@ -19775,26 +19783,26 @@ function thSlFromPage(pageText, markBase) {
   return thSlFromPageText(t);
 }
 
-/* ══ 兜底：标记全丢时，按「这页文字在整楼正文里的位置」反查该用第几条指令 ══
-   原理：TH_SL_POS[i] = 第 i 条指令的标记之前有多少**可见字**。
-   把「整楼正文」按页切的时候，页是顺序的，所以：
-     · 算出这一页的起始可见字符偏移（前面所有页的可见字数之和）；
-     · 这一页的可见字数区间 = [start, start + len)；
-     · 区间内（含右端）最后一个 TH_SL_POS ≤ start+len ⇒ 就是这一页的指令。
-   为什么用「小于等于本页末尾」而不是「落在区间内」：
-     标记常常正好落在段末/段首，页边界一偏就差一个；用「本页覆盖到的最靠后的那条」
-     更稳，且与老路的语义（一页取最后一个）一致。
-   ⚠ 这个函数**不读 pageIndex**，只读文本 —— 调用方给的是「这一页的正文」。
-     「前面几页一共多少字」由调用方用 same 顺序累加（见 thSlPageOffset）。 */
+
+
+
+
+
+
+
+
+
+
+
 function thSlFromPageText(pageText) {
   if (!TH_SL_POS.length || !TH_SL_MAP.length) return null;
-  /* ★★ 兜底**只在「整楼一个标记都没有」时才启用**。
-     判据用 thSlMarkSeen：thSlExtract 处理过的楼里如果标记还在（页里能数到），
-     说明这楼的正文副本没被 DOM 换掉，标记可用 ⇒ 必须走老路（按第几个数），
-     绝不能让兜底插一脚 —— 否则「本页没标签」会被兜底判成「有」，
-     玩家翻到没镜头的页也会被拽着走（实测第 1 页就被最后一条指令拖走）。
-     ──────────────────────────────────────────────────────────────────────
-     ⚠ thSlMarkSeen 在 setRawText 里置 true/false，一栋楼只算一次。 */
+  
+
+
+
+
+
+
   if (thSlMarkUsable()) return null;
   var self = String(pageText == null ? '' : pageText);
   var off = thSlPendingOffset;          /* 由 render 在调用前算好：前面几页的可见字总数 */
@@ -19802,27 +19810,27 @@ function thSlFromPageText(pageText) {
   var len = countVisible(self);
   if (!len) return null;                /* 这一页一个字都没有 ⇒ 不该触发任何移动 */
   var end = off + len;
-  /* ══ ★★★ 判据：按「标记归属哪一页」逐条比，不许再用 slack 蒙 ═══════════
-     ── 我踩过的两个坑，都记在这里，别再走回头路 ──
-     ① 「取 ≤ end 的最后一条」：把**前面所有页**的指令都算进来 ⇒ 第 1 页被
-        整楼最后一条指令拽走。
-     ② 「pos >= off - slack && pos <= end」（slack=3）：看着对，实际死在**页边界**。
-        countVisible **不算空白**，于是
-            `车门开了。\n\n<标签>停车场…`   和
-            `车门开了。<标签>\n\n停车场…`
-        算出来的 pos 都是 5 —— 但前者标签属于下一页、后者属于本页。
-        实测：页 0 = [0,5) 抢走 pos=5 那条，页 1 = [5,14) 反而取不到
-        ⇒ 玩家在第一页就被拽去停车场，翻到第二页却不动。
-     ── 现在的判据 ──
-       TH_SL_EDGE[i] 说明这条标签贴在哪一端：
-         'head'（贴段首，跟**后面**那段字走）⇒ 归属 pos <= off < end 之前，
-                 即 off <= pos < end —— 本页起始必须已经覆盖到它；
-         'tail'（贴段末，跟**前面**那段字走）⇒ 归属 pos <= end && pos >= off，
-                 即 off <= pos <= end，允许正好落在本页右端。
-     两端都要求 pos >= off ⇒ **前面页的指令绝不会被本页吸走**（坑①）。
-     页 0 = [0,5)：'head' 的 pos=5 不满足 `5 < 5` ⇒ 不归属本页 ✅；
-               'tail' 的 pos=5 满足 `5 <= 5 && 5 >= 0` ⇒ 归属本页 ✅。
-     这一格就分清了。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var pick = -1;
   for (var i = 0; i < TH_SL_POS.length; i++) {
     var p = TH_SL_POS[i];
@@ -19830,10 +19838,10 @@ function thSlFromPageText(pageText) {
     if (p < off) continue;              /* 前面页已经走过的那条，不许再吸回来 */
     var edge = TH_SL_EDGE[i] || 'tail'; /* 老数据（没记 edge）按段末算，最保守 */
     if (edge === 'head') {
-      /* 段首标签：归属**后面的字**所在的那一页 ⇒ 必须真正落在本页内部。
-         ⚠ 不许给「最后一页」开例外：head 的定义就是「后面还有实字」，
-           那段字一定在下一页，所以 pos === end 永远属于下一页。
-           （我给这里开过一次例外，页 2 立刻把页 3 的标签抢走了。） */
+      
+
+
+
       if (p < end) pick = i;
     } else {
       /* 段末标签：跟前面的字走，允许正好贴在本页右端 */
@@ -19843,14 +19851,14 @@ function thSlFromPageText(pageText) {
   if (pick < 0) return null;
   return TH_SL_MAP[pick] || null;
 }
-/* 「前面几页一共有多少可见字」——render 每次算好放这里，thSlFromPageText 读它。
-   ⚠ 为什么不用参数传：thSlFromPage 的老签名是 (pageText, markBase)，
-     markBase 是「第几个标记」，与「字符偏移」不是一回事，硬塞会互相污染。 */
+
+
+
 var thSlPendingOffset = 0;
 
-/* 把标记从「要显示的文字」里去掉（只去标记，不动正文）。
-   标记就是一个 U+2063，剥完一个字符都不剩 —— 不像旧版 `U+2063+数字+U+2063`
-   剥掉标记壳会把序号留在正文里。 */
+
+
+
 function thSlStripMarks(text) {
   var t = String(text == null ? '' : text);
   if (!t || t.indexOf(TH_SL_MARK) < 0) return t;
@@ -19866,40 +19874,40 @@ function thSlCountMarks(text) {
   return n;
 }
 
-/* ══ 真正执行：「这一页该在哪，人就在哪」 ══════════════════════════════════
-   每页渲染都调一次（render 里），判据是「这一页算出来的目标 ≠ 当前场景」。
-   所以正翻倒翻都会跟着走 —— 这就是动态叙事。
-   返回 '' = 没动作；否则返回切过去的地点。 */
+
+
+
+
 function thSlApplyForPage(pageText, pageIndex, markBase) {
   var info = thSlFromPage(pageText, markBase);
   if (!info) return '';
   return thSlApplyInfo(info);
 }
 
-/* ★ 2026-11-21：执行体只此一份 —— 逐页（thSlApplyForPage）和整楼一页（thSlApplyLast）
-   都调它。切场景 / 写变量 / 重画 / 提示 的算法绝不许出现第二份（铁律）。 */
+
+
 function thSlApplyInfo(info) {
   if (!info || !info.dest) return '';
-  /* ★★ 2026-11-16：**先把地点拉回固值**，再拿它跟当前场景比、再写变量。
-     以前这里从头到尾用 info.dest 原文 ——
-       · 写进变量的地点是原文（'303室的客厅'），场景是归一化值（'303室-客厅'）
-         ⇒ 立绘匹配逐字比较失败 ⇒「对方不会跟着过去」（作者报的 bug）
-       · cur === info.dest 也因此永远不成立 ⇒ 每次 render 都重切一次场景
-     归一化之后这三处用的是同一个值，全部一致。 */
+  
+
+
+
+
+
   info.dest = thPlaceCanon(info.dest);
   if (!info.dest) return '';
   var sig = '';
   try { sig = latestAiMessageKey(); } catch (eK) { sig = ''; }
-  /* ★ 指纹里**不带 pageIndex**：判的是「这一页该在哪」，不是「翻到了第几页」。
-     带页号的话，同一页被重排到别的序号之后就会被当成新的一页再切一次。 */
+  
+
   sig += '|sl|' + info.dest + '|' + info.who;
-  /* 已经在目的地就不动（免得每次 render 都触发 switchSceneLocation → 无限重排） */
+   
   var cur = '';
   try { cur = currentPlaceLabel(); } catch (eC) { cur = ''; }
   if (cur === info.dest) { thSlApplied[sig] = info.dest; return ''; }
-  /* ★ 同页不重复切，但**玩家自己走开之后回到这一页要能重放**。
-     所以不能只记「切过了」，要记「切到哪了」，并且只在
-     「上次切完还没被动过」时才拦 —— 判据是上次的落点仍等于当前地点。 */
+  
+
+
   if (thSlApplied[sig] === info.dest && cur === info.dest) return '';
   thSlApplied[sig] = info.dest;
   /* 只留最近 40 条，防止一局玩久了无限涨 */
@@ -19922,21 +19930,21 @@ function thSlApplyInfo(info) {
   } finally {
     window.__thTagSwitchBusy = false;
   }
-  /* 带路的人跟着到场：写变量（只更新已建档的人，绝不新建「角色」）
-     ══ ★★ 2026-11-18：**info.who 为空是新合法状态**（＝ user 自己走过去）══
-     这时 thMovePersonTo('') 第一句就 return false，不写变量、也不弹提示 ——
-     正好是我们要的：user 的位置由 switchSceneLocation 里的 markPlace 写进
-     `主角信息.地点`（那条路本来就是唯一作者），这里**不该**再动一次。
-     以前不这么想的人容易顺手在这里补一句「写 user 地点」——
-     那就成了两套算法写同一个变量，迟早对不上（铁律：同一个量只许一个作者）。 */
+  
+
+
+
+
+
+
   try { thMovePersonTo(info.who, info.dest); } catch (eV) {}
-  /* ★★ 2026-11-16：**写完必须重画一次**。
-     作者原话：「人还是他妈没过去啊」。
-     render() 这个时机很坑：它先切场景（switchSceneLocation 里会顺手
-     updateContainer 一次），**然后**才轮到这一行把人的地点写进变量 ——
-     也就是说那一次重画用的是**旧变量**，人当然画不出来。
-     下一次重画要等到 AI 下一轮或者玩家点别处，玩家看到的就是「人没过去」。
-     所以这里补一次「这一帧之后再画」，那时候变量已经是新的了。 */
+  
+
+
+
+
+
+
   try {
     var _slShell = getDoc().querySelector('#th-gal-shell-root');
     if (_slShell && typeof updateContainer === 'function') {
@@ -19945,22 +19953,22 @@ function thSlApplyInfo(info) {
       });
     }
   } catch (eUC) {}
-  /* ★ 2026-11-18：who 为空 = user 自己去，提示里就说「你」而不是一个空箭头 */
+   
   try {
     popToast('🎬 ' + (info.who ? (info.who + ' → ' + info.dest) : ('你 → ' + info.dest)));
   } catch (eT) {}
   return info.dest;
 }
 
-/* ══ ★★ 2026-11-21：原生投影（美化）模式下「连携移动」全部失效的真因 ══════
-   作者：「为什么没跳转，是剧情连携移动坏了，还是被正文剔除了？」
-   ——都不是。原生投影把**整楼压成一页 token**（this.pages = [TH_NATIVE_PAGE_TOKEN]），
-   那一页里没有正文、没有真正的标记，只有 token 自带的两个 U+2063，于是：
-     · thSlCountMarks 数出 2 个「标记」⇒ base+k 取到的是 TH_SL_MAP[1]（第二条指令），
-       开场白有 6 条时只会跳到第二条，有 1 条时恰好跳对 —— 表现就是「有时跳有时不跳」；
-     · 字偏移兜底也算不出来（token 没有可见字），一整楼读完人还停在原地。
-   修法：这一页就是「整楼」⇒ 直接按**最后一条指令**落位（整楼都读完了，人应该在最后那个地点）。
-   ⚠ 只在这一个模式下走这条路；普通分页仍然逐页判定，正翻倒翻都跟着走。 */
+
+
+
+
+
+
+
+
+
 function thSlApplyLast() {
   try {
     var arr = (typeof TH_SL_MAP !== 'undefined' && TH_SL_MAP) ? TH_SL_MAP : [];
@@ -19969,21 +19977,21 @@ function thSlApplyLast() {
   } catch (e) { return ''; }
 }
 
-/* ★ v49：给「最新那条 AI 消息」算一个指纹：哪个聊天 + 第几条 + 第几张 swipe。
-   为什么要它：地点标签写在正文里，而正文会一直挂在聊天记录里。
-   以前每 700ms 轮询都去认一次标签，那条旧标签就一直在发号施令 ，
-   玩家点「进宅(客厅)」、点「回家」、自己走小路，下一轮就被拽回标签写的地方，
-   玩起来就是「锁死在开场白，去哪儿都瞬间被弹回来」。
-   现在标签只在**这条消息**上生效一次；换消息、换 swipe（重 roll）才重新认。 */
-/* ══ ★ v84：换了聊天 / 读了别的存档，不许把上一局的状态带过来 ══
-   脚本活在页面里，聊天却是随时能换的：换聊天、读存档的时候页面不刷新，
-   于是内存里那些缓存（精力值、名单、推演记录、对话框翻到第几页、各种「这一楼认过了」的指纹）
-   全是上一条聊天的。这里每 700ms 对一次聊天 id，一变就把上一局的东西全部清掉，
-   让它老老实实重读当前这条聊天的变量与存档。 */
+
+
+
+
+
+
+
+
+
+
+
 function currentChatId() {
-  /* ★ 按【存档】区分（跟 04 一致）：
-     以前第一顺位用 ctx.chatId（那是角色 id），同一角色的不同存档会共用一个键 ——
-     标题页状态、第 0 楼写入锁、安全模式这些都跟着串。 */
+  
+
+
   try {
     var ctx = getStContext();
     if (ctx) {
@@ -20004,9 +20012,9 @@ function currentChatId() {
         var last = chat.length ? String((chat[chat.length - 1] || {}).mes || '') : '';
         fp = chat.length + '_' + last.length + '_' + last.slice(-24).replace(/\W/g, '');
       } catch (eF) {}
-      /* ★ 兜底键改成“每个聊天唯一”：先在 chat 作用域里存一个自造 key（随聊天保存），
-         拿不到才退回本次页面的随机串 —— 绝不再用“内容指纹”（两个同开场的聊天会撞键，
-         于是新聊天继承了旧聊天的推演记录 / 标题状态 / 位置，看着就是“有缓存”）。 */
+      
+
+
       try {
         if (typeof getVariables === 'function' && typeof insertOrAssignVariables === 'function') {
           var g = getVariables({ type: 'chat' }) || {};
@@ -20024,32 +20032,32 @@ function currentChatId() {
 var _chatKeySeen = null;
 
 var GAME_STARTED_KEY = 'thGalGameStartedSummer';
-/* ══ 「本局是不是已经开局」的唯一判据 ══════════════════════════════════════
-   作者原话：「还有bug，替换更新卡之后，明明原先有的存档，会回到开始游戏界面赶紧解决」
 
-   ── 病根：这个判据只认「活内存」，而换卡正好会把那两样全部清掉 ──────────
-   旧实现只有两条通道：
-     ① window.__thGameStarted   —— 换卡 = 重新加载脚本 = 这个变量**根本不存在**
-     ② sessionStorage[键]      —— 键里带 currentChatId()；换卡后存档被酒馆重开，
-                                  拿不到 chat_metadata 时它会退回随机盐 ⇒ 键对不上
-   ⇒ 两条同时失效 ⇒ isGameStarted() 返回 false ⇒ readTitleState() 落回 'menu'
-     ⇒ applyTitleState() 弹出开始界面。**而存档本身一点没坏**，只是被遮住了。
 
-   ── 正解：加第三条通道 —— **问存档自己** ─────────────────────────────
-   存档里有 MVU 变量（全局.当前篇章 / 主角信息.地点 / 时间.第几天…）。
-   一局真开过，这些东西**必然**已经离开了初始值。判据设计成「默认放行、
-   只认明确否」，且要求**多条证据同时成立**，避免把「刚建的空聊天」误判成有进度：
 
-     证据 A：全局.当前篇章 读得到（初始值就是「夏日乡间」，所以单靠它不够）
-     证据 B：主角信息.地点 存在且 ≠ '开场白'
-     证据 C：时间.第几天 > 1，或 时间.日期/精确时间 已偏离初始
-   只要 A 成立、且 (B 或 C) 成立 ⇒ 这是有进度的存档，绝不许弹开始界面。
 
-   ── 与「第 0 楼开场」的关系 ─────────────────────────────────────
-   这条判据**不写任何东西**，只回答 yes/no。所以它不会污染新聊天：
-   新聊天的变量还是 InitVar 那套（地点=开场白、第几天=1）⇒ B、C 都不成立 ⇒ false。
-   ⚠ 别把这条改成「读到变量就算开局」—— 新聊天也有变量（InitVar 灌的），
-     那样每个新聊天都会跳过开始界面，等于把开局向导废掉。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function _thStartedFromSave() {
 if(kxqGame&&kxqRoute.read().saved==='summer')return true;
   try {
@@ -20083,9 +20091,9 @@ function isGameStarted() {
     var v = sessionStorage.getItem(GAME_STARTED_KEY + '::' + currentChatId());
     if (v === '1') return true;
   } catch (e) {}
-  /* ★ 2026-11-18：活内存 + sessionStorage 都没有时，问存档自己。
-     换卡 / 刷新页面 / 换浏览器标签回来，前两条都会空，但存档一直在。
-     判定成功就顺手把内存和 sessionStorage 补上（下次不用再算）。 */
+  
+
+
   if (_thStartedFromSave()) {
     try { window.__thGameStarted = true; } catch (eM) {}
     try { sessionStorage.setItem(GAME_STARTED_KEY + '::' + currentChatId(), '1'); } catch (eS) {}
@@ -20110,7 +20118,7 @@ function resetForNewChat() {
   try { markGameReset(); } catch (eR) {}
   /* 精力值：缓存丢掉，重新读当前这条聊天的存档 / 变量 */
   try { EnergyManager._value = null; syncEnergyUI(EnergyManager.ensure()); } catch (e1) {}
-  /* 名单与推演：这一轮马上会被 updateContainer 重算，先清掉免得闪一下上一局的人 */
+   
   try { _lastSd = {}; _lastDed = {}; } catch (e2) {}
   /* 对话框：页、指纹、开关全归零 */
   try {
@@ -20130,8 +20138,8 @@ function resetForNewChat() {
     window.__thTagSwitchBusy = false;
   } catch (e5) {}
   try { _lastNightFlag = null; } catch (e7) {}
-  /* ★ 2026-12-13：新开聊天彻底重置生成态、流式长度基线、横幅、自定义开局与作品选择态，
-     避免新聊天卡在空白背景 + 假「⏳ 正在推进中…」！ */
+  
+
   try {
     var _rawNow = '';
     try { _rawNow = getLatestAIRawText() || ''; } catch (eRn) {}
@@ -20157,7 +20165,7 @@ function resetForNewChat() {
     window.__kxqGameSelectDismissed = false;
     window.__thTitleEnteredChat = '';
   } catch (eGReset) {}
-  /* 若壳已经挂在 DOM 里（未刷新网页直接新开聊天），立即切回标题首页并兜底解除 kxq-boot */
+   
   try {
     if (typeof window.__thForceTitleMenu === 'function') window.__thForceTitleMenu();
     var _shR = getDoc().getElementById('th-gal-shell-root');
@@ -20213,8 +20221,8 @@ function latestAiMessageKey() {
   return chatId + '|none';
 }
 
-/* 玩家自己走的一步（回家 / 进宅 / 点小路）：把当前这条正文的地点标签作废。
-   玩家的手永远比正文里的旧标签管用。 */
+
+
 function lockTagForCurrentMessage() {
   try { window.__thTagAppliedKey = latestAiMessageKey(); } catch (e) {}
 }
@@ -20239,49 +20247,53 @@ function applyPageLocationTag(taggedLoc) {
   return true;
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   ★ v152：多立绘系统（局内切换）
-   ──────────────────────────────────────────────────────────────────────────
-   以前一个角色只能挂一张立绘。现在一个角色可以挂一整个「立绘池」：
-   点人物 → 弹层 →「🖼 更换立绘」→ ◀ / ▶ 轮换，画面中间的人当场就换。
 
-   【怎么填】就往下面这张表里加数组，一行一个角色：
-     CHAR_STANDINGS_MULTI['神谷奈绪'] = [
-       'https://.../nao_01.png',
-       'https://.../nao_02.png',
-       'https://.../nao_03.png'
-     ];
 
-   【优先级】从高到低：
-     ① 正文里的 <立绘>人物｜URL</立绘>  → 临时覆盖，单张，不进池、不给切
-     ② CHAR_STANDINGS_MULTI[人物]       → 多立绘池（本表有内容就以它为准）
-     ③ NEW_ART_STANDINGS[人物]          → v136 的「新插图」单张
-     ④ CHAR_STANDINGS[人物]             → 最老那套单张
-   ②有内容时 ③④ 自动退位 —— 免得同一张图在池里出现两遍。
-   ②是空数组 / 没这一行 → 完全走 ③④，跟 v151 一模一样，一张都不变。
 
-   【按钮什么时候出现】池长 ≥ 2 才出「🖼 更换立绘」。
-   只有 1 张时不出现 —— 不给玩家一颗按了没反应的按钮。
-   所以**现在一行都不用填，界面跟 v151 完全一样**；填了第二张，按钮自己就冒出来。
 
-   【切完记在哪】localStorage，键里带 chatId，跟 BGM 曲序一个路子：
-   刷新页面、切回来还是那张；不同存档各记各的，互不串。
-   隐私模式写不进 localStorage 就走内存缓存，本次会话照样有效。
-   ══════════════════════════════════════════════════════════════════════════ */
-/* ★ v153：立绘实装 —— 17 张 / 11 个角色。
-   ★ 这是**替换**不是追加：本表有内容的角色，优先级高于 NEW_ART_STANDINGS / CHAR_STANDINGS，
-   旧的那张立绘自动退位（见 thStandingList 的优先级链）。
-   每个角色数组的第 1 张是「默认」立绘（立绘默认.png → 立绘.png → 立绘 (2).png）。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var CHAR_STANDINGS_MULTI = {
-  /* ★ 夏日狂想曲测试卡：立绘来自解包的「身体层 + 表情层」合成（2x 最近邻 + 无损 WebP）
-     顺序 = 默认便服 → 泳装；正文头像 / 状态栏人物页 / 关系网都走 thStandingUrl，一处生效全局生效 */
+  "月读铃": ["https://raw.githubusercontent.com/cesareborgia576-cloud/character-images/cd1b2a7d6552d0b93e88ea443844d1ab3cc11133/haru-v3/e19ac4805ac99e0c83fef87e.webp"],
+  "黑川纱纪": ["https://raw.githubusercontent.com/cesareborgia576-cloud/character-images/90267e17d84055f549ac2ac077c3d0a95251905b/haru-v3/a479c7f7b52ea104ef15a78a.webp"],
+  "花守千夏": ["https://raw.githubusercontent.com/cesareborgia576-cloud/character-images/cd1b2a7d6552d0b93e88ea443844d1ab3cc11133/haru-v3/e65720e16595708def301fe2.webp"],
+  "朝仓日和": ["https://raw.githubusercontent.com/cesareborgia576-cloud/character-images/90267e17d84055f549ac2ac077c3d0a95251905b/haru-v3/57dfd56a637856d63d2237bd.webp"],
+  
+
   '结衣': ['https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/kxq-assets/87e38b3dc4ebd447365e0e2be90cb39154d95f06/kxq/tati/yui.webp', 'https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/kxq-assets/87e38b3dc4ebd447365e0e2be90cb39154d95f06/kxq/tati/yui-swim.webp'],
   '莉音': ['https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/kxq-assets/87e38b3dc4ebd447365e0e2be90cb39154d95f06/kxq/tati/rion.webp'],
   '美雪': ['https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/kxq-assets/87e38b3dc4ebd447365e0e2be90cb39154d95f06/kxq/tati/miyuki.webp', 'https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/kxq-assets/87e38b3dc4ebd447365e0e2be90cb39154d95f06/kxq/tati/miyuki-swim.webp'],
   '镜': ['https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/kxq-assets/87e38b3dc4ebd447365e0e2be90cb39154d95f06/kxq/tati/kagami.webp'],
-    /* ★ 2026-11-18：作者「所有苦主装备好通用的黑高个立绘，小孩同理」。
-       苦主没有单独美术资源 ⇒ 内置一张深色剪影（SVG data URI，不依赖图床）。
-       成年苦主 = 黑高个；小孩 = 同一张矮一截。有专属立绘的角色仍优先走自己的。 */
+    
+
+
     '西村诚': ['data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22520%22%20viewBox%3D%220%200%20200%20520%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232a2a30%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23101014%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url(%23g)%22%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2274%22%20rx%3D%2234%22%20ry%3D%2240%22%2F%3E%3Cpath%20d%3D%22M64%20120h72c16%200%2026%2012%2026%2028v150c0%2010-8%2018-18%2018H56c-10%200-18-8-18-18V148c0-16%2010-28%2026-28z%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22316%22%20width%3D%2230%22%20height%3D%22176%22%20rx%3D%2212%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22316%22%20width%3D%2230%22%20height%3D%22176%22%20rx%3D%2212%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22100%22%20y%3D%22500%22%20text-anchor%3D%22middle%22%20font-size%3D%2220%22%20fill%3D%22%23c9c2b4%22%20font-family%3D%22sans-serif%22%3E%E8%8B%A6%E4%B8%BB%3C%2Ftext%3E%3C%2Fsvg%3E'],
     '山上和也': ['data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22520%22%20viewBox%3D%220%200%20200%20520%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232a2a30%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23101014%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url(%23g)%22%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2274%22%20rx%3D%2234%22%20ry%3D%2240%22%2F%3E%3Cpath%20d%3D%22M64%20120h72c16%200%2026%2012%2026%2028v150c0%2010-8%2018-18%2018H56c-10%200-18-8-18-18V148c0-16%2010-28%2026-28z%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22316%22%20width%3D%2230%22%20height%3D%22176%22%20rx%3D%2212%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22316%22%20width%3D%2230%22%20height%3D%22176%22%20rx%3D%2212%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22100%22%20y%3D%22500%22%20text-anchor%3D%22middle%22%20font-size%3D%2220%22%20fill%3D%22%23c9c2b4%22%20font-family%3D%22sans-serif%22%3E%E8%8B%A6%E4%B8%BB%3C%2Ftext%3E%3C%2Fsvg%3E'],
     '吉川宏': ['data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22520%22%20viewBox%3D%220%200%20200%20520%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232a2a30%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23101014%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url(%23g)%22%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%2274%22%20rx%3D%2234%22%20ry%3D%2240%22%2F%3E%3Cpath%20d%3D%22M64%20120h72c16%200%2026%2012%2026%2028v150c0%2010-8%2018-18%2018H56c-10%200-18-8-18-18V148c0-16%2010-28%2026-28z%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22316%22%20width%3D%2230%22%20height%3D%22176%22%20rx%3D%2212%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22316%22%20width%3D%2230%22%20height%3D%22176%22%20rx%3D%2212%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22100%22%20y%3D%22500%22%20text-anchor%3D%22middle%22%20font-size%3D%2220%22%20fill%3D%22%23c9c2b4%22%20font-family%3D%22sans-serif%22%3E%E8%8B%A6%E4%B8%BB%3C%2Ftext%3E%3C%2Fsvg%3E'],
@@ -20314,10 +20326,10 @@ var CHAR_STANDINGS_MULTI = {
     '水野千晴': [
       'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__立绘_01.png'
     ],
-    /* ★ v165e：白坂结奈换图 —— 这个池子的优先级高于 CHAR_STANDINGS（见 thStandingList 的 ②），
-       所以只改 CHAR_STANDINGS 是不够的，池子里的老链接会盖掉新图。
-       现在池里只放这一张新图（YUNA_STANDING_DATA），玩家点「🖼 更换立绘」时
-       池长 1，就是这张，不会翻回旧图。 */
+    
+
+
+
     '白坂结奈': [
       YUNA_STANDING_DATA
     ],
@@ -20346,9 +20358,9 @@ var CHAR_STANDINGS_MULTI = {
 var TH_STAND_PICK_KEY = 'thGalStandingPick';
 var TH_STAND_PICK_MEM = {};          /* 内存优先：localStorage 被挡（隐私模式 / 沙盒）时照样能切 */
 
-/* ★ 内存缓存单独兜一层：万一这个变量因为任何原因没建起来（脚本被截断 / 别处覆盖成 null），
-   也不能让「取一张立绘」这条主链跟着炸 —— 立绘是核心可见功能，不该被一个缓存变量拖死。
-   所以 GET / SET 都先确认它是个对象，不是就当场补一个。 */
+
+
+
 function thStandPickMem() {
   try {
     if (!TH_STAND_PICK_MEM || typeof TH_STAND_PICK_MEM !== 'object') TH_STAND_PICK_MEM = {};
@@ -20384,34 +20396,39 @@ function thStandingPickSet(name, i) {
   return n;
 }
 
-/* ★ 取「这个人的立绘池」（已去重、已剔空）。找不到人一律返回空数组，不返回 null。 */
-function thStandingList(name) {
+ 
+function thStandingList(name, row) {
   var n = String(name || '').trim();
   if (!n) return [];
   /* ① 正文临时覆盖：单张，不给切 —— 跟以前一样，说话的那一轮就该显示那一张 */
   try {
     if (TH_IMG_OVERRIDE.standing[n]) return [String(TH_IMG_OVERRIDE.standing[n])];
   } catch (e0) {}
-  /* ══ ★★ 2026-11-16 15:2x：立绘不再看「插图版本」开关 ══════════════════
-     作者原话：「有了新立绘的旧立绘就删除，没有新立绘的就用旧立绘也就是不删除。」
-     ──────────────────────────────────────────────────────────────────
-     ── 以前错在哪 ──
-     这里原来有一个 `isNewSet = (thArtOf() !== '旧插图')` 的分叉。
-     玩家存档里只要写着「旧插图」，整条链就**倒过来走**：
-     先返回 oldOut，新立绘明明有也不用 —— 玩家看到的就是「立绘变回旧版」。
-     而那个值是欠费期间旧脚本写进存档的（旧脚本读不到默认落「旧插图」），
-     充值恢复后脚本回来了、开关却还留着，于是新代码如实画旧图。
-     ──────────────────────────────────────────────────────────────────
-     ── 现在的规则（作者定的，只有一条）──
-       · 这个角色**有新立绘** → 只给新立绘，旧的那张**不要**
-       · 这个角色**没有新立绘** → 用旧的（不删，否则整片没图）
-     判据只看「这个人在新池里有没有图」，跟玩家选了什么插图版本**无关**。
-     插图版本开关从此只影响**动作插图 / 场景图**，不再管立绘。
-     ⚠ 这就是「判据必须单一」：一个量只有一个决定者。以前立绘取谁被两处
-       （池子有没有图 + 版本开关）同时决定，必然打架。
-     ⚠ 别把 oldOut 那句兜底也删掉：神谷奈绪 / 桃崎千鹤 / 吉川美穗 /
-       春日静奈 / 香本千玲 / 月读澪 / 斋宫若叶 这 7 位**只有旧图**，
-       删了兜底就是「所有人物全部消失」（这个坑踩过）。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  try {
+    var clothes = (HOST && HOST.__SPR_CLOTHES_LIST) || window.top.__SPR_CLOTHES_LIST;
+    var outfits = clothes && clothes(n, row);
+    if (outfits && outfits.length) return outfits;
+  } catch (eClothes) {}
   var multiOut = [];
   try {
     var multi = CHAR_STANDINGS_MULTI[n];
@@ -20428,52 +20445,52 @@ function thStandingList(name) {
   try {
     if (NEW_ART_STANDINGS[n]) newSingle = String(NEW_ART_STANDINGS[n]); } catch (e2) {}
   if (newSingle) return [newSingle];
-  /* 走到这里 = 这个人没有新立绘 ⇒ 用旧的（不是「旧版优先」，是「没有新的只能用旧的」） */
+   
   var oldOut = [];
   try { if (CHAR_STANDINGS[n]) oldOut = [String(CHAR_STANDINGS[n])]; } catch (e3) {}
   return oldOut;
 }
 /* ★ 池里当前该显示第几张（越界自动绕回来：池子变短了也不会取到 undefined） */
-function thStandingPickOf(name) {
+function thStandingPickOf(name, row) {
   var list = [];
-  try { list = thStandingList(name); } catch (e) { list = []; }
+  try { list = thStandingList(name, row); } catch (e) { list = []; }
   if (!list.length) return { list: list, index: 0, url: '' };
   var i = thStandingPickGet(name);
   var k = ((i % list.length) + list.length) % list.length;
   return { list: list, index: k, url: list[k] };
 }
 
-/* ══ ★ 图床覆盖层：正文里带 URL 的图标签，直接盖掉背景图 / 那个人物的立绘 ══
-   · <图床>URL</图床> 或 <背景>URL</背景>   → 盖背景图
-   · <立绘>人物｜URL</立绘>                → 盖那个人物的立绘
-   · <插图>人物｜动作｜图床:URL</插图>       → 名字是人物 → 盖她的立绘；名字不是人物 → 盖背景
-   背景覆盖跟场景绑（换场景自动失效）；立绘覆盖按人名存，人不在场就不显示。 */
+
+
+
+
+
 var TH_IMG_OVERRIDE = { bg: '', bgFor: '', standing: {} };
 function thClearImgOverride() { TH_IMG_OVERRIDE.bg = ''; TH_IMG_OVERRIDE.bgFor = ''; TH_IMG_OVERRIDE.standing = {}; }
-function thStandingUrl(name) {
+function thStandingUrl(name, row) {
   
   try { var _st0 = (HOST && HOST.__KXQ_STATE_OF) || window.__KXQ_STATE_OF || (window.top && window.top.__KXQ_STATE_OF) || null; var _sl0 = (HOST && HOST.__KXQ_SLEEP_URLS) || window.__KXQ_SLEEP_URLS || (window.top && window.top.__KXQ_SLEEP_URLS) || null; if (_sl0 && _sl0[name]) { var _sv0 = _st0 ? String(_st0(name) || '正常') : '正常'; if (_sv0 !== '正常') { var _se0 = _sl0[name]; if (typeof _se0 === 'string') return _se0; return (_sv0 === '准备睡觉' || _sv0 === '即将睡觉') ? _se0.open : _se0.closed; } } } catch (eST0) {}
   try { var _ds0 = (HOST && HOST.__KXQ_DRESS_STATE_OF) || window.__KXQ_DRESS_STATE_OF || (window.top && window.top.__KXQ_DRESS_STATE_OF) || null; var _du0 = (HOST && HOST.__KXQ_DRESS_URLS) || window.__KXQ_DRESS_URLS || (window.top && window.top.__KXQ_DRESS_URLS) || null; if (_du0 && _du0[name]) { var _dv0 = _ds0 ? String(_ds0(name) || '不漏') : '不漏'; if (_dv0 !== '不漏' && _du0[name][_dv0]) return _du0[name][_dv0]; } } catch (eDS0) {}
   try { var _of0 = (HOST && HOST.__KXQ_OUTFIT_OF) || window.__KXQ_OUTFIT_OF || (window.top && window.top.__KXQ_OUTFIT_OF) || null; var _ou0 = (HOST && HOST.__KXQ_OUTFIT_URLS) || window.__KXQ_OUTFIT_URLS || (window.top && window.top.__KXQ_OUTFIT_URLS) || null; if (_ou0 && _ou0[name]) { var _ov0 = _of0 ? String(_of0(name) || '便服') : '便服'; if (_ou0[name][_ov0]) return _ou0[name][_ov0]; } } catch (eOF0) {}
   try { var _kxqA = (HOST && HOST.__KXQ_ACTOR_URLS) || window.__KXQ_ACTOR_URLS || (window.top && window.top.__KXQ_ACTOR_URLS) || null; if (_kxqA && _kxqA[name]) return _kxqA[name]; } catch (eA) {}
   try { var _of = (HOST && HOST.__KXQ_OUTFIT_OF) || window.__KXQ_OUTFIT_OF || (window.top && window.top.__KXQ_OUTFIT_OF) || null; var _ou = (HOST && HOST.__KXQ_OUTFIT_URLS) || window.__KXQ_OUTFIT_URLS || (window.top && window.top.__KXQ_OUTFIT_URLS) || null; if (_ou && _ou[name]) { var _ov = _of ? String(_of(name) || '便服') : '便服'; if (_ou[name][_ov]) return _ou[name][_ov]; } } catch (eOF) {}
-  /* ★ v152：改走立绘池 —— 池长 1 时就是老行为（原样返回那张），池长 ≥2 时按玩家选的索引取。
-     优先级（覆盖 → 多立绘池 → 新插图单张 → 老单张）全在 thStandingList 里，
-     这里只负责「从池里挑一张」，判据依然只有一份。 */
+  
+
+
   var pick = null;
-  try { pick = thStandingPickOf(name); } catch (e0) { pick = null; }
+  try { pick = thStandingPickOf(name, row); } catch (e0) { pick = null; }
   if (pick && pick.url) return pick.url;
-  /* 兜底：池子那条链彻底炸了也退回老写法，绝不让立绘整片消失。
-     ★ 2026-11-16：这里原来还有 `thArtOf() !== '旧插图'` 的条件 ——
-     跟 thStandingList 同一条错：立绘取谁不许被插图版本开关决定。
-     现在只按「有没有这张图」判，有就给。 */
+  
+
+
+
   try { if (name && TH_IMG_OVERRIDE.standing[name]) return TH_IMG_OVERRIDE.standing[name]; } catch (e) {}
   try { if (NEW_ART_STANDINGS[name]) return NEW_ART_STANDINGS[name]; } catch (e2) {}
   return CHAR_STANDINGS[name] || '';
 }
-/* ★ v152：软切一张 <img> 的图 —— 先把新图读进内存，读到了再换 src。
-   直接改 src 的话，透明 PNG 会在加载那一下整片消失（画面里人突然没了），很难看。
-   图挂了（404 / 被墙）也照换 —— 玩家看得见「这张坏了」，比一动不动强。 */
+
+
+
 function thSwapStandingImg(im, url) {
   if (!im || !url) return;
   try { if (String(im.getAttribute('src') || '') === url) return; } catch (e0) {}
@@ -20494,8 +20511,8 @@ function thSwapStandingImg(im, url) {
     try { im.setAttribute('src', url); } catch (e2) {}
   }
 }
-/* ★ v152：把这个人的立绘当场换掉（不重建 DOM、不重跑 updateContainer）。
-   现场立绘层和说话立绘层用的都是 .th-gal-standing-img，alt 就是人名 —— 一个选择器全盖住。 */
+
+
 function thRepaintStandingNow(name) {
   var who = String(name || '').trim();
   if (!who) return 0;
@@ -20525,27 +20542,27 @@ function thIsKnownPerson(name) {
   } catch (e) {}
   return false;
 }
-/* ══ ★ v116：立绘几何（提到模块级）══
-   原来这 5 个符号 + renderStandingChar 全都声明在 updateContainer() 体内，
-   只有那个函数自己够得着。v116 的对话立绘层要「和现场立绘一样大」，
-   必须共用同一套算法 —— 所以整段原样搬上来，逻辑一个字没改。
-   ⚠ 只此一份，别再在 updateContainer 里另写一套（铁律八：判据必须单一）。 */
-/* ★ v39：这 6 张立绘都是 1024×1024，人物本体占满整张高度，但左右留白差很多
-   （静奈左右各留 24%/28%，葵只留 14%/7%），所以不能一律按槽宽缩放：
-   以前 .is-duo 把槽宽固定成 48%，图被槽宽卡住，本体只占舞台高度约 85%。
-   现在按「本体」来排：
-     h  = 画布高度取舞台高度的百分之多少（让本体落在 95~97%）
-     fw = 本体宽度 / 画布宽，lm / rm = 左右留白 / 画布宽
-   两张一起算：先定「两张本体居中、中间留 1.5% 缝」，再折回画布坐标求位移。
-   推出去的透明留白由 overflow:hidden 裁掉，看不出任何东西。 */
-/* ★ v98：立绘尺寸统一。
-   以前每个人一套参数（因为旧图的留白各不相同，得一张张量），
-   新立绘规格已经统一了，所以女性角色全部不再单独配参数——
-   走下面的默认值 { h:93, fw:0.72, lm:0.14, rm:0.14 }，大小位置完全一致。
-   ★ 苦主的图没换，他们那几张（2048×2048、留白很大）继续保留专属参数。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var STANDING_FIT = {
-  /* ★ v44：苦主那两张是 2048×2048，本体只占画布宽的 26% / 33%，留白很大，
-     所以 h 要放大到 110 / 103 才能让本体同样占满舞台高度 */
+  
+
   '山上左寻': { h: 110, fw: 0.257, lm: 0.363, rm: 0.380 },
   '西村太郎': { h: 110, fw: 0.257, lm: 0.363, rm: 0.380 },
   '吉川大田': { h: 110, fw: 0.257, lm: 0.363, rm: 0.380 },
@@ -20556,118 +20573,118 @@ var STANDING_FIT = {
   '西村诚': { h: 103, fw: 0.334, lm: 0.335, rm: 0.331 },
   '山上和也': { h: 103, fw: 0.334, lm: 0.335, rm: 0.331 }
 };
-/* ══ ★ v122：13 位女性角色的立绘参数，全部按**实测**值配 ══════════════════
-   起因：加新角色「藤宫紫苑」时才去量了一下，发现女性立绘**根本不是 1024×1024 方图**，
-        也**没有** 14% 的左右透明留白 —— 代码里那个默认 `{fw:0.72, lm:0.14, rm:0.14}`
-        与实际差得很远。实测（逐张下载解码 alpha 通道量边界）：
 
-          神谷奈绪 1146×2489   桃崎千鹤 459×761    藤宫紫苑 383×745
-          西村百花  430×757    吉川美穗 831×1215   山上椿芽 1020×2249 ★v123 换图后重测
-          春日久美子 631×1189  春日葵   441×767    春日静奈 391×756
-          香本千玲  366×757    神代凛音 418×755    月读澪   422×767
-          斋宫若叶  463×760
 
-       **13 张全是「人物满幅无留白」**（fw=1、lm=0、rm=0），宽高比 0.45~0.72 各不相同。
-       （对比：苦主那 9 张是 2048×2048 方图、本体只占 26%~33% 宽，所以他们那套参数是对的，不动。）
 
-   那为什么以前"看着没问题"？分两种情况，别混：
-     · 单人：位移公式 dx = 0.5 - lm - fw/2（w/(2·cw) 恒等于 fw/2，与 cw 无关）。
-       默认参数 0.14 + 0.36 = 0.5，dx 恰好为 0 → 永远居中。**所以单人从来没歪过，
-       也不受 ar 影响** —— 这次改完单人一位不变。
-     · 双人：dx 就要用 cw 了。老默认让模型以为本体只占画布 72%（实际 100%），
-       算出来的 dx 是 ±14，把两张**往中间推、叠在一起**（缝从 6% 变成 -1.5%）。
-       修掉它靠的是 **fw=1 / lm=0**（让模型宽 = 真实宽 → total = canvasTotal → dx = 0，
-       缝正好等于 FIG_GAP）。**不是靠 ar。**
 
-   ar 是另一件事，别记串：cw 的定义本来就是「图高 × 宽高比 ÷ 舞台比」，
-   老公式 `(h/100)/STAGE_ASPECT` 等于把 ar 写死成 1。对 fw=1 的角色 ar 会被约掉（no-op），
-   真正吃 ar 的是**有留白**的图（松本美咲 fw=0.379 / ar=1.367，将来恢复时位置才对）。
-   缺省一律按 1，所以苦主那 9 位算出来逐位不变。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var _F_STANDING_MEASURED = {
   '神谷奈绪': [1146, 2489], '桃崎千鹤': [459, 761], '藤宫紫苑': [383, 745],
   '西村百花': [430, 757], '吉川美穗': [740, 1199], '山上椿芽': [1020, 2249],
   '春日久美子': [631, 1189], '春日葵': [441, 767], '春日静奈': [391, 756],
-  '香本千玲': [366, 757], '神代凛音': [418, 755], '月读澪': [422, 767],
+  '香本千玲': [366, 757], '神代凛音': [418, 755], '月读澪': [587, 1022],
   '斋宫若叶': [463, 760],
-  /* ★ v165e：白坂结奈换新图（385×826，紧裁无留白，和其他女性立绘同一种构图）。
-     不写这一行的话 ar 会按缺省的 1 算 —— 她是竖图 0.466，按 1 算会被压扁。
-     fw=1 / lm=0 / rm=0 沿用本表的统一约定（紧裁图本体即全宽）。 */
+  
+
+
   '白坂结奈': [385, 826]
 };
-/* ══ ★ v165Q：默认立绘高度 93 → 86 ════════════════════════════════════════
-   玩家原话：「有的卡片里的立绘还是太大了，显示不全。」
-   ──────────────────────────────────────────────────────────────────────
-   ── 93 是什么概念（实测，978×550 的舞台）──
-     93% × 550 = 511px 高。头顶只剩 39px 天光，脚几乎贴着底边 ——
-     整个人把画面从顶撑到底，场景（前庭 / 居室 / 神社）全被挡住，
-     玩家真正看到的是「一张人皮糊在屏幕上」，而不是「人在场景里」。
-     这个 93 是 v122 定的，那时候框还窄、一页只显示几行字，
-     立绘大一点才镇得住；现在对话框已经挤满整框，93 就过界了。
-   ──────────────────────────────────────────────────────────────────────
-   ── 为什么不是随便挑个数 ──
-     86% × 550 = 473px，头顶留 77px（约 14%）。
-     这个比例是 galgame 的常规构图：人物＝主体，但**场景要呼吸**，
-     而且双人并排时两张都不会因为像素取整而顶出框。
-   ──────────────────────────────────────────────────────────────────────
-   ── 顺带修掉的「显示不全」──
-     旧代码只写 `height:93%`，没有 `max-height`。93% 在 550px 上算出 510.6px，
-     浏览器按整数排版，第二张图（双人右位）实际落到 43.4..553.9，
-     而视口只到 549 —— **底部 5px 被 overflow:hidden 直接切掉**。
-     单看像是「脚被裁了」，根因是「93% 加一点舍入就一定溢出」。
-     现在 h=86 留足余量，CSS 那边同时补上 max-height:100%（双保险，
-     见 .th-gal-standing-img），任何缩放档位都不会再切到脚。
-   ══════════════════════════════════════════════════════════════════════════
-   ⚠ 只改默认值，不改 _F_STANDING_MEASURED 里的 ar：ar 只影响**画布宽**，
-     对单人定位是 no-op（见上面那段推导），所以这次改动不会让谁歪掉。 */
-var _F_STANDING_BASE_H = 86;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var _F_STANDING_BASE_H = 70; /* 2026-12-14：夏日立绘小一档 86→70 */
 Object.keys(_F_STANDING_MEASURED).forEach(function (n) {
   var wh = _F_STANDING_MEASURED[n];
   STANDING_FIT[n] = { h: _F_STANDING_BASE_H, fw: 1, lm: 0, rm: 0, ar: wh[0] / wh[1] };
 });
-/* ══ ★ v165Q：苦主那 9 位必须**单独**给一套参数 ═══════════════════════════
-   ── 病根 ──
-   上面那句 forEach 的注释（v122 时代写的）信誓旦旦地说
-     「苦主那 9 张是 2048×2048 方图、本体只占 26%~33% 宽，所以他们那套参数是对的」
-   但**代码里从来没有真的给他们写过那一套**。他们走的全是
-   standingFitOf() 的兜底值 { h:93, fw:0.72, lm:0.14, rm:0.14 }、ar 缺省 1。
-   ──────────────────────────────────────────────────────────────────────
-   ── 实测（本轮把图下下来量的） ──
-     1790812333896.jpg  1600×1600  1790812333888.jpg  1600×1600
-   两张都是**满幅方图**：人物是照片型插画，从头到脚铺满整张、零留白，
-   既不是透明立绘，也不是「本体只占 1/3」那种构图。
-   ──────────────────────────────────────────────────────────────────────
-   ── 玩家看到的症状与此逐条对上 ──
-   1) 「立绘太大」：fw=0.72 让模型以为本体只占画布 72%（实际 100%），
-      于是它把画布撑到 cw=0.523 舞台宽、h=93 舞台高 ——
-      一个方格就吃掉半个屏幕。真实画面里那 9 张照片立绘**顶天立地糊满整块**。
-   2) 「显示不全」：双人并排时 total = 0.72·cw + 0.06 + 0.72·cw = 0.813 舞台宽，
-      再加 dx 把两张往中间推（旧公式 ±14%），缝直接变负 ——
-      两张压在一起，且各自溢出舞台上下。
-   ──────────────────────────────────────────────────────────────────────
-   ── 现在用的值 ──
-     h: 78   —— 比女性立绘的 93 矮一档：照片立绘没有「脚踩舞台底」的构图，
-                高度全给了人也只会显得像证件照贴在屏幕上。78 让头顶留出天光。
-     fw: 1   —— 满幅图，本体就是全宽（真值，不再骗模型）
-     lm/rm:0 —— 无留白
-     ar: 1   —— 方图
-   四人并排（如全家福场景）时 total = 0.78·cw×4 + 0.06×3 ≈ 0.58 舞台宽，缝是正的，
-   不再互压；单人 h=78 也不再像一堵墙。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var _F_STANDING_YARD = ['山上左寻', '西村太郎', '吉川大田', '香本悠', '志腾上林',
                         '春日大平', '吉川宏', '西村诚', '山上和也'];
 for (var _yi = 0; _yi < _F_STANDING_YARD.length; _yi++) {
   STANDING_FIT[_F_STANDING_YARD[_yi]] = { h: 78, fw: 1, lm: 0, rm: 0, ar: 1 };
 }
-/* 松本美咲（已退场，图还在）：1400×1024，本体宽只占 38%，有留白 —— 将来恢复时直接可用 */
+ 
 STANDING_FIT['松本美咲'] = { h: _F_STANDING_BASE_H, fw: 0.3793, lm: 0.2864, rm: 0.3343, ar: 1400 / 1024 };
 var STAGE_ASPECT = 2844 / 1600;   /* 舞台宽高比，CSS 里 aspect-ratio 锁死的 */
 var FIG_GAP = 0.06;               /* ★ v98：两张本体之间留 6% 舞台宽（以前 1.5% 太挤） */
 function standingFitOf(name) {
   return STANDING_FIT[name] || { h: _F_STANDING_BASE_H, fw: 0.72, lm: 0.14, rm: 0.14 };
 }
-/* ★ v122：画布宽＝图高 × 图宽高比，再换成占舞台宽。
-   老公式是 `(h/100) / STAGE_ASPECT`，等于把 ar 写死成 1（只有方图成立）。
-   现在显式乘 ar；**ar 缺省一律 1**，所以所有老角色算出来逐位不变（不碰别人）。
-   对照：方图 h=93 → 0.93×1/1.7775 = 0.5232，与老值完全一致。 */
+
+
+
+
 function standingCanvasWidth(f) {
   var ar = (f && f.ar != null) ? Number(f.ar) : 1;
   if (!isFinite(ar) || ar <= 0) ar = 1;
@@ -20681,9 +20698,9 @@ function standingPlacement(aName, bName) {
     return 'height:' + f.h + '%;transform:translateX(' + dx.toFixed(2) + '%)' + (f.dy ? ' translateY(' + f.dy + '%)' : '');
   };
   if (!bName) {
-    /* 单人：本体在舞台里水平居中。
-       本体中心 = 画布左 + (lm + dx)·cw + w/2，画布居中时画布左 = (1-cw)/2，
-       解出 dx = 0.5 - lm - w/(2·cw)。 */
+    
+
+
     return [mk(A, (0.5 - A.lm - wA / (2 * cwA)) * 100), ''];
   }
   var B = standingFitOf(bName);
@@ -20705,10 +20722,10 @@ function renderStandingChar(c, fitStyle) {
   if (thSafeMode()) return '';      /* 安全模式：立绘不画 */
   var standingUrl = thStandingUrl(c.name);
   if (standingUrl) {
-    /* ★ 尺寸/位置必须走行内 !important：
-       .th-gal-standing-img 的 CSS 是 height:98% !important，
-       普通行内样式压不过它 —— 所以以前每个人都被拉成 98%，
-       STANDING_FIT 里的 h 完全没生效（浅间缩不下去、奈绪也放不大）。 */
+    
+
+
+
     var st = '';
     if (fitStyle) {
       var pairs = String(fitStyle).split(';');
@@ -20731,6 +20748,13 @@ function renderStandingChar(c, fitStyle) {
       '<small>点击看详情</small>' +
     '</div>' +
     '</div>';
+}
+function thClearExtraStandingSlots(stage) {
+  try {
+    if (!stage) return;
+    var ex = stage.querySelectorAll('.th-gal-slot-extra');
+    for (var i = 0; i < ex.length; i++) { try { ex[i].parentNode.removeChild(ex[i]); } catch (e1) {} }
+  } catch (e0) {}
 }
 
 
@@ -20785,20 +20809,20 @@ function parseIllustrationTag(rawText) {
   };
 }
 
-/* ══ ★ v87：对话框尺寸的统一来源 ══
-   以前「能多高」是 CSS 的 max-height: 46%，按定位祖先（游戏视口）的高度算百分比。
-   全屏脚本会把壳搬进 body 底下的弹窗，视口的宽高算法一变，这个百分比就跟着变，
-   量不到的时候甚至只剩几十像素，框直接塌成一根、正文还被 overflow:hidden 切掉。
-   现在一律走这里：量视口 → 算成 px → 分页与 CSS 用同一把尺子。
-   视口量不出来（刚搬进弹窗、display:none 那一瞬间）就用窗口高度兜底，绝不拿 0 去算。 */
-/* ══ ★ 11-14 05:30：框高改成「按行数」定义，不再按视口百分比 ══
-   以前：高度 = 视口高 × ratio（小/中/大/特大 = 0.28/0.40/0.54/0.68）。
-        比例跟字号毫无关系 —— 字号一变大，同样高的框就装不下原来那么多行，
-        多出来的字被挤到框外，浏览器就冒出滚动条。这就是「字藏在下面」的根。
-   现在：height = 边框 + 名牌 + 行数 × 行高。
-     · 按钮：左键 +1 行、右键 −1 行（一次正好一行，不再是小/中/大那种粗档）
-     · 字号变了 ⇒ 行高变了 ⇒ 高度自动跟着变，行数保持不变
-     · 分页直接拿「行数」当容量，和显示用同一把尺子，不会多算也不会少算 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var DLG_LINES_KEY = 'thGalDialogueLines';
 var DLG_LINES_MIN = 3, DLG_LINES_MAX = 26, DLG_LINES_DEFAULT = 9;
 
@@ -20812,13 +20836,13 @@ function galLineH(bodyEl) {
   if (!(lh > 0)) lh = 22;
   return lh;
 }
-/* ★ 06:03 手机端：用户设 10 行，但小屏最多只能放 7 行 —— 以前两边各算各的：
-   框高按 10 行撑（于是超出视口，字跑到框下面看不见），
-   正文又按视口截断（于是框里空出一截）。
-   现在统一成「有效行数」：想要的行数和屏幕能放的行数取小，框高与正文都用它。 */
-/* ★ 06:05 作者定位：框高有物理上限（视口 84%），但行数还能一直加，
-   于是「框不再变高、字继续变多」，多出来的全挤到框外看不见。
-   这里先把上限算出来：这块屏幕最多能放几行。 */
+
+
+
+
+
+
+
 function dlgMaxLines(bodyEl) {
   var lh = galLineH(bodyEl);
   var m = dialogueViewportMetrics(bodyEl);
@@ -20872,12 +20896,12 @@ function dlgHPref() { return 'n' + dlgLinesPref(); }
 function dlgHRatio() { return 0.4; }          /* 只剩指纹在用，不参与任何计算 */
 function nextDlgHPref() { return 'n' + setDlgLines(dlgLinesPref() + 1); }
 
-/* ★ 06:08 作者观察：高度越高空得越多、越矮空得越多、压到最扁时刚好。
-   这说明纸面上的算式没错，错的是**实际装进来的行数比框能装的少**，
-   差额随框高变大。别再拿公式对赌了 —— 渲染完直接量：
-     · 正文真实占了几行（scrollHeight / 行高，向上取整）
-     · 把框高收成「名牌边框 + 这几行」
-   一行不多少一行不补，肉眼上永远没有空档。 */
+
+
+
+
+
+
 /* 用 Range 的 client rects 数"屏幕上真实占了几行" */
 function doc_createRangeLines(el) {
   try {
@@ -20894,9 +20918,9 @@ function doc_createRangeLines(el) {
   } catch (e) { return 0; }
 }
 
-/* 量「正文实际渲染出来多高」（取整到整行）。
-   ⚠ 不能用 body.scrollHeight —— 它返回 max(内容, 容器高)，框高了它也照样报框高。
-   所以量子节点的真实 bottom，或者用一个 Range 罩住全部文本。 */
+
+
+
 function galContentHeightPx(bodyEl) {
   try {
     if (!bodyEl) return 0;
@@ -20931,50 +20955,50 @@ function fitDialogueStageToContent(shell) {
     if (stage.hasAttribute('hidden')) return;
     var lh = galLineH(body);
     if (!(lh > 0)) return;
-    /* ★ 06:12：不在"正文该多高"上做文章了 —— 那套算法已经被证明靠不住。
-       现在只做两件事：
-         ① 正文高度固定为「有效行数 × 行高」（页与页之间不跳）
-         ② 框 height:auto，由名牌 + 正文自己撑开（永远不会比内容高）
-       空档的物理来源就是"框比内容高"，② 直接从根上掐掉，不再依赖任何估算。 */
+    
+
+
+
+
     var cap = dlgEffLines(body) + GAL_LINE_ADJUST;
     if (cap < 1) cap = 1;
-    /* ★★ 11-15 04:05：**「框矮、字被切掉」的根因，已修。**
-       本函数在 render 的 rAF 里跑，**晚于** fitDialogueStage，所以它写的才是最终生效的高度。
-       而它算高度时是独立算的一版：
-         computeGalAvailH / fitDialogueStage = dlgEffLines + ADJUST + _galCapBias
-         本函数（后写，赢）                  = 只有 dlgEffLines + ADJUST
-       当年 _galCapBias 会自己涨（0~3 行），分页按变大的容量塞字、框却没跟着高。
-       现在改调 computeGalAvailH，三处共用同一把尺子（同一个量不许两套算法）。 */
+    
+
+
+
+
+
+
     var bodyH = computeGalAvailH(body);
     cap = Math.max(1, Math.round(bodyH / lh));
     body.style.setProperty('flex', '0 0 auto', 'important');
     body.style.setProperty('height', bodyH + 'px', 'important');
     body.style.setProperty('max-height', bodyH + 'px', 'important');
-    /* ★★ 11-15 04:05：**overflow-y 从 hidden 改成 auto —— 「字凭空消失」的最后防线。**
-       玩家原话：「有一段不在下一页，直接就消失了」。
+    
 
-       消失要三条同时成立：
-         ① body 高度被 inline 钉死成 bodyH px；
-         ② overflow-y: hidden ⇒ 超出的行被裁掉，**看不见**；
-         ③ 没有滚动条 ⇒ **滚不动**，玩家毫无补救手段。
-       而分页已把这些字判成"属于这一页"，所以它们**也不会出现在下一页**。
-       ⇒ 那段字从整个阅读流程里彻底消失，翻来覆去找不到。比"溢出框外一点"严重得多。
 
-       历史：CSS 里 .th-gal-dialogue-body 本是 overflow-y: auto，
-       注释还特意写「y 轴一律可滚（分页算准之后本来也滚不动），兜底绝不再切字」。
-       但本函数和 fitDialogueStage 都用 inline !important 盖成 hidden，
-       CSS 那句保底形同虚设 —— 两处打架、谁 !important 谁赢。
 
-       现在：分页算准时根本不会溢出，auto 与 hidden 表现一致（滚不动）；
-       一旦估偏，auto 至少能让玩家把那几行滚出来看到。宁可多一条滚动条，也不能丢正文。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
     body.style.setProperty('overflow-y', 'auto', 'important');
-    /* ★★★ 2026-11-18 20:0x：作者第四次说「对话框还是空一行，到底怎么回事」。
-       ── 不再猜「是容量算少了还是框算高了」，直接量**真实渲染出来的正文高度**：
-         分页无论往哪边偏，最终都表现为「正文比框矮一截」。
-         这里按真实内容把正文区收成**整行**，框是 height:auto 会跟着收 ——
-         底下那一行空白在物理上就不存在了。
-       ⚠ 只在「矮出半行以上」时才收（0.55 行），避免半像素级抖动导致框忽高忽低；
-         且只收不放（max 仍是 bodyH），绝不把正文撑到比估算值更高。 */
+    
+
+
+
+
+
+
     try {
       var _realH = galContentHeightPx(body);
       if (_realH > 0 && _realH < bodyH && (bodyH - _realH) >= lh * 0.55) {
@@ -20985,19 +21009,19 @@ function fitDialogueStageToContent(shell) {
     stage.style.setProperty('height', 'auto', 'important');
     stage.style.setProperty('max-height', dialogueMaxHeightPx(body) + 'px', 'important');
 
-    /* ★ 07:22：数真实渲染行数（Range 的 client rects 按 top 去重），
-       实际比容量少 ⇒ 说明估算又把字算宽了，记偏差、下一轮补上容量。 */
+    
+
     try {
-      /* ★★ 11-15 04:05：**这段自校准本身是错的，已停用。**
-         原判据：真实行数 _r 比容量 cap 少 1 行以上 ⇒ 认为"估算把字算宽了"，把 bias 加大。
-         错在哪：cap - _r >= 1 在绝大多数页都成立，而原因**不是**估算偏宽：
-           · 台词页：一句独占一页，只 1 行，cap=8 → 直接 +3
-           · 最后一页：正文剩一点 → 直接 +3
-           · 短旁白页：模型本来就分段 → 直接 +3
-         它把「这一页本来就没写满」（合法且必须）当成「框能多装」。
-         于是 bias 必然顶到上限 3 —— 容量被悄悄放大 3 行、框高不变 ⇒ 字被切。
-         不再尝试"修判据"：判据本身无法区分「合法没写满」和「估算偏宽」。
-         现在只记录不累计，留给 __TH_DLG_LINES_REAL__ 观察。 */
+      
+
+
+
+
+
+
+
+
+
       var _r = doc_createRangeLines(body);
       try { window.__TH_DLG_LINES_REAL__ = _r; } catch (eRec) {}
     } catch (eBias) {}
@@ -21021,16 +21045,16 @@ function fitDialogueStageToContent(shell) {
 function dialogueHeightPx(bodyEl) {
   return Math.max(64, Math.round(galChromeH(bodyEl) + dlgEffLines(bodyEl) * galLineH(bodyEl)));
 }
-/* ★★★ 2026-11-18 19:4x：**框高与正文高必须是同一个来源**。
-   作者第三次报「对话框底下还是有一行」——这次的真凶在 CSS 那条：
-     .th-gal-dialogue-stage { height: var(--th-dlg-h, 40%) !important; }
-   而 --th-dlg-h 以前喂的是 dialogueHeightPx() = 名牌 + **完整 dlgEffLines 行**；
-   正文区却是 computeGalAvailH() = (dlgEffLines + GAL_LINE_ADJUST) 行
-   = (dlgEffLines - 1) 行（GAL_LINE_ADJUST 是当年校准出来的 -1）。
-   ⇒ 只要那条 CSS 生效（inline auto 被心跳/重建冲掉时就会生效），
-     框就比正文高**整整一行**，底下那一行空白又回来了。
-   现在框高 = 名牌 + 正文区（同一个 computeGalAvailH），
-   不管 CSS 赢还是 inline 赢，两个数永远相等，空档从根上不存在。 */
+
+
+
+
+
+
+
+
+
+
 function dialogueBoxHeightPx(bodyEl) {
   try {
     var h = galChromeH(bodyEl) + computeGalAvailH(bodyEl);
@@ -21045,21 +21069,21 @@ function dialogueViewportMetrics(bodyEl) {
   var vpW = (vpEl && vpEl.clientWidth) ? vpEl.clientWidth : 0;
   var winH = 0, winW = 0;
   try { winH = window.innerHeight || 0; winW = window.innerWidth || 0; } catch (e) {}
-  /* 视口高度不合理（0 或者被压成一条）就用窗口高度兜底：CSS 里视口本身也是 72vh 封顶的 */
+   
   if (vpH < 140) vpH = winH ? Math.round(winH * 0.72) : vpH;
   if (vpW < 140) vpW = winW || vpW;
   return { vpH: vpH, vpW: vpW };
 }
-/* 把「对话框最多多高」直接写进 inline style（px），压过 CSS 里那个百分比 */
+ 
 function dialogueMaxHeightPx(bodyEl) {
   var m = dialogueViewportMetrics(bodyEl);
   if (!m.vpH) return 0;
   return Math.max(60, Math.round(m.vpH * 0.84));
 }
-/* ★ v90：正文区「真实可用高度」。分页和实际显示共用这一把尺子。
-   以前写死 h-22：漏掉了名牌那一行和 stage 自己的上下内边距，
-   缺口大约就是半行高，于是每页最后一行刚好被切掉一半或只剩个头顶。
-   ★ 另外带一个自纠偏：实测溢出就收紧、连续不溢出就慢慢松回来。 */
+
+
+
+
 var _galOverflowPenalty = 0;      /* 0 ~ 0.30 的容量惩罚比例 */
 var _galReflowTimer = null;       /* 溢出后重排一次的节流把手 */
 function galOverflowPenalty() { return _galOverflowPenalty; }
@@ -21068,37 +21092,37 @@ function galNoteOverflow(px) {
   return _galOverflowPenalty;
 }
 function galNoteFit() {
-  /* 回吐得快一点：溢出后收紧的惩罚要是降不下来，每页会一直少装几行，看着就像“框大但字少” */
+   
   if (_galOverflowPenalty > 0) _galOverflowPenalty = Math.max(0, _galOverflowPenalty - 0.03);
   return _galOverflowPenalty;
 }
-/* ★ 06:54 作者实测：不管框多高，底部**永远只空一行**，不多不少。
-   这说明装箱容量和框高之间有一个固定差值（整行级），不是比例误差。
-   与其继续猜这个差从哪来，不如直接校准掉：容量和框同时减一行。 */
+
+
+
 var GAL_LINE_ADJUST = -1;
-/* ★ 07:22：纸面算不准，就让运行时自己纠。渲染完数一下**真实渲染出几行**，
-   比容量少就记一笔偏差，下一轮把容量补上去。只增不改减，封顶 3 行，防止抖动。 */
-/* ★★ 11-15 04:05：**恒为 0，别复活。** 自校准已停用（理由见 fitDialogueStageToContent）。
-   变量保留声明只是为了不让历史引用报 ReferenceError。 */
+
+
+
+
 var _galCapBias = 0;
 
 function computeGalAvailH(bodyEl) {
-  /* ★ 05:45 作者定位：分页算得没错，但那 4~6px 的余量正好落在**半透明圆角边**上，
-     下一行的上半截就露在那条透明带里，看着像"字卡在边边"。
-     现在不再从容器高度反推 —— 直接给「行数 × 行高」这个精确值：
-       正文区多高 = 你能看几行，一行都不多给。
-     （框本身的高度 = 边框 + 名牌 + 这个值，由 dialogueHeightPx 负责。） */
+  
+
+
+
+
   var lh = galLineH(bodyEl);
-  /* ★ 06:03：直接用「有效行数」，和框高同一把尺子。
-     以前这里按视口再截一次，而框高没截 ⇒ 框里空半截 / 字跑框外，两个症状都从这来。 */
+  
+
   var lines = dlgEffLines(bodyEl) + GAL_LINE_ADJUST + _galCapBias;
   if (lines < 1) lines = 1;
   var px = Math.floor(lines * lh);
-  /* ★★ 11-15 04:05：**把 _galOverflowPenalty 真正接进来。**
-     它在 render 的 rAF 里被写（scrollHeight - clientHeight > 2 就 +0.05），
-     但改之前**全仓没有任何地方读它** —— "溢出就收紧"这个兜底从来没生效过，纯装饰。
-     现在读进来：真溢出了，容量按比例缩，下一次分页少塞几个字，自己收敛到装得下。
-     缩整行（floor 到行高整数倍），否则会出现"半行的黑边"。封顶 30%、至少留 1 行。 */
+  
+
+
+
+
   if (_galOverflowPenalty > 0) {
     var keep = Math.max(1, Math.floor(lines * (1 - _galOverflowPenalty)));
     px = Math.floor(keep * lh);
@@ -21123,32 +21147,32 @@ function fitDialogueStage(shell) {
     var h = dialogueHeightPx(body);
     var cap = dialogueMaxHeightPx(body);
     if (!h) return 0;
-    /* ★ 06:12：这里以前写死 height: <算出来的 px>。只要有任何一个地方把"名牌/内边距"
-       估大一点，框就会比内容高，多出来的那截就是"空半个框"，而且框越高空得越多
-       （作者观察到的规律完全对得上）。
-       现在不再猜高度：stage 用 auto，由它的子元素撑开 —— 框多高 = 名牌 + 正文，
-       一个像素都不多。max-height 仍然封顶，防止超出视口。 */
+    
+
+
+
+
     stage.style.setProperty('height', 'auto', 'important');
     stage.style.setProperty('max-height', cap + 'px', 'important');
     stage.style.setProperty('min-height', '0px', 'important');
-    /* ★ v90：正文区高度用真实可用高度，不再拍脑袋减 22（那 22 不够，正好差半行）。 */
+     
     var avail = computeGalAvailH(body);
     /* flex 子项默认可以伸缩，手机上会被拉长（空白）或压扁（切字）——钉死它 */
     body.style.setProperty('flex', '0 0 auto', 'important');
     body.style.setProperty('height', avail + 'px', 'important');
     body.style.setProperty('max-height', avail + 'px', 'important');
-    /* ★★ 11-15 04:05：**这里也改成 auto（原来 hidden）。**
-       老注释的理由是「auto 会把多出来的几像素画出来，压在框底圆角上」，
-       但代价是：一旦分页估多，超出的行既看不见又滚不动，而且下一页也没有 —— 字就凭空消失了。
-       两害相权：多一条滚动条（而且分页准的时候根本滚不动、也看不见滚动条）
-       远比让玩家丢一段正文可接受。
-       ★ 另外这里补一行：把 body 的高度重新按统一尺子写一次，
-         防止本函数被心跳反复调用时用旧的 avail 值把框又撑回去。 */
+    
+
+
+
+
+
+
     body.style.setProperty('overflow-y', 'auto', 'important');
-    /* ★ 06:22 关键：这里是"调完高度一瞬间是满的、随后又空了"的答案。
-       本函数被 6 个地方调用（心跳 / resize / 切场景 / 全屏 / 按钮…），
-       每次都用**估算值**把正文高度写回去，于是刚量好的框又被撑大一行。
-       现在每次写完都立刻按真实内容量一次并收掉 —— 谁调都收。 */
+    
+
+
+
     try { fitDialogueStageToContent(shell); } catch (eFCall) {}
     return h;
   } catch (e) { return 0; }
@@ -21161,22 +21185,22 @@ function dialogueGeomKey(bodyEl) {
   return m.vpW + 'x' + m.vpH + '@' + fs + '#' + dlgHPref();
 }
 
-/* ★ 2026-11-18：换行归一化 —— **分页测算与渲染必须用同一份文本**
-   ─────────────────────────────────────────────────────────────────────
-   病象（作者原话）：「对话框又莫名其妙空一行了，你搞了什么鬼，本来好端端的。」
-   根因是**同一个量两套算法**：
-     · 分页那边 splitPagesForGalInner 用 `\n` 拼接段落，再按 `\n` 折行算行数
-       —— 它以为这一页要占 N 行，于是把框高按 N 行留出来；
-     · 渲染那边 DialogueReader.render 在写进 DOM 之前把**单个换行全删掉**
-       —— 实际只占 N-1 行。
-   框高是按 N 行写死的（height: bodyH px !important），内容只有 N-1 行
-   ⇒ 底下正好空出一行。差一行不算溢出（scrollHeight 小于 clientHeight 时不报警），
-   所以它在「截图看得很明显、检测查不出来」的状态里活了很久。
-   ─────────────────────────────────────────────────────────────────────
-   修法：抽出这个函数，**两边都调它**（单一实现）。
-     · 单个换行 → 删除（中文不需要空格，宽框里一句一行纯属浪费）
-     · 连续两个及以上换行 → 收敛成一个（真正的分段）
-   ⚠ 绝对不要在这里再各写一份 —— 一处忘改就复发，而且复发时一行都不报错。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function galNormNl(s) {
   var t = String(s == null ? '' : s);
   if (t.indexOf('\n') < 0) return t;
@@ -21186,41 +21210,41 @@ function galNormNl(s) {
           .replace(/\u0001/g, '\n');
 }
 
-/* ★ 分页模式：one = 一句一页（名牌 + 单句，默认）、fill = 一页装满。
-   存在 sessionStorage：旧版本写在 localStorage 里的 "fill" 作不得数，
-   不会再把你要的「一句一页」盖掉（重新打开浏览器则回到默认）。 */
+
+
+
 /* ★ v97：分页模式。默认铺满——没手动切过就是「框多大塞多少字」。 */
-/* ★ v97：存储键换名。旧会话里可能存在 "one"，换名之后旧值失效，
-   默认值才真的接得住——不这么做，你以前切过一次「一句一页」，改默认也没用。 */
+
+
 var DLG_PAGE_KEY = 'thGalPageModeV2';
-/* ★ 2026-11-18：分页方式**彻底下架**，按钮与轮换逻辑一并删除。
-   作者原话：「别他妈搞这些什么铺满和一句一页，我都说了她妈默认一句一页，
-             永远都是对白单独一页」。
-   ── 那这里到底该固定成什么 ──
-   界面上的两个名字（铺满 / 一句一页）撤掉，但**排版规则不变**：
-     · 对白（`{名字}「…」` 那种块）本来就单独占一页 —— 这是作者要的，
-       而且它由 lcsPushNarr 的台词分支保证，跟这个开关无关；
-     · 旁白按框高装满（fill），一行都不浪费。
-   所以这里返回 'fill'（= 现在的行为），但界面上不再出现「分页」这个概念。
-   ⚠ 不许改成 'one'：那会让**每一段旁白**都单独占一页，
-     长场景会变成几十页翻页，跟「对白单独一页」是两回事。 */
+
+
+
+
+
+
+
+
+
+
+
 function dlgPageMode() {
   return 'fill';
 }
-/* 轮换函数与显示名一并删除 —— 按钮没了，它们就是死代码。
-   留着只会让人以为「还有个开关可以调」，下次又去接一颗按钮回来。 */
 
-/* ★ 分页用的度量：纯算数，不碰 DOM。
-   以前用“临时节点 + offsetHeight”量每一段——每次都是强制重排；
-   性爱场景正文长、段落多，几十次强制重排就是几秒的卡死。
-   现在只用一次 getComputedStyle 拿到字号/行高，剩下的全靠算：
-   每行能放多少个字 = 可用宽 / (字号 × 0.62)（中英混排的经验值）。 */
+
+
+
+
+
+
+
 var _galCheapMode = false;   /* 分页粗模式开关（原声明丢了，补回来，免得引用时报错） */
-/* ══ ★ v90：文字量尺 ══
-   以前拿「字号 × 0.62」估每行能装多少个字——那是英文字母的宽度系数，
-   中文一个字就是一个字宽。0.62 把容量高估了六成：分页以为还装得下，
-   实际已经多出七八行，最后那几行就被框边缘切掉（一行只剩上半截）。
-   现在改用 Canvas 测宽（纯计算，不触发重排），把“装得下”算准。 */
+
+
+
+
+
 var _galMeasureCtx = null;
 function galTextWidth(text, fontSpec) {
   var t = String(text || '');
@@ -21245,11 +21269,11 @@ function galBodyAvailW(bodyEl) {
       var pr = parseFloat(cs.paddingRight) || 0;
       var bl = parseFloat(cs.borderLeftWidth) || 0;
       var br = parseFloat(cs.borderRightWidth) || 0;
-      /* ★ 06:16 真凶：这里原来还减了 10px 给"可能出现的滚动条"。
-         但对话框早就改成 overflow:hidden，压根没有滚动条 ——
-         这 10px 白白把可用宽算窄，每行被当成少放一个字，
-         于是"一页装得下的行数"被低估，页页都留一截空白。
-         框越宽、字号越大，误差越明显（所以只有电脑端「小」时看着刚好）。 */
+      
+
+
+
+
       var w = bodyEl.clientWidth - pl - pr - bl - br;
       if (w > 40) return w;
     }
@@ -21263,11 +21287,11 @@ function galBodyAvailW(bodyEl) {
 }
 var _galMetricsCache = { at: 0, vpW: 0, v: null };
 function galMetrics(bodyEl) {
-  /* ★ 06:14 作者定位：只有字号「小」时框刚好，中/大都会空一大截。
-     根因就在这个缓存 —— 它的键**只有视口宽度**，没有字号。
-     切到中/大之后，400ms 内拿到的还是小号那套 fs/lh，
-     分页按"小号每行字数"切页 ⇒ 一页塞的字比框能装的少 ⇒ 空。
-     现在把 fs/lh/宽度一起做键；字号一变键就变，绝不可能返回旧尺寸。 */
+  
+
+
+
+
   var fs = 13, lh = 19, font = '', availW = 0;
   try {
     if (bodyEl) {
@@ -21275,9 +21299,9 @@ function galMetrics(bodyEl) {
       var f = parseFloat(cs.fontSize); if (f > 0) fs = f;
       var l = parseFloat(cs.lineHeight);
       lh = (l > 0) ? l : Math.round(fs * 1.45);
-      /* ★ 07:11：这里原来把字号 Math.round 了 —— 12.5px 当 13px 量，
-         每行宽度虚高 4%，一行刚好装得下的句子被判成两行，
-         于是每页少装一行（就是那个永远空一行的来源之一）。改成原样使用。 */
+      
+
+
       font = (cs.fontStyle || 'normal') + ' ' + (cs.fontWeight || 'normal') + ' '
            + fs + 'px ' + (cs.fontFamily || 'sans-serif');
     }
@@ -21297,8 +21321,8 @@ function galMetrics(bodyEl) {
   try { _galMetricsCache = { at: Date.now(), key: key, vpW: vpWc, v: out }; } catch (e3) {}
   return out;
 }
-/* ★ v90：找一个好看的断点。二分找出「宽度刚好装得下」的最长前缀，
-   再往回退到最近的一个标点 / 空格；英文单词、数字就不会被劈成两半。 */
+
+
 function galFindBreak(text, maxW, font) {
   var t = String(text || '');
   if (!t) return 1;
@@ -21342,12 +21366,12 @@ function galWrapLines(text, bodyEl) {
   return buf;
 }
 var _galCheapModeLegacy = false;   /* 保留占位：极端情况下强切开粗分页 */
-/* ★ v90：量一段文字到底占多少行——改用像素宽度算，不再按「字数 ÷ 每行几个字」估。
-   中文一行能放几个字，跟标点、数字、英文缩写都有关，只有真量宽度才准。 */
+
+
 function measureGalHeight(text, bodyEl) {
-  /* ★ 07:17：首尾多余的换行会被 split 成空段，**每页固定多算一行** ——
-     这就是"不管框多高、底部永远空一行"的另一个来源。
-     段内的空行（真正的分段）保留，只削首尾。 */
+  
+
+
   var t = String(text || '').replace(/^[\s]*\n+/, '').replace(/\n+[\s]*$/, '');
   if (!t) return 0;
   var mm = galMetrics(bodyEl);
@@ -21359,12 +21383,12 @@ function measureGalHeight(text, bodyEl) {
     var w = galTextWidth(seg, mm.font);
     var n;
     if (w > 0) {
-      /* × 1.02：中文标点禁则（行首不能是逗号句号）和英文整词换行会多占一点点。
-         以前是 1.04，偏保守，每页会少装半行到一行。 */
-      /* 1.02 → 1.005：原来那 2% 是给"滚动条 + 标点禁则"预留的，
-         现在没有滚动条了，2% 就变成纯浪费（10 行会少算 0.2 行，累计起来就是一整行空白）。 */
-      /* 1.005 的保守余量也去掉：它让每块都被判宽 0.5%，
-         短句多的时候累计起来正好是一行。改成只减 0.5px 抗浮点误差。 */
+      
+
+      
+
+      
+
       n = Math.max(1, Math.ceil((w - 0.5) / mm.availW));
     } else {
       n = Math.ceil(seg.length / mm.cpl);
@@ -21373,7 +21397,7 @@ function measureGalHeight(text, bodyEl) {
   }
   return lines * mm.lh;
 }
-/* 切出来的每一片是不是都还算"有内容"；全是碎片（每片一两个字）就判定为测量出问题，不切 */
+ 
 function galPiecesSolid(pieces) {
   var long = 0;
   for (var i = 0; i < pieces.length; i++) {
@@ -21408,17 +21432,17 @@ function splitPagesForGal(text, bodyEl) {
 }
 
 function splitPagesForGalInner(text, bodyEl) {
-  /* ★ 安全模式：不再“不识别说话人”了 —— 安全模式只关图组，
-     分页与名牌照常（以前整段一页、不分页也不认人，看着就像“对话识别没了”）。 */
+  
+
   if (thSafeMode()) {
     bodyEl = bodyEl || null;
   }
   var t0 = Date.now();
-  /**
-   * ★ 保险 1：超长正文（>4000 字）直接按行粗切，零测量、零切分循环，
-   *   性爱场景那种长篇就是这里最危险。
-   * ★ 保险 2：任何一步报错都退回“按段落粗切”，绝不把线程卡住。
-   */
+  
+
+
+
+
   var raw = String(text || '').replace(/\r/g, '');
   /* 兵底：把变量块 / 标签块先剔掉，免得它们被当成正文排进页里 */
   raw = raw.replace(/<地点>[\s\S]*?<\/地点>/g, '')
@@ -21428,8 +21452,8 @@ function splitPagesForGalInner(text, bodyEl) {
            .replace(/<后台推演>[\s\S]*?<\/后台推演>/g, '');
   if (!raw.trim()) return { pages: [], speakers: [] };
 
-  /* LCS：拦截模式把标签归一成换行再剥掉（对话框只留纯文本）；
-     放行模式保留标签，让美化容器原样进入对话框。 */
+  
+
   if (!LCS_BEAUTIFY_ENABLED) {
     raw = raw.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
              .replace(/<br\s*\/?>/gi, '\n')
@@ -21442,13 +21466,13 @@ function splitPagesForGalInner(text, bodyEl) {
   }
   if (!raw.trim()) return { pages: [], speakers: [] };
 
-  /* ★ 剥离分行（玩家 11-13 23:21 原话：「它是根据了分行，我需要你剥离分行」）
-     模型写正文习惯一句一行，那些换行是**给人看的排版**，不是语义。
-     原样保留 ⇒ 那么窄的一行几个字，框明明很宽却永远填不满，
-     玩家看到的就是「一句话一行、下面空一大片」。
-     这里把连续旁白行拼成一条连续文本，交给 galWrapLines 按**真实字宽**折行 ——
-     框多宽就铺多宽，一屏能读多少字就是多少字。
-     中英混排时补一个空格，避免把英文单词粘死。 */
+  
+
+
+
+
+
+
   function thJoinLines(arr) {
     var s = '';
     for (var i = 0; i < arr.length; i++) {
@@ -21460,7 +21484,7 @@ function splitPagesForGalInner(text, bodyEl) {
     return s;
   }
 
-  /* ① 切单位：{名字} 开头的一行 = 一句台词（名字记在单位上）；连续的旁白行 = 一个旁白单位 */
+   
   var units = [];
   var paras = raw.split(/\n\s*\n/);
   for (var i = 0; i < paras.length; i++) {
@@ -21468,8 +21492,8 @@ function splitPagesForGalInner(text, bodyEl) {
     var buf = [];
     for (var j = 0; j <= lines.length; j++) {
       var line = (j < lines.length) ? lines[j].trim() : '';
-      /* LCS：台词不再要求必须在行首——行内出现 {名字} 时，把前面的旁白先切开，
-         后半句照样单独成页、名牌照样显示。 */
+      
+
       var mLcs = line ? /\{([^{}\n]{1,24})\}\s*([\s\S]*)$/.exec(line) : null;
       var m = null;
       if (mLcs) {
@@ -21484,12 +21508,12 @@ function splitPagesForGalInner(text, bodyEl) {
       }
       if (m) {
         if (buf.length) { units.push({ name: '', text: thJoinLines(buf) }); buf = []; }
-        /* ★★★ 2026-11-18 23:0x：作者「对话单页啊」。
-            以前被并成**一页**，于是名牌挂在旁白上，
-           读起来像她在念旁白。现在在「」处切开：
-             · 一页只有对白（带名牌）
-             · 后面的叙述另起一页（无名牌） */
-        /* 酒馆把「」包成 <q>「…」</q>，content 里若残留 <q> 标签先剥掉，否则 _q 匹配不到「开头 */
+        
+
+
+
+
+         
         var _raw = String(m[2] || '').replace(/\{[^{}\n]{1,24}\}/g, '').replace(/<\/?q\b[^>]*>/gi, '').trim();
         var _nm = m[1].trim();
         var _q = /^「([\s\S]*?)」\s*([\s\S]+)$/.exec(_raw);
@@ -21518,26 +21542,26 @@ function splitPagesForGalInner(text, bodyEl) {
   units = units.filter(function (u) { return String(u.text || '').trim(); });
   if (!units.length) return { pages: [], speakers: [] };
 
-  /* ═══ LCS 确定性分页（★ v165L 重写：去掉字数上限，纯按框高装满） ═══
-     玩家原话：「我要，一次性挤满对话框，对话框多高多宽，就显示多少字。
-               人物说话，为单单一页。」
-     ─────────────────────────────────────────────────────────────────
-     旧写法有一道 300 字硬上限（LCS_NARR_PAGE_CHARS）：
-     框明明还空着一大截，写到 300 字就强制翻页 ——
-     玩家看到的就是「下半框永远是空的」，而且一大段文字被切成数页，
-     读起来像翻文章，不像对话框。
-     ─────────────────────────────────────────────────────────────────
-     现在只剩**一条**判据：这一页还装不装得下。
-       · 怎么算装得下：galWrapLines 按真实字宽把文字折成行，
-         行数 × 行高 ≤ 可用高度。这把尺子和实际渲染共用同一套字号/宽度，
-         所以「装多少」永远等于「看得见多少」——不多不少，正好挤满。
-       · 台词页不吃这把尺子（一句话就该独占一页）。
-         只有台词自己就超过一页高度时，才按行切开续页，一个字都不切掉。
-       · 放行模式下含标签的旁白块整块独占一页，绝不把标签切到两页之间。
-     ═══════════════════════════════════════════════════════════════════ */
-  /* ★ 2026-11-16：`thSlExtract` 留下的零宽标记必须算「不可见」。
-     否则标签单独占一段时（模型爱把标签单独放一行），这一段会被当成
-     「有内容」→ 自己占一页 → 剥掉标记后是一页空白，玩家看到空气翻页。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
   function lcsVisLen(sT) {
     return String(sT || '')
       .split(TH_SL_MARK).join('')
@@ -21546,24 +21570,24 @@ function splitPagesForGalInner(text, bodyEl) {
   function lcsHasVisible(sT) { return lcsVisLen(sT) > 0; }
   var lcsMaxH = 0;
   try { lcsMaxH = Math.max(60, computeGalAvailH(bodyEl)); } catch (eH0) { lcsMaxH = 0; }
-  /* ★★ 2026-11-19：作者「对话框不准变扁，哪怕内容很少，包括分页」。
-     以前正文区的高度跟内容走（一句话就矮成一条）。
-     这里把「一页可用高度」直接写成 min-height ——
-     内容少也撑满框，但字还是从顶上开始排，
-     不会回到「底部多空一行」那个老毛病（那是行数算多了，不是高度问题）。 */
+  
+
+
+
+
   try { if (lcsMaxH > 0 && bodyEl && bodyEl.style) bodyEl.style.minHeight = Math.round(lcsMaxH) + 'px'; } catch (eMinH) {}
-  /* 一页能装多少行 —— 这才是「挤满」的唯一判据。
-     用 galMetrics 拿真实字号/行高，跟渲染时是同一套数，不会估偏。 */
+  
+
   var lcsLh = 0, lcsMaxLines = 0;
   try {
     var _mmL = galMetrics(bodyEl);
     lcsLh = _mmL.lh || 0;
     lcsMaxLines = lcsLh ? Math.max(1, Math.floor(lcsMaxH / lcsLh)) : 0;
   } catch (eLh) { lcsLh = 0; lcsMaxLines = 0; }
-  /* 一段文字折成多少行（按真实字宽折，不是按字数估）
-     ★ 2026-11-18：先过 galNormNl —— 折行必须按**渲染时真正显示的文本**量。
-       渲染前会删掉单个换行（见 DialogueReader.render），这里不删的话
-       算出来的行数永远比实际多 ⇒ 框底空一行。两处同一个函数，不许各写一份。 */
+  
+
+
+
   function lcsLines(sT) {
     if (!lcsLh) return 0;
     try {
@@ -21572,10 +21596,10 @@ function splitPagesForGalInner(text, bodyEl) {
     } catch (eWr) { return 0; }
   }
   var lcsPages = [], lcsNames = [], lcsBuf = '', lcsBufName = '', lcsBufLines = 0;
-  /* ★ 2026-11-16：**只有零宽标记、没有一个字**的块（模型爱把标签单独放一行）。
-     这种块不能自己占一页（剥完标记就是空白页），但也**绝不能丢** ——
-     丢了就等于「移动指令消失，翻到那一页人不走」。
-     做法：攒起来，贴到下一张真正有字的页首。 */
+  
+
+
+
   var lcsPendingMarks = '';
   function lcsTakeMarks() {
     var s = lcsPendingMarks;
@@ -21590,20 +21614,20 @@ function splitPagesForGalInner(text, bodyEl) {
     lcsBufName = '';
     lcsBufLines = 0;
   }
-  /* 旁白块往当前页里塞：**只**看还装不装得下，装不下才翻页。
-     不再有字数上限 —— 框大就多装，框小就少装，跟对话框的实际尺寸走。 */
+  
+
   function lcsAddNarr(seg, forceNewPage) {
     if (!seg) return;
-    /* ★ 2026-11-18：段间用**双换行**（真正的分段）。
-       以前用单个 '\n'：galNormNl 会把单换行当「排版用的折行」删掉，
-       于是两段旁白在渲染时被拼成一整段（读起来黏在一起），
-       而分页那边又按 '\n' 当分段算 ⇒ 两边对段落的定义不一致。
-       现在拼 '\n\n' ⇒ 归一化后是 '\n' ⇒ 分页与渲染都认这一段。 */
+    
+
+
+
+
     var cand = lcsBuf ? (lcsBuf + '\n\n' + seg) : seg;
     var candLines = lcsLines(cand);
-    /* 判据只有一条：这一页放进去会不会超出可用高度。
-       forceNewPage = 上一个旁白块本身就是「刚装满一页」的尾巴，直接续新页。
-       没有可用高度（还没测量出来）时不切，宁可多塞一页，也不无故断行。 */
+    
+
+
     var overflow = (lcsMaxLines > 0) && (candLines > lcsMaxLines);
     if (forceNewPage && lcsBuf) { lcsFlushNarr(); cand = seg; candLines = lcsLines(seg); }
     else if (lcsBuf && overflow) { lcsFlushNarr(); cand = seg; candLines = lcsLines(seg); }
@@ -21617,8 +21641,8 @@ function splitPagesForGalInner(text, bodyEl) {
     var _mkN = thSlCountMarks(sTxt);
     var _plain = sTxt.split(TH_SL_MARK).join('');
     if (!_plain.trim()) {
-      /* ★ 只有标记（或纯空白）的块：标记攒起来，贴到下一张有字的页首。
-         以前这里直接 return —— 模型把标签单独放一行时，移动指令就这么丢了。 */
+      
+
       for (var _mk = 0; _mk < _mkN; _mk++) lcsPendingMarks += TH_SL_MARK;
       return;
     }
@@ -21635,9 +21659,9 @@ function splitPagesForGalInner(text, bodyEl) {
       lcsNames.push('');
       return;
     }
-    /* 一个旁白块本身就可能比一页高（长段落 / 长独白）：
-       按**实际能放多少行**切成多页，一行都不切掉。
-       旧写法先按 300 字硬切，再靠字数上限卡 —— 既切不准框高，又切碎文字。 */
+    
+
+
     var segLines = lcsLines(sTxt);
     if (lcsMaxLines > 0 && segLines > lcsMaxLines) {
       var wrapped = [];
@@ -21654,12 +21678,12 @@ function splitPagesForGalInner(text, bodyEl) {
     }
     lcsAddNarr(sTxt, false);
   }
-  /* ── 组装：台词独占一页，旁白挤满 ──
-     玩家原话：「人物说话，为单单一页。」
-     台词页**不吃**框高这把尺子（哪怕框里还空着 80%，这句话也就这一页）；
-     只有台词自己长到一页装不下时，才按行切成续页，一个字都不切掉。
-     ★ 续页的名牌必须留空：第二页开始是同一个人在接着说，
-       但那一页已经不是「开口的那一页」，重复挂名字会让页码读起来像换了人。 */
+  
+
+
+
+
+
   for (var lu = 0; lu < units.length; lu++) {
     var uu = units[lu];
     if (!uu.name) { lcsPushNarr(uu.text); continue; }
@@ -21687,8 +21711,8 @@ function splitPagesForGalInner(text, bodyEl) {
     }
   }
   lcsFlushNarr();
-  /* ★ 2026-11-16：末尾还剩攒下的标记（整楼以标签收尾）⇒ 贴到最后一张页上，
-     绝不让移动指令凭空消失。一页都没有时才补一页纯标记（等于不显示）。 */
+  
+
   if (lcsPendingMarks) {
     if (lcsPages.length) lcsPages[lcsPages.length - 1] += lcsPendingMarks;
     else { lcsPages.push(lcsPendingMarks); lcsNames.push(''); }
@@ -21699,10 +21723,10 @@ function splitPagesForGalInner(text, bodyEl) {
     return { pages: lcsPages, speakers: lcsNames };
   }
 
-  /* 保险 1：正文太长时不做“精细装箱”，但不能把“一句一页”也去掉：
-     一律按“一句一页”分（你手动切到“装满”时才按 6 块打包）。
-     ★ v90：这一支以前完全不看高度——正文里只要有一个长段落（长旁白 / 内心独白），
-     它就整段占一页、直接超出框高被切掉半个字。现在单块超长一律按行拆页。 */
+  
+
+
+
   var totalLen = 0;
   for (var tl = 0; tl < units.length; tl++) totalLen += String(units[tl].text || '').length;
   if (totalLen > 4000) {
@@ -21748,9 +21772,9 @@ function splitPagesForGalInner(text, bodyEl) {
     return { pages: pages0, speakers: names0 };
   }
 
-  /* ② 装箱：按顺序往一页里塞，塞不下才翻页 —— 框多高，一页就能看多少行。
-     一页里可以出现不同的人（gal 的文本框本来就是这样）：有名字的行会标成「名字：…」；
-     整页只有一个人说话时，名字交给名牌显示，正文里不再重复。 */
+  
+
+
   var maxH = Math.max(60, computeGalAvailH(bodyEl));
   var packed = [], cur = [];
   function curText() {
@@ -21762,21 +21786,21 @@ function splitPagesForGalInner(text, bodyEl) {
 
   for (var q = 0; q < units.length; q++) {
     var u = units[q];
-    /* 分页规则：
-       · 一句一页（one）：每块单独占一页，不合并；
-       · 铺满（fill，默认）：不看说话人，按高度往下塞，塞不下才翻页
-         （一页里掺了不同人时，行内会标「名字：台词」）。 */
+    
+
+
+
     if (cur.length && dlgPageMode() === 'one') flush();
-    /* ★ v97：粗分页模式以前是「每页最多 6 块」——而且 _galCheapMode 一旦被置 true 就再也不重置，
-       于是一次卡顿之后，往后每一页都只装 6 块，看着就是「框很大、字很少」。
-       现在 Canvas 测宽已经很快了，这个上限抬到 40，只当极端情况的安全阀。 */
+    
+
+
     if (_galCheapMode && cur.length >= 40) flush();
     var trial = cur.length ? (curText() + '\n' + u.text) : u.text;
     if (cur.length && measureGalHeight(trial, bodyEl) > maxH) {
-      /* ★ 06:52 作者：固定框高之后底部又空出来 —— 因为装箱是**按整块**放的：
-         下一块放不下就整块挪到下一页，于是每页最多空出一行。
-         这里改成"把放不下的那块按行切开"：本页还能塞几行就先塞满，
-         剩下那一截作为新的一条接到下一页。这样页面永远是满的，框也不用缩。 */
+      
+
+
+
       var _mmF = galMetrics(bodyEl);
       var _usedL = Math.max(0, Math.round(measureGalHeight(curText(), bodyEl) / _mmF.lh));
       var _capL = Math.max(1, Math.floor(maxH / _mmF.lh));
@@ -21800,9 +21824,9 @@ function splitPagesForGalInner(text, bodyEl) {
       if (!_filled) flush();
     }
     cur.push(u);
-    /* 单独一个单位就装不下（一长段旁白）：
-       ★ v90：改用 galWrapLines——按像素宽度折行，并在标点处断，
-       不再用 substr 按字数硬切（那会把英文单词、数字劈成两半）。 */
+    
+
+
     if (cur.length === 1 && measureGalHeight(u.text, bodyEl) > maxH) {
       var mm2 = galMetrics(bodyEl);
       var perPage = Math.max(1, Math.floor(maxH / mm2.lh));
@@ -21867,41 +21891,41 @@ function splitPagesByDOMFitting(text, bodyEl) {
   if (!clean) return [];
   if (!bodyEl) return [clean];
 
-  /* ★ v42 修「正文没读完就变扁、还卡、翻页被赶回去」：
-     以前标尺是 bodyEl.clientHeight ， 对话框收起时它是 0，于是退回 75px，
-     一页只装得下一行；而框高又是「这页多高就多高」，越量越扁，自我加固。
-     再加上 updateContainer 每 700ms 就重排一次分页（还要建 ghost 量 DOM），
-     翻到的页每 0.7 秒被顶回一次。
-     现在标尺只跟「对话框最大能有多大」有关：视口高度的 46%（CSS 里的 max-height），
-     跟当前这一页多高完全无关，量出来就是稳定的一大页。 */
-  /* ★ v87：尺子统一从 dialogueViewportMetrics 来（量不到会拿窗口高度兜底，不会退化成 0） */
+  
+
+
+
+
+
+
+   
   var m = dialogueViewportMetrics(bodyEl);
   var vpH = m.vpH;
   var vpW = m.vpW;
-  /* ══ ★★ 2026-11-18 17:0x：**对话框底部那一行空档的真正根因，就在这一行。** ══
-     作者原话：「对话框底下空一行还是没有解决，这个明明之前好端端的」。
+  
 
-     ── 病根：同一个量，两套算法 ────────────────────────────────────────
-     分页（这里）用的尺子   = dialogueHeightPx() - 22
-       其中 dialogueHeightPx = galChromeH + dlgEffLines × 行高
-     显示（computeGalAvailH）用的尺子 = (dlgEffLines + GAL_LINE_ADJUST) × 行高
-       其中 GAL_LINE_ADJUST = -1（作者当年实测「底部永远只空一行」时校准出来的）
 
-     ⇒ 显示那边**永远少给一行高**，而分页那边还在按「多一行」的容量往页里塞字。
-       于是每页最后一行的空间被两边判得不一样：框收紧了、字却按松的那份排，
-       结果就是每页底部都空出一条**整行高**的空白 —— 而且只空一行、不多不少，
-       和作者描述的现象完全一致。
 
-     ── 为什么现在不能"再用 -22 凑"────────────────────────────────────
-     -22 是个魔法数：它既不是行高的整数倍、也不等于 chrome 的任何一部分。
-     换字号（12 / 12.5 / 15px）、换行高（1.5 / 1.7）、换手机宽屏，
-     行高从 18px 变到 22.5px，-22 就再也不是"一行"了 ⇒ 空档从一行变成半行或多行。
 
-     ── 正解：**两处都调同一个函数** ──────────────────────────────────
-     直接问 computeGalAvailH()（显示的真相），它已经把 GAL_LINE_ADJUST、
-     溢出惩罚、有效行数全算进去了。这样「能装多少」与「给多高」是同一个数，
-     空档从根上不可能存在 —— 不需要再靠任何校准系数去削。
-     ⚠ 这个函数在 bodyEl 还没有高度时也能用：它只依赖 dlgEffLines 与行高。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var targetH = 0;
   try { targetH = computeGalAvailH(bodyEl); } catch (eAvail) { targetH = 0; }
   if (!(targetH > 0)) {
@@ -21915,34 +21939,34 @@ function splitPagesByDOMFitting(text, bodyEl) {
   var currentFontSize = window.getComputedStyle(bodyEl).fontSize || '11px';
   var currentLineHeight = window.getComputedStyle(bodyEl).lineHeight || '1.42';
 
-  /* ★★ 11-15 02:40：**ghost 必须照抄真实正文的排版参数，不能自己猜**。
-     现场（作者截图）：对话框底部冒出一条横向滚动条，正文超出去一截。
-     玩家还反馈「刷新一下网页回来又好了」——这两条合起来只有一种解释：
-     分页算出来的字数比框能装的多，最后一行溢到框外。
+  
 
-     根因就在下面这几行。旧写法是：
-         width: (vpW - 36) px     ← 按**视口**减 36 猜
-         外加 padding-right: 46px ← 又减一次
-         外加 word-break: break-all
-     而真实正文的宽度是：
-         舞台宽 = 视口宽 - 16（stage 左 8 右 8）
-         正文宽 = 舞台宽 - 20（stage 左右各 10 内边距）- 46（body 的 padding-right）
-     也就是说 ghost 量出来的行比真实**宽**，同一段字在 ghost 里占的行数更少，
-     于是分页往一页里多塞了字 —— 到真实容器里就装不下。
 
-     为什么「刷新一下又好了」：刷新后 700ms 心跳会重新分页，
-     那时布局已稳定、量得准；而首屏那次常常量在字体/图片还没就位的时候。
-     所以这是个「首屏算错、后来自己纠正」的 bug，玩家看到的就是「刷新就好」。
 
-     现在：宽度直接从 bodyEl 的真实盒模型读（clientWidth 已经扣掉 padding 与滚动条），
-     字体、字重、字距、行高、white-space、word-break、text-align 全部用 computed style 抄，
-     一个都不猜。读不到才退回旧的 vpW 估算。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var _csBody = null;
   try { _csBody = window.getComputedStyle(bodyEl); } catch (eCs) {}
   var _realW = 0;
   try { _realW = bodyEl.clientWidth || 0; } catch (eW0) {}
-  /* clientWidth 不含 padding-right，但含 padding-left。真实可排版宽度要再扣掉左右内边距。
-     用 getBoundingClientRect 更稳（含小数，缩放屏不会差几像素）。 */
+  
+
   var _realW2 = 0;
   try {
     var _rc = bodyEl.getBoundingClientRect();
@@ -21963,8 +21987,8 @@ function splitPagesByDOMFitting(text, bodyEl) {
   var _gBreak = (_csBody && _csBody.wordBreak) || 'normal';
   var _gWrap = (_csBody && _csBody.overflowWrap) || 'break-word';
   var _gAlign = (_csBody && _csBody.textAlign) || 'justify';
-  /* 宽度：拿到真实宽度就**不再额外减 padding**（已经从盒模型里扣干净了）。
-     拿不到才退回旧估算，并且这时才需要 padding-right 补偿。 */
+  
+
   var _gW = _realW > 60 ? _realW : targetW;
   var _gPadR = _realW > 60 ? 0 : 46;
   ghost.style.cssText = 'position:fixed;top:-9999px;left:-9999px;visibility:hidden;pointer-events:none;' +
@@ -21983,10 +22007,10 @@ function splitPagesByDOMFitting(text, bodyEl) {
 
   while (startIdx < totalLen) {
     var low = startIdx + 1;
-    /* ★ v42：以前硬上限 190 字，配着 75px 的矮标尺刚好；标尺改成视口 46% 之后
-       这个上限反而成了瓶颈（量得出更长的页也被砍到 190）。提到 360。
-       ★ v87：全屏那种又宽又高的屏，一页能装四五百字，360 又成了新的瓶颈（框填不满就显得扁），
-       索性按「能装多少算多少」给到 900，真正的高度还是 ghost 量出来的。 */
+    
+
+
+
     var high = Math.min(totalLen, startIdx + 900);
     var bestSlice = high;
 
@@ -22001,10 +22025,10 @@ function splitPagesByDOMFitting(text, bodyEl) {
       }
     }
 
-    /* ★ v87：句号回看的窗口原本只有 14 个字。正文里短句多的时候，
-       一页明明装得下两三句，却因为「往回 14 个字里正好有个句号」被砍成一句，
-       框里就孤零零一行，看着就是「扁」。现在回看窗口按这一页的长度算（最多往回 40%），
-       短句就让它多带一句，页尾照样落在句号上。 */
+    
+
+
+
     var punctSlice = -1;
     var backWin = Math.max(6, Math.min(14, Math.floor((bestSlice - startIdx) * 0.25)));
     var minLookback = Math.max(startIdx + 8, bestSlice - backWin);
@@ -22019,10 +22043,10 @@ function splitPagesByDOMFitting(text, bodyEl) {
     var finalCut = (punctSlice > startIdx && punctSlice <= bestSlice) ? punctSlice : bestSlice;
     if (finalCut <= startIdx) finalCut = startIdx + 1;
 
-    /* ★ 2026-11-18 20:0x：切片**必须去掉尾部空白**。
-       bodyEl 是 white-space:pre-wrap —— 一页末尾多带一个 \n 就会多出一条空行，
-       而作者看到的「对话框底下空一行」正是这一条：不是框算高了，
-       是这一页的正文自己以换行结尾。 */
+    
+
+
+
     pages.push(String(clean.slice(startIdx, finalCut)).replace(/[\s\u00a0]+$/, ''));
     startIdx = finalCut;
   }
@@ -22045,55 +22069,55 @@ var ROOM_ALIASES = {
   room_br: ['次卧3', '次卧三', '客房3']
 };
 
-/* 把「地点」那一坨文本拆成 宅邸 + 房间。
-   写「春日大平家·次卧1」「春日大平家 次卧1」「次卧1」都能认。
-   认不出的部分会原样留在 raw 里。 */
-/* ★ v34：户外地名白名单。路段名里本身带着宅邸名（乡村小路-山上左寻家通往伐木场），
-   不先把户外判掉的话，走在路上的人会被当成站在那座宅子里。 */
+
+
+
+
+
 var OUTDOOR_PLACES = ['乡村小路', '小卖铺前', '小卖铺里', '林间小路', '林间庙宇前', '林间庙宇里', '乡村公园里', '林间小溪', '废弃大坝', '伐木场', '村口大门'];
 
-/* ══ 公寓篇 21 个固值（与「地点总表 公寓篇」一字不差一一对应） ══
-   跟夏日乡间那 56 个平级：三个篇章各自一张表，名字不许串。 */
+
+
 var APARTMENT_PLACES = [
   '公寓楼下', '公寓对面公园', '便利店前', '便利店里',
   '公寓2楼走廊', '公寓3楼走廊', '公寓4楼走廊',
   '公寓2楼走廊-201号门', '公寓2楼走廊-203号门',
-  /* ★★ 2026-11-16：`公寓3楼走廊-301号门` 以前**漏了**。
-     这就是玩家截图里「回家(301 · 白坂结奈家)门前」那一项按不动的原因：
-       · 拓扑里它的 target 确实是 `公寓3楼走廊-301号门`
-       · isApartmentScene() 判它含「公寓」⇒ 是公寓场景
-       · normalizeApartmentPlace() 里白名单没有它 ⇒ 后面每一档都匹配不上
-         （没有 5 楼的楼号、没有「室」、不是公园/便利店/楼下）
-       · 返回空串 ⇒ switchSceneLocation 弹「不认得这个公寓地点」并 **return**
-       · 结果：场景一点没动，玩家看到「点了没反应」，且跟体力无关
-     漏的原因：上轮把 `301室-门口` 改造成「走廊 → 301号门 → 301室-客厅」时，
-     只加了拓扑、忘了同步这张白名单。铁律：**加地点 = 白名单 + 拓扑 + 图 三处一起加**。 */
+  
+
+
+
+
+
+
+
+
+
   '公寓3楼走廊-301号门',
   '公寓3楼走廊-303号门', '公寓3楼走廊-305号门',
   '公寓4楼走廊-405号门', '公寓4楼走廊-407号门',
   '301室-门口', '301室-客厅', '301室-厨房', '301室-主卧',
   '301室-次卧1', '301室-浴室', '301室-杂物间', '301室-阳台',
-  /* ★★★ 2026-11-16：**每户的「门口」（玄关）都必须进白名单**。
-     这是「房子进去不应该是玄关吗」那个 bug 的最后一块拼图，也是我上一版
-     兜底改成客厅时真正的原因（当时以为门口不存在，其实是**白名单没登记**，
-     规范化拿 indexOf 一查是 -1，于是掉到客厅那行）。
-     ⚠ 规矩：`APARTMENT_301_ROOMS` 的第一个词就是「门口」，
-       既然它在房间枚举里，每个房号都得能在白名单里落到它，
-       否则「玄关」这个房间只对 301 存在，其余六户永远是幻觉。
-     铁律重申：**加地点 = 白名单 + 拓扑 + 场景图 三处一起加**。 */
+  
+
+
+
+
+
+
+
   '201室-门口', '203室-门口', '303室-门口',
   '305室-门口', '405室-门口', '407室-门口',
-  /* ★ 19:12：女主家的室内房间（世界书《地点总表 公寓篇》里列了 17 个，
-     以前这张表里一个都没有 —— 规范化必然失败、图也接不上）。顺带把 201 标成结奈家。 */
+  
+
   '201室-客厅', '201室-主卧', '201室-浴室',
   '203室-客厅', '203室-主卧', '203室-浴室',
   '303室-客厅', '303室-主卧', '303室-厨房', '303室-浴室',
   '305室-客厅', '305室-主卧', '305室-厨房', '305室-浴室',
-  /* ★★ 2026-11-16：405 的三间 + 407 的阳台同样漏了。
-     拓扑里 `405室-客厅 / 405室-主卧 / 405室-浴室` 和 `407室-阳台` 都有出边，
-     地图上也都有坐标，但白名单没有 ⇒ 点进去一律被 normalizeApartmentPlace
-     判成空串 ⇒ 弹「不认得这个公寓地点」⇒ 原地不动。
-     405 是空房（浅间茉由已下架），**空房也得能走进去**。 */
+  
+
+
+
+
   '405室-客厅', '405室-主卧', '405室-浴室',
   '407室-客厅', '407室-主卧', '407室-浴室',
   '407室-阳台'
@@ -22103,17 +22127,17 @@ var APARTMENT_301_ROOMS = ['门口', '客厅', '厨房', '主卧', '次卧1', '�
 function isApartmentScene(name) {
 if(kxqGame)return false;
   var t = String(name || '');
-  /* ★ 19:12：原来只认「公寓 / 便利店 / 301室」——「201室-客厅」「203室-主卧」
-     「303室-厨房」这类一个都不含，直接被判成「不是公寓场景」，
-     连公寓分支都进不去，最后落到乡村那条路返回空串 ⇒ 玩家看到的就是**没图**。
-     现在任意三位房号（室 / 号门 / 号房）都算公寓场景。 */
+  
+
+
+
   return t.indexOf('公寓') !== -1 || t.indexOf('便利店') !== -1 ||
          /\d{3}\s*(室|号门|号房)/.test(t);
 }
 
-/* 把公寓地点的歪写法拉回 21 个固值；认不出返回空串。
-   分隔符（·、-、、、。、/、空格）先统一成「-」，再把同义词归一，
-   最后按「301 + 房间名」「几楼走廊」「几号门/房」模糊命中。 */
+
+
+
 function normalizeApartmentPlace(name) {
 if(kxqGame)return '';
   var raw = String(name || '').trim();
@@ -22135,35 +22159,35 @@ if(kxqGame)return '';
     .replace(/玄关|门厅|入户门|正门|大门|门口外/g, '门口');
   if (APARTMENT_PLACES.indexOf(syn) !== -1) return syn;
 
-  /* ★ 19:12：任意三位房号的室内都认（原来写死 301 —— 201/203/303/305/407
-     的「201室·客厅」这种写法一律规范化失败，返回空串，后面接图和导航都拿不到标准名）。 */
+  
+
   var rmM = /(\d{3})\s*室/.exec(syn);
   if (rmM) {
     var _rmNo = rmM[1];
     for (var r = 0; r < APARTMENT_301_ROOMS.length; r++) {
       if (syn.indexOf(APARTMENT_301_ROOMS[r]) !== -1) return _rmNo + '室-' + APARTMENT_301_ROOMS[r];
     }
-    /* ★★ 2026-11-16 二次修正：**兜底回到「玄关（门口）」**
-       ──────────────────────────────────────────────────────────────────
-       历史脉络，别再绕回去：
-         ① 最初：无条件 `return _rmNo + '室-门口'`
-            ⇒ 但那时**只有 301 有门口拓扑**，203/303/305/405/407 的
-              `XXX室-门口` 在 MAP_TOPOLOGY 里不存在 ⇒ 选项栏空
-              （作者：「从地图跳转到 xxx 房里，就会到玄关，然后什么选项都没有」）
-         ② 我上一版：兜底改成「本户客厅」，把「玄关」这层整个跳过了
-            ⇒ 选项是有了，但**作者立刻指出这不符合常识**：
-              「房子进去不应该是玄关吗，为什么是客厅」
-         ③ 现在（正确解法）：**把每户的 `XXX室-门口` 拓扑补齐**，
-            兜底回到「门口」。问题从头到尾不是「门口这个词错了」，
-            而是「门口没有拓扑」—— 补拓扑，不要改动线。
-       ──────────────────────────────────────────────────────────────────
-       语义上这才是对的：进门 = 站在玄关，然后才「进屋: 客厅」。
-       所以 `XXX室`（裸房号，= 我要进这户）也归门口，跟真人进屋一致。
-       ⚠ 若哪天又出现「跳到 XXX室 没选项」，先查 `XXX室-门口` 在不在
-         MAP_TOPOLOGY 里，**不要去改这里的兜底**（改兜底只会掩盖缺拓扑）。 */
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (APARTMENT_PLACES.indexOf(_rmNo + '室-门口') !== -1) return _rmNo + '室-门口';
-    /* 极端兜底：这户连「门口」都不在白名单里（新加的房号忘了登记）——
-       退到客厅，至少别让玩家卡在空场景里。正常情况走不到这一行。 */
+    
+
     if (APARTMENT_PLACES.indexOf(_rmNo + '室-客厅') !== -1) return _rmNo + '室-客厅';
     return '';
   }
@@ -22194,13 +22218,13 @@ if(kxqGame)return '';
 
 /* ══ ★ v98：神社篇 8 个固值（与「地点总表 神社篇」一字不差一一对应） ══ */
 var SHRINE_PLACES = [
-  /* ══ ★ 2026-12-07：神社篇地点整批重排 —— 只留有场景图的地点（共 16 个固值） ══
-     院内 12 个 + 后山 4 个（原 19 处削减约 80%）。
-     · 三位巫女各有一间主卧（神社主卧·凛音 / ·澪 / ·若叶），三间共用同一张场景图；
-       连同主卧门外的檐廊（神社主卧外）是一体，切换场景只在这四处之间转。
-     · 樱花巨树下：大院里那棵老樱树底下，这次新增。
-     · 后山只留 4 处：入口 → 苔庭 → 林道 → 山巅；其余 15 处下架，
-       旧档 / 旧正文里的旧地名由 SHRINE_BACK_RETIRED 自动迁到这 4 处（不会困在没有场景图的地方）。 */
+  
+
+
+
+
+
+
   '鸟居长廊', '神龛佛堂外', '神龛佛堂里', '樱花巨树下',
   '神社主卧·凛音', '神社主卧·澪', '神社主卧·若叶', '神社主卧外',
   '神社客房', '神社温泉', '神社小铺外', '神社小铺里',
@@ -22208,7 +22232,7 @@ var SHRINE_PLACES = [
 ];
 /* 后山 4 个正式地点名，供 normalizeShrinePlace 精确直通 */
 var SHRINE_BACK_NAMES = ['后山入口·夏樱', '后山·苔庭与石组', '后山林道·苔石与老杉', '神山·山巅遥拜所'];
-/* ★ 2026-12-07：下架的 15 个后山地名 → 迁到保留的哪一处（老存档 / 旧正文兼容） */
+ 
 var SHRINE_BACK_RETIRED = {
   '后山参道·石阶上行': '后山入口·夏樱',
   '后山·溪谷小桥': '后山·苔庭与石组', '后山·竹林深处': '后山·苔庭与石组',
@@ -22218,8 +22242,8 @@ var SHRINE_BACK_RETIRED = {
   '神山·巨岩与注连绳': '神山·山巅遥拜所', '神山·风穴与雾': '神山·山巅遥拜所',
   '神山山脊·云海': '神山·山巅遥拜所', '神山·眺望台与远山': '神山·山巅遥拜所'
 };
-/* ★ 2026-12-07：三位巫女各有一间主卧 —— 谁的房间 → 哪一间。
-   光秃秃的「神社主卧」是旧存档写法，默认算凛音那间（三间本来就是同一张图）。 */
+
+
 var SHRINE_ROOM_OF = {
   '凛音': '神社主卧·凛音', '澪': '神社主卧·澪', '若叶': '神社主卧·若叶',
   '神代': '神社主卧·凛音', '月读': '神社主卧·澪', '斋宫': '神社主卧·若叶'
@@ -22229,13 +22253,13 @@ var SHRINE_ROOM_DEFAULT = '神社主卧·凛音';
 /* 同义词表：先长后短，小铺那两个单独判（因为要分外和外） */
 var SHRINE_SYNONYMS = [
   [/正殿|本殿|拜殿|大殿|佛堂里|正堂|内殿/, '神龛佛堂里'],
-  /* ★ v165g：「檐廊」这个词世界书里反复出现（《地点总表》明写
-     「主卧门外是一道檐廊……这里是主卧与客房共用的出入口」），
-     但同义词表里一直没有它 —— 于是 AI 正文写「站在檐廊上」时，
-     地点归一化返回空串，玩家被卡在原地。玩家原话「檐廊是他妈啥」，
-     一半是在问「这是哪儿」，一半是因为它压根没被认出来。
-     现在收进来，统一落到 '神社主卧外'（内部键不动）。
-     ⚠ 必须排在「大院」之前判：屋里那道檐廊才是 '神社主卧外'。 */
+  
+
+
+
+
+
+
   [/檐廊|廊下|木廊|外廊|走廊外|主卧外|主卧门外|寝室外|卧室外/, '神社主卧外'],
   [/大院|正庭|中庭|前庭|庭院|院子|佛堂外|境内|广场/, '神龛佛堂外'],
   /* ★ 2026-12-07：院内新增「樱花巨树下」 */
@@ -22253,38 +22277,38 @@ if(kxqGame)return false;
   if (!t) return false;
   /* ① 精确命中 8 个固值，或含明显的神社字眼 → 一定是神社场景 */
   for (var i = 0; i < SHRINE_PLACES.length; i++) { if (t.indexOf(SHRINE_PLACES[i]) !== -1) return true; }
-  /* ★ v157：后山 19 个正式地点也要认。注意「山中·石佛群」这类名字
-     不含「神社 / 鸟居」，不补这条会被判成非法地点，人卡在原地。 */
-  if (/鸟居|神龛|巫女|神代|后山|山中|神山|末社|遥拜|石佛|注连|云海|檐廊|樱花巨树/.test(t)) return true;
-  /* ② 同义词也要认（大院 / 参道 / 正殿 / 汤池 / 小灶…），否则 AI 写歪一点
-        isKnownPlace 就会把地点判成非法，人卡在原地走不了。
-        ★ 但得先排除“明明是别的篇章的地名”这种情况——
-        比如公寓篇的「301室-主卧」含“主卧”、乡村的「春日大平家·前院」含“前院”、
-        两边的「厨房」也算，不能因为同义词表里也有这几个词就把它们当成神社地名。 */
-  if (isApartmentScene(t)) return false;
-  /* ★ v164：先认「神社专属」的主卧写法，再做篇章排除。
-     「巫女的房间 / 巫女主卧 / 神社寝室」这类词本身带着神社身份，
-     不该被「主卧」这个房间词排除掉；不先认它们的话，AI 写「巫女的房间」
-     会变成空图（保持上一张背景），玩家会以为卡死了。 */
-  /* ★ 2026-12-07：樱花巨树下是院内固值；凛音 / 澪 / 若叶 + 房间词 = 她们各自主卧的歪写法 */
-  if (/巫女|神社|神龛|斋宫|月读|鸟居|樱花巨树|凛音|澪|若叶/.test(t)) return true;
-  /* ★ v164：排除名单必须把「主卧 / 卧室 / 寝室 / 睡房」也列进来。
-     v98 当时漏了这几个词 —— 名单里有「次卧」却没有「主卧」，
-     于是「春日大平家·主卧」「山上左寻家·主卧」「吉川大田家·主卧」「西村太郎家·主卧」
-     四个村宅主卧全部穿透到下面的 SHRINE_SYNONYMS，
-     被 [/主卧|寝室|卧室|睡房|巫女的房间|自己住的房间/, '神社主卧'] 吃掉，
-     结果乡村宅子的主卧贴的是【神社主卧】那张 imgckr 图。玩家一眼就看出来了。
-     教训：同义词表里出现的每一个「房间词」，排除名单里都必须有对应的户主类词。
+  
 
-     ★ v165j：名单里还差**宅邸名关键词**。上面那条教训只补了房间词，
-     漏了「谁家的」——于是「春日大平家·院子」「山上左寻家·院子」这种
-     房间词（院子）不在名单里、宅邸名（春日大平家）也不在名单里的写法，
-     一路穿透到 SHRINE_SYNONYMS，被 [/大院|…|院子|…/, '神龛佛堂外'] 吃掉，
-     判成神社场景 → 乡村宅子的后院贴的是【神龛佛堂外】那张神社大院图，
-     而且 parseLocation 直接被 isOutdoorPlace 短路，house 变空串，
-     applyLocationTo 的 locHouse 也跟着空 → 这人从此不属于任何宅邸，
-     「同一宅邸算同一场」的 isSameScene 也失效，切场景时同屋的人被全删。
-     现在把四个宅邸的 match 关键词原样收进来（八个词与神社 28 个固值零冲突，已核对）。 */
+  if (/鸟居|神龛|巫女|神代|后山|山中|神山|末社|遥拜|石佛|注连|云海|檐廊|樱花巨树/.test(t)) return true;
+  
+
+
+
+
+  if (isApartmentScene(t)) return false;
+  
+
+
+
+   
+  if (/巫女|神社|神龛|斋宫|月读|鸟居|樱花巨树|凛音|澪|若叶/.test(t)) return true;
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   if (/宅邸|前院|客厅|厨房|浴室|主卧|次卧|卧室|寝室|睡房|卧房|正房|乡村|林间|村口|大坝|伐木场|小卖铺|山上|左寻|吉川|大田|春日|大平|西村|太郎/.test(t)) return false;
   for (var j = 0; j < SHRINE_SYNONYMS.length; j++) {
     if (SHRINE_SYNONYMS[j][0].test(t)) return true;
@@ -22299,59 +22323,59 @@ if(kxqGame)return '';
   var raw = String(name || '').trim();
   if (!raw) return '';
   if (SHRINE_PLACES.indexOf(raw) !== -1) return raw;
-  /* ★ v157：后山 19 个名字带「·」且不含任何同义词，必须原样直通，
-     否则会被下面的 flat 替换 + 同义词表判成认不出，地点写不进变量。 */
+  
+
   if (typeof SHRINE_BACK_NAMES !== 'undefined' && SHRINE_BACK_NAMES.indexOf(raw) !== -1) return raw;
-  /* ★ 2026-12-07：已下架的后山地名 → 迁到保留的那 4 处之一（老存档 / 旧正文） */
+   
   if (typeof SHRINE_BACK_RETIRED !== 'undefined' && SHRINE_BACK_RETIRED[raw]) return SHRINE_BACK_RETIRED[raw];
   var flat = raw.replace(/[\s\u3000]/g, '')
                 .replace(/[·．。・•▪\/\\|=＋+_]/g, '-')
                 .replace(/[—－–〜~]|的/g, '')
                 .replace(/-{2,}/g, '-');
   if (SHRINE_PLACES.indexOf(flat) !== -1) return flat;
-  /* ★ 2026-12-07：三位巫女各有一间主卧 —— 带「·」的新固值（flat 里 · 已变成 -），
-     以及「凛音主卧」「澪的房间」这类歪写法，都归到本人那一间。 */
+  
+
   var rm = /神社主卧[-\s]*(凛音|澪|若叶)/.exec(flat) || /(凛音|澪|若叶)[-\s]*(主卧|寝室|卧室|睡房|房间)/.exec(flat);
   if (rm && SHRINE_ROOM_OF[rm[1]]) return SHRINE_ROOM_OF[rm[1]];
   if (typeof SHRINE_BACK_RETIRED !== 'undefined' && SHRINE_BACK_RETIRED[flat]) return SHRINE_BACK_RETIRED[flat];
   if (/樱花巨树|大樱树|老樱树|巨树下/.test(flat)) return '樱花巨树下';
   /* ★ v164：神社专属词先直通，别被下面的篇章排除挡掉 */
   if (/巫女|神社|神龛|斋宫|月读/.test(flat)) {
-    /* ★ v165j：「主卧门外」必须排在「主卧」之前判。
-       原正则外组只写了 `主卧外`，而「神社主卧门外」中间多一个「门」字，
-       `主卧外` 匹配不上、`主卧` 却匹配得上 → 归成**神社主卧**（屋里），
-       而世界书写得清清楚楚：「主卧门外是一道檐廊（神社主卧外）」。
-       症状：AI 写「她走到主卧门外」，人被塞进主卧屋里，背景也换成卧室。
-       现在把「寝室门外 / 卧室门外 / 睡房门外」一起补齐。 */
+    
+
+
+
+
+
     if (/主卧门外|主卧外|寝室门外|寝室外|卧室门外|卧室外|睡房门外|睡房外|屋外檐廊|檐廊|廊下|木廊|外廊/.test(flat)) return '神社主卧外';
-    /* ★ v165j：「神社前院」以前被排除名单里的「前院」直接打死（返回空串）。
-       但世界书《地点总表 神社篇》明写：「通称统一：大院 / 正庭 / 中庭 / 前院 / 庭院 / 院子
-       → 神龛佛堂外」。也就是说「前院」在神社语境下是**合法同义词**，
-       只有「宅邸名 + 前院」（春日大平家·前院）才是乡村的前院。
-       判据：走到这个分支说明已经带神社专属字眼（神社/巫女/神龛/斋宫/月读），
-       所以这里的院子类词一律归 神龛佛堂外。 */
+    
+
+
+
+
+
     if (/大院|正庭|中庭|前院|庭院|院子|境内|广场|佛堂外/.test(flat)) return '神龛佛堂外';
     if (/主卧|寝室|卧室|睡房|房间/.test(flat)) return SHRINE_ROOM_DEFAULT;
   }
-  /* ★ 2026-12-07：主卧门外那道檐廊，「主卧门外 / 寝室外 / 卧室门外」这类写法
-     自带房间词，会被下面的宅邸排除名单打死、归一化返回空 ⇒ 地点写不进、场景图跟不到。
-     只要不带别人家的宅邸名 / 公寓房号，就归 神社主卧外（住处共用的玄关）。 */
+  
+
+
   if (/主卧门外|主卧外|寝室外|卧室门外|睡房门外|睡房外|屋外檐廊|檐廊|廊下|木廊|外廊/.test(flat)
       && !/山上|左寻|吉川|大田|西村|太郎|春日|大平|公寓|\d{3}室/.test(flat)) return '神社主卧外';
-  /* ★ v164：进同义词表之前，先把「别的篇章的地名」挡在门外。
-     isShrineScene 修好之后这个分支理论上走不到（调用方都会先问 isShrineScene），
-     但 normalizeShrinePlace 是独立函数，别处可能直接调；守着这一层，
-     万一以后再有人忘了问 isShrineScene，也不至于把村宅主卧判成神社主卧。
-     规则和 isShrineScene 的排除名单保持一致。
-     ★ v165j：那份名单补了宅邸名关键词（山上/左寻/吉川/大田/春日/大平/西村/太郎），
-     这里必须跟着补 —— 两处不一致的话，「春日大平家·院子」会被
-     isShrineScene 判 false（不进神社分支）、却仍可能被别处直接调这里时归一化成神社地名。 */
+  
+
+
+
+
+
+
+
   if (isApartmentScene(flat)) return '';
   if (/宅邸|前院|客厅|厨房|浴室|主卧|次卧|卧室|寝室|睡房|卧房|正房|乡村|林间|村口|大坝|伐木场|小卖铺|山上|左寻|吉川|大田|春日|大平|西村|太郎/.test(flat)) return '';
-  /* 小铺那两个要分开判：带「外 / 门前 / 门口」的算外，其余算里。
-     ★ 神社没有厨房，膳食都在小铺那口小灶上做。
-     注意：「厨房」不能收进来——乡村有「春日大平家·厨房」、公寓有「301室-厨房」，
-     收进来就会把别篇章的地名当成神社的。（灶间 / 小灶 / 灶台不会撞，可以收） */
+  
+
+
+
   if (/小铺|铺子|商店|卖店|御守|绘马|灶间|灶房|饭厅|小灶|灶台/.test(flat)) {
     return /外|门前|门口|店前|屋外|外面/.test(flat) ? '神社小铺外' : '神社小铺里';
   }
@@ -22363,8 +22387,8 @@ if(kxqGame)return '';
 
 function isOutdoorPlace(flat) {
   if (flat.indexOf('乡村小路') !== -1) return true;
-  /* ★ v36：林间那两段路不带「乡村小路」前缀（林间小路通往林间小溪），
-     以及任何「A通往B」的路段名，都是户外地名，不能当宅邸处理。 */
+  
+
   if (flat.indexOf('通往') !== -1) return true;
   /* ══ ★ v98：神社篇场景全部算「户外/独场」，不归任何宅邸 ══ */
   if (isShrineScene(flat)) return true;
@@ -22375,15 +22399,15 @@ function isOutdoorPlace(flat) {
   return false;
 }
 
-/* ★ v75：这两个地点算不算「同一场」。
-   同一宅邸（哪怕一个在客厅一个在厨房）算同一场；同一个户外地名 / 路段算同一场；
-   缺信息时保守算同一场（宁可不删人）。 */
-/* ★★ 2026-11-20：现场为什么一个人都没有 ——
-   剧情连携移动把**场景 key** 切到了固值（如「公寓对面公园」），
-   而变量里写的是模型自己的说法（如「乡村公园」）。
-   旧判据是 `item.loc === curScene`（逐字相等）⇒ 差一个字就不画，
-   玩家看到的就是「变量写着在场、就是看不到人」。
-   现在四道判据依次放宽（不穷举地名，只放宽「算不算同一处」）。 */
+
+
+
+
+
+
+
+
+
 function thSamePlace(a, b) {
   var x = String(a == null ? '' : a).trim();
   var y = String(b == null ? '' : b).trim();
@@ -22393,8 +22417,8 @@ function thSamePlace(a, b) {
   try { if (typeof thMmNormPlace === 'function') { nx = thMmNormPlace(x); ny = thMmNormPlace(y); } } catch (e0) {}
   if (nx === ny) return true;
   try { if (isSameScene(x, y)) return true; } catch (e1) {}
-  /* 互相包含：「公园」⊆「公寓对面公园」、「301室-客厅」⊆「幸福公寓301室-客厅」。
-     只放长度 ≥ 2 的子串，避免「公」这种单字碰巧。 */
+  
+
   if (nx.length >= 2 && ny.indexOf(nx) >= 0) return true;
   if (ny.length >= 2 && nx.indexOf(ny) >= 0) return true;
   return false;
@@ -22416,26 +22440,26 @@ function parseLocation(raw) {
   var text = String(raw || '').trim();
   var flat = text.replace(/[\s\u3000]/g, '');
   if (isOutdoorPlace(flat)) return { raw: text, house: '', room: '' };
-  /* ══ ★★ 2026-11-16：公寓房号必须**先**判出去，绝不能落到宅邸解析里 ══════
-     作者原话：「有的人不见了，只是因为有的人在的地点被你删了，所以消失了」——
-     这就是「所有人物全部消失」的真因，而且极其隐蔽：
-     ────────────────────────────────────────────────────────────────
-     公寓人物的 地点 写的是 `301室-主卧` / `303室-客厅`。旧代码不认公寓房号，
-     直接往下走宅邸匹配，于是：
-       · 「主卧」命中 ROOM_ALIASES.room_tl ⇒ room = 'room_tl'
-       · 「客厅」命中 ROOM_ALIASES.living  ⇒ room = 'living'
-       · house 空但 room 有值 ⇒ 调用方 `parsed.house || (parsed.room ? 'bl' : '')`
-         兜成 **'bl'（春日大平家）**
-     ⇒ 人在公寓 301 主卧，被当成「站在春日大平家·主卧」。
-     ⇒ updateContainer 进 single-room 分支，拿 `春日大平家·主卧` 去找人
-     ⇒ 公寓那 5 位一个都对不上 ⇒ **整篇一个人都不画**。
-     （症状看起来像「地点被删了」，其实是地点被**认成了别人的房间**。）
-     ────────────────────────────────────────────────────────────────
-     修法：命中三位房号 `NNN室` 就直接返回空 house/room + 原文 raw。
-     这样调用方算出的 locHouse 是空 ⇒ 走 `item.loc === curScene` 那条普通场景分支，
-     而 data-scene 本身就是 `301室-主卧` —— 逐字相等，人对得上。
-     ⚠ 这一条必须排在 isOutdoorPlace 之后、宅邸解析之前；
-       放到后面就会被「主卧 / 客厅」这些通用房间词抢走。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   if (/^\d{3}\s*室/.test(flat)) return { raw: text, house: '', room: '' };
   var house = '';
   var hKeys = Object.keys(HOUSES);
@@ -22446,18 +22470,18 @@ function parseLocation(raw) {
     }
   }
   var room = '';
-  /* ══ ★ v165j：room 键顺序**必须复用 ROOM_KEYS_ORDER**，不许在这里再手写一份 ══
-     这里原本内联了 ['living','kitchen','bath','room_tl','room_tr','room_bl','room_br']
-     —— 7 个键，**独独漏了 yard**。而 ROOM_ALIASES 里明明有 yard: ['前院','院子',…]，
-     ROOM_NAMES.yard = '前院'，地图节点（thMapGraph @1920）也是按 `宅邸名·前院` 铺的。
-     后果：AI 正文写「春日大平家·前院」「西村太郎家·前院」这类**完全合法**的地名时，
-     parseLocation 给出 house='bl' 但 room=''，isKnownPlace 判 false
-     （house 有、room 空；前院又不在 OUTDOOR_PLACES 里），
-     于是正文标签被丢弃 → 人不跟着搬到前院；
-     读档时 saved='春日大平家·前院' 也判非法 → 走修复分支，人在客厅和前院之间来回弹。
-     世界书自己写着「四座宅邸都先到自家前院（宅邸名·前院），再从前院进门进屋」，
-     也就是说这是全村进门的必经之地，被判非法等于四条主路全断。
-     ⚠ 顺序也不许换：yard 排第一（前院是最外层），到内间逐层往里。 */
+  
+
+
+
+
+
+
+
+
+
+
+
   var order = ROOM_KEYS_ORDER;
   for (var r = 0; r < order.length && !room; r++) {
     var list = ROOM_ALIASES[order[r]] || [];
@@ -22468,37 +22492,37 @@ function parseLocation(raw) {
   return { raw: text, house: house, room: room };
 }
 
-/* 只写房间不写宅邸时，一律算作春日大平家 ，
-   以前是按房间名硬匹配，才会出现「山上左寻家的人出现在春日家次卧1」。 */
+
+
 var DEFAULT_HOUSE_KEY = 'bl';
 
 function applyLocationTo(item, locText) {
   if (!item) return;
   var parsed = parseLocation(locText);
   item.loc = parsed.raw;
-  /* ★ v34：只有「写了房间但没写宅邸」才按春日大平家算。
-     像村口大门、小卖铺里、林间小溪这种户外地名不归任何宅邸，
-     locHouse 必须留空，否则会被当成 bl，人就被硬塞进春日家客厅了。 */
+  
+
+
   item.locHouse = parsed.house || (parsed.room ? DEFAULT_HOUSE_KEY : '');
   item.locRoom = parsed.room;
-  /* ══ ★★ 2026-11-16：公寓 / 神社的地点**必须保持 locHouse 为空** ══════
-     作者原话：「有的人不见了，只是因为有的人在的地点被你删了，所以消失了」——
-     方向对，真因是**匹配分支走错了**。看下面 updateContainer 里那两句：
-         if (lookIndoor) matchLoc = (item.locHouse === lookHouse && item.locRoom === lookRoom);
-         else            matchLoc = (!item.locHouse && item.loc === curScene);
-     ────────────────────────────────────────────────────────────────
-     公寓房间（`301室-主卧`）走的是**普通场景**那条路（data-scene 就是地点名），
-     不是 single-room 模式。所以它要求 `locHouse` **为空**且
-     `item.loc === curScene` 逐字相等。
-     而我一度在这里给公寓人物填了 locHouse='301' —— 那会让
-     `!item.locHouse` 变成 false，公寓篇**一个人都画不出来**。
-     （夏日乡间宅邸是 single-room 模式，才需要 locHouse；两者不能混。）
-     ────────────────────────────────────────────────────────────────
-     所以这里**什么都不做**：parseLocation 认不出公寓房号是正常的，
-     loc 保持原文（`301室-主卧`）、locHouse/locRoom 留空，
-     正好命中 `item.loc === curScene` —— 这就是它该走的分支。
-     ⚠ 唯一的例外：神社篇有同义写法（`巫女的房间` vs `神社主卧`），
-       两者 `loc` 不逐字相等就会漏人，所以神社那一档要把 loc 归一化。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   if (!item.locHouse && !item.locRoom && isShrineScene(item.loc)) {
     try {
       item.loc = normalizeShrinePlace(item.loc) || item.loc;
@@ -22509,14 +22533,14 @@ function applyLocationTo(item, locText) {
   item.locSmall = parsed.room ? ROOM_NAMES[parsed.room] : parsed.raw;
 }
 
-/* ★ v29：角色名册。
-   变量里「在场状态」为 true 的 → 地点 / 正在做 / 心里话 全取变量；
-   为 false 的、或者变量里压根没有的 → 全取 <后台推演>。
-   两边都没有的人不显示（人不在场又没被推演提到，就是不在这一格画面里）。 */
+
+
+
+
 var ROSTER_TABLES = ['主要角色列表', '苦主列表', '角色列表', '配角列表', 'NPC列表'];
 
 function isPresentFlag(value) {
-  /* ★ 2026-11-20：补上 1 / "1" / "yes" / "on"（模型偶尔写数字或英文，以前全当不在场） */
+   
   if (value === true || value === 1) return true;
   if (typeof value === 'string') {
     var s = value.trim().toLowerCase();
@@ -22525,9 +22549,9 @@ function isPresentFlag(value) {
   return false;
 }
 
-/* ★ v35：把一条角色记录的位置抠出来，兼容新老两种写法
-   新：地点:"春日大平家·次卧1"
-   旧：大位置:"春日大平家" + 小位置:"次卧1" */
+
+
+
 function pickRowLocation(row, ded) {
   row = row || {};
   var raw = row.地点 || row.位置 || '';
@@ -22541,8 +22565,8 @@ function pickRowLocation(row, ded) {
   return String(raw || '').trim();
 }
 
-/* ★ 2026-11-20：在场诊断 —— 不用开控制台，把「为什么没画他」直接列出来。
-   返回数组：表名 / 姓名 / 地点原文 / 在场标志 / 是否通过。 */
+
+
 function thRosterDiag() {
   var out = [];
   try {
@@ -22574,7 +22598,7 @@ function buildRoster(sd, deductions) {
   var seen = {};
   sd = sd || {};
   deductions = deductions || {};
-  /* ★ v75：{{user}} 现在在哪（用来判断「在场状态=true」的人是不是真的还在场） */
+   
   var heroLoc = (sd.主角信息 && sd.主角信息.地点) || '';
   /* ★ v70：全面取消 <在场人物> 标签，谁「在场」只看变量里的 在场状态。 */
 
@@ -22582,45 +22606,45 @@ function buildRoster(sd, deductions) {
     var table = sd[tableName];
     if (!table || typeof table !== 'object') return;
     Object.keys(table).forEach(function (name) {
-      /* ★ 21:20：变量里可能已经混进「整句话」当角色名（连携标签抓错时写进去的）。
-         名字只可能是一小段干净文字，不符合就不画 —— 不删数据，只是不显示。 */
+      
+
       if (typeof thRosterNameOk === 'function' && !thRosterNameOk(name)) return;
-      /* ★ v37：同一个名字在多张表里都出现时只算一次，
-         否则同一个人会同时占掉左右两个立绘位，看着像「立绘疯狂显示」。 */
+      
+
       if (seen[name]) return;
       var row = table[name] || {};
       var ded = deductions[name] || {};
       var item = { name: name };
-      /* ★ v35：旧存档里还是 大位置 + 小位置 两个字段，地点要现场拼出来。
-         以前只读 row.地点，老存档一律读空，人自然一个都识别不到。 */
+      
+
       var rowLoc = pickRowLocation(row, ded);
       var hasDed = Boolean(ded && ded.name);
-      /* ★★ 2026-11-20：变量里「在场=是」但**地点字段空着**（模型偶尔只写在场不写地点）⇒
-         以前直接 `if (!item.loc) return` 被丢掉，玩家看到的就是「同一地方、他不见了」。
-         现在：写着在场但没地点 ⇒ 先按**玩家当前地点**算（他人就在这儿，只是没写）。 */
+      
+
+
       var _locAssumed = false;
       if (!rowLoc && isPresentFlag(row.在场状态)) {
         var _heroLoc0 = String((sd.主角信息 && sd.主角信息.地点) || '');
         if (_heroLoc0) { rowLoc = _heroLoc0; _locAssumed = true; }
       }
-      /* ★ v73（v83 起只对不在场的人生效）：**不在场的人推演优先**，免得出现
-         「推演在前院、显示在客厅、变量在厨房」这种三头不对。
-         变量里那份旧值还留着，信息面板里会标一句「变量里写的是 X」，方便看出谁没跟上。 */
+      
+
+
       var flagPresent = isPresentFlag(row.在场状态);
-      /* ★ v75：写着在场、但地点明显不在 {{user}} 那一场 → 判定他其实已经走了（变量没改回来）。
-         这种人不读变量，免得显示上一场的地点；有推演就用推演，没有就先不显示。 */
-      /* ★ v75b：环境里没有 isSameScene（脚本被部分加载 / 自检只抠了一段）就按「仍在场」处理，不要抛异常 */
-      /* ★★ 2026-11-20：「男性角色不在场」的真因 ——
-         这里用 isSameScene 判「他是不是还在玩家那一场」，
-         而 isSameScene 对**户外地名要求逐字相等** ⇒ 写法差一个字就被当成「已经走了」，
-         又因为他没推演（hasDed=false）→ 直接 return ⇒ **人间蒸发**。
-         改成 thSamePlace（四道判据放宽）；另外两边都有地址但都是户外时，
-         只要不能证明他不在，就先留着（宁可多画一个，不能把人弄没）。 */
+      
+
+       
+      
+
+
+
+
+
       var stalePresent = flagPresent && !!rowLoc
         && (typeof thSamePlace === 'function' ? !thSamePlace(rowLoc, heroLoc) : false);
       if (stalePresent && !hasDed) {
-        /* ★ 保底：两边都是户外且都没能归一到已知地点 → 不当作「已离开」，先画出来。
-           （作者实测：女主能出来、苦主不出来，差异就在这一行被判死了。） */
+        
+
         var _known = false;
         try {
           var _p = parseLocation(String(rowLoc || ''));
@@ -22628,15 +22652,15 @@ function buildRoster(sd, deductions) {
         } catch (eKn) {}
         if (!_known) { /* 留着：不 return */ } else { return; }
       }
-      /* ★ v83：先看「他到底在不在场」，再决定谁优先。
-         在场的人：主 AI 每一轮都在给他写变量，变量就是当前状态，推演只用来补变量里空着的字段。
-                   （v73 那版是「有推演就用推演」，结果在场的人点「查看信息」看到的是推演那份，
-                     甚至看到上一场推演留下来的旧内容。）
-         不在场的人：还是推演优先，场外动向本来就是推演算出来的。 */
-      /* ══ 2026-11-20 作者定的优先级（唯一口径）══════════════════
-         1. 默认：**变量优先**，高于剧情连携移动（人在哪就看变量）。
-         2. 例外：当**玩家与该角色在变量里的地点不一致**时 → 以**剧情连携推演**为最高优先级（推演说他在哪就在哪）。
-         3. 两者都没有 → 不画。 */
+      
+
+
+
+
+      
+
+
+
       var _sameAsHero = (typeof thSamePlace === 'function') ? thSamePlace(rowLoc, heroLoc) : (rowLoc === heroLoc);
       if (flagPresent && rowLoc && !_sameAsHero && hasDed && ded && ded.loc) {
         rowLoc = String(ded.loc);
@@ -22691,12 +22715,12 @@ function buildRoster(sd, deductions) {
     seen[name] = 1;
   });
 
-  /* 统一把地点拆成宅邸 + 房间
-     ★ v36 根因修复：这里以前是 parsed.house || DEFAULT_HOUSE_KEY，
-     所有户外地名（小卖铺里、林间小溪、村口大门、XX通往XX）都会被硬算成
-     「春日大平家」，locHouse 一旦有值，户外渲染的 if (item.locHouse) return;
-     就把人全部丢掉 ， 户外一屏一个人都认不出来，就是这么来的。
-     只有「写了房间却没写宅邸」才按春日大平家算，户外地名必须留空。 */
+  
+
+
+
+
+
   out.forEach(function (item) {
     var parsed = parseLocation(item.loc);
     var inHouse = parsed.house || (parsed.room ? DEFAULT_HOUSE_KEY : '');
@@ -22762,8 +22786,8 @@ function parseDeductions(rawText, isGenerating) {
     var smallM = line.match(/^(?:小位置|小地点)\s*[:：]\s*(.+)$/);
     if (smallM) { pendingLoc = (pendingLoc ? pendingLoc + '·' : '') + smallM[1].trim(); continue; }
 
-    /* ★ v74：先认「具体正在做」。原来这条「正在做」没锚行首，会把「具体正在做: …」也吃进来，
-       于是 doing 变成了详情、真正的 detail 永远是空的。 */
+    
+
     var detM = line.match(/^具体正在做\s*[:：]\s*(.+)$/);
     if (detM) { result[curChar].detail = detM[1].trim(); continue; }
 
@@ -22781,20 +22805,20 @@ function parseDeductions(rawText, isGenerating) {
   return _lastCompleteDeductions;
 }
 
-/* ★ v29：变量来源依次尝试。
-   以前只认 window.MotherGameData，拿不到就整个空掉，在场状态自然也就无从判断。 */
+
+
 function looksLikeState(o) {
   if (!o || typeof o !== 'object') return false;
   return !!(o.主要角色列表 || o.苦主列表 || o.角色列表 || o.配角列表 || o.时间);
 }
 
-/* ★ v51：变量到底存在哪一层，这版按实测结论来定。
-     · AI 每回合的 <UpdateVariable> 落在**消息楼层**，最新那条 AI 消息里就存着当前完整变量；
-     · 外置脚本的写入落在 chat 层 + 最新 AI 消息层；
-     · chat 层里拿不到 AI 刚写的 在场状态 / 好感度，所以只读 chat 就一个立绘都画不出来（v48 的锅）；
-     · 反过来让 chat 盖住 message（v46 的锅）会把 AI 刚写的值压回去，看着就是「变量出错」。
-   现在的读法：最新 AI 消息层当底 → 往前几条消息层**只补缺** → chat 层**只补缺**（先到先得，新值不被旧值盖），
-   而且合并前先深拷贝，绝不改动 MVU 返回的活对象。 */
+
+
+
+
+
+
+
 
 /* 从最新一条 AI 消息往前数，取若干个消息楼层 id（新→旧）。 */
 function latestAiMessageIds(limit) {
@@ -22811,7 +22835,7 @@ function latestAiMessageIds(limit) {
   return ids;
 }
 
-/* 只补 base 里没有的键（连同空值一起当缺）。新的一层写过的键，不许被旧的一层盖掉。 */
+ 
 function fillMissingKeys(base, overlay) {
   if (!overlay || typeof overlay !== 'object') return base;
   Object.keys(overlay).forEach(function (k) {
@@ -22853,7 +22877,7 @@ function collectMvuState() {
 function getSD() {
   var candidates = [];
 
-  /* ★ v51：第一位就是「最新消息层 + 旧层/chat 补缺」拼出来的那份 ， AI 的在场状态就在那儿 */
+   
   try {
     var layered = collectMvuState();
     if (layered) candidates.push(layered);
@@ -22917,18 +22941,18 @@ function currentPlaceLabel() {
   return scene || '未知地点';
 }
 
-/* ★ v30 精力值
-   切换场景一次 -2；观察 / 闲逛 / 发送 一次 -10。
-   值落在聊天级 localStorage，并尽力回写变量（回写失败也不影响显示）。 */
+
+
+
 var ENERGY_MAX = 100;
 var ENERGY_COST_SCENE = 2;
 /* ★ v59：这个只用在「对着某人使用道具」上（一次 -10）；对话框发送已经不扣了。 */
 var ENERGY_COST_ACTION = 10;
 
 function energyStorageKey() {
-  /* ★ v118：改用 currentChatId()（按【存档】分）。理由同 linkStorageKey：
-     以前用 ctx.chatId（角色 id），同一角色的两个存档共用一个精力值 ——
-     在 A 存档把精力花到 20，切到 B 存档开局就是 20，玩家会以为"精力坏了"。 */
+  
+
+
   var id = 'default';
   try { id = currentChatId(); } catch (e) { id = 'default'; }
   return 'thGalEnergy::' + id;
@@ -22951,8 +22975,8 @@ var EnergyManager = {
   clamp: function (v) { return Math.min(ENERGY_MAX, Math.max(0, Math.round(v))); },
   ensure: function () {
     if (this._value !== null) return this._value;
-    /* ★ v88：先读**变量**。以前先读 localStorage，AI 在变量里把精力值改回去（睡觉回体力、
-       剧情扣体力）也会被浏览器里那份旧值盖住，面板上的数字永远不动。 */
+    
+
     var v = readEnergyFromVars();
     if (v === null || isNaN(v)) {
       try {
@@ -22964,8 +22988,8 @@ var EnergyManager = {
     this._value = this.clamp(v);
     return this._value;
   },
-  /* ★ v88：每 700ms 跟变量对一次表。变量被 AI 改过就跟着变；
-     刚写下去的那两秒半里不认变量（变量那边落盘有延迟，别跟我们自己打架）。 */
+  
+
   watch: function () {
     var v = readEnergyFromVars();
     if (v === null || isNaN(v)) return false;
@@ -22982,8 +23006,8 @@ var EnergyManager = {
   save: function () {
     this._writeAt = Date.now();
     try { localStorage.setItem(energyStorageKey(), String(this._value)); } catch (e) {}
-    /* ★ v43：这里原来直连 insertOrAssignVariables，在你这套环境里写不进变量（精力值一直不落地）。
-       现在统一走 writeVars（内部走 MVU），写不进去才退回老接口。 */
+    
+
     writeVars({ stat_data: { 主角信息: { 精力值: this._value } } });
   },
   spend: function (amount) {
@@ -23012,8 +23036,8 @@ function syncEnergyUI(val) {
   var el = getDoc().querySelector('.th-gal-energy-val');
   if (el) el.textContent = (val !== undefined ? val : getCurrentEnergy());
 }
-/* ★ v88：以前这里写着「变量那边被改过就当没改过，以 EnergyManager 为准」，
-   于是 AI 改的精力值永远进不来。现在反过来：变量优先，本地只当兜底与镜像。 */
+
+
 function refreshEnergyFromVars() {
   var v = readEnergyFromVars();
   if (v === null) return false;
@@ -23074,11 +23098,11 @@ function abortGeneration() {
   setGeneratingState(false);
 }
 
-/* ★ 17:36 修复「对话框一直关不掉、关掉又出来」：
-   本函数被 700ms 巡检每轮调用（syncGenerationState → setGeneratingState(锁)）。
-   旧写法只要参数是 false 就排一个 260ms 自动开框定时器，还把 _userClosed 清掉，
-   等于每 700ms 强行开一次框 —— 玩家点 ✕ 永远挡不住。
-   现在改成**边沿触发**：只有「推进中 → 推进结束」那一次状态跳变才排定时器。 */
+
+
+
+
+
 var _thGenPrevOn = false;
 var _thGenEndAt = 0;
 var _thGenOpenTimer = 0;
@@ -23095,19 +23119,19 @@ function setGeneratingState(isGen) {
     if (badge) badge.style.display = isGen ? 'inline-block' : 'none';
     if (isGen) shell.classList.add('th-gal-gen-on');
     else shell.classList.remove('th-gal-gen-on');
-    /* ★ 07:35 作者要求：推进结束 → 主动把对话框打开（解除"手关"锁，并强制展开）。
-       回空的情况也要开：框里会有那行红字告诉他去点重roll。 */
+    
+
     if (_genJustEnded) {
       _thGenEndAt = Date.now();
       try { clearTimeout(_thGenOpenTimer); } catch (eCT) {}
       _thGenOpenTimer = setTimeout(function () {
         try {
           if (typeof DialogueReader === 'undefined' || !DialogueReader) return;
-          /* ★ 07:43：只有**真的有正文**才自动开框。
-             回空时抢着开，会导致"关掉又弹"——玩家根本关不掉。 */
+          
+
           if (!(DialogueReader.pages && DialogueReader.pages.length > 0)) return;
-          /* ★ 17:36：玩家在这 260ms 里亲手关掉的框，不许抢回来。
-             只有「玩家确实没关」才解除手关锁并展开。 */
+          
+
           if (DialogueReader._userClosed && (DialogueReader._userClosedAt || 0) >= _thGenEndAt) return;
           DialogueReader._userClosed = false;
           DialogueReader.isOpen = true;
@@ -23115,13 +23139,13 @@ function setGeneratingState(isGen) {
         } catch (eOpen) {}
       }, 260);
     }
-    /* ★ 07:13：状态条装回来。这次不再改 shell 的 position（上次怀疑是它挤动布局）。 */
+     
     try { __thGenBanner(isGen); } catch (eGB) {}
   } catch (eB) {}
-  /* ★ v163：原写法只刷 shell.querySelector('.th-gal-shell-submit') —— 那拿到的是
-     **控制舱里那颗**（display:none，玩家看不见）。面板里那颗真按钮永远显示「发送」，
-     于是「酒馆在转」这件事在玩家眼里完全没发生（用户要的「酒馆原生推进再转，就转」也就看不出来）。
-     现在刷**全部**同款键：顶栏宿主那颗照旧同步，面板那颗跟着一起变「打断」。 */
+  
+
+
+
   var btns = shell.querySelectorAll('.th-gal-shell-submit');
   if (!btns || !btns.length) return;
   for (var i = 0; i < btns.length; i++) {
@@ -23136,41 +23160,41 @@ function setGeneratingState(isGen) {
   }
 }
 
-/* ══════════════════════════════════════════════════════════════
-   ★ v80：正文优先读「酒馆渲染后的那份」。
-   酒馆能只显示正文，靠的是正则（Regex 扩展 + 别人预设自带的正则）。
-   那我们就不自己造一套了：直接拿渲染完的 .mes_text（预设正则已经处理过的结果），
-   把挂在上面的游戏壳 / 对话框这些我们自己的节点排掉，剩下的就是要显示的正文。
-   读不到（比如你卡里那条「别动」把整条消息清空了）就自动退回原来的三层解析，不影响现状。
-   ══════════════════════════════════════════════════════════════ */
-/* ══════════════════════════════════════════════════════════════
-   ★ v91→v93：正文净化器 —— 从机制上杀思维链，**全程不猜标签名**
 
-   为什么不按名字找：“思维链”一个预设一个叫法（think / reasoning / cot / 内心…），
-   还有的是 details 折叠美化，举不完，也很低级。换成只能靠物理事实说话的判据：
 
-   一个美化想活下来，必须过下面两关之一：
-     ① 带 class 或 id —— 否则 CSS 选不中它，根本做不了折叠 / 配色 / 边框；
-     ② 被自己的 CSS 藏了 —— 折叠未展开 / display:none / 透明度 0。
-   反着做就是两张网：「**带 class/id 就删**」+「**看不见就删**」，一次交叉，名字一个都不用知道。
 
-   再加两条同样不靠猜的硬事实：
-     · 酒馆把正文 Markdown 渲染成的是 <p> / 裸文本，**从不给正文段挂 class/id**；
-     · details 是 HTML 里「折叠」的唯一原生实现，而且 JS 模拟的折叠一定带 class（已被第一张网拦下）。
 
-   最后一道保险阀：剔完剩下的字如果不到两成，判定误伤，**整条退回不剔**，宁可漏杀不误杀。
 
-   面板（控制舱「🚫 屏蔽美化」）仍然留着，但默认是空的：
-   那是给你收拾“机制也拦不住的特例”用的，不是主判据。写法：
-     css:选择器 / re:正则 / # 注释 / 其余当文本特征（只在带 class、style 的块里生效）
-   ══════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var HIDE_RULES_KEY = 'thGalHideRules';
-/* ★ v93：默认规则改成【空】——思维链不再靠名字匹配去认。
-   真正干活的是脚本里的机制判据（见下面那段注释），一个预设名字都不用知道。
-   这里只留给“机制判据也拦不住的特殊情况”，想加就自己填：
-     css:选择器      例：css:details
-     re:正则        例：re:<div[^>]*class="[^"]*cot[^"]*"[^>]*>[\s\S]*?</div>
-     其余当文本特征    例：思维链（只在带 class / style 的块里生效） */
+
+
+
+
+
+
 var HIDE_RULES_DEFAULT = [
   '# ── 默认空：思维链走机制判据，不靠名字匹配 ──',
   '# 一行一条，需要时自己加：',
@@ -23180,8 +23204,8 @@ var HIDE_RULES_DEFAULT = [
 ].join('\n');
 
 function hideRulesText() {
-  /* LCS：旧版「屏蔽美化」面板已移除，面板写进 localStorage 的手工规则一并熔断，
-     避免出现「看不见的地方还有规则在跑」。要恢复：localStorage.setItem("thGalHideRulesEnabled","1") */
+  
+
   var armed = false;
   try { armed = localStorage.getItem('thGalHideRulesEnabled') === '1'; } catch (eAr) {}
   if (!armed) {
@@ -23222,20 +23246,20 @@ function injectHideCss() {
     if (!sels.length) return;
     var st = d.createElement('style');
     st.id = id;
-    /* 不用 display:none：display 一变，有些预设的 JS 会跟着重算高度。
-       改成「占位为零 + 视觉全隐」，看不见也不占地方。 */
+    
+
     st.textContent = sels.join(',') + '{visibility:hidden !important;height:0 !important;max-height:0 !important;'
       + 'overflow:hidden !important;margin:0 !important;padding:0 !important;border:0 !important;opacity:0 !important;}';
     d.head.appendChild(st);
   } catch (e) {}
 }
 
-/* ══ ★ 2026-11-24（作者）：正文美化铺满酒馆聊天界面，不留白 ═══════════════
-   口径参考天元录 / 帕罗亚村庄：美化块横向顶满聊天区，没有左右留白。
-   做法：给酒馆页面（含顶部文档）注入一条全局样式 ——
-     · .mes / .mes_text 左右 padding / margin 归零；
-     · 美化容器（.mes_text 的直接子块）宽度吃满、左右 margin 归零。
-   ⚠ 只动横向与内边距，不改字号 / 配色 / 行高，不碰预设自己的样式逻辑。 */
+
+
+
+
+
+
 var TH_FULLBLEED_CSS = [
   '#chat .mes{padding-left:6px !important;padding-right:6px !important;}',
   '.mes{padding-left:6px !important;padding-right:6px !important;}'
@@ -23284,8 +23308,8 @@ function purgeHiddenNodes(root) {
       }
     } catch (eSel) {}
   });
-  /* ② 文本特征：只在「带 class 或 style 的块」上动手，
-        而且块内文字超过 400 字的当成正文不动 —— 宁可漏杀，绝不误杀正文。 */
+  
+
   if (textKeys.length) {
     try {
       var all = root.querySelectorAll('*');
@@ -23309,45 +23333,45 @@ function purgeHiddenNodes(root) {
   }
   return root;
 }
-/* ══════════════════════════════════════════════════════════════
-   ★ v92：正文定位（不猜名字版）
 
-   ★ 先说原理：为什么「不用知道预设的标签叫什么」也能把美化剔干净。
 
-   一个美化想活下来，必须满足下面两条中的**至少一条**：
-     ① 它带 class 或 id——否则 CSS 选不中它，根本没法做美化（折叠、配色、图标、边框都靠它）；
-     ② 它被自己的 CSS 藏了（折叠未展开 / display:none / 透明度 0）。
-   反着来就行：**「带 class/id 就删」+「看不见就删」两张网一交叉，任何美化都躲不过**，
-   而全程一个标签名也不用知道。
 
-   再加两条同样不用猜的硬事实：
-     · 酒馆自己把正文 Markdown 渲染成的是 <p> 与裸文本，**它从不给正文段落挂 class/id**；
-     · 折叠块 <details> 没带 open 的，内容本来就没渲染出来。
 
-   所以判据只有四个，全部可计算、零穷举：
-     ① 带 class 或 id 的元素（注入物一定带，正文段一定不带）
-     ② getClientRects() 为空 / display:none / visibility:hidden / opacity:0（看不见的）
-     ③ <details> 未带 open 时的非 summary 部分
-     ④ script / style
-   保险阀：剔完剩下的字太少（不到原来 20%）→ 判定误伤，**整条退回不剔**，宁可漏杀不误杀。
 
-   <content> 降级成「锦上添花」：它是我们**自己卡的格式契约**（不是猜预设），
-   有它就用它收个口，没它上面四条判据照样跑。
-   ══════════════════════════════════════════════════════════════ */
-/* ══════════════════════════════════════════════════════════════
-   LCS 双模式开关（卡内一键切换，存 localStorage）
-     thGalBeautifyMode = "1"  → 显示美化：容器级文本可达性判据，
-                                 正文上的美化容器连同 class/style 一起保留，
-                                 并把正文里的 <style> 提到页面 <head>，绕开酒馆消息级净化。
-     thGalBeautifyMode = "0"  → 完全不显示美化（拦截）：
-                                 带 class/id 的块一律剔、<style>/<details>/<summary> 无条件剔，
-                                 最后标签全剥，对话框只拿到纯文本。
-   ══════════════════════════════════════════════════════════════ */
-/* ★ v103：美化机制已下线，恒为「拦截」。
-   旧的 localStorage 切换入口一并熔断 —— 顶栏按钮已删，玩家没有入口再开「直通」。
-   为什么保留这些函数（purgeHiddenNodes / injectHideCss / lcsReachable …）：
-   它们还负责把**思维链、预设垃圾、插件面板**剔出对话框，
-   新契约下这仍然必需；只删「允许美化通过」那一支。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var LCS_MODE_KEY = TH_NATIVE_MODE_KEY;
 function lcsBeautifyOn() { return thNativeProjectionMode() === 'beautify'; }
 var LCS_BEAUTIFY_ENABLED = lcsBeautifyOn();
@@ -23356,8 +23380,8 @@ function lcsJunkSel() {
     + (LCS_BEAUTIFY_ENABLED ? '' : ', style');
 }
 
-/* 放行模式下的「正文文本池」：从楼层文本里取「第一个契约块之前」的连续文本。
-   不依赖 <content> 闭合——模型掉格式也认。抽不出来就返回 null，此时判据一律放过（宁可漏杀）。 */
+
+
 var _lcsProsePool = null;
 function lcsNormText(s) { return String(s || "").replace(/\s+/g, ""); }
 function lcsBuildPool(containerEl) {
@@ -23383,7 +23407,7 @@ function lcsReachable(el) {
   } catch (e) { return true; }
 }
 
-/* 把正文里的 <style> 提到 <head>：CSS 不进消息 DOM，酒馆的消息级净化碰不到它。 */
+ 
 var _lcsCssEl = null;
 function lcsInjectFloorCss(text) {
   try {
@@ -23414,54 +23438,54 @@ function lcsPaintModeBtn() {
   } catch (e) {}
 }
 
-/* ★ v103：这里原来写成 no-op（`function lcsToggleBeautify() { return; }`），注释说
-   「顶栏按钮已删」—— 但**按钮没删**：`setupInteractions` 第 26536 行还在给
-   `.th-gal-btn-beautify` 绑 `lcsToggleBeautify()`。
-   ⇒ 玩家点「🎨 美化」按钮**一点反应都没有**，切不了模式。
-   这就是作者「我开启显示美化内容也是空的」的一半原因：
-   他以为切过去了，其实那次点击是个空函数，模式压根没变。
-   ── 现在：转调真正干活的那个（唯一实现，不许再分叉）──
-   `thToggleNativeProjectionMode()` 里做齐了：
-     setItem → LCS_BEAUTIFY_ENABLED 同步 → 清 _lcsProsePool → 清 TH_LAST_NATIVE_HTML
-     → 刷按钮文字 → 重置 DialogueReader 缓存 → 取最新原文重排 → toast 提示。
-   ⚠ 绝不要在这里再写一套「自己 setItem 再自己同步」——
-     同一个量两套算法必然不同步（LCS_BEAUTIFY_ENABLED 是模块加载时算的缓存值）。 */
+
+
+
+
+
+
+
+
+
+
+
+
 function lcsToggleBeautify() {
-  /* ★ 2026-11-24（作者：「彻底下架显示美化，这个很害人」）：模式开关整个下架，
-     这里恒为 no-op —— 永远停在「剔除美化」，不再有任何切换入口。 */
+  
+
   return 'strip';
 }
-/* 旧实现（已熔断，保留仅供回溯参考）：
-function _lcsToggleBeautify_old() {
-  var next = !lcsBeautifyOn();
-  try { localStorage.setItem(LCS_MODE_KEY, next ? "1" : "0"); } catch (e0) {}
-  LCS_BEAUTIFY_ENABLED = next;
-  _lcsProsePool = null;
-  try { injectHideCss(); } catch (e1) {}
-  try { if (!next) lcsInjectFloorCss(""); } catch (e2) {}
-  try { DialogueReader.lastGeom = ""; DialogueReader.lastSig = ""; DialogueReader.refit(); } catch (e3) {}
-  try { mountInSlot(); } catch (e4) {}
-  try { lcsPaintModeBtn(); } catch (e5) {}
-  try { console.log("🎨 模式已切换：LCS_BEAUTIFY_ENABLED = " + LCS_BEAUTIFY_ENABLED); } catch (e6) {}
-  try {
-    popToast(next
-      ? "🎨 已切到「显示美化」：正文美化容器保留，<style> 提到 head 绕开酒馆净化"
-      : "🚫 已切到「完全不显示美化」：美化块整块剔除，对话框只留纯文本");
-  } catch (e7) {}
-  return next;
-}
 
-/* ══ ★ v95：正文锚点 ══
-   「猜思维链长什么样」注定漏（一个预设一个叫法，而且裸露的思维链跟正文在 DOM 里长得一模一样，
-   结构和样式上到底没有任何区别）。那就反过来：**只认我们自己卡的正文长什么样**。
-   本卡 0-格式.md 强制规定：正文里必有 {人物名}「对白」，且每轮末尾必有 。
-   这不是猜预设的名字——这是你自己定的、每轮必写的格式，只需要这一条规则。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var RE_PROSE_ANCHOR = /\{[^{}\n]{1,24}\}\s*「|<\s*地点\s*>|地点\s*[:：]\s*\S/;
 /* 锚点之前往后多带几个兄弟（正文开头通常是旁白，第一个锚点不一定在第一段） */
 var ANCHOR_KEEP_BEFORE = 5;
 
-/* 在 `.mes_text` 的【兄弟层级】上，把锚点之前、锚点之后的东西扔掉。
-   思维链（不论叫什么、长什么样子）永远在正文前面，所以这一刀切的是它的位置，不是它的名字。 */
+
+
 function trimToProseAnchor(root, depth) {
   depth = depth || 0;
   try {
@@ -23485,8 +23509,8 @@ function trimToProseAnchor(root, depth) {
       }
       return moved;
     }
-    /* 往前扩：正文开头是几段「无属性的普通段落」，遇到 details / 带 class 的块就停
-       （那是附加物的边界）。以前是写死往前带 5 个兄弟，结果把思维链块也包进来了。 */
+    
+
     var from = firstA;
     var back = 0;
     while (from > 0 && back < 8) {
@@ -23523,13 +23547,13 @@ function isAlwaysJunk(el) {
   } catch (e) { return false; }
 }
 
-/* ★ v166：这个元素是不是**自己被 CSS 藏起来**的。
-   和「整层渲染没渲染」是两件事 —— display 不继承，
-   getComputedStyle 拿到的是元素自己的声明值，所以整层被藏时，
-   普通段落仍然是 block，只有预设单独写了 display:none 的才会是 none。
-   真实现场：思维链装在 <div class="mes_reasoning"> 里，预设 CSS 把它隐藏，
-   酒馆里玩家根本看不见；但 Galgame 界面下整层不可见 → 旧的「看不见」判据被停用
-   → 这块被当正文读进对话框。这条判据不受整层可见性影响。 */
+
+
+
+
+
+
+
 function isHardHidden(el) {
   try {
     if (!el || !window.getComputedStyle) return false;
@@ -23542,18 +23566,18 @@ function isHardHidden(el) {
   return false;
 }
 
-/* 给定「活的」元素，判断它是不是注入物。
-   ★ v96：allowInvisible = 「这层楼现在是不是真的渲染着」。
-   实测发现：Galgame 界面下聊天记录是藏起来的（或楼层不在视口），
-   这时 .mes_text 和它下面每一个元素的 getClientRects() 都是 0、display 都是 none ——
-   如果照旧走「看不见就删」，整层会被判成注入物，删完触发保险阀全部退回，
-   思维链（<details class="…reasoning">）反而原样活下来。所以这条判据得看情况才用。 */
+
+
+
+
+
+
 function isInjectedEl(el, allowInvisible) {
   if (!el || !el.getAttribute) return false;
   if (isAlwaysJunk(el)) return true;
   if (LCS_BEAUTIFY_ENABLED) {
-    /* 放行模式：带 class/id 的容器不再一律剔，改看它装的字是不是卡自己的正文。
-       是正文 → 保留（美化样式生效）；不是 → 整块剔（思维链 / 插件面板 / 预设垃圾）。 */
+    
+
     var lcsHasAttr = false;
     try { lcsHasAttr = !!(el.getAttribute('class') || el.getAttribute('id')); } catch (eA) {}
     if (!lcsHasAttr) return false;
@@ -23578,11 +23602,11 @@ function isInjectedEl(el, allowInvisible) {
   return false;
 }
 
-/* 把「注入物」从 clone 里整块摘掉（连字一起丢，不然剥标签后会漏到对话框）。
 
-   为什么不能直接在 clone 上算：clone 不在文档里，getComputedStyle 拿不到真样式。
-   所以：用【活的 box】算判断，在 clone 上【只在对应位置打标记】，最后统一摘。
-   cloneNode 保序，两边 querySelectorAll('*') 的下标一一对应，所以能对得上。 */
+
+
+
+
 function buildCleanProseClone(box) {
   var clone = box.cloneNode(true);
   /* LCS：放行模式先建立「正文文本池」，供文本可达性判据使用；拦截模式清空 */
@@ -23590,8 +23614,8 @@ function buildCleanProseClone(box) {
   else { _lcsProsePool = null; }
   var liveCount = 0, killed = 0, spared = 0;
   var totalLen = plainLenOf(box);
-  /* ★ v96：「这层楼现在到底渲染没渲染」。整个不可见时，「看不见」那条判据必须停用，
-     否则整层都会被当成注入物剔光。 */
+  
+
   var boxVisible = false;
   try { boxVisible = !!(box.getClientRects && box.getClientRects().length > 0); } catch (eV0) {}
   try {
@@ -23602,10 +23626,10 @@ function buildCleanProseClone(box) {
     for (var i = 0; i < m; i++) {
       var le = liveAll[i], ce = cloneAll[i];
       if (!le || !ce || !ce.setAttribute) continue;
-      /* ★★ 2026-11-25（作者：翻页 38→31 页、对白又被剔）：翻页重算走的是老路径
-         buildCleanProseClone，这里的 isInjectedEl「带 class ⇒ 注入物」会把 21-avatar
-         的 .thdl-wrap 对白气泡整块 kill ⇒ 翻着翻着对白页消失。对白气泡是正文本体，
-         .thdl-wrap 及其子树一律不 kill。 */
+      
+
+
+
       try {
         if (le.matches && le.matches('.thdl-wrap')) {
           var _tx2;
@@ -23623,15 +23647,15 @@ function buildCleanProseClone(box) {
         if (le.closest && le.closest('.thdl-wrap')) continue;
       } catch (eDlgKeep2) {}
       if (!isInjectedEl(le, boxVisible)) continue;
-      /* 带属性的块如果装着本层一半以上的字，那它是「正文容器」而不是美化。
-         美化 / 思维链块一般只占一小块。放过它——不然整层会被剔空，
-         保险阀一触发就全部退回，思维链反而原原本本漏回来。 */
+      
+
+
       var own = 0;
       try { own = String(le.textContent || '').replace(/\s+/g, '').length; } catch (eO) {}
-      /* ★ 阈值 0.55 → 0.25：预设常把正文切成好几个 div，每段只占全楼 10~20%。
-         按 0.55 判，这些分段容器全部被当成「注入物」剔掉，DOM 就永远读不到正文，
-         只能退回解析器那份（换行信息缺失，看着像按行断）。
-         放到 0.25 能保住分段容器；只占几个百分点的小块（思维链余额、按钮、装饰）照样挡得住。 */
+      
+
+
+
       if (totalLen > 0 && own >= totalLen * 0.25) { spared++; continue; }
       ce.setAttribute('data-th-kill', '1'); killed++;
     }
@@ -23657,8 +23681,8 @@ function buildCleanProseClone(box) {
   try { thStripOrphanThinkFromClone(clone); } catch (eOrphanOld) {}
   return { clone: clone, killed: killed, live: liveCount, spared: spared, vis: boxVisible };
 }
-/* ★ v93：诊断。想验证「机制判据到底生没生效」：
-   控制台里看 window.__thProseDiag（最近一次的数字），或直接看那行 🕵️ 日志。 */
+
+
 var _lastProseDiagSig = '';
 function reportProseDiag(d) {
   try {
@@ -23676,12 +23700,12 @@ function reportProseDiag(d) {
 function plainLenOf(el) {
   try { return String((el && el.textContent) || '').replace(/\s+/g, '').length; } catch (e) { return 0; }
 }
-/* ★ v93：这里原来还有个 pickContentHtml（只认 <content>），
-   那仍然是指名道姓，已按需求删除：正文靠机制判据自己浮出来。
 
-   文本层的兜底。★ v93：内置的那几条也全删了——details / summary 已经由机制判据
-   （HTML 原生折叠容器）整体摘掉，这里再留一份就等于又回去按名字硬匹配。
-   现在只剩用户自己写在面板里的 re: 规则。 */
+
+
+
+
+
 var RE_HIDE_FALLBACK = [];
 function applyHideRegex(html) {
   var s = String(html || '');
@@ -23696,11 +23720,11 @@ function applyHideRegex(html) {
   }
   return s;
 }
-/* 给「直接读聊天数据」那条兜底路用。这里没有 DOM，机制判据用不上，
-   所以只过用户自己写的那几条 re: 规则。 */
-/* ★ v95：文本层的正文锚点裁切（没有 DOM 时用）。
-   按空行分段，只留「含 {名}「」或 <地点> 的那几段」，并往前多带 ANCHOR_KEEP_BEFORE 段。
-   思维链永远在正文前面，所以切的是位置，不是名字。 */
+
+
+
+
+
 function trimRawToProseAnchor(text) {
   var s = String(text || '');
   if (!s) return s;
@@ -23725,12 +23749,12 @@ function trimRawToProseAnchor(text) {
 function sanitizeRawProse(raw) {
   var s = String(raw || '');
   if (!s) return '';
-  /* ★ 11-14 17:10：兜底「原文整段铺满半屏」也必须先把思维链折掉，
-     否则读不出正文时，玩家看到的是满屏格式推演。 */
+  
+
   s = thStripThinkChains(s);
   s = applyHideRegex(s);              /* 用户自己写的正则（默认没有） */
-  /* ★ v95：这条兜底路以前是「原样返回原始楼层文本」——思维链就是从这儿大摇大摆进对话框的。
-     现在也过一遍正文锚点：只留含 {名}「」或 <地点> 的那几段，前面的都当思维链丢掉。 */
+  
+
   s = trimRawToProseAnchor(s);
   return s;
 }
@@ -23830,32 +23854,32 @@ function openHideFixPanel() {
   return;
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v166：对话框内容来源改成「酒馆原生渲染结果的投影」
 
-   玩家原话：「未闭合就未闭合，这个没有人能解决，酒馆原生本来就是最优解。」
 
-   这句话把整件事说透了。以前对话框的内容由**我们自己的解析器**决定，
-   DOM 只被允许拿来「修换行」，而且还要先通过解析器的重合度校验 ——
-   一旦解析器被思维链骗了（推出一个假的 <content>），它会反过来
-   把 DOM 里正确的正文否掉，于是推演被念出来，正文一个字都看不见。
 
-   投影的语义很干脆：**酒馆里看得见什么，对话框就显示什么。**
-     · 酒馆把思维链折起来 → DOM 里没有 → 对话框也没有
-     · 酒馆没折（未闭合 / 预设不认识这个标签）→ DOM 里有 → 对话框也有
-       —— 玩家在聊天记录里本来就看得到，两边一致，不算「对话框坏了」
-     · 预设用 class/id 注入的花哨容器 → 结构剔除照旧剔掉（那不是正文）
 
-   所以这里只跳过一件事：**按 {名}「」 的位置去裁切正文**。
-   那是又造了一层比酒馆更严的判断器，猜错就是把真正文切掉 —— 正是这次事故的形状。
-   结构剔除（class/id、看不见、script/style/details）和变量块剔除全部保留。
-   ══════════════════════════════════════════════════════════════════════ */
-/* ★ v166：**只在开发者通道生效**。
-   作者原话：「只发送开发者通道，不要先给玩家，我自己测试先。」
-   通道标记由卡内 loader 广播（__SPR_HOT_CHAN__ = 'dev' / 'player'），
-   它写在 window.top 上，这里的 HOST 就是 window.top，读得到。
-   读不到标记时一律返回 false —— 宁可开发者自己看不到新行为，
-   也绝不擅自改变玩家看到的正文（错误的方向不能错在玩家那边）。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thIsDevChannel() {
   try {
     var c = '';
@@ -23881,20 +23905,20 @@ function thIsDevChannel() {
   return false;
 }
 
-/* ★ 2026-11-19：早期设想落地 —— 对话框默认以酒馆当前可见 DOM 为输入，不要求正文标签。
-   TH_NATIVE_PROJECTION 是总开关；显示美化 / 剔除美化由玩家选择，默认剔除（更稳、更贴原有 Gal UI）。 */
+
+
 var TH_NATIVE_PROJECTION = true;
-/* ★ 2026-11-21：键名升 V2。第 172 次把默认改成 strip 后，作者进卡仍看到美化 ——
-   旧键里还留着早前写入的 'beautify'，下面分支 ① 一直尊重它，默认 strip 形同虚设。
-   V2 从空白起步，旧键整键作废不再读；之后只有玩家点 🪞/🎨 切换才会写键，
-   默认「剔除美化」从「新玩家才生效」变成人人都生效。 */
+
+
+
+
 var TH_NATIVE_MODE_KEY = 'TH_NATIVE_PROJECTION_MODE_V2';
 var TH_NATIVE_PAGE_TOKEN = '\u2063TH_NATIVE_PROJECTION_PAGE\u2063';
 var TH_LAST_NATIVE_HTML = '';
 function thNativeProjectionMode() {
-  /* ★★ 2026-11-24（作者：「彻底下架显示美化，这个很害人」）：
-     不再读 localStorage、不再给 beautify 留任何入口 —— 恒为「剔除美化」。
-     以前玩家手选过 beautify 的存档也一并熔断（顺手把旧键清掉）。 */
+  
+
+
   try { localStorage.removeItem(TH_NATIVE_MODE_KEY); } catch (e0) {}
   return 'strip';
 }
@@ -23918,8 +23942,8 @@ function thToggleNativeProjectionMode() {
   LCS_BEAUTIFY_ENABLED = false;
   return 'strip';
 }
-/* ★ 2026-11-24：给状态栏「变量自愈」按钮的入口（原先是 20-heal 提供的，
-   20-heal 下架后由这里出同一个补全中心面板）。 */
+
+
 try {
   window.__openMvuPanel = function () {
     try { MvuSelfHealing.openManualPanel(getDoc().getElementById('th-gal-shell-root')); } catch (e0) {}
@@ -23927,8 +23951,8 @@ try {
   try { if (window.top && window.top !== window) window.top.__openMvuPanel = window.__openMvuPanel; } catch (e1) {}
 } catch (eOpen) {}
 
-/* ★ 2026-11-25：状态栏「版本」页的变量状态行 —— 不再依赖已下架的 __MvuApi。
-   由 10-core 出统一判据：读最近一条有内容的 AI 楼层，跑 checkVarFormat。 */
+
+
 try {
   window.__thVarStatus = function () {
     try {
@@ -24004,22 +24028,22 @@ function thBindNativeProjectionButton() {
   } catch (e) {}
 }
 
-/* ★ v83：把一条消息的 .mes_text 剥成纯正文。
-   摘掉我们自己的节点（游戏壳 / 对话框 / 角色菜单 / 面板 / script / style），
-   再兜底剥一遍非正文块，<br> 与块级标签变换行，其余标签只留字。
-   ★ v91/v92：多三道关 —— 先按「带 class/id」+「看不见」两张网剔注入物，再走用户自己的屏蔽规则，
-   最后才用 <content> 收个口（那是自家契约，不是猜预设）。 */
-/* ══ 原生 DOM 投影安全副本 ═══════════════════════════════════════════════
-   不读取 HTML 源码、不等 <content>：取 Tavern 已经渲染的 .mes_text DOM。
-   beautify：给可见节点复制一小组安全的 computed style（去 class/id/event/CSS/脚本），
-             以沙箱化后的 HTML 放进对话框；strip：保留语义结构与文本，去掉样式。
-   两路共同移除隐藏节点、插件控件、脚本/iframe/表单；不执行原消息中的代码。 */
+
+
+
+
+
+
+
+
+
+
 
 var TH_LAST_NATIVE_HTML = '';
-/* ★★ 2026-11-19：作者「正则隐藏的标签又在对话框里出现了」——真因在这里：
-   酒馆的隐藏（正则 / 美化折叠）往往挂在**父级包装器**上（display:none / height:0;overflow:hidden），
-   而 display 不是继承属性 —— 子元素自己的 computed display 仍然是 block，
-   只查自己就会把整块隐藏内容当成可见。必须**沿祖先链一级级查**。 */
+
+
+
+
 function thNativeHiddenDeep(el, stop) {
   try {
     var w = (el.ownerDocument && el.ownerDocument.defaultView) || window;
@@ -24095,18 +24119,18 @@ function thNativeCopyStyle(src, dst) {
     /* 不允许复制定位/尺寸/层级/指针属性，防止源内容覆盖游戏 UI 或逃出对话框。 */
   } catch (e) {}
 }
-/* ══ 2026-11-21 第 172 次：投影路径补的两个判据 ══════════════════════
-   为什么需要它们：`thNativeProjection` 是 11-19 新写的投影路径，
-   `clean()` 里原来只有「forbidden 标签」+「details 整块扔」两条判据，
-   **完全没用** 老路径被验证过的 isInjectedEl / isHardHidden。
-   于是作者报的两种漏法都真实存在：
-     · div + class 模拟的折叠思维链 ⇒ 只删 class，字全留下 ⇒ 漏；
-     · 行动选择 / 选项按钮被预设包在带 class 的容器里 ⇒ 同样漏。
-   ═══════════════════════════════════════════════════════════════════ */
 
-/* ① 这个块看起来像「思维链 / 推演 / 思考过程」吗？
-   只认**特征词**，不认具体预设名。名字千奇百怪，但这几类词几乎必然出现。
-   ⚠ 必须在删 class 之前用（用活元素的 aria-label/title/class/id/name）。 */
+
+
+
+
+
+
+
+
+
+
+
 var TH_COT_HINT = /(?:^|[^a-z])(?:cot|chain[-_]?of[-_]?thought|reasoning|thinking|thought|scratchpad|inner[-_]?monologue|mind[-_]?read|analysis|deduce|deduction|inference)(?:[^a-z]|$)|思维链|思考过程|思考|推演|推理|内心独白|心理活动|分析过程|草稿/i;
 function thNativeCotLike(el) {
   try {
@@ -24121,7 +24145,7 @@ function thNativeCotLike(el) {
       el.getAttribute('name') || ''
     ].join(' ');
     if (probe && TH_COT_HINT.test(probe)) return true;
-    /* details 里只要有 summary 且 summary 带「点开/展开/思考」之类提示，也算 */
+     
     var tag = String(el.tagName || '').toLowerCase();
     if (tag === 'details' || tag === 'summary') {
       var st = String(el.textContent || '').slice(0, 60);
@@ -24131,50 +24155,50 @@ function thNativeCotLike(el) {
   } catch (e) { return false; }
 }
 
-/* ★★ 2026-11-25（作者点名特例）：游戏版对话框必须 100% 剔除
-   <think_nya>…</think_nya> 里的内容。
-   真凶（三处叠加）：
-     ① 投影路径 out.text = textOf(clone) 直接拼 DOM 文本，没过 thStripThinkChains；
-     ② thNativeCotLike 只看 class/id/data-*，不看 tagName ⇒ 无 class 的
-        <think_nya> 元素逃过判据；
-     ③ clean() 把未知标签转成 <div> 并保住文本 ⇒ 内容原样进对话框。
-   修法分两层，都不靠穷举预设 class 名（作者：「不穷举的情况下剔除美化」）：
-     · DOM 形态：按「标签名属于思维链族」这一物理事实整块剔 —— 标签族与
-       TH_THINK_OPEN 同源（think / think_nya / thinking / reasoning / …），
-       不是去猜预设把折叠写成什么 class。见 clean() 里的 thIsThinkTagName。
-     · 文本形态：酒馆有时把 <think_nya> 当纯文本显示（不是元素），DOM 判据够不到
-       ⇒ 最终文本再过一次 thStripThinkChains，并去掉给解析器用的 </think> 哨兵。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thIsThinkTagName(el) {
   try {
     if (!el || el.nodeType !== 1) return false;
     var tag = String(el.tagName || '').toLowerCase();
     if (!tag) return false;
-    /* 与 TH_THINK_OPEN 的标签族同源。判的是「标签本身就是思维链容器」，
-       不是穷举预设名；think_nya / think_nya_2 / antmlthinking 等变体全部命中。 */
+    
+
     return /^(?:think(?:_[a-z0-9]+)*|thinking|thought|reasoning|cot|scratchpad|analysis|antmlthinking|interleaving|内心独白|思考过程)$/i.test(tag);
   } catch (e) { return false; }
 }
 function thDialogueStripThink(text) {
   var s = thStripThinkChains(String(text == null ? '' : text));
-  /* 哨兵是给解析器定位正文用的（v147AfterLastThinkClose），绝不能显示进对话框 */
+   
   s = s.replace(/\s*<\s*\/\s*think\s*>\s*/gi, ' ');
   return s.replace(/[ \t]{2,}/g, ' ').trim();
 }
 
-/* ★★ 2026-11-25 实机 E2E 第五形态「孤立闭合推演尾巴」：
-   原文 `推演尾巴</think_nya><!--</think>--><content>正文` 里的无主闭合标签会被
-   浏览器当垃圾吃掉，DOM 里只剩裸文本「推演尾巴」，投影/text 级都看不到标签 ⇒
-   推演漏进对话框。但**原始文本**里闭合标签还在，解析器认得出。
-   修法不靠穷举标签名，靠位置铁律：推演恒在正文锚点之前。
-     · 从原文里取「正文锚点之前的可见文字」= 推演前缀；
-     · 若投影读回的 DOM 文本以这段前缀开头，就把这段前缀机械剔掉。
-   正文锚点与 V147_TEXT_TAGS 同源，不新增任何预设名判断。 */
-/* ★★ 实机第五形态真因：现场 `推演尾巴</think_nya><!--</think>-->` 经浏览器解析后，
-   无主闭合 `</think_nya>` 被丢弃，DOM 里只剩【文本节点"推演尾巴" + 注释节点
-   "<!--</think>-->" + 正文锚点】。thStripThinkChains 第一步把注释删了，推演文本
-   就再没有标签可识别 ⇒ 漏进对话框。
-   修法：在 clone 上，凡遇含 think 闭合的注释，把它前面紧邻的裸文本一起删。
-   正文在 <content> 里（nodeType 1），不会被误删。投影与老路径共用。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thStripOrphanThinkFromClone(root) {
   try {
     if (!root) return;
@@ -24236,14 +24260,14 @@ function thTrimThinkPrefixFromDom(text, prefix) {
   } catch (e) { return text; }
 }
 
-/* ② **元素自己被 CSS 藏起来**（不是「整层没渲染」）。
-   只读该元素自身的 display/visibility/opacity，不往上爬、不看 getClientRects。
-   为什么要单独一个：beautify 模式要保留美化样式，但「预设把它 display:none 藏起来的
-   折叠内容」不该显示 —— 那是思维链最典型的藏法。
-   ★ 另外补一条 HTML 原生事实：`<details>` 没有 open 属性时，除 summary 之外的内容
-     **按规范就是不可见的**（浏览器内建行为，根本不需要 CSS）。
-     所以「思考过程」那种折叠栏，即便没有任何自定义 CSS，
-     在 beautify 下也会原样把整段思维链漏出来 —— 必须在这里拦住。 */
+
+
+
+
+
+
+
+
 function thNativeHardHidden(el) {
   try {
     if (!el || el.nodeType !== 1) return false;
@@ -24260,18 +24284,18 @@ function thNativeHardHidden(el) {
   } catch (e) { return false; }
 }
 
-/* ③ 这个块里装着「行动选项」吗？——**玩法本体，绝不能剔**。
-   ★★ 2026-11-21 第 172 次，作者：「包括行动选择这种」。
-   实测（_probe_choice.mjs）：strip 模式下 `<div class="choice">① 上前拥抱她</div>`
-   会被「带 class 就剔」这条判据整块删掉 —— 选项直接消失，玩家没得选，游戏卡死。
-   这比思维链漏出来严重得多：漏出思维链只是难看，吞掉选项是玩法坏了。
-   判据：只看**块内文字**，不认 class 名（class 名千奇百怪，文字标记却高度稳定）：
-     · ①②③④… / ⑴⑵ / 1. 2. / 一、二、
-     · ▶ ► → ← ↑ ↓ / ＞ >
-     · 「上前 / 走向 / 前往 / 返回 / 进入 / 离开 / 拥抱 / 亲吻 / 说话 / 查看 / 使用」等动作词开头
-     · 问句式选项「要……吗？」「……吗？」
-   一旦命中，整块保留（连 class 一起，交给后面的属性清理决定去留）。
-   ⚠ 不受 25% 字数保护影响，也不受 CotLike 影响：选项优先于一切。 */
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_CHOICE_HINT = /(?:^|[\s>])[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑴⑵⑶⑷⑸]|^\s*(?:\d{1,2}[.、)）]|[一二三四五六七八九十][、.]|[▶►→←↑↓＞>])|(?:上前|走向|走到|前往|返回|回到|进入|离开|推开|走向|拥抱|抱住|亲吻|牵手|搭话|开口|说点|询问|问道|查看|观察|使用|拿出|收起|坐下|站起|躺下|靠近|后退|点头|摇头|沉默|回答|答应|拒绝|跟上去|追上去|回头看)/;
 function thNativeChoiceLike(el) {
   try {
@@ -24282,11 +24306,11 @@ function thNativeChoiceLike(el) {
   } catch (e) { return false; }
 }
 
-/* ④ 这个块**装着**行动选项吗？（自己是装饰外壳，里面才是选项）
-   ★ 必须单独一条：`<div class="options"><div class="opt">① …</div></div>`
-   外层 options 自己不匹配选项标记，只有里面的 opt 匹配。
-   如果只判自身文字，外层会被「带 class 就剔」整块删掉 ⇒ 里面的选项一起没了。
-   判据：直接子元素里有没有命中选项特征的（只看两层，够用且不会误伤正文）。 */
+
+
+
+
+
 function thNativeHoldsChoice(el) {
   try {
     if (!el || !el.querySelectorAll) return false;
@@ -24300,30 +24324,30 @@ function thNativeHoldsChoice(el) {
   } catch (e) { return false; }
 }
 
-/* ⑤ 这块文字看起来像**赤裸的 CSS 样式表**吗？（作者：「美化的代码块疯狂露出」）
-   ★★ 2026-11-21 第 173 次。现实成因：
-     · 预设/插件把 `<style>` 内容以**纯文本**形式贴进楼层（不是元素属性、也不隐藏），
-       酒馆原样显示，投影也原样带走 ⇒ 玩家对话框里全是 `.card { background:#1a1a1a }`；
-     · 模型偶尔把美化模板的 CSS 当正文抄出来。
-   判据：命中足够多的「CSS 语法特征」才算，避免把正文里的普通冒号、括号误杀。
-     · 形如 `选择器 { 属性: 值; }` 的成对结构（至少 2 条属性）
-     · 常见 CSS 属性名（background / border-radius / padding / margin / font-size / display / color…）
-     · `@media` / `@keyframes` / `:root` / `--var:` / `!important`
-   长度门槛 24 字以上（太短的多半是正文里的短括号）。
-   ⚠ 绝不因为「有花括号」就杀 —— 正文里写代码示例很常见，必须命中等号+分号的属性对。 */
+
+
+
+
+
+
+
+
+
+
+
 var TH_CSS_PROP = /(?:^|[\s;{])(?:background(?:-color|-image)?|border(?:-radius|-color|-width|-style)?|padding|margin|font(?:-size|-family|-weight|-style)?|line-height|letter-spacing|text-align|text-shadow|box-shadow|display|position|color|width|height|max-width|min-width|overflow|opacity|flex|grid|gap|transform|transition|z-index)\s*:/i;
 function thNativeLooksLikeCssText(txt) {
   try {
-    /* ★★ 2026-11-21 第 173 次：**先在函数内部折叠空白**，绝不让调用点各自处理。
-       现实里的样式表几乎总是多行的：
-         `.card-wrap {\n  background: #1a1a2e;\n  border-radius: 12px;\n}`
-       而下面所有正则都用 `[^{}\n]` 这类「不跨行」写法 ⇒ 真样式表**一条都匹配不上**
-       ⇒ 判据恒假 ⇒ 玩家对话框里整段 CSS 原样铺开（作者：「美化的代码块疯狂露出」）。
-       实测证据：同一段 435 字的样式表，
-         原文（带换行）thNativeLooksLikeCssText = false
-         折叠空白后            = true
-       放在这里做而不是让调用点做：这个函数有 strip / beautify 两个调用点，
-       各自折叠就是「同一个量两套算法」，早晚有一边漏（本次 beautify 那侧就漏了）。 */
+    
+
+
+
+
+
+
+
+
+
     var t = String(txt || '').replace(/\s+/g, ' ').trim();
     if (t.length < 24) return false;
     /* ① 必须有「选择器 { ... }」这种成对结构 */
@@ -24332,37 +24356,37 @@ function thNativeLooksLikeCssText(txt) {
     if (!hasBlock) return false;
     /* ② 必须命中 CSS 属性名 */
     if (!TH_CSS_PROP.test(t)) return false;
-    /* ★★ 2026-11-21 第 173 次：**强信号必须排在条数门槛之前**。
-       原来它在 `propHits < 2 ⇒ return false` 之后，于是
-         `@media (max-width:600px){ .x{ padding:4px; } }`
-       这种「属性只出现一次」的合法样式片段永远走不到那条判断 ⇒ 恒判 false ⇒
-       露在玩家对话框里。强信号（@media/@keyframes/:root/--var/!important）
-       本身就是「这是样式表」的确证，不需要再凑条数。 */
+    
+
+
+
+
+
     if (/@(?:media|keyframes|import|font-face)|:root\s*\{|--[\w-]+\s*:|\!\s*important/i.test(t)) return true;
-    /* ③ 判密度：属性对出现的次数，至少 2 条才算「一块样式表」。
-         正文里偶然提一句 background:#333 不会被误杀。 */
+    
+
     var propHits = (t.match(/(?:^|[\s;{])(?:[\w-]+)\s*:\s*(?:#[0-9a-fA-F]{3,8}|rgba?\(|\d+(?:\.\d+)?(?:px|em|rem|%|vh|vw)|[\w-]+(?:-[\w-]+)*)(?:\s*;|\s*})/gi) || []).length;
     if (propHits < 2) return false;
     return propHits >= 2;
   } catch (e) { return false; }
 }
 
-/* ⑥ 数「可见文字」字数 —— **跳过 script/style/noscript/template**。
-   ★★ 2026-11-21 第 173 次，两条数据必须同源：
-     全楼基准（totalTextLen）和单块占比（_ownLen）如果口径不同，
-     「这块占全楼百分之几」就是假的 —— 这是「同一个量两套算法」的典型。
-   为什么必须跳过 style：一段 200 字的美化 CSS 贴在楼里，
-   若算进全楼字数，真正的正文占比会被稀释到 25% 以下，
-   正文容器于是被判成「美化装饰」整块剔掉 ⇒ 玩家一个字都看不到。 */
+
+
+
+
+
+
+
 function thNativeVisLen(node) {
   try { return thNativeVisText(node).length; } catch (e) { return 0; }
 }
-/* 同上，但要的是**文字本身**（给 CSS 文本判据用）。
-   ⚠ 必须排除 style/script —— 否则「这块里有没有 CSS」会把容器自己
-     里面那个 <style> 的内容算进来，于是**装着正文的外层容器被当成 CSS 块整块剔掉**
-     （实测：card-wrap 的 textContent 含 63 字 CSS ⇒ 命中 CSS 判据 ⇒ 正文一起没）。
-     这正是「同一个量两套算法」的坑：判 CSS 要的是「**可见**文字的形态」，
-     不是「子树里有没有 style 标签」。 */
+
+
+
+
+
+
 function thNativeVisText(node) {
   try {
     var buf = [];
@@ -24379,28 +24403,28 @@ function thNativeVisText(node) {
   } catch (e) { return ''; }
 }
 
-/* ⑦ 行级剥 CSS —— 「一个 <p> 里 CSS 和正文混在一起」唯一不误杀的办法。
-   ★★ 2026-11-21 第 173 次：
-     模型抄样式表时经常把正文**接在同一段**里（`</style>` 之后直接写剧情，
-     或整楼就是一个 p）。此时整块剔 = 连正文一起丢（实测 text 长度 0），
-     整块留 = CSS 原样露出。只能按行拆：像 CSS 的行扔掉，其余留下。
-   判据逐行独立（不用上面的 thNativeLooksLikeCssText，那个要求「整块」像样式表）：
-     · 纯花括号/空行
-     · `选择器 {` 结尾
-     · `属性: 值;` 形态（必须有分号或紧贴右括号，避免误杀「她看着他：」这类正文冒号）
-     · `@media / @keyframes / :root / --var` 开头
-   只要还剩至少 1 行像样的正文，就返回剥好的文本；否则返回 ''（交给整块剔）。 */
+
+
+
+
+
+
+
+
+
+
+
 function thNativeStripCssLines(txt) {
   try {
     var s = String(txt || '').replace(/\r/g, '');
     if (!s) return '';
-    /* ① 先整块删「选择器 { … }」—— 这是唯一能处理**单行内联 CSS** 的办法：
-         `.a{color:#fff;background:#000;padding:2px;}她把钥匙插进锁孔…`
-       `[^{}]` 是跨行匹配的，所以多行样式表也一并吃掉；
-       循环 6 次专为嵌套（`@media{ .x{ … } }` 要先吃内层）。
-       ⛔ 这条只在「整块已命中 CSS 判据」之后才调用（见 clean 里的顺序），
-          所以不用担心把正文里的 `公式 {a, b}` 当 CSS 删掉 ——
-          那种块根本进不到这里。 */
+    
+
+
+
+
+
+
     var prev = null;
     for (var k = 0; k < 6 && s !== prev; k++) {
       prev = s;
@@ -24408,13 +24432,13 @@ function thNativeStripCssLines(txt) {
     }
     /* ② @规则残留头部（@media 的括号已经被上面吃掉了） */
     s = s.replace(/@(?:media|keyframes|import|font-face|charset|supports)\b[^\n]*/gi, '\n');
-    /* ③ 行级：把剩下的「属性对 / 选择器 / 纯符号」行删掉，正文行留下。
-       判据逐行独立（不用 thNativeLooksLikeCssText，那个要求「整块」像样式表）：
-         · 纯花括号/分号/逗号
-         · `选择器 {` 结尾（上面吃掉大部分，这里兜残）
-         · `属性: 值;` 形态（必须带分号或右括号收尾，
-           避免误杀「她看着他：好」这类正文冒号）
-         · `:root` / `--var` */
+    
+
+
+
+
+
+
     var lines = s.split('\n');
     var kept = [];
     for (var i = 0; i < lines.length; i++) {
@@ -24429,18 +24453,18 @@ function thNativeStripCssLines(txt) {
       kept.push(t);
     }
     var outTxt = kept.join('\n').trim();
-    /* 「剥完只剩零星几个字」也算失败 —— 那种情况整块丢掉更干净，
-       否则会把 `}` `;` 之类的残渣当正文吐给玩家。 */
+    
+
     if (outTxt.replace(/\s+/g, '').length < 8) return '';
     return outTxt;
   } catch (e) { return ''; }
 }
 
-/* ⑧ **保留换行**的可见文字（专供上面的行级剥离用）。
-   ⛔ thNativeVisText 会把 `\s+`（含换行）全折成空格 ⇒ 多行样式表变成一行
-      ⇒ 行级剥离无从下手。两个函数分工必须分清：
-        thNativeVisText   → 判 CSS 形态（折叠空白，正则才有界）
-        thNativeVisRaw    → 逐行剥 CSS（保留换行） */
+
+
+
+
+
 function thNativeVisRaw(node) {
   try {
     var buf = [];
@@ -24469,31 +24493,31 @@ function thNativeProjection(box, mode) {
     var live = box.querySelectorAll ? box.querySelectorAll('*') : [];
     var copy = clone.querySelectorAll ? clone.querySelectorAll('*') : [];
     var len = Math.min(live.length, copy.length);
-    /* ★ 2026-11-21：本楼总字数 —— 「这一定是正文容器」那条保护的基准。
-       必须在删任何东西之前算，否则越删基准越小、保护越失效。
-       ★★ 第 173 次修正：**必须排除 script/style 里的字**。
-       以前直接 `box.textContent` ⇒ 预设把一段 200 字的 CSS 贴在楼里，
-       这 200 字被算进「全楼字数」⇒ 真正的正文 20 字只占 84 字的 24%，
-       刚好掉到 25% 保护线以下 ⇒ 正文容器被判成「美化装饰」整块剔掉
-       ⇒ 玩家一个字都看不到（实测 text 长度为 0）。
-       现在：只统计**可见文字**（跳过 script/style/noscript/template）。 */
+    
+
+
+
+
+
+
+
     var totalTextLen = 0;
     try { totalTextLen = thNativeVisLen(box); } catch (eTT) { totalTextLen = 0; }
-    /* ══ ★★ 2026-11-21 第 173 次：**所有判定必须用活元素，绝不能用 clone** ══
-       作者原话：「不行，有巨大bug，美化的代码块疯狂露出，思维链也暴露出来了」。
-       ── 真凶 ─────────────────────────────────────────────────────
-       `clean()` 递归处理的是 **clone 里的元素**，而 clone 是游离节点、不在文档树里
-       ⇒ `getComputedStyle(cloneEl)` 拿不到任何 CSS 规则 ⇒ display/visibility/opacity
-       全是空默认值 ⇒ **靠预设 CSS 隐藏的思维链，判据完全失灵、原样漏出**。
-       实测证据（_probe_leak.mjs）：同一个 .pre-note，
-         活元素 display = "none"（正确），clone 元素 display = ""（空）。
-       这也正好解释了「details 剔除了，但别的思维链还在漏」——
-       `<details>` 的折叠是**属性**（open），不依赖文档树，所以那条能拦住；
-       而 CSS 隐藏必须读计算样式，在 clone 上必假。
-       ── 修法（老路径 buildCleanProseClone 用的就是这套，已验证）──────────
-       先建立 **clone 元素 ⇄ 活元素** 的一一对应映射（cloneNode 保序，
-       两边 querySelectorAll('*') 的下标天然对齐），给每个 clone 元素打
-       data-th-li=<下标>；之后 clean 里所有判定都通过该下标去取**活元素**。 */
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     try {
       var _m = Math.min(live.length, copy.length);
       for (var _mi = 0; _mi < _m; _mi++) {
@@ -24503,19 +24527,19 @@ function thNativeProjection(box, mode) {
 
     /* 在改动 clone 前按位置同步复制计算样式；只复制安全白名单。 */
     if (mode === 'beautify') {
-      /* ★★ 2026-11-19 作者：「别穷举法啊，酒馆显示什么就显示什么」。
-         所以这里**不再猜「这个算不算隐藏」**：
-         把每个元素的 computed display / visibility / opacity 原样复制过去 ——
-         酒馆里被隐藏的，投影过去也是 display:none，自然看不见；
-         酒馆里看得见的，投影过去也看得见。一条判据：照搬。 */
+      
+
+
+
+
       for (var si = 0; si < len; si++) {
         try { copy[si].removeAttribute('style'); } catch (eS0) {}
         thNativeCopyStyle(live[si], copy[si]);
       }
     }
-    /* ★ 2026-11-19：**只丢「真没文字」的**。表单控件（button/input/select/textarea）
-       在酒馆里是能看见文字的（选项按钮就是），直接扔掉等于吞字 ——
-       改成「拆壳留字」：把它换成一个无行为的 span，文字原样保留。 */
+    
+
+
     var forbidden = { script:1, style:1, iframe:1, frame:1, object:1, embed:1, form:1,
       canvas:1, svg:1, audio:1, video:1, source:1, link:1, meta:1 };
     var unwrap = { button:1, input:1, select:1, textarea:1, option:1 };
@@ -24528,15 +24552,15 @@ function thNativeProjection(box, mode) {
         var el = kids[i];
         if (!el || el.nodeType !== 1) continue;
         var tag = String(el.tagName || '').toLowerCase();
-        /* ★★ 2026-11-25（作者：人物对白被剔除在对话框）：21-avatar 把 {名}「话」
-           渲染成 .thdl-wrap 气泡；投影「带 class 且文字占比<25% ⇒ 当美化剔」会把
-           真实楼层里占比很小的对白气泡整块剔掉 ⇒ 对话框只剩旁白、人物对白消失。
-           对白气泡是正文本体，不是美化 —— 遇到 .thdl-wrap 及其子树一律原样保留。 */
+        
+
+
+
         try {
           if (el.matches && el.matches('.thdl-wrap')) {
-            /* 21-avatar 两种气泡：旁白 `.thdl-wrap.is-narr > .thdl-narr-text`（无 name/bubble）；
-               对白 `.thdl-wrap > .thdl-main > .thdl-name + .thdl-bubble`。
-               对白还原成 {名}「话」（对话框靠 {} 提说话人）；旁白取文本原样。 */
+            
+
+
             var _tx;
             if (el.classList.contains('is-narr') || !el.querySelector('.thdl-bubble')) {
               var _nt = el.querySelector('.thdl-narr-text');
@@ -24551,38 +24575,38 @@ function thNativeProjection(box, mode) {
           }
           if (el.closest && el.closest('.thdl-wrap')) continue;
         } catch (eDlgKeep) {}
-        /* ★★ 取对应的**活元素** —— 所有 CSS 相关判定必须在活元素上做。
-           见上面那段长注释：clone 不在文档树里，getComputedStyle 恒为空 ⇒
-           靠 CSS 隐藏的思维链在 clone 上永远判不出来。 */
+        
+
+
         var liveEl = null;
         try {
           var liIdx = el.getAttribute && el.getAttribute('data-th-li');
           if (liIdx != null) liveEl = live[Number(liIdx)] || null;
         } catch (eLi) { liveEl = null; }
-        /* ★★ 2026-11-21 第 172 次：这条判据原来只认 `<details>`，害死人。
-           ── 作者原话 ──────────────────────────────────────────────
-           「剔除美化有问题，没有成功。比如说，思维链折叠美化，是剔除了，
-             但是，思维链也漏出来了。包括行动选择这种。」
-           ── 为什么漏 ──────────────────────────────────────────────
-           折叠在 HTML 里只有两种实现：
-             ① 原生 <details>/<summary> —— 以前只认这一种；
-             ② **div + class + 预设 CSS（display:none / max-height:0 / 手动 JS 折叠）**
-                —— 占据现实的绝大多数，以前完全没认。
-           而这一层的判断发生在「class 已经被删掉之后」的链路上也无所谓，
-           因为这里用的是**活元素 el 的属性**，此时 class 还在。
-           判据（与老路径 buildCleanProseClone 完全一致，那条路已经验证过）：
-             · 带 class 或 id 的块 ⇒ 是美化容器 ⇒ 整块剔（连字一起丢）
-             · 但**装着本楼 ≥25% 文字**的块例外 —— 那是正文的分段容器，不是美化。
-               阈值 0.25 是老路径调过的（预设常把正文切成好几个 div，每段只占
-               全楼 10~20%；按 0.55 判会把正文全剔掉，还会触发保险阀把思维链放回来）。
-             · 例外里的例外：class 命中「推演/思维链」字样的，即使是正文容器也剔。 */
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         var drop = !!forbidden[tag];
-        /* ★★ 2026-11-25 作者点名特例：<think_nya> 一族必须整块剔，优先级最高。
-           不靠 class 名穷举 —— 判的是「标签本身就是思维链容器」这个物理事实，
-           与 TH_THINK_OPEN 同源。放在 visibility / 选项 / 正文容器保护之前，
-           保证它绝不被 25% 保护或选项判据救回来。两种模式都剔。
-           ★ 未闭合形态：浏览器会把后面的 <content>正文 一起吞进 think 元素，
-             整块删会连正文丢 ⇒ 先把内部正文锚点提升到 think 前面，再删壳。 */
+        
+
+
+
+
+
         try {
           if (thIsThinkTagName(liveEl || el)) {
             var _promoted = false;
@@ -24601,12 +24625,12 @@ function thNativeProjection(box, mode) {
           }
         } catch (eThinkTag) {}
         if (mode !== 'beautify') {
-          /* ★★ 2026-11-21 第 173 次：这两条判定**必须传活元素**。
-             传 clone 时 getComputedStyle 恒空、父链也在 clone 里 ⇒
-             靠预设 CSS 隐藏的思维链（display:none / opacity:0）全部判不出来 ⇒
-             strip 模式下原样漏出（本次「巨大 bug」的另一半）。
-             `thNativeVisible(活元素, rootVisible)` + `thNativeHiddenDeep(活元素, box)`
-             两个都换成 liveEl；第二个的 stop 用**活的 box**（不是 clone）。 */
+          
+
+
+
+
+
           var _visJudge = liveEl || el;
           try {
             drop = drop || !thNativeVisible(_visJudge, rootVisible) || thNativeHiddenDeep(_visJudge, box);
@@ -24615,14 +24639,14 @@ function thNativeProjection(box, mode) {
             try {
               /* ★ 判定一律用活元素（liveEl）：clone 上读不到 CSS */
               var _judge = liveEl || el;
-              /* ★★ 先杀「块内裸 CSS 文本」—— 预设把样式表当纯文本贴进楼层时，
-                 它既不带隐藏也不带特征 class，只能靠文本特征认。两模式都要杀。 */
-              /* ★★ 必须用「可见文字」判：若用 el.textContent，
-                 外层容器子树里的 <style> 内容会被算进来 ⇒
-                 装着正文的外层容器被误判成 CSS 块整块剔掉 ⇒ 正文丢失。 */
+              
+
+              
+
+
               if (thNativeLooksLikeCssText(thNativeVisText(_judge))) drop = true;
-              /* ★★ 但「整块剔」会把混在同一段里的正文一起丢掉（实测 text=0）。
-                 先试行级剥离：能剥出像样的正文就用剥好的，只剔掉 CSS 那几行。 */
+              
+
               if (drop) {
                 try {
                   var _cssKept = thNativeStripCssLines(thNativeVisRaw(_judge));
@@ -24635,11 +24659,11 @@ function thNativeProjection(box, mode) {
                 } catch (eSp0) {}
               }
               var _ownText = String(el.textContent || '').replace(/\s+/g, '');
-              /* ★ 占比必须与 totalTextLen 同一口径（都跳过 style/script） */
+               
               var _ownLen = thNativeVisLen(_judge);
               var _isProseHost = totalTextLen > 0 && _ownLen >= totalTextLen * 0.25;
-              /* ★★ 顺序极重要：**选项 > 思维链 > 正文容器保护 > 带 class 就剔**
-                 选项是玩法本体，一旦被吞玩家就没法玩，优先级必须最高。 */
+              
+
               if (drop) {
                 /* 上面已判 CSS 文本；若是选项仍救回来（极少数情况下选项里带样式串） */
                 if (thNativeChoiceLike(_judge) || thNativeHoldsChoice(_judge)) drop = false;
@@ -24657,26 +24681,26 @@ function thNativeProjection(box, mode) {
             } catch (eCls) {}
           }
         } else {
-          /* ★ beautify 模式：酒馆里看不见的（预设自己 CSS 藏起来的折叠内容）
-             也该剔 —— 以前这里完全不做隐藏判定，于是 details 里的思维链
-             在「显示美化」下原样漏出来。隐藏判据照搬，但**只认元素自身的
-             display/visibility/opacity**，不用 getClientRects
-             （整层不可见时那条判据会把正文全判没）。 */
+          
+
+
+
+
           if (!drop) {
             try {
-              /* ★★ 关键修复：判定必须传**活元素**。
-                 传 clone 时 getComputedStyle 恒空 ⇒ display:none 判不出来 ⇒
-                 靠 CSS 隐藏的思维链全漏（本次「巨大 bug」的头号真凶）。 */
+              
+
+
               var _judge2 = liveEl || el;
-              /* 先做「块内裸 CSS 文本」判定：预设把样式表当纯文本贴进楼层，
-                 那条代码块既不是元素属性也不隐藏，只能靠文本特征认。
-                 ⛔ 必须用 thNativeVisText（**跳过 style/script**），不能用 el.textContent：
-                    外层正文容器子树里若挂着一个 `<style>`（预设常态），
-                    textContent 就把那几十上百字 CSS 算成「本块的文字」⇒ 命中 CSS 判据
-                    ⇒ **整个正文容器被当成 CSS 块剔掉** ⇒ 玩家一个字都看不到。
-                    实测（_probe_nested）：`<div class="card-wrap"><style>…</style>
-                    <div class="inner"><p>正文</p></div></div>` 在 beautify 下
-                    投影 text 长度为 0，正是这条。 */
+              
+
+
+
+
+
+
+
+
               var _rawTxt = thNativeVisText(_judge2);
               if (thNativeLooksLikeCssText(_rawTxt)) drop = true;
               /* 同 strip 分支：整块剔会连混排的正文一起丢 ⇒ 先试行级剥离 */
@@ -24697,14 +24721,14 @@ function thNativeProjection(box, mode) {
                 /* 已被判为隐藏，但若是行动选项（自身或外层装着选项）仍要救回来 */
                 if (thNativeChoiceLike(_judge2) || thNativeHoldsChoice(_judge2)) drop = false;
               }
-              /* ★ beautify 模式下**明确是思维链的块无条件剔**。
-                 作者要的是「显示美化」，不是「显示思维链」—— 思维链在酒馆原生
-                 界面里本来也是折叠着的（看不到内容），投影把它铺开成正文就是错。
-                 ★★ 这里**不受「正文容器 ≥25% 字数」保护**（与 strip 分支不同）：
-                 作者原话「思维链折叠美化，是剔除了，但是，思维链也漏出来了」——
-                 说明他要的是思维链一定消失。若一块占了大半楼，说明这楼根本就是
-                 推演内容而不是剧情正文，那也不该铺进对话框。
-                 只认特征词、不认预设名。 */
+              
+
+
+
+
+
+
+
               if (!drop && thNativeCotLike(_judge2)) drop = true;
             } catch (eBh) {}
           }
@@ -24725,14 +24749,14 @@ function thNativeProjection(box, mode) {
             if (el.id && /^th-(?:gal|map|hud|stage|dlg|avatar|native)/i.test(el.id)) drop = true;
           } catch (eM) {}
         }
-        /* ★★ 2026-11-19 作者：「变量标签块本来原生酒馆就看得到，剔除它干吗？
-           我要的是显示美化时就显示；剔除就只剔除**有美化的**，不是剔除标签。」
-           ⇒ 这里**不做任何「推演/变量块」过滤**：酒馆显示什么就过什么。
-           剔除美化只剔「装饰」（class / style / 容器），不剔文字。 */
+        
+
+
+
         if (drop) { try { el.remove(); } catch (eR) { if (el.parentNode) el.parentNode.removeChild(el); } continue; }
-        /* ★★ 2026-11-19 作者：「折叠栏的字还留着，不能一整个全部剔除吗」。
-           以前只删折叠体、留 summary —— 但 summary 本身就是美化标题行（「点开看思考过程」之类）。
-           现在：**整个 details 连 summary 一起扔**。 */
+        
+
+
         if (tag === 'details' && mode !== 'beautify') {
           try { el.remove(); } catch (eD) { if (el.parentNode) el.parentNode.removeChild(el); }
           continue;
@@ -24745,7 +24769,7 @@ function thNativeProjection(box, mode) {
           if (el.parentNode) el.parentNode.replaceChild(repl, el);
           el = repl; tag = 'div';
         }
-        /* 删除全部 id/class/data/event/危险属性；只留下图像与语义表格属性。 */
+         
         var attrs = Array.prototype.slice.call(el.attributes || []);
         for (var ai = 0; ai < attrs.length; ai++) {
           var an = String(attrs[ai].name || '').toLowerCase();
@@ -24786,12 +24810,12 @@ function thNativeProjection(box, mode) {
       if (isBlock && x && !/\n$/.test(x)) x += '\n';
       return x;
     }
-    /* ★ 实机第五形态：孤立闭合 </think_nya><!--</think>--> 被浏览器吃掉标签后，
-       推演尾巴以裸文本+注释留在 clone 里 ⇒ 在拼文本前先剔掉这段。 */
+    
+
     try { thStripOrphanThinkFromClone(clone); } catch (eOrphanProj) {}
     var _rawText = textOf(clone).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-    /* ★★ 2026-11-25：酒馆有时把 <think_nya> 当**纯文本**显示（不是元素），
-       DOM 判据够不到它 ⇒ 文本级再兜一道。并去掉给解析器用的 </think> 哨兵。 */
+    
+
     out.text = mode === 'beautify' ? _rawText : thDialogueStripThink(_rawText);
     out.html = String(clone.innerHTML || '');
   } catch (e) { out.text = ''; out.html = ''; }
@@ -24811,22 +24835,22 @@ function listTextFromMes(mes) {
         try { window.__thProseFail = ''; } catch (eNF) {}
         return np.text;
       }
-      /* ══ ★★ 2026-11-21 第 172 次：**投影剔空了必须兜底，绝不能返回空串** ══
-         作者原话：「玩家反应都没正文」「我怀疑是默认是显示美化，我开启显示美化
-         内容也是空的」。
-         ── 原来这条路 ─────────────────────────────────────────────
-           投影返回 < 12 字 ⇒ 直接 `return ''` ⇒ 玩家对话框一个字都没有。
-           这一句是**单点失败**：只要投影的判据、或某个预设的 DOM 结构让它
-           判错一次，整楼正文就永久空白，而且没有任何回退。
-         ── 现在 ───────────────────────────────────────────────────
-           投影拿不到字（或不足 12 字）⇒ 记个诊断标记 ⇒ **落到下面的老路径**
-           （buildCleanProseClone + 锚点裁切 + 保险阀），那条路已经跑了很久、
-           有「剔太狠就整条退回」的保险。等于把投影降级成「优先尝试」，
-           而不是「唯一来源」。
-         ⚠ 顺序不能反：老路径是 fallback，只有当投影确实给不出字时才走，
-           否则会把「显示美化」的效果覆盖掉。
-         ⚠ 也不能在这里直接 `return box.textContent` —— 那会把思维链一起吐出去
-           （这正是本轮要修的另一个问题）。必须走带剔除判据的老路径。 */
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       try { window.__thProseFail = 'projection-empty(' + String(np.text || '').length + ')'; } catch (ePF) {}
       try { console.warn('[th] 投影没取到正文（' + String(np.text || '').length + ' 字），回退到净化路径'); } catch (ePW) {}
       /* 不 return —— 继续往下走老路径 */
@@ -24837,25 +24861,25 @@ function listTextFromMes(mes) {
     /* ① 零名字的结构剔除 —— 不认标签叫什么，只认「带 class/id」和「看不见」 */
     var built = buildCleanProseClone(box);
     var clone = built.clone;
-    /* ② 正文锚点裁切：只认「我们自己卡的正文长什么样」（{名}「」与 <地点>）
-       思维链不论叫什么、长什么样子，它总在正文前面 —— 切的是位置，不是名字。
-       ★ v166【投影】：这一刀**停用**。它按「第一个 {名}「」 到最后一次出现」裁中间，
-       推演里只要有一句举例台词，范围就被撑到推演上；反过来正文里没台词、推演里有，
-       范围又会缩到推演里 —— 猜错就是把真正文切掉。酒馆显示什么就显示什么。 */
+    
+
+
+
+
     var anchorCut = 0;
     try { anchorCut = trimToProseAnchor(clone, 0); } catch (eTA) {}
     /* 用户自己加的屏蔽规则（默认空，纯机制不靠这个） */
     try { purgeHiddenNodes(clone); } catch (eP0) {}
 
-    /* 保险阀：剔得太狠说明误伤了正文（比如预设把正文整个包进一个带 class 的 div），
-       那就整条退回不剔，宁可漏杀不误杀。 */
+    
+
     var keptLen = plainLenOf(clone);
     var usedFallback = false;
     if (rawLen > 24 && keptLen < rawLen * 0.2) {
       usedFallback = true;
       try { console.warn('⚠️ 正文净化剔得太狠（' + keptLen + '/' + rawLen + ' 字），已退到「只删无条件附加物」一档。'); } catch (eWarn) {}
-      /* ★ v96：退回不是「什么都不删」，而是降级到只删【无条件附加物】——
-         details / summary / script / style。这样最坏情况下折叠的思维链也活不下来。 */
+      
+
       clone = box.cloneNode(true);
       try {
         var all2 = clone.querySelectorAll('*');
@@ -24889,30 +24913,30 @@ function listTextFromMes(mes) {
       .replace(/\n{3,}/g, '\n\n')
       .trim();
     if (text.length < 12) return '';
-    /* ★ v94：这里以前是「只要闻到非正文标签的气味，整条放弃，交给三层解析」。
-       可三层解析的最后一层是「整层全收」—— 于是思维链反倒原原本本漏进对话框。
-       现在改成就地砍掉第一个非正文标签及其之后的内容（正文总在它们前面），不再放弃。
-       ★ v166：投影模式下**不做这个砍**。酒馆里若真把 <UpdateVariable> 当文字显示，
-       玩家在聊天记录里也看得到；自己再砍一刀等于又造一层判断器。
-       实测酒馆会把这些块剥掉/隐藏，所以投影结果里本来就没有它们。 */
+    
+
+
+
+
+
     try {
       var badTag = /<\s*(后台推演|UpdateVariable|Analysis|JSONPatch|重要记忆|剧情连携移动|连携转移|连携移动|地点|SystemDicePool)\b/i.exec(text);
       if (badTag) text = String(text.slice(0, badTag.index)).trim();
     } catch (eCut) {}
-    /* ★★ 2026-11-25 实机 E2E 补丁：老路径（buildCleanProseClone）兜底时，
-       游戏模式楼层 display:none ⇒ 投影判空回退到这里。这里原来没过 think 剔除，
-       <think_nya>…</think_nya> 以字面标签留在 text 里 ⇒ 秘密原样进对话框。
-       投影路径已剔，这条兜底路必须同样剔一遍，两种模式口径一致。 */
+    
+
+
+
     try { text = thDialogueStripThink(text); } catch (eThStrip2) {}
     if (text.length < 12) { try { window.__thProseFail = 'too-short:' + text.length; } catch (eF3) {} return ''; }
     try { window.__thProseFail = ''; } catch (eF4) {}
     return text;
   } catch (e9) { return ''; }
 }
-/* ★ v83：正文优先读「最新那一楼」渲染后的内容。
-   以前读的是「壳挂在哪条消息上」，壳一辈子不挪窝，刷新之后停在开场白，
-   对话框就永远在念开场白。现在不跟着壳走了：先看最新那一楼，
-   真读不出来（刚 roll 完还没渲染出来）才退一步看壳所在那一楼，再不行才交给三层解析。 */
+
+
+
+
 function renderedProseFromDom() {
   TH_LAST_NATIVE_HTML = '';
   try {
@@ -24928,8 +24952,8 @@ function renderedProseFromDom() {
     if (text) return text;
     try { window.__thProseFail = (window.__thProseFail || '') + ' → 壳所在楼层也读不到'; } catch (eF5) {}
   } catch (e9) {}
-  /* ★ DOM 读不到（楼层被重画 / 被我们重写 / 被隐藏）→ 直接读酒馆聊天数据里最新那条 AI 正文。
-     不这么做的话，对话框会“突然不认人”（分页与名牌都靠这段文字）。 */
+  
+
   try {
     var ctx = null;
     try { if (HOST && HOST.SillyTavern && typeof HOST.SillyTavern.getContext === 'function') ctx = HOST.SillyTavern.getContext(); } catch (e1) {}
@@ -24938,11 +24962,11 @@ function renderedProseFromDom() {
     if (chat && chat.length) {
       for (var i = chat.length - 1; i >= 0; i--) {
         var mm = chat[i];
-        /* ══ ★ v107：这条兜底路已被彻底堵死 ══
-           原来读 chat 里最后一条 AI 的原始正文。这里是**纯文本**，
-           完全没有 <对话框显示> 的概念，等于给"漏标签"开了后门。
-           现在只有当那一楼自己写了 <对话框显示> 时才允许取它，
-           否则一律返回空 —— 让「对话框空着」如实反映故障。 */
+        
+
+
+
+
         if (mm && !mm.is_user && mm.mes) {
           var mmDecoded = decodeEntities(String(mm.mes));
           if (!parseContentWithLayer(mmDecoded).text) { try { window.__thProseFail = (window.__thProseFail || '') + ' → 该楼读不出正文内容'; } catch (eV0) {} return ''; }
@@ -24953,31 +24977,31 @@ function renderedProseFromDom() {
   } catch (e3) {}
   return '';
 }
-/* ══ ★ v111：把「这一楼没有 <对话框显示>」的补救入口集中到一处 ══════════
-   玩家在这两种情况下都会走到这里：
-     · 点底部「📜 对话框」按钮（reopen 的没标签分支）
-     · 点对话框本体（onDialogueBodyClick 的没标签分支）
-   统一做三件事：打开补全面板 / 高亮「💬 对话框不显示点我」/ 弹 toast 说明。
-   任何一步失败都不许抛 —— 面板开不出来也绝不能把游戏搞崩。 */
-/* ══ ★ v112：判断「当前这一楼有没有 <对话框显示>」的唯一权威 ══════════════
-   只看最新 AI 楼原文，不看 isOpen、不看 pages ——
-   后两者都是会被别处改写的状态，拿它们做判断就会重演 v111 的哑巴。 */
+
+
+
+
+
+
+
+
+
 function hasDialogueTagInLatest() {
-  /* ★ v147：改判「能不能读出正文」，不再看有没有 <对话框显示>。
-     穷举法下只要任意一个正文标签或思维链尾部能读出文字，就算有正文。 */
+  
+
   try {
     var _i = getLatestAIMessageIndex();
     var _r = getMsgRawText(_i);
     if (_r !== null && _r !== undefined && parseContentWithLayer(String(_r)).text) return true;
-    /* ★ 2026-11-19：原生投影下「酒馆显示得出字」就算有正文，不再以正文标签为门槛。 */
+     
     if (TH_NATIVE_PROJECTION) { try { if (renderedProseFromDom()) return true; } catch (eDomHas) {} }
   } catch (eT) {}
-  /* ★ 11-14：上面这条路（getMsgRawText）和真正拿来渲染的那条（getLatestAIRawText）
-     **不是同一个来源**。实测出现过很荒谬的一幕：对话框已经解析出 29 页、正显示
-     「1 / 29 · 解析」，这里却判成「没有正文」，于是盖上一块
-     「⚠ 未识别到正文内容」的说明条，把整段正文挡在后面 —— 玩家看到的就是
-     「明明有正文，框里却是这句提示」，翻页还能翻。
-     判据补一条：渲染器手里已经有页、且来源不是兜底原文，那就是有正文。 */
+  
+
+
+
+
+
   try {
     if (typeof DialogueReader !== 'undefined' && DialogueReader) {
       var _pg = DialogueReader.pages;
@@ -24988,33 +25012,33 @@ function hasDialogueTagInLatest() {
   return false;
 }
 
-/* ══ ★ v1.29：这段说明条已**物理删除**，不是停用 ══════════════════════
-   作者原话：「我他妈说了检测不到正文标签时，展示原文」。
-   而这块「⚠ 未识别到正文内容 / 你极大概率是截断或回空了」的说明条，
-   `inset:0` 把整个对话框盖住，正文一个字都看不见，还带发光蓝绿字。
 
-   v115 那版只是写了 `return false` 停用 —— 函数体、CSS、8 个调用点全都留着。
-   后果：**任何一个旧缓存里的 10-core.js 都会把它原样渲染出来**，
-   而且从代码上看「已经停用了」，排查时会被 `return false` 骗过去。
-   （这次就是被骗了一整轮。）
 
-   现在连函数体一起删掉，只留空壳给调用点，它们调了也不会出任何东西。
-   对应 CSS（.th-gal-dlg-broken-note 那一段）也一并删除。 */
+
+
+
+
+
+
+
+
+
+
 var DLG_BROKEN_NOTE_ID = 'th-gal-dlg-broken-note';
 
 function showDialogueBrokenNote() {
-  /* 永久空实现。不要再往这里加任何界面元素 ——
-     没有正文标签时由 setRawText 的兜底分支把原文铺进对话框，那才是唯一口径。 */
+  
+
   return false;
 }
 
-/* ══ ★ 2026-11-21：无正文标签时的**提示条**（作者要求）═══════════════════
-   作者原话：「没检测到content直接贴原文就行，显示没有正文标签，已展示原文，
-             不影响游玩」。
-   setRawText 的兜底分支已经把原文铺进对话框了；这里只额外挂一条**不挡字**的
-   细提示，告诉玩家发生了什么、以及这不影响继续玩。
-   ⚠ 不是 showDialogueBrokenNote：那个是 inset:0 的大遮罩，已被物理删除。
-     这条只是一个普通流内 div，跟着正文一起滚，不覆盖任何内容。 */
+
+
+
+
+
+
+
 var DLG_FALLBACK_NOTE_ID = 'th-gal-dlg-fallback-note';
 var DLG_FALLBACK_NOTE_TEXT = '没有正文标签，已展示原文，不影响游玩';
 function showDialogueFallbackNote() {
@@ -25058,24 +25082,24 @@ function hideDialogueBrokenNote() {
 }
 
 
-/* ══ ★ v116：说话立绘的**唯一**刷新入口 ══════════════════════════════════
-   谁该站着 = 当前这一页的说话人（DialogReader.speakers[currentIndex]）。
-     · 有名字 → 画那个人的立绘，把现场立绘层藏起来（覆盖）
-     · 没名字（旁白）→ 这一层清空，现场立绘恢复
-   这个函数是幂等的，每 700ms 被 render 调一次也不会闪。
 
-   ⚠ 判断"该不该显示"只看三个条件，缺一不可：
-       ① 对话框开着（isOpen）
-       ② 这一页真的有正文（pages 非空、当前页取得到字）
-       ③ 当前页的 speaker 是个能在卡里找到立绘的人
-     少任何一条都回落成"旁白行为"（清空 + 恢复现场立绘），
-     绝不允许出现"对话框关了但立绘还杵在那儿"这种鬼状态。
 
-   ⚠ 遮现场立绘用 inline display:none，不用 class：
-     现场立绘层的 display 本来就被 updateContainer 按 isIndoor/occupants 写过，
-     再加一个 class 会和它打架（谁后跑谁说话）。inline 写、inline 撤，干净。 */
-/* 玩家名：变量里的「玩家姓名」优先（玩家在确认页亲手填的），其次酒馆 persona 名，
-   都没有就显示「你」（作者：哪怕没填也给我显示你）。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thUserNameLabel() {
   var nm = '';
   try {
@@ -25086,7 +25110,7 @@ function thUserNameLabel() {
   if (!nm) { try { var c = getStContext(); if (c && c.name1) nm = String(c.name1).trim(); } catch (e1) {} }
   return nm || '你';
 }
-/* 说话人归一： /  / user / {{user}} / 你 ⇒ 玩家名；其余原样返回。 */
+ 
 function thSpeakerLabel(sp) {
   var s = String(sp == null ? '' : sp).trim();
   if (!s) return '';
@@ -25132,19 +25156,19 @@ function syncDialogueStanding(shell) {
     }
   }
 
-  /* ⚠ 遮现场立绘用 shell 上的 class（CSS 里 display:none !important），不用 inline display。
-     原因：现场立绘层的 inline display 归 updateContainer 管（isIndoor / occupants 决定），
-     这里要是在旁白页写回 ''，等于把它算好的 block/none 冲掉 —— 旁白页会突然冒出
-     一批"不该在场的人"。class 可加可摘，摘掉就自动回到 updateContainer 原本那个值。
-     ⚠ 别在这函数里加 roomLayer 之类的引用：有没有现场立绘层、它显示成什么样，
-       全不归这里管。这里只负责"加/摘 has-dlg-standing 这个遮罩"。 */
+  
+
+
+
+
+
 
   var last = String(layer.getAttribute('data-dlg-name') || '');
   if (!wantName) {
-    /* ── 旁白页：撤掉对话立绘，把现场立绘还回去 ──
-       还回去的动作只是把 shell 上的 has-dlg-standing 摘掉（见 CSS），
-       **绝不碰 roomLayer 的 inline display** —— 那个值归 updateContainer 管，
-       这里写回 '' 会把它算好的 block/none 冲掉（旁白页突然冒出不该有的人）。 */
+    
+
+
+
     if (slot.innerHTML) slot.innerHTML = '';
     layer.classList.remove('is-on');
     if (layer.getAttribute('data-dlg-name')) layer.removeAttribute('data-dlg-name');
@@ -25152,9 +25176,9 @@ function syncDialogueStanding(shell) {
     return last !== '';
   }
 
-  /* ── 台词页：画他，并盖住现场立绘 ──
-     遮罩同样走 class（CSS 里 display:none !important），
-     这样摘掉 class 时现场层自动恢复成 updateContainer 原本算的那个值。 */
+  
+
+
   try {
     var _dsBox = shell.querySelector('.th-gal-dialogue-stage');
     if (_dsBox) layer.style.setProperty('--th-dlg-full-h', Math.round(_dsBox.getBoundingClientRect().height) + 'px');
@@ -25163,7 +25187,7 @@ function syncDialogueStanding(shell) {
   layer.classList.add('is-on');
 
   /* 同一个人不重画（每 700ms render 一次，重画会让图闪烁、也会反复发请求） */
-  if (last === wantName && slot.innerHTML) return true;
+  if (last === wantName && slot.firstChild && slot.__sprStandingUrl === standingUrl) return true;
 
   var html = '';
   try {
@@ -25171,19 +25195,20 @@ function syncDialogueStanding(shell) {
     html = renderStandingChar({ name: wantName, loc: '', doing: '', mind: '', detail: '', source: 'dlg' }, oneFit[0]);
   } catch (e5) { html = ''; }
 
-  /* renderStandingChar 在安全模式 / 找不到图时会返回占位框 —— 旁白页以外也照画，
-     但把占位框里的"点击看详情"藏掉：这一层不吃点击，写了等于骗人。 */
+  
+
   slot.innerHTML = html;
-  /* ★ 半身立绘：清掉行内 fitStyle，让 CSS 全权控制（放大 + 顶部对齐 + 裁下半身） */
+   
   try {
     var _ims = slot.querySelectorAll('[style]');
     for (var _ii = 0; _ii < _ims.length; _ii++) _ims[_ii].removeAttribute('style');
   } catch (e8) {}
+  slot.__sprStandingUrl = standingUrl;
   layer.setAttribute('data-dlg-name', wantName);
   return true;
 }
 
-/* ★ 2026-11-19：回忆模式的宿主桥 —— 别的脚本（27-recall.js）只能通过它来播某一楼。 */
+ 
 function thRecallPlayText(t) { try { DialogueReader.setRawText(String(t || ''), false); return true; } catch (e) { return false; } }
 function thRecallRestore() {
   try {
@@ -25205,20 +25230,20 @@ var DialogueReader = {
   lastGeom: '',
   lastRaw: '',
   setRawText: function(rawText, isGenerating) {
-    /* ★★ 2026-11-16：**第一件事**就是把剧情连携移动的标签换成零宽标记。
-       为什么必须排在最前面：下面整条剥离链（stripNonProse → thStripOutsideBody
-       → v147StripAllTags）会把 <剧情连携移动> 连内容一起删掉，
-       分页器就再也看不到「这个移动发生在第几段」——功能会变成「永远不触发」。
-       换成零宽标记之后，标记跟着文字走，分页时自然落进它原本所在的那一页。 */
+    
+
+
+
+
     try { rawText = thSlExtract(rawText); } catch (eSl) {}
-    /* ★★★ 2026-11-16 23:5x：下面 content 可能被 DOM 文字整片替换（投影模式），
-       U+2063 会丢。丢了就必须靠 thSlFromPageText 的位置兜底，没丢就不许兜底插手。
-       ⚠ 「这一楼产出几条标记」（thSlMarksExpected）**只有 thSlExtract 一个作者**，
-         这里绝不再写一遍 —— 同一个量两套算法就是 bug 的温床。
-       这里只负责把「还没数过正文」的状态复位，真正的计数在 content 定稿之后（见下面）。 */
+    
+
+
+
+
     try { thSlMarksFound = 0; thSlMarksScanned = false; } catch (eMF) {}
-    /* ★ 07:38：只有**模型什么都没返回**（原文 trim 后为空）才算"回空了"。
-       标签缺失是另一回事，不归这条管。 */
+    
+
     try { this._emptyReply = (String(rawText == null ? '' : String(rawText)).trim() === ''); } catch (eER) { this._emptyReply = false; }
     if (this._emptyReply) {
       /* ★ 07:40：回空时把上一次的页清干净，否则页码还显示 1/20 这种上一楼的数据 */
@@ -25229,7 +25254,7 @@ var DialogueReader = {
       this.lastSig = '';
       this.lastSource = '';
     }
-    /* ★ 性能优化卫兵：非生成态且原文与生成状态完全未变时，先检查视口几何，未变则静默返回，避免每 700ms 强制重排 */
+     
     if (!isGenerating && !(TH_NATIVE_PROJECTION && thNativeProjectionMode() === 'beautify') && rawText === this.lastRaw && this.lastSource) {
       var bodyCheck = this.stage ? this.stage.querySelector('.th-gal-dialogue-body') : null;
       var currentGeom = bodyCheck ? dialogueGeomKey(bodyCheck) : '';
@@ -25237,50 +25262,50 @@ var DialogueReader = {
         return;
       }
     }
-    /* ══ ★ v107：**解析器是唯一权威**，DOM 降级为排版等价物 ══════════════
-       v80~v106 的顺序是「先问DOM，拿到就用」—— 这就是「只认 <对话框显示>」
-       一直不生效的真凶：.mes_text 里永远有字，于是模型漏写标签这场故障
-       被完美掩盖，对话框看起来一切正常，格式补全脚本也等不到触发信号。
-       现在反过来：**先问 <对话框显示>，没有就是没有**，一个字都不显示。
-       DOM 那份只在解析器真的取到正文时才用来修换行 nicer，不再决定有无。 */
+    
+
+
+
+
+
     var detect = parseContentWithLayer(rawText);
     var content = detect.text;
-    /* ══ ★ v165i：DOM 旁路必须受「正文标签」约束 ══════════════════════════
-       玩家原话：「正文标签外的其他标签及其内容也完全剔除。」
+    
 
-       原来这里是无条件采信：只要 renderedProseFromDom() 读到超过 24 字，
-       就把 content 整个换成 DOM 的渲染结果 —— 而 .mes_text 里
-       **正文标签之外的一切文字都在屏幕上**（模型多写的说明、别的标签里的字），
-       于是它们被一起读进对话框，看上去就像「标签根本没起作用」。
 
-       现在改成：**只有当整条原文里确实存在一个正文标签时**，才允许用 DOM 修排版；
-       而且采信之前，先要求「DOM 那段文字和标签里的正文高度重合」——
-       重合得上说明 DOM 只是在补换行；对不上说明 DOM 里混着标签外的内容，
-       那就宁可只用解析器给的那份干净正文。
-       ★ 为什么不干脆全禁 DOM：流式生成中 <content> 常常只有半个闭标签，
-         这时 DOM 的换行信息是唯一的排版依据，全禁会把正文挤成一整段。 */
-    /* ★ 和 V147_TEXT_TAGS 同源。以前这里手抄了一份同样的列表，加标签时改一处漏一处，
-       就会出现「解析器认得 <game>、这里却说没有正文标签」的自相矛盾。 */
+
+
+
+
+
+
+
+
+
+
+
+    
+
     var hasBodyTag = false;
     try {
       var _tagAlt = V147_TEXT_TAGS.join('|');
       hasBodyTag = new RegExp('<(?:' + _tagAlt + ')(?=[\\s>])[^>]*>', 'i').test(String(rawText || ''));
     } catch (eTagChk) {}
-    /* ★ 11-14 二次修复：**不再拿 hasBodyTag 当门槛**。
-       上一版改成 hasBodyTag ? 读DOM : ''，只要标签名稍微不对（模型爱写 <正文内容>、
-       <对话正文>、或者干脆忘了写闭标签），hasBodyTag 就是 false，
-       DOM 依旧不读 —— 于是照样报「未检测到正文标签已展示原文」。
-       玩家已经说得很清楚：**有正文就用 DOM 渲染的文本**。
-       现在无条件读 DOM，只是判断标准分两档：
-         · 有正文标签 → 重合度校验（原来的逻辑，防标签外内容混入）
-         · 没认出标签 → 只要 DOM 文本足够长、且这段字确实出现在原文里，就采信。
-       宁可多认一段正文，也不要让玩家对着一句「未检测到正文」发呆。 */
+    
+
+
+
+
+
+
+
+
     var fromDom = renderedProseFromDom();
-    /* ★ 11-14 诊断：把三个数挂到实例上，直接印在对话框左下角那行提示里。
-       玩家不用开控制台 —— 看数字就知道是哪一段断了：
-         原文 0 字        → 这一楼压根没读到文本（楼层元素没找到）
-         原文 N 字 / DOM 0 字 → 楼层读到了，但 DOM 抽取被过滤光了
-         原文 N 字 / DOM M 字 → DOM 有字却没被采用，是重合度校验把它否了 */
+    
+
+
+
+
     try {
       this._diagRaw = String(rawText || '').length;
       this._diagDom = String(fromDom || '').length;
@@ -25296,8 +25321,8 @@ var DialogueReader = {
       })();
     } catch (eDg2) {}
     if (fromDom && !hasBodyTag && !TH_NATIVE_PROJECTION) {
-      /* 无标签时的防呆：DOM 那段开头 18 个字必须真的出现在原始楼层里，
-         否则说明读到的不是这一楼（或混进了界面自身的文字），放弃。 */
+      
+
       var _probe = String(fromDom).replace(/\s+/g, '').slice(0, 18);
       var _rawFlat = String(rawText || '').replace(/\s+/g, '');
       if (!_probe || _rawFlat.indexOf(_probe) < 0) {
@@ -25306,20 +25331,20 @@ var DialogueReader = {
       }
     }
     if (fromDom && (TH_NATIVE_PROJECTION ? true : fromDom.length > 24)) {
-      /* ══ ★ v166【投影】DOM 就是答案，不再让解析器校验它 ══════════════════
-         以前这里有一整套「重合度校验」：拿解析器给的正文去比对 DOM，
-         对不上就否掉 DOM。问题在于 —— 解析器被思维链骗的时候，
-         **被骗的那个结果反过来否掉了正确的 DOM**，推演被念出来、正文消失。
-         玩家原话：「酒馆原生本来就是最优解。」所以投影模式下不再比对，
-         DOM 有字就用 DOM；解析器只在 DOM 完全读不到时兜底。
+      
 
-         保留的唯一前提已经在上面做过：无标签时 DOM 开头 18 字必须真的出现在原文里
-         （那是防「读错楼层 / 读到界面文字」，不是猜正文）。
-         TH_NATIVE_PROJECTION 置 false 可整体退回旧行为。 */
+
+
+
+
+
+
+
+
       if (TH_NATIVE_PROJECTION) {
-        /* ★★ 2026-11-25（作者：35 页瞬间变 10 页全对白）：游戏版壳把楼层 display:none，
-           DOM 投影读隐藏楼层不可靠（丢了旁白、只剩对白）⇒ 楼层 display:none 时改用
-           原始消息解析 detect.text（来自 chat 原文，稳定、含旁白+对白），不用 DOM 投影。 */
+        
+
+
         var _floorHidden = false;
         try {
           var _lm = latestAiMesEl(getDoc());
@@ -25334,8 +25359,8 @@ var DialogueReader = {
         }
         try { window.__thDomAccepted = { dom: String(fromDom).length, parsed: String(detect.text || '').length, floorHidden: !!_floorHidden }; } catch (eAcc) {}
       } else {
-      /* 重合度校验：DOM 版与解析器版，取较短的那份做子序列比对。
-         只要 DOM 里多出超过 20 字「解析器没有的东西」，就判定它混进了标签外的内容。 */
+      
+
       var okDom = true;
       try {
         var a = content.replace(/\s+/g, '');
@@ -25353,11 +25378,11 @@ var DialogueReader = {
           var extra = Math.max(0, longer.length - shorter.length);
           /* 重合度 < 0.93 或多出 20 字以上 → DOM 里有标签外的内容，不用它 */
           if (ratio < 0.93 || extra > 20) okDom = false;
-          /* ★ 18:18：逐字符「按顺序出现过」这个判据太松 —— 一大段推演里也凑得出
-             正文那十几个字，ratio 能到 1.0；而推演被 DOM 裁短后 extra 可能 <20，
-             于是 DOM 那份推演反倒盖掉了解析器给的正确正文（现场就是这个现象）。
-             补一条硬门槛：正确正文的开头必须作为**连续子串**真的出现在 DOM 文本里。
-             万一因此误拒，只是退回 parse（内容仍对，少一点 DOM 排版），不会念推演。 */
+          
+
+
+
+
           var _probe2 = a.slice(0, Math.min(10, a.length));
           if (_probe2.length >= 4 && b.indexOf(_probe2) < 0) okDom = false;
         }
@@ -25366,80 +25391,80 @@ var DialogueReader = {
         content = fromDom;
         this.lastSource = 'dom';
       } else {
-        /* ★ 11-14 修正：这里以前写 'raw'，于是**已经正常解析出正文**的楼层
-           也被打上「未检测到正文标签已展示原文」的标签 —— 玩家看到的
-           就是「明明在放正文，却说你没检测到正文」。
-           这一支的真实语义是：解析器有结果，只是 DOM 那份不干净、没采用。
-           所以标 'parse'（提示条显示「解析」），不是 'raw'。 */
+        
+
+
+
+
         this.lastSource = 'parse';
         try { window.__thDomRejected = { ratio: 'low', dom: String(fromDom).length, raw: content.length }; } catch (eRej) {}
       }
       }
     } else {
-      /* ★ 三分语义：dom / parse / raw
-         · dom   → DOM 渲染结果（最干净，换行最准）
-         · parse → 解析器拿到了正文，但 DOM 没读到（预设把正文包进带 class 的 div，
-                   isInjectedEl 一刀切成注入物剔光了）。**内容仍是对的**，只是没吃到 DOM 的排版。
-         · raw   → 两者都没有，走「整层原文全展示」的兜底。
-         以前这里把 parse 也标成 raw，玩家看到 TXT 就以为在跑兜底原文 —— 其实不是。 */
+      
+
+
+
+
+
       this.lastSource = content ? 'parse' : 'none';
     }
-    /* ⛔ ★★ 2026-11-25 撤销「锚点前文字当推演前缀」的剔除（作者：人物说话直接消失、被剔除在对话框）：
-       上一版在这里用 thThinkPrefixFromRaw(rawText) 取「正文锚点之前的所有可见文字」当推演前缀，
-       再 thTrimThinkPrefixFromDom 从 content 开头剔掉。**判据本身是错的**——
-       真实消息里人物对白经常写在 <content> 锚点之前，于是整段对白被当成推演前缀剔光
-       ⇒ 对话框里人物对白直接消失。
-       孤立闭合推演尾巴改由「thStripOrphanThinkFromClone（clone 层，只在含 think 闭合的注释前剔裸文本）」
-       这条精准路径处理，它不会碰到正常对白。这套位置判据彻底不再使用。 */
-    /* ★★★ 2026-11-16 23:5x：content 到这里才算定稿（可能已被 DOM 那份整片替换）。
-       现在数一遍「标记还在不在」：
-         · 还在 ⇒ 走老路（按第几个标记数），兜底不许插手；
-         · 全丢 ⇒ 走位置兜底 thSlFromPageText。
-       这一步必须放在 content 定稿之后、分页之前。 */
+    
+
+
+
+
+
+
+    
+
+
+
+
     try {
       thSlMarksFound = thSlCountMarks(content);
       thSlMarksScanned = true;
     } catch (eMFC) { thSlMarksFound = 0; thSlMarksScanned = false; }
-    /* ★★★ 2026-11-17：**位置基准必须搬回 content**（第五个真凶）。
-       TH_SL_POS[i] 是「标记在 rawText 前缀里有多少可见字」，而 rawText 前面还挂着
-       一整段思考前言 + `<content>` 的标签字；分页与 thSlPendingOffset 用的却是
-       content（纯正文）。两个基准差着那段前言 ⇒ 实测 pos=[40,58] 而正文才 20 多字
-       ⇒ thSlFromPageText 里 `p > end` 第一句就 break ⇒ **人一步都不动**。
-       搬法：thSlExtract 记过每个标记旁边的锚点文字，这里在 content 里 indexOf 找回来。
-       ⚠ 只在**标记真丢了**时才搬（thSlMarkAvailable 判 false）：
-         标记还在时位置本来就对，再搬一次是给对的数动刀；
-         而且那时走的是按个数数的老路，TH_SL_POS 根本没人读。 */
+    
+
+
+
+
+
+
+
+
     try {
       if (thSlMarksExpected > 0 && thSlMarksFound < thSlMarksExpected) {
         thSlAlignToContent(content);
       }
     } catch (eAlign) {}
-    /* ★ v82：识别到第几层不再弹任何提示。踩到第几层是脚本自己的事，
-       玩家想回看原始楼层，点按钮栏那颗「🕘 历史」就行。 */
+    
+
     if (!content) {
-      /* ══ 兜底：检测不到正文白标签 → 原文整段铺满半屏，不分页 ══════════
-         玩家的要求：「当检测不到正文白标签，直接自动铺满游戏界面的一半高度，
-         完全显示原文，不再分页。」
-         和 v110「没标签一个字都不许留」不冲突：v110 防的是**上一楼的残留
-         pages 串到这一楼**，这里用的是这一楼自己的 rawText，来源清楚。
-         isGenerating 时不做 —— 流式还没写完，每 700ms 铺一次会抖成筛子。 */
-      /* ★ 幂等 + 楼层锁：同一楼只要进过兜底，就一直兜底。
-         上一版没做这个，结果 parseContentWithLayer 在同一楼里时灵时不灵，
-         兜底把 pages 设成 [整段]（1/1）、下一拍正常分页又按段切成 1/26，
-         两边每 700ms 抢一次 → 页码在 1/1 和 1/26 之间鬼畜。 */
+      
+
+
+
+
+
+      
+
+
+
       var _fbText = '';
-      /* ★★ 2026-11-19 作者：「投影还是不行，还是显示隐藏的正则」。
-         真因：DOM 投影失败时这里会退回**原文整段**，
-         而原文里被酒馆正则隐藏的标签一个不少全在 ⇒ 它们就跑出来了。
-         现在：原生投影模式下**不许走这条兜底**，宁可空着也不放隐藏内容。 */
-      /* ★ 2026-11-19 18:4x：作者查出真因是他自己的隐藏正则没开 ——
-         那之前为此禁掉的「原文兜底」就没必要了，恢复：
-         投影真读不到时，宁可铺原文（作者一贯的硬要求），也不给一个空框。 */
+      
+
+
+
+      
+
+
       try { _fbText = compactProse(sanitizeRawProse(String(rawText || ''))); } catch (eFb) { _fbText = ''; }
-      /* ★ v1.29 兜底二重保险：sanitizeRawProse 里带着「正文锚点裁切」，
-         万一它把整段都判成思维链、返回空串，这里再退一步用**原始原文**。
-         作者的硬要求是「检测不到正文标签时展示原文」——
-         那就宁可把思维链也一起摊开给玩家看，也绝不能给他一片空白或者一句故障说明。 */
+      
+
+
+
       if (!_fbText) {
         try {
           var _fbBare = String(rawText || '')
@@ -25449,10 +25474,10 @@ var DialogueReader = {
           _fbText = compactProse(_fbBare);
         } catch (eFbBare) {}
       }
-      /* ★ v1.29：**去掉 `&& !isGenerating`**。
-         原来流式生成期间检测不到标签就一路清空 + return，玩家在整段生成过程中
-         看到的是一个空框（或者那句故障说明）。现在流式也照铺，
-         靠下面的 _fbDone 幂等锁防止每 700ms 重排抖动。 */
+      
+
+
+
       if (_fbText) {
         var _fbSig = 'fb|' + _fbText.length + '|' + _fbText.slice(0, 24) + '|' + _fbText.slice(-24);
         this._fbFloor = String(rawText || '');
@@ -25475,33 +25500,33 @@ var DialogueReader = {
         try { this.render(); } catch (eFb3) {}
         return;
       }
-      /* ══ ★ v110 真凶修复：**没有 <对话框显示> 就没有正文，一个字都不许留** ══
-         以前这里只 `this.isOpen = false; this.render();`，**从不清this.pages**。
-         于是 this.pages 作为「跨楼层残留状态」活了下来：
-           ① 有标签的楼 → pages 填好
-           ② 没标签的新楼 → content 空 → isOpen=false，但**旧 pages 原地保留**
-           ③ 点底部「📜 对话框」→ reopen() 看到 pages.length > 0
-              → isOpen=true; render() → **上一楼的旧正文被重新画出来**
-         这就是「没有 <对话框显示> 照样能读到字」的真正来源。 */
+      
+
+
+
+
+
+
+
       this.pages = [];
       this.speakers = [];
       this.currentIndex = 0;
       this.lastSig = '';
       this.lastSource = '';
       if (!isGenerating) {
-        /* ══ ★ v119 真凶修复：**这里绝不许 isOpen = false** ══════════════════
-           用户原话：「识别不到<对话框显示>标签时，点击对话框，对话框显示了那些内容，
-                     但是瞬间关掉，点开，刚看1秒不到又关掉」
-           根因就是这个分支：它每 700ms 被 updateContainer → setRawText 跑一次，
-           而 v115 的设计是「没标签也照常开框，框里告诉他为什么」。
-           于是开框的人（点对话框 / 📜 按钮 / reopen）和关框的人（这个心跳）
-           **是两拨人，谁也没让着谁** —— 玩家看到的就是闪一下、再点开、再被关掉。
+        
 
-           现在的分工（唯一口径）：
-             · 清 pages → 这个分支的职责，雷打不动（v110）
-             · 开框 / 关框 → **玩家的**，这个分支一个字都不许碰（v119）
-             · 玩家开着框但这一楼没正文 → 必须把说明条挂上，别让他对着空框发呆
-               （玩家自己关掉的框不主动弹说明，否则等于替他开框） */
+
+
+
+
+
+
+
+
+
+
+
         if (this.isOpen) {
           try { showDialogueBrokenNote(); } catch (eNote1) {}
         }
@@ -25509,8 +25534,8 @@ var DialogueReader = {
       }
       return;
     }
-    /* ★ 楼层锁：这一楼已经进了兜底（_fbFloor 同一串原文）→ 正常分页不许抢回来。
-       解析器对同一楼的判定会飘（流式尾巴、标签半截），不锁就会一直打架。 */
+    
+
     if (this._fbFloor && this._fbFloor === String(rawText || '') && this._fbSig) {
       return;
     }
@@ -25521,27 +25546,27 @@ var DialogueReader = {
       if (_okShell) _okShell.classList.remove('th-gal-dlg-fallback');
     } catch (eOk) {}
 
-    /* ★ v87：每次进来先把对话框的高度按当前视口写死（进出全屏 / 拉窗口 / 换高度档位都跟着变） */
+     
     try {
       var shellFit = getDoc().querySelector('#th-gal-shell-root');
       if (shellFit) fitDialogueStage(shellFit);
     } catch (eFit) {}
-    /* ★ v42：正文一个字都没变就什么都别做。
-       以前每 700ms 无条件重排 + render，是「卡」和「翻页被赶回去」的直接原因。 */
+    
+
     var _nativeShowHtml = (TH_NATIVE_PROJECTION && thNativeProjectionMode() === 'beautify') ? String(TH_LAST_NATIVE_HTML || '') : '';
     var _nativeHtmlSig = _nativeShowHtml
       ? (_nativeShowHtml.length + '|' + _nativeShowHtml.slice(0, 96) + '|' + _nativeShowHtml.slice(Math.floor(_nativeShowHtml.length / 2), Math.floor(_nativeShowHtml.length / 2) + 96) + '|' + _nativeShowHtml.slice(-96))
       : '';
     var sig = content.length + '|' + content.slice(0, 24) + '|' + content.slice(-24) + (_nativeShowHtml ? '|native-html|' + _nativeHtmlSig : '');
-    /* ★ v87：正文没变还不够，几何也得没变。全屏 / 拉窗口 / 换字号之后视口变了，
-       旧的页是按旧尺寸切的，放进新尺寸里就是一小块（看着扁）或者一大坨。
-       几何指纹变了就重切一次，跟正文变了一样对待。 */
-    /* ★ 05:42 真凶：这里原来写的是 `var geomKey = body ? ... : ''`，
-       而 `var body` 是在**下面几十行之后**才声明的 —— var 提升让这里的 body 是
-       undefined，于是 geomKey 永远是 ''，"几何变了"永远为 false。
-       结果：改字号、改框高、进出全屏，页都按第一次的尺寸切，永远不重切。
-       （这就是「框变高了，字还是那么几行」的根因，跟分页算法本身无关。）
-       现在先把壳和 body 查出来，再算指纹。 */
+    
+
+
+    
+
+
+
+
+
     var _sh0 = null, _bd0 = null;
     try { _sh0 = getDoc().querySelector('#th-gal-shell-root'); } catch (eSH) {}
     try { _bd0 = _sh0 ? _sh0.querySelector('.th-gal-dialogue-body') : null; } catch (eBD) {}
@@ -25558,26 +25583,26 @@ var DialogueReader = {
     var shell = _sh0 || getDoc().querySelector('#th-gal-shell-root');
     var body = _bd0 || (shell ? shell.querySelector('.th-gal-dialogue-body') : null);
     var keep = this.isOpen ? this.currentIndex : 0;
-    /* ★★★ 2026-11-18 20:0x 作者原话：
-       「推进后接收到新的正文后，对话框当前页数会停留在上次翻页的位置，也就是我刚好
-         看到最后，然后新正文接收了，所以直接从上次看的页数接着看，也就是直接跳过
-         一大半，很容易误导玩家，以为没接收正文」。
-       ── 根因 ────────────────────────────────────────────────────────
-       下面 `first` 只在「从没排过页」（lastSig 为空）时为真 —— 新一楼进来时它为假，
-       于是 `Math.min(keep, pages.length-1)` 把**上一楼翻到的页码**原样搬过来。
-       玩家刚看完第 12 页，新正文有 20 页 ⇒ 直接落在第 12 页，前面 11 页全跳过。
-       ── 判据 ────────────────────────────────────────────────────────
-       看正文**开头是否同一段**：
-         · 开头 40 字相同 = 同一楼在流式增长 ⇒ 保留玩家翻到的页（这是原来那条好行为）
-         · 不同 / 变短 = 新一楼 ⇒ 回第 1 页
-       用开头比对而不是比长度：流式增长时开头永远一致；换楼时开头几乎不可能撞。 */
+    
+
+
+
+
+
+
+
+
+
+
+
+
     var _prevTxt = String(this._lastContent || '');
     var _sameReply = !!_prevTxt && content.length >= _prevTxt.length
       && content.slice(0, 40) === _prevTxt.slice(0, 40);
     if (!_sameReply) keep = 0;
 
-    /* ★ 2026-11-19：显示美化模式 = 投影安全化后的 Tavern 可见 DOM，整楼一页、框内滚动。
-       不再重新猜标签/对白结构，也不要求 <content>；剔除美化模式仍用 DOM 文字走现有分页器。 */
+    
+
     if (_nativeShowHtml) {
       this.pages = [TH_NATIVE_PAGE_TOKEN];
       this.speakers = [''];
@@ -25602,13 +25627,13 @@ var DialogueReader = {
     /* 新的一条正文才回到第一页；生成中正文只会往后长、页只会变多，保留用户翻到的页 */
     this.currentIndex = (first || !_sameReply) ? 0 : Math.min(keep, pages.length - 1);
     this._lastContent = content;
-    /* ★ 07:26：以前这里无条件 isOpen = true。于是点选项 / 切场景 / 我那个自纠重排，
-       只要重切一次页，玩家关掉的框就被强行弹回来。
-       现在：玩家亲手关过（_userClosed）就不再自动开。 */
+    
+
+
     if (!this._userClosed) this.isOpen = true;
     this.render();
   },
-  /* ★ v87：外部（比如全屏脚本、窗口 resize）说「尺寸变了」，就把指纹清掉重排一次 */
+   
   refit: function() {
     this.lastGeom = '';
     try { if (this.lastRaw) this.setRawText(this.lastRaw, false); } catch (e) {}
@@ -25616,21 +25641,21 @@ var DialogueReader = {
   reopen: function() {
     /* 玩家主动要开 → 解除"手关"锁 */
     this._userClosed = false;
-    /* ★ 11-14：**先信自己手里的**。
-       下面那段会用 getMsgRawText 再判一次「这一楼有没有正文」，可它跟真正渲染用的
-       getLatestAIRawText 不是同一个来源 —— 渲染明明有字，它读到空，于是把
-       this.pages 清掉，玩家关一次再打开就看到空框。
-       手里已经有页、且来源不是兜底原文，就直接展开，不再重判。 */
+    
+
+
+
+
     if (this.pages && this.pages.length && this.lastSource && this.lastSource !== 'raw') {
       this.isOpen = true;
       this.render();
       return;
     }
-    /* ★ v110：**不信任 this.pages** —— pages 非空只说明「某一楼曾经有过正文」，
-       不代表「当前这一楼有正文」。所以这里回到原始契约上再判一次：
-       当前这一楼没有 <对话框显示> 就不许展开，一句都不许显示。
-       （双保险：上一处已经清了 pages，这里再挡一次，
-         防止将来有人在别处给 pages 赋值时又漏回来。） */
+    
+
+
+
+
     try {
       var _idx = getLatestAIMessageIndex();
       var _raw = getMsgRawText(_idx);
@@ -25639,10 +25664,10 @@ var DialogueReader = {
         try { _rawHasBody = !!renderedProseFromDom(); } catch (eDomOpen) {}
       }
       if (!_rawHasBody) {
-        /* ★ 2026-11-21：没有正文标签 ≠ 没有内容。
-           先把上一楼的旧 pages 清干净（契约不越权），再把这一楼自己的原文
-           交给 setRawText 的兜底铺进对话框 + 挂「已展示原文」提示条；
-           只有真·回空（原文一个字都没有）才留空框。格式补全已下架，不再弹面板。 */
+        
+
+
+
         this.pages = [];
         this.speakers = [];
         this.currentIndex = 0;
@@ -25658,10 +25683,10 @@ var DialogueReader = {
         return;
       }
     } catch (eR) {
-      /* 读不到原文就不信任残留，宁可不显示。
-         ★ v112：但也不能静默 —— 玩家点了按钮必须有反馈，
-         否则「点了没反应」和「点了正常收起」在体感上完全一样，
-         下次还会误判成修复没生效。 */
+      
+
+
+
       this.isOpen = true;
       showDialogueBrokenNote();
       this.render();
@@ -25669,8 +25694,8 @@ var DialogueReader = {
     }
     try { hideDialogueBrokenNote(); } catch (eHN) {}
     if (this.pages.length === 0) {
-      /* ★ v112：标签在、但 pages 空（例如 setRawText 走了性能静默返回）。
-         先自己重新解析一次原文再决定，**绝不静默跳过**。 */
+      
+
       try { this.setRawText(getMsgRawText(getLatestAIMessageIndex()), false); } catch (eRR) {}
     }
     if (this.pages.length > 0) {
@@ -25679,8 +25704,8 @@ var DialogueReader = {
       this.isOpen = true;
       this.render();
     } else {
-      /* ★ 2026-11-21：格式补全已下架 —— 没有正文时不再把玩家送进补全面板。
-         原文兜底由 setRawText 负责；这里只把对话框打开，让玩家看到真实状态。 */
+      
+
       this.isOpen = true;
       this.render();
     }
@@ -25719,27 +25744,27 @@ var DialogueReader = {
     var prevBtn = shell.querySelector('.th-gal-dialogue-prev');
     var topBtn = shell.querySelector('.th-gal-dialogue-top');
     if (!stage || !body) return;
-    /* ★ 22:58：**只改这一处就能保证生效**。
-       以前这里调 syncDialogueBtn() —— 它是 setupInteractions 的闭包函数，
-       在 render 作用域里根本不存在，抛 ReferenceError 被 catch 吞掉，等于没调。
-       现在直接在外壳上切状态类，CSS 负责隐藏，不依赖任何闭包变量或节点引用。 */
-    /* ══ ★★ 2026-11-18 作者要求：**回空时也要把对话框显示出来** ═══════════
-       原话：「回空时也要显示对话框，而不是默认关着，并且回空时必须显示那句回空了，
-               而不是直接忽视回空然后对话框去显示上一楼正文，这样子会很误导玩家。」
+    
 
-       ── 为什么以前会「默认关着」──
-       两个原因叠在一起：
-         ① 玩家**手关过**框（_userClosed = true）之后，下面 `if (!this.isOpen)`
-            第一句就把 stage 藏了并 return —— 回空的红字根本没机会画；
-         ② 玩家正常推进（框开着）时，`isOpen` 是 true，能进到空回复分支，
-            但那分支里又写了一次 `if (this._userClosed) { stage.hidden; return; }`，
-            等于同一个判据在两个地方各挡一次。只要他这一局关过一次框，
-            从此以后**所有**回空都看不见。
-       ── 现在 ──
-       把「回空」放在「框开没开」之前判：这一楼一个字都没有 = 必须让他看见，
-       不管他之前关过几次框。**但不改 _userClosed 本身** ——
-       手关锁仍然有效，下一楼有正文时照样尊重他的选择，不会变成「关不掉的框」。
-       （这条只对「回空」这一个状态破例，因为它不是"你有正文可读"，而是"这一楼废了"。） */
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (this._emptyReply && this.pages.length === 0) {
       this.isOpen = true;
       try { shell.classList.add('is-dialogue-open'); } catch (eEmptyOpen) {}
@@ -25750,10 +25775,10 @@ var DialogueReader = {
     var _noteOn = false;
     try { _noteOn = !!getDoc().getElementById(DLG_BROKEN_NOTE_ID); } catch (eNote0) {}
     if (!this.isOpen) {
-      /* ★ v119：这里**不再撤说明条**。
-         以前第一句就是 hideDialogueBrokenNote()，于是"关框"和"撤解释"被绑在一起：
-         心跳把框关掉的那一瞬间，玩家连"为什么没字"都看不到，只剩一个空壳在闪。
-         现在说明条只跟着「框开没开」走（render 的各分支自己决定），关框不再顺手动它。 */
+      
+
+
+
       stage.setAttribute('hidden', '');
       /* ★ v116：框关了，说话立绘也收，现场立绘还原 */
       try { syncDialogueStanding(shell); } catch (eDS1) {}
@@ -25761,25 +25786,25 @@ var DialogueReader = {
       if (setupInteractions.syncDialogueBtn) setupInteractions.syncDialogueBtn();
       return;
     }
-    /* ★ v119：框开着、这一楼又没正文 → 说明条必须在。
-         render 是被多处调用的（翻页、心跳、切场景、换字号），
-         玩家开着框却看到一片空白的情况必须在这里兜住，不能指望调用方记得挂。 */
-    if (this.pages.length === 0 && this._emptyReply) {
-      /* ══ ★★ 2026-11-18 作者要求：**回空必须显示，且必须显示「回空了」那一句** ══
-         原话：「回空时也要显示对话框，而不是默认关着，并且回空时必须显示那句回空了，
-                 而不是直接忽视回空然后对话框去显示上一楼正文，这样子会很误导玩家。」
+    
 
-         ── 旧写法（两个错，都要去掉）──
-           ① `if (this._userClosed) { stage.hidden; return; }`
-              ⇒ 玩家手关过一次框，以后所有回空都静默 —— 他看不到「回空了」，
-                只会以为脚本卡住了，反复点推进。
-           ② 上面 render 开头那句同样有一段手关判断（本轮已改）。
-         ── 现在 ──
-         回空 = 这一楼彻底废了，**这个提示必须让玩家看见**，手关锁对它无效。
-         `_userClosed` 本身不动（下一楼真有正文时照样尊重玩家关框），
-         所以不会变成关不掉的框。
-         ⚠ `pages` 在 setRawText 的空回复分支里已经清空（这是它清空的唯一理由），
-           所以走到这里绝不会画出上一楼正文 —— 那正是作者说的「很误导玩家」。 */
+
+    if (this.pages.length === 0 && this._emptyReply) {
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       stage.removeAttribute('hidden');
       this.isOpen = true;
       try { hideDialogueFallbackNote(); } catch (eFbEH) {}
@@ -25810,8 +25835,8 @@ var DialogueReader = {
       try { hideDialogueBrokenNote(); showDialogueBrokenNote(); } catch (eReNote) {}
       syncChoiceOverlayWithDialogue(false);
       if (setupInteractions.syncDialogueBtn) setupInteractions.syncDialogueBtn();
-      /* ★ 07:38：**只有原文完全为空**才出这行红字（模型什么都没返回）。
-         标签缺失 / 解析不出正文 都走原来的说明条，不混在一起。 */
+      
+
       try {
         if (this._emptyReply) {
           body.innerHTML = '<div style="color:#ff6b6b;font-weight:700;font-size:12.5px;line-height:1.8;letter-spacing:.02em;">'
@@ -25827,9 +25852,9 @@ var DialogueReader = {
     stage.removeAttribute('hidden');
     /* ★ 2026-11-21：走正常正文路径 → 撤掉「已展示原文」提示条 */
     try { hideDialogueFallbackNote(); } catch (eFbHN) {}
-    /* ★ v115：有正文要画 → 说明条必须撤掉。
-       它挂在 stage 上、不在 body 里，不清的话会叠在新正文上面赖着不走。
-       （重 roll 出新楼走的是 setRawText → 本函数，根本不经 reopen()。） */
+    
+
+
     try { hideDialogueBrokenNote(); } catch (eBN2) {}
     /* ★ 框高每次显示都按当前档位重写一次 */
     try { fitDialogueStage(shell); } catch (eFit2) {}
@@ -25839,54 +25864,54 @@ var DialogueReader = {
     if (setupInteractions.syncDialogueBtn) setupInteractions.syncDialogueBtn();
     var curPageText = this.pages[this.currentIndex] || '';
     var _isNativeProjection = (curPageText === TH_NATIVE_PAGE_TOKEN && !!this._nativeProjectionHTML);
-    /* ★★ 2026-11-16：**剧情连携移动** —— 翻到这一页，人就跟着这一页的剧情走到位。
-       顺序很重要：
-         ① 先按这一页的标记切场景（背景立刻换）
-         ② 再把标记从显示文字里剥掉（标记本身绝不能出现在对话框里）
-       放在「渲染正文」之前，玩家看到的是「背景已经变了、这一页的字才出来」，
-       这就是作者要的镜头感：下车 → 停车场 → 生鲜区，一页一个镜头。
-       ⚠ 标记不带序号，所以要先数「前面几页一共有几个标记」，才定位得到这一页是第几条。 */
+    
+
+
+
+
+
+
     try {
       var _slBase = 0;
       for (var _slI = 0; _slI < this.currentIndex; _slI++) _slBase += thSlCountMarks(this.pages[_slI]);
-      /* ★★★ 2026-11-16 23:5x：**同时算一份「可见字偏移」**。
-         投影模式下 content 被 DOM 文字整片替换，U+2063 标记全丢，
-         上面那句 _slBase 数出来恒为 0、页里也没有标记 ⇒ thSlFromPage 找不到指令
-         ⇒ 切场景和写变量都不执行 = 「人都没过去」。
-         偏移这份不依赖标记，只依赖「前面几页一共多少可见字」，
-         交给 thSlFromPageText 反查第几条指令。两份都算，谁在就用谁。 */
+      
+
+
+
+
+
       try {
         var _slOff = 0;
         for (var _slJ = 0; _slJ < this.currentIndex; _slJ++) _slOff += countVisible(this.pages[_slJ]);
         thSlPendingOffset = _slOff;
       } catch (eOff) { thSlPendingOffset = 0; }
-      /* ★ 2026-11-21：原生投影整楼一页（token）⇒ 按最后一条指令落位，见 thSlApplyLast 的注释。 */
+       
       if (_isNativeProjection) thSlApplyLast();
       else thSlApplyForPage(curPageText, this.currentIndex, _slBase);
     } catch (eSlA) {}
     try { curPageText = thSlStripMarks(curPageText); } catch (eSlS) {}
-    /* ★ 11-14 05:25：**渲染前再剥一次换行**。
-       thJoinLines 只在「旁白单位」那条路上做了拼接，走 HTML/LCS 或单句分页时
-       文本里仍然带着 \n —— 于是框很宽却一句一行，下面空一大片，还容易溢出。
-       这里把「单个换行」直接删掉（中文不需要空格），连续两个换行才算分段。
-       ★ 2026-11-18：改成调 galNormNl —— 分页测算用的是**同一个函数**。
-         以前这里手写一份、分页那边手写一份，改一边忘一边 ⇒ 框底空一行。 */
+    
+
+
+
+
+
     try {
       var _pg = String(curPageText);
       if (_pg.indexOf('\n') >= 0 && !/^\s*\{/.test(_pg)) {
         curPageText = galNormNl(_pg);
       }
     } catch (eJp) {}
-    /* LCS：放行模式把正文里的 <style> 提到 <head>（CSS 不进消息 DOM，绕开酒馆净化） */
+     
     try { lcsInjectFloorCss(curPageText); } catch (eCss) {}
-    /* ★ 原生投影（显示美化）：传入的是 thNativeProjection() 白名单净化后的 HTML，
-       脚本/事件/外链 CSS/插件控件均已去掉；直接投到对话框内，不经过正文标签解析。 */
+    
+
     if (_isNativeProjection) {
       body.innerHTML = '<div class=\"th-gal-native-projection\">' + this._nativeProjectionHTML + '</div>';
     } else if (/<\s*[a-z][a-z0-9]*(\s[^>]*)?>/i.test(curPageText)) body.innerHTML = curPageText;
     else body.textContent = curPageText;
-    /* ★ v90：渲完实测一下到底溢没溢。溢了就收紧分页容量、240ms 后重排一次，
-       直到每页真能装得下（惩罚封顶 30%，不会无限收敛，也不会抖）。 */
+    
+
     try {
       var _bEl = body;
       requestAnimationFrame(function () {
@@ -25914,16 +25939,16 @@ var DialogueReader = {
       });
     } catch (e2) {}
     /* ★ 名牌：说话的人写在对话框左上角；旁白页藏起名牌 */
-    /* ★★★ 2026-11-18 21:5x：作者「玩家说话为什么显示 #，哪怕没填也给我显示你，填了就老实显示名字」。
-       根因：正文约定 {{user}} 说话写「井号花括号」，解析器把井号当成说话人名字，
-       名牌就照抄了一个井号。这里统一过一道映射：井号 / user / {{user}} / 你 ⇒ 玩家名（没填就是「你」）。 */
+    
+
+
     var nameEl = shell.querySelector('.th-gal-dialogue-name');
     if (nameEl && _isNativeProjection) {
       nameEl.setAttribute('hidden', '');
     } else if (nameEl) {
       var sp = thSpeakerLabel((this.speakers && this.speakers[this.currentIndex]) || '');
-      /* ★ 选定的显示方式（A：名牌 + 单句）：
-         台词页 → 名牌显示说话人；旁白页 → 名牌显示「...」（不藏起来）。 */
+      
+
       if (sp) {
         nameEl.textContent = sp;
         nameEl.style.opacity = '1';
@@ -25935,29 +25960,29 @@ var DialogueReader = {
       }
       nameEl.removeAttribute('hidden');
     }
-    /* ★ v116：说话立绘 —— 就在这里刷，因为名牌刚刚用的是**同一个** sp，
-       两处读同一个 sp 才不会出现"名字写着 A、站着的是 B"（铁律：判据必须单一）。 */
+    
+
     try { syncDialogueStanding(shell); } catch (eDS4) {}
     if (indicator) {
-      /* ★ v94：把「正文从哪条路进来的」直接写在页码后面，不用开控制台就能看。
-           DOM = 酒馆渲染后的 DOM（机制判据跑了）；TXT = 原始聊天文本（三层解析兜底）。
-           看到 TXT 就说明 DOM 没读到（这才是思维链漏进来的入口）。 */
+      
+
+
       var srcTag = '';
       var diag = null;
       try { diag = window.__thProseDiag; } catch (eDg) {}
       try {
-        /* ★ 2026-11-18：**玩家界面上不再显示「解析」两个字**（作者要求）。
-           它是给排查用的内部来源标记，玩家看到只会以为"还有别的东西没解析完"。
-           现在页数旁边只留一个干净的「1 / N」；真正的来源信息全在 title 里，
-           要查的人把鼠标停上去（或看控制台）就能拿到，界面不再占字。 */
+        
+
+
+
         var src = this.lastSource === 'dom' ? 'DOM' : '';
         if (src) {
           srcTag = ' · ' + src;
           if (diag && diag.fallback) srcTag += '⚠';
         }
       } catch (eTag) {}
-      /* ★ 兜底的话放页数左边：玩家第一眼要先知道「这楼没标签、看到的是原文」，
-         而不是先看到 1/1 再自己猜为什么只有一页。正常来源的标记仍挂右边。 */
+      
+
       var _pgTxt = (this.currentIndex + 1) + ' / ' + this.pages.length;
       indicator.textContent = (this.lastSource === 'raw')
         ? ('未检测到正文标签已展示原文 · ' + _pgTxt)
@@ -25977,23 +26002,23 @@ var DialogueReader = {
     if (prevBtn) {
       prevBtn.style.visibility = (this.currentIndex > 0) ? 'visible' : 'hidden';
     }
-    /* ★ v120：回顶 —— 已经在第一页就藏起来（没得回，留着只会让人以为能点）。
-         「藏」用 hidden 而不是 visibility：它比上页更靠左，留着位置会空一块。 */
+    
+
     if (topBtn) {
       if (this.currentIndex > 0) topBtn.removeAttribute('hidden');
       else topBtn.setAttribute('hidden', '');
     }
 
-    /* ★ v42：这是正文在带路，不是玩家在走 ， 不扣精力也不走时间，但要存位置。
-       ★ v49：改走 applyPageLocationTag，跟 updateContainer 用同一道闸，
-       否则翻页每渲染一次就重新认一次标签，照样把人拽回去。 */
+    
+
+
     applyPageLocationTag(checkPageLocationTag(curPageText));
   }
 };
 
-/* ★ v28：对话框与选项的联动总闸。
-   allowShow = true  → 对话框已收起，把选项放回来
-   allowShow = false → 对话框正开着，把选项挤掉 */
+
+
+
 function syncChoiceOverlayWithDialogue(allowShow) {
   var shell = getDoc().querySelector('#th-gal-shell-root');
   if (!shell) return;
@@ -26008,10 +26033,10 @@ function syncChoiceOverlayWithDialogue(allowShow) {
     return;
   }
 
-  /* ★ v29 修 bug：以前这里无条件 renderChoiceOverlay()，
-     而 updateContainer 每 700ms 就会走一次 DialogueReader.render()，
-     于是用户刚点 ✕ 收起，下一秒又被还原出来。
-     现在只有当「是对话框收起来的」才还原。 */
+  
+
+
+
   if (overlay.getAttribute('data-suppressed') === '1') {
     overlay.removeAttribute('data-suppressed');
     if (typeof setupInteractions.renderChoiceOverlay === 'function') {
@@ -26020,10 +26045,10 @@ function syncChoiceOverlayWithDialogue(allowShow) {
       overlay.removeAttribute('hidden');
     }
   }
-  /* ★ v120：选项面板显隐变了 → 右下角那颗「打开关掉的选项」跟着变。
-     放在这里是因为本函数是「对话框收放」的总闸，
-     对话框一收、选项被还原出来的那一刻，按钮必须当场消失，
-     否则会出现「选项开着、右下角还挂着『打开关掉的选项』」这种自相矛盾的画面。 */
+  
+
+
+
   try {
     if (typeof setupInteractions.syncChoiceRecall === 'function') setupInteractions.syncChoiceRecall();
   } catch (eSR) {}
@@ -26051,10 +26076,10 @@ function setupGlobalDialogueShield() {
     return false;
   }
 
-  /* ══ ★ v120：全局盾也要放行交互控件 ══
-     原因同上：`e.detail > 1` 会把「快速连点翻页」当成双击全部掐掉。
-     这里只挡**场景图/背景**上的多击（v35 的本意：别让双击穿透到酒馆弹改消息铅笔），
-     按钮、对话框、选项、面板一律放行 —— 连点多快就翻多快。 */
+  
+
+
+
   function isInteractiveTarget(t) {
     if (!t || !t.closest) return false;
     try {
@@ -26101,46 +26126,46 @@ function setupGlobalDialogueShield() {
   } catch (e) {}
 })();
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v148：三栏折叠（顶栏 / 控制舱 / 输入行）+ 功能面板
-   ──────────────────────────────────────────────────────────────────────
-   用户原话：「把输入栏，按钮栏，顶层全部默认隐藏，需要某些按钮触发，
-             并且移植到界面里面，这样子隐藏的时候就可以有更多预览了。
-             记得把顶栏和底栏全部去掉，留一个很窄很扁的游戏界面边框就好了。」
 
-   为什么默认折叠：不折叠时 topbar 32px + control-deck（快捷栏 ~26px + 输入行 ~52px）
-   常驻吃掉近 100px，而壳本身又按 2844:1600 压 aspect-ratio，玩家实际看到
-   画面被上下夹成一条。折叠后舞台 flex 撑满，画面立涨三成以上。
 
-   交互契约：
-     · 右上竖条拉手（.th-gal-hud-grip） → 鼠标移入立即展开；点一下也展开
-     · 展开后出现顶栏 + 右侧功能面板；面板里放全部快捷按钮 + 输入框
-     · 面板右上角 ✕ 收起；2.8 秒无操作且鼠标不在壳内 → 自动收起
-     · 玩家在面板底部「📌 常显」里可以关掉自动折叠（存 localStorage）
-     · 折叠时左上角一条细字报 时间 · 地点 · 精力（.th-gal-mini-hud）
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_HUD_KEY = 'thGalHudFold';
-/* ★ 18:55 作者要求：功能面板默认**不再自动折叠回去**。
-   以前展开后 2.8 秒无操作就自己收，玩家正在找按钮就被抽走，很难受。
-   现在默认常显：要收自己点拉手 / ✕。以前主动设过自动折叠（存 '1'）的人仍按他的选择。 */
+
+
+
 var _thHudFoldAuto = false;         /* 是否自动折叠（默认关，玩家可开） */
 var _thHudTimer = null;
 var _thHudBound = false;
-/* ★ v163：自动折叠的真正判据。
-   ─────────────────────────────────────────────────────────────────────
-   v148 的原写法：thHudOpen 挂一个 2800ms 定时器，到点看
-     · shell.__thHover（鼠标在不在壳里）
-     · 输入框有没有焦点 / 内容
-   两个都不满足才收。问题在于 —— **壳就是整个游戏画面**，玩家的鼠标
-   几乎永远在壳里（他就在玩游戏）。于是 shell.__thHover 恒为 true，
-   每一轮到点都走「重新挂定时器」那条路，永不收起。
-   玩家原话：「说好 2.8 秒自动折好，结果压根没反应，还是得手动点 x。」
 
-   现在换成一个语义上说得通的判据：「最后一次**操作**过了多久」。
-     · 只有真正碰到了面板（鼠标在面板上 / 输入 / 点按钮）才算操作
-     · 鼠标停在画面别处、什么都没干 —— 不算操作，2.8 秒后照收
-   用 400ms 心跳检查，而不是递归 setTimeout —— 递归那条路一旦哪一轮
-   判错就整条链断掉（v148 就是这样断的），心跳永远在跑，不会断。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var _thHudLastAct = 0;              /* 最后一次「真操作」的时刻 */
 var TH_HUD_IDLE_MS = 2800;          /* 玩家指定的 2.8 秒 */
 
@@ -26173,9 +26198,9 @@ function thHudApply(shell, folded) {
     if (deck) deck.classList.toggle('is-hid', isFold);
     /* ★ v160：拉手常显 —— 折叠时它就是「打开」，展开时它就是「关掉」，不再消失 */
     if (grip) { grip.classList.add('is-on'); grip.classList.toggle('is-open', !isFold); }
-    /* ★ v153：mini-hud 现在挂在左上角场景名下面，是**常驻信息块**，
-       不再跟折叠状态走（以前只有折叠时才显示，顶栏常隐之后等于常显，
-       但代码上还是跟着 isFold 抖，没必要）。 */
+    
+
+
     if (mini) mini.classList.add('is-on');
     shell.classList.toggle('is-hud-fold', isFold);
     if (isFold && panel) panel.classList.remove('is-open');
@@ -26192,8 +26217,8 @@ function thHudOpen(shell) {
   thHudApply(shell, false);
   var panel = shell.querySelector('.th-gal-hud-panel');
   if (panel) panel.classList.add('is-open');
-  /* ★ 2026-11-18：每次打开都刷一次「本局模式」——面板是一次性构建的，
-     模式却可能在切篇章 / 读档之后才读准。不刷就会一直显示第一次那个。 */
+  
+
   try { paintHudMode(); } catch (eGm) {}
   /* ★ v150：每次打开先把镜像按钮的文字刷成最新（季节/天气/音乐可能已变） */
   try { thSyncHudMirror(shell); } catch (eM) {}
@@ -26221,8 +26246,8 @@ function thHudClose(shell, refold) {
   if (refold !== false) thHudApply(shell, true);
 }
 
-/* ★ v163：从「挂定时器」改成「记一次操作」。
-   名字保留（全卡有 6 处调它），语义变成：玩家刚操作过，重新开始数 2.8 秒。 */
+
+
 function thHudArmAutoClose(shell) {
   thHudTouch();
   try { if (_thHudTimer) clearTimeout(_thHudTimer); } catch (e) {}
@@ -26231,15 +26256,15 @@ function thHudArmAutoClose(shell) {
   if (_thHudFoldAuto) thHudIdleTick(shell);
 }
 
-/* ★ v163：心跳巡检 —— 面板开着、玩家真的闲着，就收起。
-   什么算「闲着」：
-     · 鼠标不在面板上（停在画面别处不算操作）
-     · 输入框没焦点、也没内容
-     · 没有别的全屏弹层压在上面（地图 / 村历 / 立绘 / 角色菜单 / 背包）
-   什么算「在用」：
-     · 鼠标在面板范围内（panel.__thHover）
-     · 输入框有焦点或已输入文字
-   在用的时候把 _thHudLastAct 顶到现在 —— 也就是「一直有人碰，就一直不收」。 */
+
+
+
+
+
+
+
+
+
 function thHudIdleTick(shell) {
   if (!shell || !_thHudFoldAuto) return false;
   var doc = getDoc();
@@ -26272,10 +26297,10 @@ function thHudIdleTick(shell) {
   return true;
 }
 
-/* ══ ★ 2026-11-18：功能面板顶部的「本局模式」胶囊 ══
-   作者要求：「牛头模式新增显示在功能页和左上角玩家面板 ui」。
-   ⚠ 唯一数据源 = thGameModeNow()，这里**只负责画**，不自己判一次模型。
-     左上角状态卡（syncStatusCard）里那段也读同一个函数 —— 两处显示必然一致。 */
+
+
+
+
 function paintHudMode() {
   try {
     var el = getDoc().getElementById('th-hud-mode');
@@ -26290,8 +26315,8 @@ function paintHudMode() {
 }
 
 /* 把顶栏 + 控制舱里的按钮克隆进功能面板 */
-/* ══ 玩家头像：上传 → 中心方形裁切 → 256×256 → localStorage ══════════════
-   存的是 dataURL（约 20~40KB），不依赖任何图床；左上角状态卡直接当背景用。 */
+
+
 /* ★ 2026-11-20：状态卡折叠（状态存 SPR_CARD_FOLD） */
 function thApplyCardFold() {
   try {
@@ -26346,9 +26371,9 @@ function thApplyAvatar() {
     }
   } catch (e) {}
 }
-/* ══ 对话框样式 + 透明度（五套皮肤）════════════════════════
-   存 localStorage：SPR_DLG_SKIN (0~4) / SPR_DLG_BG_A / SPR_DLG_TXT_A
-   全部写成一个函数，任何入口（面板 / 开局）都走它——不允许第二份实现。 */
+
+
+
 function thDlgLook() {
   var o = { skin: 0, bg: 0.76, txt: 1 };
   try {
@@ -26382,27 +26407,27 @@ function thApplyDlgLook() {
     if (nm) nm.textContent = '当前：' + ['默认', '双层金线', '樱花压边', '厚描边', '金框樱花'][o.skin];
   } catch (e) {}
 }
-/* ══ 对话框边上那颗⚙：字体 ±1 / 框高 ±1 / 样式 / 三个透明度 ══════
-   数据全部走同一批 localStorage key（和功能页那套完全共用）——两处永远一致。 */
+
+
 function thDlgNum(key, dflt, min, max) {
   var v = parseFloat(localStorage.getItem(key) || '');
   if (isNaN(v)) v = dflt;
   return Math.min(max, Math.max(min, v));
 }
-/* ★ 2026-11-24：UI 模式判定 —— 文字版（SPR_UNIFIED_MODE==='text'）时 10-core 只跑
-   变量检测 / 补全中心 / 版本显示 / 正文美化铺满，**不造游戏壳**（壳是游戏版的界面）。 */
+
+
 function thUiIsTextMode() {
-  /* ★ 2026-12-03：以 00 的证据判定为准（URL hash 会残留 #sprmode=game） */
+   
   try {
     var _mf = (window.top && window.top.sprUiModeNow) || window.sprUiModeNow;
     if (typeof _mf === 'function') return _mf() === 'text';
   } catch (eMf) {}
-  /* ★ 2026-11-24：多作用域都看一眼 —— 脚本可能跑在 iframe 里，top 的 localStorage
-     不一定读得到；switcher 的 readMode() 是玩家当前模式的权威，也一并问。
-     以前只看 window.top 一处：读不到就当游戏版 ⇒ 文字版被造出游戏壳，
-     「切了文字版却一直是游戏版、还显示已是文字版」就是这么来的。 */
-  /* ★ 2026-11-24：URL hash 是最后一道硬判据 —— 切换器写 #sprmode=text/game 再刷新，
-     不依赖任何作用域的 localStorage（作者实机：切了文字版还是游戏版，存储判定不可靠）。 */
+  
+
+
+
+  
+
   try {
     var _h = String((window.top && window.top.location && window.top.location.hash) || location.hash || '');
     if (/#sprmode=text/i.test(_h)) return true;
@@ -26433,10 +26458,10 @@ function thUiIsTextMode() {
   return false;
 }
 
-/* ══ ★ 2026-11-24（作者）：插图屏蔽 / 立绘屏蔽 ═══════════════════════════
-   游戏版按钮栏一颗「🚫 插图屏蔽」；文字版在功能页多一颗「立绘屏蔽」。
-   插图屏蔽 = 外置（智绘姬）+ 内置图组 + 正文里的插图全部不显示；
-   立绘屏蔽 = 壳里的 .th-gal-standing-img（现场立绘层 + 说话立绘层）全部不显示。 */
+
+
+
+
 function thIllustBlockOn() {
   try {
     var v = null;
@@ -26472,7 +26497,7 @@ function thApplyIllustBlock() {
   try {
     var d = getDoc();
     if (d && d.body && d.body.classList) d.body.classList.toggle('spr-sprite-blocked', thSpriteBlockOn());
-    /* 立绘屏蔽：一条 CSS 管住两个立绘层（现场层与说话层都是 .th-gal-standing-img） */
+     
     try {
       var st = d && d.getElementById('th-spr-block-css');
       if (thSpriteBlockOn()) {
@@ -26496,16 +26521,16 @@ try { window.thApplyIllustBlock = thApplyIllustBlock; } catch (eIB3) {}
 function thApplyDlgSize() {
   try {
     var fs = thDlgNum('SPR_DLG_FS', 12, 9, 22);
-    var hh = thDlgNum('SPR_DLG_H', 0, 0, 560);   /* 0 = 用默认比例；上限 560 —— 以前写成 0,0 把玩家调的值钳成 0，按钮永远没反应 */
+    var hh = thDlgNum('SPR_DLG_H', 0, 0, 560);    
     var st = getDoc().querySelector('.th-gal-dialogue-stage');
     var bodyEl = getDoc().querySelector('.th-gal-dialogue-body');
     var o0 = thDlgLook();
-    /* ★ 2026-11-19：**不改全局样式表**，只对当前这个元素写 inline !important（优先级最高）。
-       上一版我在样式表尾巴加了全局覆盖，结果把整个 gal 壳的排版带崩了 —— 不该那么干。 */
+    
+
     if (st) {
-      /* ★ 2026-11-19：作者「对话框一直鬼畜，疯狂上下变高变矮」。
-         真因：这里每次都写 height，而排版那边每帧也在重算高度 ⇒ 两边互相抢，上下抖。
-         现在：**同一个数值只写一次**，且用一个标记告诉排版「这个框高是玩家手调的」。 */
+      
+
+
       if (hh > 0) {
         var px = Math.round(hh);
         if (st.getAttribute('data-th-dlgh') !== String(px)) {
@@ -26528,8 +26553,8 @@ function thApplyDlgSize() {
   } catch (e) {}
 }
 function thBindDlgSetBtn(shell) {
-  /* ★ 2026-11-19 作者：「对话框上那颗太难看，取消，改到功能页」。
-     这里只负责把旧版留下的按钮 / 弹层清掉，并把尺寸应用上去。 */
+  
+
   try {
     var doc = getDoc();
     var ob = doc.getElementById('th-dlg-set-btn');
@@ -26679,60 +26704,60 @@ function thBuildHudPanel(shell) {
   if (!host || host.__thBuilt) return;
   var acts = shell.querySelector('.th-gal-shell-quick-acts');
   if (!acts) return;
-  /* ★ v150：顶栏/底栏永久隐藏后，顶栏那 12 颗按钮也必须能在面板里点到。
-     所以查找范围从「控制舱快捷栏」扩大到「整个壳」——
-     原来只查 .th-gal-shell-quick-acts，顶栏的篇章/季节/天气/插图/地图/
-     村历/背包/回家/重载/自愈/补全 11 颗全被漏掉，玩家再也点不到。 */
+  
+
+
+
   function findBtn(k) {
     return acts.querySelector('.' + k) || shell.querySelector('.' + k);
   }
 
-  /* 分组：按语义把按钮拆成小标题，玩家找得快。
-     ★ v150：顶栏/底栏永久隐藏后，顶栏那 12 颗也必须能在面板里点到 ——
-     否则玩家再也改不了季节、天气、插图、篇章、打不开村历和地图。 */
+  
+
+
   var GROUPS = [
     { t: '人物', keys: ['th-gal-btn-hero', 'th-gal-btn-history', 'th-gal-btn-cheat'] },
-    /* ★ 2026-11-18 作者：「推演改为默认关闭」。
-       所以「🎲 推演」不再进功能面板的剧情组（DOM 上那颗也隐藏了）。
-       推演本身没删 —— 外置推演脚本切场景照常工作，只是**不再给玩家一个默认亮着的入口**。
-       要恢复入口：在 DOM 上把 .th-gal-btn-deduce 的 hidden 去掉即可，
-       setupInteractions 里那段绑定还在，不需要改逻辑。 */
-    /* ★ 2026-11-19 作者：「推演的按钮呢，怎么功能页里不见了」—— 把它加回剧情组。
-       （之前按「推演默认关闭」把它从分组里摘掉了，结果玩家完全找不到入口。） */
+    
+
+
+
+
+    
+
     { t: '剧情', keys: ['th-gal-btn-deduce', 'th-gal-btn-reopen-dialogue', 'th-gal-btn-toggle-options'] },
     /* ★ 18:55：分页按钮已下架，从分组里摘掉；字号改成 + / - 两颗 */
     { t: '对话', keys: ['th-gal-btn-dlg-h', 'th-gal-btn-dlg-h-dec', 'th-gal-btn-font-size', 'th-gal-btn-font-size-dec', 'th-gal-btn-extillust', 'th-gal-btn-illust-block', 'th-gal-btn-music-toggle'] },
-    /* ★ v150 新增：原顶栏按钮（篇章 / 季节 / 天气 / 插图 / 地图 / 村历 / 背包 / 回家） */
+     
     { t: '世界', keys: ['th-gal-btn-arc', 'th-gal-btn-season', 'th-gal-btn-weather', 'th-gal-btn-art',
                         'th-gal-btn-map', 'th-gal-btn-calendar', 'th-gal-btn-bag', 'th-gal-btn-home'] },
     /* ★ v150 新增：原顶栏急救键（重载图片 / 变量自愈） */
     { t: '修复', keys: ['th-gal-btn-reloadimg', 'th-gal-btn-mvu-heal'] }
   ];
   var used = {};
-  /* ★ 2026-11-18：功能页顶部常驻「本局模式」（作者要求「牛头模式新增显示在功能页」）。
-     数据源只有一个：thGameModeNow()。下面那颗 span 由 paintHudMode() 每次开面板刷新，
-     不在两处各算一次 —— 同一个量两套判据，改一处必漏一处。 */
+  
+
+
   var _gm0 = '纯爱';
   try { _gm0 = thGameModeNow(); } catch (eGm0) { _gm0 = '纯爱'; }
-  /* ★ 23:4x 世界书新鲜度常驻显示（作者要「直接写在功能分页，非最新就红字」）。
-     占位节点放最顶，读完世界书由 thWbFreshPaint() 就地改文字/颜色。 */
-  /* ★ 2026-11-19：作者「功能页里面的牛头/纯爱显示删掉」。
-     那颗胶囊（#th-hud-mode）整个去掉，只留世界书新鲜度那一行。
-     paintHudMode() 对不存在的节点是 no-op，不用改。 */
-  /* ★ 2026-11-19：上传玩家头像（本地图片 → 中心方形裁切 → 256×256 压缩 → 存 localStorage） */
-  /* ★ 2026-11-19 作者：「最上面那个原生投影删掉」—— 挪到世界书那一行下面，不再占顶部。 */
-  /* ★ 2026-11-19 作者：「你他妈还留一份在原地」—— 原块已删除，只留世界书下面那一份。 */
-  /* ⚠⚠ 2026-11-19 18:49：这里写成 `var html = '';` 就完了 ——
-     后面所有 `+ '<div ...>'` 变成了**独立表达式**（求值就扔），
-     html 永远是空串 ⇒ 世界书版本 / 头像 / 对话框参数**全部不显示**。
-     必须不带分号，让它一直连下去。 */
+  
+
+  
+
+
+   
+   
+   
+  
+
+
+
   var html = ''
     + '<div style="padding:2px 2px 8px;"><span id="th-wb-fresh" '
     + 'style="color:#9c9389;font-size:12px;padding:6px 10px;">世界书检测中…</span></div>'
     /* ★ 2026-11-19：以下整块**搬到世界书版本下面**（作者指定顺序） */
     + '<div style="height:1px;background:rgba(217,187,122,.18);margin:2px 2px 10px;"></div>'
     + '<div style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
-    /* ★ 2026-11-24（作者：「彻底下架显示美化，这个很害人」）：🪞 投影切换按钮整个删除 */
+     
     + '<button type="button" id="th-roster-diag" class="th-gal-shell-act-btn" style="font-size:12px;">🩺 在场诊断</button>'
     + '</div>'
     + '<div style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;">'
@@ -26777,7 +26802,7 @@ function thBuildHudPanel(shell) {
     + '<span id="th-alpha-both" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">—</span>'
     + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="both" data-dir="1" style="font-size:12px;padding:1px 9px;">+</button>'
     + '</div>'
-    /* ★ 2026-11-24（作者）：插图屏蔽 + 立绘屏蔽（文字版在功能页多一个立绘屏蔽） */
+     
     + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
     + '<span style="flex:0 0 84px;">插图屏蔽</span>'
     + '<button type="button" class="th-gal-shell-act-btn" data-illblock="1" style="font-size:12px;padding:1px 12px;">关</button>'
@@ -26790,9 +26815,9 @@ function thBuildHudPanel(shell) {
     + '</div>'
     + '</div>';
 
-  /* ⚠ 绑定不能放这里：面板 HTML 还没写进 DOM（下面 host.innerHTML = html），
-     这里 getElementById 全是 null ⇒ 按钮一个都绑不上（作者：「全部点击没反应」）。
-     统一改到 host.innerHTML 之后绑。 */
+  
+
+
 
   function cloneInto(grpTitle, keys) {
     var inner = '';
@@ -26812,65 +26837,65 @@ function thBuildHudPanel(shell) {
 
   GROUPS.forEach(function (g) { cloneInto(g.t, g.keys); });
 
-  /* ★ 2026-11-18：**「其它」分组整块删除**（作者：「功能页里的其他删掉」）。
-     它原来靠扫描 shell 里所有 .th-gal-btn-xxx 兜底，结果把已经下架的按钮
-     （分页 / 旧美化 / 各种残留）全捡回来显示，面板越用越长，还混进看不懂的项。
-     现在只显示上面 GROUPS 里点名的组 —— 少一个入口就往 GROUPS 里补，
-     **绝不再靠扫**（扫出来的东西没人维护，是「其它」永远一团乱的根）。
-     连扫描用的 rest / scanNodes 也一起删掉，免得有人以为它还在用。 */
+  
 
-  /* 底部：常显开关
-     ★ 2026-11-18：全屏按钮从这里**删除**（作者要求），顶栏有一颗粒角方形的。
-     插图按钮改成真开关（打开 / 关闭），不再是「重新打开」那种半吊子入口。 */
+
+
+
+
+
+  
+
+
   html += '<div class="th-gal-hud-grp"><div class="th-gal-hud-grp-t">界面</div>' +
     '<div class="th-gal-hud-grid">' +
       '<button type="button" class="th-gal-shell-act-btn" data-th-hudpin="1" title="关掉自动折叠：展开后不会自己收回去">📌 常显</button>' +
-      /* ★ v150 补：卡版本 + 本版更新内容。原来这颗挂在状态栏「功能」页里，
-         状态栏被隐藏后入口没了，玩家找不到「这版改了什么」。 */
+      
+
       '<button type="button" class="th-gal-shell-act-btn" data-th-recall="1" title="回忆模式：重看以前任意一楼的对话与插图">🎬 回忆</button>' +
       '<button type="button" class="th-gal-shell-act-btn" data-th-verlog="1" title="查看卡版本与本版更新内容">📜 版本</button>' +
-      /* ★ 2026-11-16：功能页入口 —— 同样界面，但**不定位**（从总图看起）。 */
+       
       '<button type="button" class="th-gal-shell-act-btn" data-th-relnet="1" title="查看三篇章人物关系网（user 也是节点）">🕸 关系网</button>' +
-      /* ★★ 2026-11-18：**插图开关**（作者：「实际上功能应该为打开关闭的插图」）。
-         旧版叫「重新打开插图」，只调 __sprExtIllust.set(true) —— 那是**外置**插图，
-         而真正被关掉的往往是内置图组；玩家点完发现跟「兼容智绘姬」那颗一模一样，
-         就是这里错位了。现在它只做一件事：**翻转内置插图开关**。
-         文案由 paintIllustBtn() 每次刷新成当前状态，不靠猜。 */
+      
+
+
+
+
       '<button type="button" class="th-gal-shell-act-btn" data-th-illtoggle="1" title="打开 / 关闭内置插图（卡里自带的图组）">🖼 插图：开</button>' +
     '</div></div>' +
 
-    /* ★★ v1.24：悬浮球收起之后，这里必须有个地方能把它叫回来，否则玩家收了
-       就再也找不到 —— 作者原话「收起后从功能页唤出」。
-       顺带把「切换传统文字版」也放在这里：文字版玩家进游戏版后想退回去，
-       以前只能去捞右下角那颗球；球收起来之后就没路可走了。
-       ⚠ 两个按钮都是**入口**，不是状态显示：球的显隐由 00-switcher 的闭包
-       变量管（刷新就回来），这里不去猜它现在是显示还是隐藏。 */
+    
+
+
+
+
+
     '<div class="th-gal-hud-grp"><div class="th-gal-hud-grp-t">模式</div>' +
     '<div class="th-gal-hud-grid">' +
       '<button type="button" class="th-gal-shell-act-btn" data-th-ballshow="1" title="把右下角那颗切换游玩模式的悬浮球叫回来">🎮 显示悬浮球</button>' +
       '<button type="button" class="th-gal-shell-act-btn" data-th-totext="1" title="切换到传统文字版（写卡数据并自动刷新网页）">📖 切换传统文字版</button>' +
     '</div></div>';
 
-  /* ★ 状态条（时间 / 地点 / 精力）已按玩家要求整个移除，不再插到面板顶部。
-     原 v150 那段「精力值没地方看」的补条在这里，现在正文区自然可见精力。 */
+  
+
   try { window.__thHudStatRemoved = true; } catch (eStat) {}
 
   host.innerHTML = html;
   host.__thBuilt = true;
-  /* ★ 2026-11-19：面板真正进 DOM 之后才绑 —— 头像 / 对话框样式 / 透明度 全在这里绑 */
+   
   try { thBindNativeProjectionButton(); } catch (eNP) {}
   try { thBindAvatarButtons(shell); } catch (eAv) {}
   try { thBindDlgLookButtons(shell); } catch (eDlgB) {}
   try { thBindDlgSetBtn(shell); } catch (eDlgS) {}
-  /* ★ 2026-11-18：面板刚画好就刷一次「本局模式」文字（纯爱 / 牛头）。
-     thBuildHudPanel 有 __thBuilt 一次性守卫，模式在一局里不会变，
-     但「切篇章 / 读老档」可能让它在面板已建好之后才读准 ⇒ 打开面板时再刷一次。 */
+  
+
+
   try { paintHudMode(); } catch (eGmP) {}
   try { thWbFreshPaint(); } catch (eFp0) {}
-  /* ★★ 2026-11-18 00:10：作者原话「一直检测中」。
-     上面那句只按**缓存**上色 —— 缓存空着就永远停在「检测中」，
-     因为真正会去读书的只有「打开📜版本页」和「自动同步成功」两处，
-     功能面板自己从来不发这一枪。这里补上：面板建好就强制读一次。 */
+  
+
+
+
   try { thWbVerRefresh(true); } catch (eWbR1) {}
 
   /* 点击转发：镜像按钮 → 原按钮 .click() */
@@ -26880,7 +26905,7 @@ function thBuildHudPanel(shell) {
     e.preventDefault(); e.stopPropagation();
     var key = b.getAttribute('data-th-orig');
     var orig = findBtn(key);
-    /* 原按钮在 display:none 的容器里，但 click() 不依赖可见性，照样能触发它的监听 */
+     
     if (orig) { try { orig.click(); } catch (eX) {} }
     thHudArmAutoClose(shell);
     /* ★ v150：转发完把文字同步回来（音乐:开→关、高度:中→大 这类会变） */
@@ -26908,27 +26933,27 @@ function thBuildHudPanel(shell) {
     });
   }
 
-  /* ★ 2026-11-18：功能页里的「⛶ 全屏」按钮**整段删除**（作者要求）。
-     顶栏已经有圆角方形那颗，功能页再放一颗就是同一个功能两个入口，
-     点起来还容易被玩家当成「两个不同的全屏」。 */
+  
 
-  /* ★ 版本弹层：在 10-core 里自己实现。
-     以前这里转发给 24-statusbar.js 的 openChg()，但那条脚本只在**文字版**的
-     FILES 里（loader 的 TEXT 数组），游戏模式根本不加载它 —— 于是点击永远掉进
-     「等两秒再点一次」的兜底，点了跟没点一样。自己读 changelog.json 最省事。 */
-  /* ★ 18:14：同是 v1.22，也要让玩家一眼看出「又更了一次」。
-     ver.js 由 loader / 实时嗅探用 <script> 加载，10-core 跑起来时它一定已就绪。
-     __CQ_OSS_VER__ 仍是纯 v1.22（loader 要拿它做正则校验），显示用标签另给一个键。 */
+
+
+  
+
+
+
+  
+
+
   function thHotLabel() {
     var w = window, h = HOST, lab = '';
     try { lab = String(w.__CQ_OSS_LABEL__ || (h && h.__CQ_OSS_LABEL__) || ''); } catch (eL) {}
     if (!lab) {
       var v = '', fix = 0;
       try { v = String(w.__SPR_HOT_VER__ || (h && h.__SPR_HOT_VER__) || ''); } catch (eV) {}
-      /* ★ 18:45：兜底只能用「第几次」专用键 __CQ_OSS_FIXNO__。
-         以前拿 __CQ_OSS_SEQ__ 凑数，ver.js 还没加载完时会显示
-         「v1.22（第 64 次修复更新）」—— seq 是构建序号，不是修复次数。
-         读不到就老实不写次数，绝不拿别的数字冒充。 */
+      
+
+
+
       try { fix = Number(w.__CQ_OSS_FIXNO__ || (h && h.__CQ_OSS_FIXNO__) || 0); } catch (eF) {}
       lab = (v ? ('v' + String(v).replace(/^v/i, '')) : '当前版本')
           + (fix ? ('（第 ' + fix + ' 次修复更新）') : '');
@@ -26949,16 +26974,16 @@ function thBuildHudPanel(shell) {
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* ══ ★★ 2026-11-18：公告弹层（首页「📢 公告查看」） ══
-     作者要求：「开始游戏界面新增公告查看和版本查看在首页，点击后可打开查看」。
+  
 
-     ── 公告内容存在哪 ──
-     跟随热更走：写在本文件里，改公告 = 推一次 dev/玩家通道，玩家刷新即见。
-     这样不依赖任何外部文件，也不会出现「公告 404 了但界面说没有公告」。
-     如果以后想让公告单独热更，可以在 HOST 上放 `__CQ_NOTICE__` 覆盖，
-     格式与下面完全一致 —— 优先级：HOST 覆盖 > 本文件内置。
-     ⚠ 尺寸一律用 __thViewportBox() 算出来的 px（和版本弹层同一套），
-       绝不用 vh/百分比 —— 手机竖屏全屏下那两种都会把盒子顶出屏幕。 */
+
+
+
+
+
+
+
+
   var TH_NOTICE_DATA = {
     updated: '2026-11-18',
     items: [
@@ -27041,15 +27066,15 @@ function thBuildHudPanel(shell) {
 
     var mask = doc.createElement('div');
     mask.id = 'th-verlog-mask';
-    /* ★ 19:10：尺寸直接用「可视区域」算出来的 px，不再用任何百分比 / vh / dvh。
-       实测教训（两次都栽在这）：
-         · 76vh  —— vh 是 iframe 视口，不是游戏壳，手机竖屏全屏下直接顶出去；
-         · 100%  —— 相对壳；全屏视窗写的是 height:100dvh，老 WebView 不认 dvh
-                    时整条声明失效，壳被内容撑到几千像素，弹层跟着撑出去。
-       现在 __thViewportBox() 用 visualViewport 取「玩家此刻真正看得见的那块矩形」，
-       连 offsetLeft/offsetTop 一起给（页面缩放、软键盘弹出时也准）。
-       顺带不再改壳的 position —— 上一版为了 absolute 把壳改成 relative，
-       而壳的定位基准会影响对话框高度计算（这个坑以前踩过）。 */
+    
+
+
+
+
+
+
+
+
     var _vb = __thViewportBox();
     mask.setAttribute('style', 'position:fixed;'
       + 'left:' + _vb.left + 'px;top:' + _vb.top + 'px;'
@@ -27062,48 +27087,48 @@ function thBuildHudPanel(shell) {
     mask.addEventListener('click', function (ev) { if (ev.target === mask) { try { mask.parentNode.removeChild(mask); } catch (e1) {} } });
 
     var box = doc.createElement('div');
-    /* ★ 19:20：高度也钉死成 px（可视高度的 86%），不再依赖 100% 传下来。
-       上一版 mask 已经是 px 了，但 box 还用 max-height:100% —— 只要 mask 的高度
-       被任何一层（body 的 transform / zoom / 老 WebView 的 visualViewport 差异）
-       撑大，box 就跟着超。现在两级都用同一份实测高度，没有传递链就没有误差累积。 */
+    
+
+
+
     box.setAttribute('style', 'width:100%;max-width:560px;max-height:' + Math.max(240, Math.round(_vb.height * 0.86)) + 'px;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(160deg,#16131c,#0d0b11);border:1px solid rgba(200,170,110,.35);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.75);overflow:hidden;');
 
     var head = doc.createElement('div');
     /* 头部固定不收缩：列表再长、再滚，✕ 都停在原位 */
     head.setAttribute('style', 'flex:0 0 auto;display:flex;align-items:flex-start;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(200,170,110,.18);');
 
-    /* ★ 标题下面挂两行版本信息，专治「到底更没更」这个扯不清的问题：
-         卡版本 = 这张卡打出来时写死的 VER，换卡才会变
-         线上版本 = loader 实际在用的 ref（stableRef / main / commit sha 前 10 位）
-       两个都在，你自己就能判断跑的是卡里那份还是线上那份。 */
+    
+
+
+
     var _cardVer = '', _liveTag = '', _chgVer = '';
     try { _cardVer = window.__SPR_CARD_VER || (HOST && HOST.__SPR_CARD_VER) || ''; } catch (eCv) {}
-    /* ★ 11-14：卡钉 sha 时 applyRef 不会执行，__SPR_HOT_TAG__ 一直是空，
-       弹层就显示「（未热更）」—— 但实际跑的就是那一版，白白让人以为没更新。
-       回落 __SPR_ACTIVE_TAG（loader 初始化时就写了），有值就说明当前用的是哪一份。 */
+    
+
+
     try {
       _liveTag = window.__SPR_HOT_TAG__ || (HOST && HOST.__SPR_HOT_TAG__)
               || window.__SPR_ACTIVE_TAG || (HOST && HOST.__SPR_ACTIVE_TAG) || '';
     } catch (eLt) {}
-    /* ★ 11-14：人类可读版本号（v1.39）。只给一个 commit 前缀，没人知道那是哪一版。 */
+     
     var _liveVer = '';
     try { _liveVer = window.__SPR_HOT_VER__ || (HOST && HOST.__SPR_HOT_VER__) || ''; } catch (eV2) {}
     /* 实时轮询发现线上已经有更新的版本（但玩家还没刷新） */
     var _newVer = '';
     try { _newVer = String(window.__SPR_LIVE_NEW__ || (HOST && HOST.__SPR_LIVE_NEW__) || ''); } catch (eV3) {}
     try { _chgVer = (window.__SPR_CHG_VER || ''); } catch (eGv) {}
-    /* ★ 19:20：三行的渲染已经提成全局 __thVerInfoHtml() / __thVlogRedraw()。
-       这里不再套一层闭包 + window.__thVlogRefresh 转发 —— 那一层实测没生效。 */
+    
+
     head.innerHTML = '<div style="flex:1;min-width:0;">'
       + '<b style="font-size:15px;color:#e6c884;letter-spacing:.5px;">📜 春日狂想曲 · 更新记录</b>'
       + '<div id="th-vlog-verinfo" style="margin-top:4px;font-size:11px;line-height:1.65;color:#8b8175;">'
       +   __thVerInfoHtml()
-      /* ★ 19:26：这里原先还挂了一个 #th-vlog-live 占位 span（旧版靠 tick 往里塞
-         「已有 … + 点击刷新」）。现在「点击刷新」由 __thVerInfoHtml() 自己渲染，
-         再留一个空 span 只会被重画覆盖，索性去掉。 */
+      
+
+
       + '</div>'
       + '</div>';
-    /* ★ 18:14：本次更新内容直接顶在标题下，不用玩家点进去翻 changelog 才知道改了啥 */
+     
     try {
       var _u0 = thHotUpdate();
       if (_u0.title) {
@@ -27126,8 +27151,8 @@ function thBuildHudPanel(shell) {
     body.innerHTML = '<div style="padding:26px;text-align:center;color:#8b8175;">读取更新记录…</div>';
 
     box.appendChild(head); box.appendChild(body); mask.appendChild(box);
-    /* fixed 定位相对视口，挂 body 最稳：壳可能有 overflow:hidden / transform，
-       挂在壳里会被裁掉、或者跟着壳一起缩放。 */
+    
+
     try { (doc.body || doc.documentElement).appendChild(mask); } catch (eAppM) {}
     /* 有新版本时头部那颗「点击刷新」—— 刷的是顶层窗口，不是这个 iframe */
     try {
@@ -27157,13 +27182,13 @@ function thBuildHudPanel(shell) {
       'https://testingcf.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/changelog.json',
       'https://fastly.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/changelog.json'
     ];
-    /* ★ 18:58：把「拿到数据 → 画列表」抽成函数，JSONP 和 fetch 两条路共用 */
+     
     function renderChgList(data) {
       if (!data || !data.entries || !data.entries.length) return false;
       try { window.__SPR_CHG_VER = data.version || ''; } catch (eV) {}
       var html = '';
-      /* ★ 2026-11-26（作者：版本更新预览只显示最近三次，其余保留在本地）：
-         远端 changelog.json 里历史条目一条不少，这里只渲染最近 3 条，免得弹层太长。 */
+      
+
       var _ents = (data.entries || []).slice(0, 3);
       _ents.forEach(function (e) {
         html += '<div style="margin-bottom:16px;">';
@@ -27231,28 +27256,28 @@ function thBuildHudPanel(shell) {
     /* 打开版本页立刻嗅一次，不等 20 秒那一拍 */
     try { __thLiveVerTick(true); } catch (eTick0) {}
   try { thLocalTagProbe(); } catch (eLp0) {}
-    /* ★ v167：打开版本页顺便读一次世界书版本号。
-       ★ 2026-11-18：这里原来是 false（走缓存）—— 缓存空着时界面就一直是
-         「世界书 未知」，而作者看到的四项「未知 / 未取到」里就有它。
-         改成 true：打开版本页**真读一次**（内部有 20 秒节流，不会每次全量读）。 */
+    
+
+
+
     try { thWbVerRefresh(true); } catch (eWbR0) {}
   }
 
-  /* ══ ★ 推送通知 ═══════════════════════════════════════════════════════
-     玩家要的是「通知」：**推了新版本，主动告诉我一次**，而不是让我自己
-     想起去点「📜 版本」，更不是每次都要问一句「你到底推送了没有」。
+  
 
-     做法：脚本起来 ~2.2 秒后自己比一次
-        · 本次 loader 实际在用的 ref（__SPR_HOT_TAG__，没有就退 __SPR_ACTIVE_TAG）
-        · 玩家上次确认过的 ref（localStorage.SPR_SEEN_TAG）
-     两者不一样 → 弹一条通知，带「看看更新了啥」直达更新记录弹层。
-     ★ 每次 ref 变化都弹一次；同一版只弹一次（SPR_SEEN_TAG 记账）。
-       首次进入也弹 —— 玩家第一次就能确认「热更到底认没认出来」，
-       比静默更可信。
-     ★ 探测失败（__SPR_HOT_STALE__）单独弹一条「你可能还在旧版」，带刷新按钮 ——
-        这正是过去几小时里最坑人的那种情况：没有任何提示，只能靠猜。 */
+
+
+
+
+
+
+
+
+
+
+
   try { window.__thOpenChangelog = thOpenChangelog; } catch (eExChg) {}
-  /* ★ 2026-11-18：公告也导出 —— 首页那颗按钮、以及以后别处要开公告都走这一个入口 */
+   
   try { window.__thOpenNotice = thOpenNotice; } catch (eExNtc) {}
   try { if (HOST) HOST.__thOpenNotice = thOpenNotice; } catch (eExNtc2) {}
 
@@ -27271,33 +27296,33 @@ function thBuildHudPanel(shell) {
     if (!tag) { try { tag = window.__SPR_ACTIVE_TAG || (HOST && HOST.__SPR_ACTIVE_TAG) || ''; } catch (eN1) {} }
     try { stale = !!(window.__SPR_HOT_STALE__ || (HOST && HOST.__SPR_HOT_STALE__)); } catch (eN2) {}
 
-    /* ★ 键名换到 V2。旧键 SPR_SEEN_TAG 在 v1.26/v1.27 那两版里是「一显示就记账」，
-       早就被写满了 —— 如果继续用同一个键，新的常驻通知会因为「这一版已通知过」
-       永远不出现，玩家看到的就是「又变回旧的通知了」。换键 = 重新开始一次。 */
+    
+
+
     var KEY = 'SPR_SEEN_TAG_V2', seen = '';
     try { seen = localStorage.getItem(KEY) || ''; } catch (eN3) {}
 
-    /* ★ 18:14：以前拿 tag 当「这一版」的记号，同版本热更时 tag 一直是 COS@v1.22，
-       玩家再也收不到通知、以为卡 bug。改用「第 X 次修复更新」标签记账，每次必弹一次。 */
+    
+
     var hotLabel = thHotLabel();
     var mark = stale ? ('stale:' + hotLabel) : String(hotLabel || tag || '');
     if (mark && mark === seen) return;          /* 玩家已经点过「去看更新」，这一版就放过 */
     if (!stale && !tag) return;
-    /* ★ 不在这里记账。玩家的要求是「没更新之前不准消失」——
-       所以只要他没点过按钮，这一版每次开机都要再弹出来一次。
-       记账（SPR_SEEN_TAG）挪到点按钮那一刻，由 ack() 写。 */
+    
+
+
     function ack() { try { localStorage.setItem(KEY, mark); } catch (eN4) {} }
 
     var card = doc.createElement('div');
     card.id = 'th-hotnotify';
-    /* ★ 屏幕正中间常驻。玩家原话：「把通知常驻悬浮在屏幕正中间，没更新之前不准消失。」
-       所以：不自动收、不给「知道了」、点关闭也不走 —— 只有点「去看更新」才放行。
-       外层不吃点击（pointer-events:none），只有卡片自己接事件，
-       免得整块屏幕中间变成一堵点不动的墙。 */
-    /* ★ 05:55：这条通知以前是 position:fixed 挂在页面 body 上 —— 手机端等于
-       "浮在游戏界面之上"，会被地址栏/安全区挤偏，也会盖住界面外的东西。
-       现在跟顶部红条一样：挂进 #th-gal-shell-root，用 absolute。
-       界面是手机上的那张"画布"，弹什么都在画布里。 */
+    
+
+
+
+    
+
+
+
     var _nShell = null;
     try { _nShell = doc.querySelector('#th-gal-shell-root'); } catch (eNS0) { _nShell = null; }
     if (_nShell) {
@@ -27315,8 +27340,8 @@ function thBuildHudPanel(shell) {
       'border:1px solid rgba(200,170,110,.55);border-radius:14px;' +
       'box-shadow:0 18px 50px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.4) inset;color:#e8e2d6;' +
       'font-size:13px;line-height:1.6;backdrop-filter:blur(8px);' +
-      /* ★ 18:58：这里原来也是 70vh —— 跟版本页同一个毛病（vh 量的是 iframe 视口，
-         不是游戏壳）。改成相对壳高度的 calc，长日记也不会把卡片顶出屏幕。 */
+      
+
       'max-height:calc(100% - 16px);overflow:auto;opacity:0;transition:opacity .28s ease,transform .28s ease;');
 
     var head, sub, actions;
@@ -27325,10 +27350,10 @@ function thBuildHudPanel(shell) {
       sub = '热更探测失败，你看到的可能是旧版。刷新一次通常就好。';
     } else {
       head = '🔔 已更新到 ' + escN(hotLabel || '新版本');
-      /* ★ 19:20 作者要求：通知里**不要再复述更新内容**。
-         以前这里除了标题还塞 6 条要点（每条 110 字），卡片直接被撑出屏幕；
-         而且「已经写了改了什么」+「还有个按钮去看改了什么」本来就重复。
-         现在通知只说清「更新到第几次」+ 版本信息，要看改了什么点按钮。 */
+      
+
+
+
       sub = '线上 <b style="color:#86efac;font-family:monospace;">' + escN(String(tag).slice(0, 10)) + '</b>'
           + '　·　卡版本 <b style="color:#c9bfae;">' + escN(String(window.__SPR_CARD_VER || '—')) + '</b>';
     }
@@ -27371,10 +27396,10 @@ function thBuildHudPanel(shell) {
     }
 
     if (stale) {
-      /* ★ 这里原来是个「刷新页面」按钮，调 location.reload()。
-         这个卡跑在酒馆的 iframe 里，reload 一个 iframe 会把父子页面的消息通道
-         一起拽断，表现就是「一点就卡死」—— 玩家骂得对，这是我的锅。
-         现在不再动页面，只给一句手动提示。 */
+      
+
+
+
       var hint = doc.createElement('div');
       hint.setAttribute('style', 'flex:1;padding:6px 2px;color:#c9bfae;font-size:12px;');
       hint.textContent = '按 F5 或重新打开页面即可';
@@ -27391,17 +27416,17 @@ function thBuildHudPanel(shell) {
         card.style.transform = 'translate(-50%,-50%) scale(1)';
       });
     } catch (eRaf) { card.style.opacity = '1'; }
-    /* ★ 不再 setTimeout(close)。玩家要求「没更新之前不准消失」——
-       这条通知会一直挂在屏幕正中间，直到他点「看看更新了啥」。
-       刷新页面也还在（因为记账只在点按钮时发生）。 */
+    
+
+
     try { console.info('[通知] 常驻通知：' + (stale ? '探测失败' : ('新版本 ' + String(tag).slice(0, 10)))); } catch (eL) {}
   }
-  /* ══ ★ 19:21 作者要求：居中通知卡片整个下架，这里不再调用 ══════════════
-     原因（作者原话）：「那个总是只在更新后打开存档出现」——
-     它只在「更新后第一次打开存档」弹一次，玩家那一下没看到就永远错过；
-     下次进来又因为记账不再弹，等于时有时无。内容和顶部红条也重复。
-     现在只保留顶部红条：点一下**打开版本页**，刷不刷玩家自己决定。
-     thNotifyUpdate 函数本体保留（不删代码），以后想恢复只改这一处调用。 */
+  
+
+
+
+
+
   // try {
   //   if (typeof document !== 'undefined' && document.readyState === 'loading') {
   //     kxqLife.on(document,'DOMContentLoaded', function () { setTimeout(thNotifyUpdate, 2200); });
@@ -27410,13 +27435,13 @@ function thBuildHudPanel(shell) {
   //   }
   // } catch (eBoot) {}
 
-  /* ★ 2026-11-16：功能页「🕸 关系网」—— 不传 focus，打开总图（跟角色菜单入口同一界面） */
+   
   var relBtn = host.querySelector('[data-th-relnet]');
   if (relBtn) {
     relBtn.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
-      /* ★ 静默 catch 是「点了没反应」的元凶：open() 一旦抛错就被吞，玩家毫无提示。
-         现在跨 window 找 API，并把真实错误显示出来 —— 宁可报错，不许静默。 */
+      
+
       var api = null;
       try { api = window.__TH_RELNET__ || (window.top && window.top.__TH_RELNET__); } catch (eG) {}
       try {
@@ -27440,24 +27465,24 @@ function thBuildHudPanel(shell) {
     });
   }
 
-  /* ══ ★★ 2026-11-18：功能页的插图按钮 = **打开 / 关闭**，不是一个只管「重新打开」的畸形入口 ══
-     作者原话：「重新打开插图按钮出错，和兼容智绘姬按钮错乱为一致。
-               实际上功能应该为打开关闭的插图，这是严重bug。」
+  
 
-     ── 为什么会「错乱成同一个」──
-     旧实现（v170）判的是「谁被关着就恢复谁」，于是它同时摸 `__sprExtIllust`
-     （外置 = 兼容智绘姬那一套）和 `__sprIllust`（内置）。而 13-gal 的 `extOn`
-     默认是 false ⇒ `__sprExtIllust.get()` 返回 false ⇒ 它认为「外置被关着」⇒
-     点一下就去把**外置**打开。玩家看到的效果，和点「🖼 兼容智绘姬」完全一样 ——
-     内置图组该开该关，它一次都没碰过。这就是「错乱为一致」。
-     ─────────────────────────────────────────────────────────────────
-     ── 现在只做一件事 ──
-     翻转**内置插图**（SPR_ILLUST_ON，卡里自带的 <插图> 图组），文案跟着状态走：
-       开 → 「🖼 插图：开」（点击后关）
-       关 → 「🖼 插图：关」（点击后开）
-     外置插图（生图插件那套）仍然归「🖼 兼容智绘姬」那颗管，两套**各管各的**。
-     ⚠ 判据单一：状态只问 __sprIllust.get()，读不到才退回 localStorage，
-       绝不在这里再判一次「外置有没有关」—— 那正是上一版错乱的根。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var illToggleBtn = host.querySelector('[data-th-illtoggle]');
   function thPickIllustApi() {
     var a = null;
@@ -27467,15 +27492,15 @@ function thBuildHudPanel(shell) {
     return a || null;
   }
   function thIllustOnNow() {
-    /* ★★★ 2026-11-18 19:3x 作者命令（原话）：
-       「你把插图改成默认打开，无论如何都是默认打开，这个开启只是给玩家把
-         关掉的打开，而不是玩家想把插图关掉，别分不清主次了」
-       ── 主次 ──────────────────────────────────────────────────────
-       插图是**常开**的。那颗按钮存在的唯一意义是：万一（老存档 / 别人手改）
-       被关过，玩家能把它重新打开。它**不是**一个"关掉插图"的开关。
-       ⇒ 这里恒返回 true，并把 localStorage 里残留的 off 就地改回 on ——
-         治好一次就永久好，不会再出现"怎么不显示图了"。
-       （真正可关的只有外置那套「兼容智绘姬」，它归 13-gal 的 __sprExtIllust 管。） */
+    
+
+
+
+
+
+
+
+
     try {
       if (HOST.localStorage.getItem('SPR_ILLUST_ON') === 'off') {
         HOST.localStorage.setItem('SPR_ILLUST_ON', 'on');
@@ -27495,8 +27520,8 @@ function thBuildHudPanel(shell) {
     paintIllustBtn();
     illToggleBtn.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
-      /* ★ 2026-11-18：点这颗**只会打开**，绝不关（作者：别分不清主次）。
-         万一有老存档关过，这里顺手把它治好。 */
+      
+
       var ok = false;
       try {
         var api = thPickIllustApi();
@@ -27514,15 +27539,15 @@ function thBuildHudPanel(shell) {
     });
   }
 
-  /* ══ ★ v1.24：功能页里的「显示悬浮球」与「切换传统文字版」 ═══════════
-     两个按钮解决的是同一类问题：**球一收起来，路就全断了。**
-     作者要「收起后从功能页唤出」，也提过「功能页有个切换传统文字版」——
-     所以功能页必须同时给出「叫回球」和「直接切模式」两条路，
-     哪怕球是藏着的，玩家也能在这里把模式换掉。
+  
 
-     ── 为什么要跨 document 层层找 ─────────────────────────────────────
-     00-switcher 挂 API 时同时写了 window 和 HW（= HOST，可能是 window.top）。
-     壳有时候长在另一个 document 里，两边引用不是同一个 ⇒ 三个都试。 */
+
+
+
+
+
+
+
   function thFindSwitchApi() {
     var f = null;
     try { if (window.__SPR_SWITCH_MODE__) f = window.__SPR_SWITCH_MODE__; } catch (e1) {}
@@ -27583,13 +27608,13 @@ function thBuildHudPanel(shell) {
   }
 }
 
-/* ★ v150：把面板镜像按钮的文字 / 标题同步回原按钮的当前值。
-   ─────────────────────────────────────────────────────────────────────
-   为什么必须有这一步：玩家点「🎵 音乐:开」，原按钮会变成「音乐:关」，
-   但面板里的镜像按钮是**静态文本**，不跟着变 —— 玩家会以为没生效，
-   反复点，来回切。同理还有「↕ 高度:中」「📄 分页:铺满」「🔤 字号:自动」
-   「☀️ 夏」「☀️ 晴朗」「🖼️ 旧插图」「🌾 夏日乡间」。
-   ───────────────────────────────────────────────────────────────────── */
+
+
+
+
+
+
+
 function thSyncHudMirror(shell) {
   if (!shell) return;
   var host = shell.querySelector('#th-gal-hud-panel-body');
@@ -27640,17 +27665,17 @@ function syncMiniHud(shell) {
     var t = String((shell.querySelector('.th-gal-shell-time') || {}).textContent || '').trim();
     var hm = t.split('/')[0] ? String(t.split('/')[0]).trim() : '';
     if (hm) { var eT = mini.querySelector('.mh-time'); if (eT) eT.textContent = hm; }
-    /* ★ v153：地点不再写进 mini-hud —— 左上角 .th-gal-scene-label 已经在报它了，
-       这里再写一遍就是玩家截图里那个「两个地点」。
-       现在这块只负责时间与精力。 */
+    
+
+
     var ev = shell.querySelector('.th-gal-energy-val');
     var eE = mini.querySelector('.mh-energy');
     if (eE && ev) eE.textContent = String(ev.textContent || '').trim() || '—';
   } catch (e) {}
 }
 
-/* ★ v160：左上角状态卡的唯一数据出口。
-   一律从存档变量读，不从 DOM 反推 —— 顶栏被折叠 / 重绘都不会影响它。 */
+
+
 function syncStatusCard(shell) {
   if (!shell) return;
   var card = shell.querySelector('.th-gal-status-card');
@@ -27661,17 +27686,17 @@ function syncStatusCard(shell) {
     var t = sd.时间 || {};
     var pi = sd.主角信息 || sd.玩家信息 || {};
 
-    /* ══ ★ 2026-11-21 瘦身：作者「只保留年月日时间、精力值、钱、季节，多余的删掉」 ══
-       这一版把「名字 / 地点 / 节庆 / 模式胶囊 / 篇章 / 天气 / 周几」的写入全部删掉，
-       只留两行：
-         ① 2018年7月26日 · 14:20
-         ② 🌸 春 · ⚡ 90/100 · 💰 800
-       ⚠ 变量里的字段一个没动（别的脚本还在读），只是**不再往卡片上画**。 */
+    
+
+
+
+
+
     var tv = {};
     try { tv = thTimeRead(t); } catch (eTv) { tv = TH_TIME_DEFAULT; }
 
-    /* ★ 2026-11-21 作者：「玩家UI还需要显示当前场景」——第一行是地点。
-       ⚠ 地点原名直出，不过别名表（v165L 的规矩：变量写什么界面就写什么）。 */
+    
+
     var locEl = card.querySelector('[data-ts-loc]');
     if (locEl) {
       var locTxt = String(pi.地点 || '').trim();
@@ -27688,9 +27713,9 @@ function syncStatusCard(shell) {
     var tEl = card.querySelector('[data-ts-time]');
     if (tEl) tEl.textContent = hm;
 
-    /* ★ 2026-11-21 作者更正：「季节也不显示，显示节日」。
-       所以这一格改成节日（读村历 thCalToday），节日当天高亮；平常显示「🎏 日常」。
-       季节 / 天气 / 篇章都不再上卡（变量里照旧有，别的脚本还在用）。 */
+    
+
+
     var festTxt = '🎏 日常', isFest = false;
     try {
       var cal = thCalToday();
@@ -27733,20 +27758,20 @@ function setupHudFold(shell) {
   var panel = shell.querySelector('.th-gal-hud-panel');
   var top = shell.querySelector('.th-gal-shell-topbar');
 
-  /* 初始状态：开机仍折叠（顶栏/底栏保持隐藏，画面干净）。
-     ★ 18:55：注意「开机折没折」和「展开了会不会自己收」是两件事。
-       只把后者默认关掉，不能拿 _thHudFoldAuto 同时当两者用 ——
-       否则它一变 false，开机就把顶栏底栏全露出来，界面观感整个变样。 */
+  
+
+
+
   var startFolded = true;
   thHudApply(shell, startFolded);
 
   if (!shell.__thHudBound) {
     shell.__thHudBound = true;
 
-    /* 悬停追踪：给自动收回用
-       ★ v163：判据从 shell 改成 **panel** —— 壳是全屏画面，鼠标永远在里面，
-         拿它当判据等于「永不收起」（v148 的自动折叠就是这么废掉的）。
-         现在只有鼠标真在面板范围内才算「在用」。 */
+    
+
+
+
     shell.addEventListener('mouseenter', function () { shell.__thHover = true; });
     shell.addEventListener('mouseleave', function () { shell.__thHover = false; });
 
@@ -27796,15 +27821,15 @@ function setupHudFold(shell) {
       try {
         if (shell.classList.contains('is-hud-fold')) syncMiniHud(shell);
       } catch (e) {}
-      /* ★ v160：状态卡每 1.2 秒跟着变量刷新（时间 / 精力 / 金钱 / 地点都会被别处改） */
+       
       try { syncStatusCard(shell); } catch (eS0) {}
-      /* ★ v160：选项召回按钮自愈 —— 以前只在「玩家点 ✕」那一刻算一次，
-         路线还没渲染 / 地点刚切过的时候会算出「没有选项」，于是按钮再也不出现。
-         现在每轮巡检兜一次，只要面板是关着的、又有路线，就把它浮出来。 */
+      
+
+
       try { if (setupInteractions && setupInteractions.syncChoiceRecall) setupInteractions.syncChoiceRecall(); } catch (eS1) {}
-      /* ★ v150：面板开着时，顺手把镜像按钮的文字刷成最新。
-         面板是唯一入口了，文字一旦不同步，玩家看到「音乐:开」
-         但实际是关的 —— 比按钮点不到还误导。 */
+      
+
+
       try {
         var pn = shell.querySelector('.th-gal-hud-panel');
         if (pn && pn.classList.contains('is-open')) thSyncHudMirror(shell);
@@ -27826,8 +27851,8 @@ function setupInteractions(shell) {
       MvuSelfHealing.openManualPanel(shell);
     };
   }
-  /* ★ v109：点对话框本体 → 有<对话框显示> 就展开，没有就打开补全面板。
-     用 capture + 且只在 target 落在对话框可视区时才拦，避免抢走翻页/关闭的点击。 */
+  
+
   try {
     var dlgBody = shell.querySelector('.th-gal-dialogue-body');
     var dlgStage = shell.querySelector('.th-gal-dialogue-stage');
@@ -27856,13 +27881,13 @@ function setupInteractions(shell) {
 
   setupGlobalDialogueShield();
 
-  /* ══ ★ 2026-11-18：顶栏「全屏」按钮（圆角方形那颗）══
-     为什么用委托而不是 btn.onclick：
-       壳会被酒馆重画 / 全屏脚本搬走 / 标题页切换，按钮节点跟着重建；
-       一次性 onclick 绑在那个节点上，重建之后就静默失效（「点了没反应」的经典成因）。
-     委托挂在 shell 上 + capture，节点换了也照收。
-     ⚠ 只认 closest('.th-gal-btn-fs')，不吃别的点击；
-     ⚠ FullscreenMode 不存在时给明确提示，不假装成功。 */
+  
+
+
+
+
+
+
   if (!shell.__thFsBound) {
     shell.__thFsBound = true;
     shell.addEventListener('click', function (e) {
@@ -27890,22 +27915,22 @@ function setupInteractions(shell) {
     }, true);
   }
 
-  /* ★ v35：场景图双击会穿透到酒馆，弹出改消息的小铅笔。
-     这里在壳内部再兜一层，把多击事件就地掐掉。 */
+  
+
   (function () {
     var stageHost = shell.querySelector('.th-gal-shell-viewport') || shell;
-    /* ══ ★ v120：**这条盾以前把翻页也一起掐了** ══════════════════════════
-       玩家原话：「这个下一页的按钮反应的好慢，感觉至少隔了一秒多，
-                 我想翻页速度全看点击有多快。」
+    
 
-       真因不是慢，是**点击被吞**。这一层用 `e.detail > 1` 判「多击」，
-       而 detail 是浏览器给同一个元素连续点击的计数：第 1 下 = 1，第 2 下 = 2、第 3 下 = 3……
-       于是快速连点翻页时，**只有第一下能通到 onclick，第 2/3/4 下全被当双击掐死**；
-       玩家越急着连点，丢得越多 —— 体感就是"隔一秒多才翻一页"。
 
-       v35 加这条盾的目的是「防双击场景图穿透到酒馆」，压根没打算管对话框里的翻页。
-       所以现在把**交互控件**放进来：点在按钮/对话框本体上的多击一律放行。
-       场景图（.th-gal-shell-bg-img 等）上的双击照旧掐，酒馆的改消息铅笔还是弹不出来。 */
+
+
+
+
+
+
+
+
+
     var isInteractive = function (t) {
       if (!t || !t.closest) return false;
       try {
@@ -27978,23 +28003,23 @@ function setupInteractions(shell) {
     diagClose.onclick = function(e) {
       e.stopPropagation();
       DialogueReader.isOpen = false;
-      /* ★ 07:26：玩家**亲手关的**框，就别再自动弹回来了（点选项、切场景、重排都不许）。
-         只有他再点「📜 对话框」才解除。
-         ★ 17:36：记关闭时刻，用来判别「推进结束自动开框的 260ms 窗口里玩家刚关过」。 */
+      
+
+
       DialogueReader._userClosed = true;
       DialogueReader._userClosedAt = Date.now();
       DialogueReader.render();
     };
   }
 
-  /* ★ v30：这个按钮以前因为重复写了两个 class 属性，第二个被浏览器丢掉，
-     结果它没绑上「重开对话框」，反而落到下面的通用 data-quick 处理里去发了一句「📜 对话」。
-     现在 class 修好了，并且做成开关：开着就收，关着就开。 */
+  
+
+
   /* ★ v42：对话框按钮开着时高亮 */
   function syncDialogueBtn() {
-    /* ★ 22:58：每次重新 query —— 面板重建后闭包里的 btnToggleOptions 已经是孤儿节点，
-       往它身上加类屏幕上不会有任何变化（这正是「改了但没反应」的来源）。
-       另外壳级状态类也在这里同步一份，双保险。 */
+    
+
+
     var _d0 = getDoc();
     var _sh0 = _d0 && _d0.querySelector('#th-gal-shell-root');
     var _optBtn = _sh0 && _sh0.querySelector('.th-gal-btn-toggle-options');
@@ -28015,14 +28040,14 @@ function setupInteractions(shell) {
     btnReopenDialogue.onclick = function(e) {
       e.stopPropagation();
 
-      /* ★★ v112：这里**先判标签、后判开关** —— 这是 v111 哑巴的真凶。
-         v110 的 !content 分支只在 !isGenerating 时复位 isOpen，
-         所以生成中（或任何一次漏复位）isOpen 会停在 true；
-         旧写法「isOpen ? 收起 : reopen()」于是把玩家的点击吞成「收起」，
-         永远走不到 reopen() —— 面板当然弹不出来。
-         现在无标签时**根本不看 isOpen**，直接把玩家送到补全面板。 */
-      /* ★ v115：**不再弹补全面板**。玩家要的是「对话框照常出来，框里告诉他怎么回事」。
-         v112 那套「先判标签、后判开关」的教训仍要守：这里根本不看 isOpen。 */
+      
+
+
+
+
+
+      
+
       if (!hasDialogueTagInLatest()) {
         DialogueReader.isOpen = true;
         showDialogueBrokenNote();
@@ -28035,8 +28060,8 @@ function setupInteractions(shell) {
       if (DialogueReader.isOpen) {
         PixelAudio.playPageBlip();
         DialogueReader.isOpen = false;
-        /* ★ 17:36：这颗按钮也是玩家亲手关框，之前漏了手关锁 →
-           下一次 700ms 心跳的 setRawText 会立刻把它弹回来。 */
+        
+
         DialogueReader._userClosed = true;
         DialogueReader._userClosedAt = Date.now();
         DialogueReader.render();
@@ -28076,12 +28101,12 @@ function setupInteractions(shell) {
     };
   }
 
-  /* ★ v62：外置推演（入口在这一排上）。
-     面板归《后台推演外置AI》那个脚本管，这里只负责敲它的门；它没加载时给一句提示，别让按钮点了没反应。 */
-  /* ★ v63：外置推演那颗按钮。
-     酒馆助手的脚本可能各自跑在自己的 window 里，所以在几个地方都找一遍接口；
-     实在找不到，就往界面文档上发一个 th-gal-deduce-open 事件（对面那个脚本在听）；
-     300ms 之后面板还是没开，才弹兜底提示。 */
+  
+
+  
+
+
+
   var btnDeduce = shell.querySelector('.th-gal-btn-deduce');
   if (btnDeduce) {
     btnDeduce.onclick = function (e) {
@@ -28115,13 +28140,13 @@ function setupInteractions(shell) {
   }
 
   if (btnMusicToggle) {
-    /* ══ ★★ 2026-11-21 事故：这一行原来没有 try/catch ══════════════════════
-       作者：「点选项完全动不了，场景图全部不加载，地点变量也不变」
-       BgmPlayer.autoStart() 在里面抛了 TypeError（play() 返回 undefined 时
-       直接 .then ⇒ 崩），而它后面的代码就是**选项绑定 / 场景恢复 / 地点变量**。
-       一行音乐代码崩了，把整个游戏 UI 初始化带走。
-       ⇒ 凡是在 setupInteractions 里调外部子系统的，一律用 try/catch 围住：
-         音乐 / 音效这类「锦上添花」的东西，永远不许有资格拦住游戏本体。 */
+    
+
+
+
+
+
+
     try { BgmPlayer.autoStart(); } catch (eBgmStart) {
       try { console.warn('[th] 音乐自动播放失败（不影响游戏）:', eBgmStart && eBgmStart.message); } catch (eLog) {}
     }
@@ -28134,8 +28159,8 @@ function setupInteractions(shell) {
   }
 
   // ★★★ 直通客厅及房间通路生成器（彻底代替一楼二楼） ★★★
-  /* ★ v28：只给三个选项 ， 前进 / 后退 / 走出宅邸。
-     前进后退都按 ROOM_KEYS_ORDER 循环，标签里直接写出下一步会到哪。 */
+  
+
   function getIndoorRoutes(houseKey, currentRoom) {
     var hName = HOUSES[houseKey] ? HOUSES[houseKey].name : '春日大平家';
     var order = ROOM_KEYS_ORDER;
@@ -28150,17 +28175,17 @@ function setupInteractions(shell) {
     ];
   }
 
-  /* ══ ★★ 2026-11-16：门牌节点的去路**现场算** ══════════════════════════
-     作者原话：「进别人家要敲门，不能直接进。」
-     以前门牌节点里写死一条「🚪 敲门进屋(203 …)」——
-     那条边的存在本身就等于「门永远开着」，玩家一步就从走廊进客厅了。
+  
 
-     现在门牌只给「返回走廊」一条固定边，进屋这条由这里算：
-       · 门开着（thDoorOpen）→ 「🚪 进屋(203 · 神谷奈绪家 · 玄关)」
-       · 门关着           → 「🚪 敲门(203 · 神谷奈绪家)」+「🚪 按门铃」不进屋
-       空房 201/405 永远给进屋（里面没人，没人能来开门）。
-     敲门这一项 kind='knock'，点了只发一句旁白，**绝不移动** ——
-     门是里面那个人开的，不是玩家自己能推的。 */
+
+
+
+
+
+
+
+
+
   function thDoorChoicesFor(sceneKey) {
     var out = [];
     var m = /^公寓(\d)楼走廊-(\d{3})号门$/.exec(String(sceneKey || ''));
@@ -28211,7 +28236,7 @@ function setupInteractions(shell) {
         routes = routes.concat([{ label: '🛒 购买道具', target: '', kind: 'shop' }]);
       }
     }
-    /* ★ v98：公寓篇【便利店里】24小时自动货架与收银台，随时可点【🏪 选购便利店商品】 */
+     
     if (curScene === '便利店里') {
       routes = routes.concat([{ label: '🏪 选购便利店商品', target: '', kind: 'shop' }]);
     }
@@ -28237,19 +28262,19 @@ function setupInteractions(shell) {
       thChoiceIcons(curScene, routes).forEach(function (o) { iconMap[o.i] = o.icon; });
     } catch (eIco) {}
 
-    /* 标签里原先写死的「前往: / 返回:」前缀删掉——图标已经把方向说清楚了，
-       留着只是把字挤到右边。玩家的原话是「新增图标」，不是「再加一遍文字」。
+    
 
-       ══ 地点名一律原样显示（v165L 拆掉了原来的替换表）══
-       玩家原话：「不要檐廊啊，就他妈地点叫啥就显示啥啊，别他妈一边一个显示啊。」
-       ──────────────────────────────────────────────────────────
-       v165g 我在这里加过一张 PLACE_SUB，把选项文案里的内部地名换成
-       「主卧檐廊 / 神社大院 / 正殿 / 巫女寝室」那一套。当时以为这叫「好读」，
-       实际效果是：**同一句话里，前半截用的是别名、后半截用的还是原名**，
-       而且「檐廊」这个词玩家根本不认（他原话就是「檐廊是他妈啥」）。
-       现在整张表删空 —— 拓扑 label 写的是什么，界面上就是什么。
-       真要让某个地点叫得好听，就去改 MAP_TOPOLOGY 里那一条 label 本身，
-       **不许在显示层再套一层皮**。 */
+
+
+
+
+
+
+
+
+
+
+
     var PLACE_SUB = [];
     function cleanLabel(txt) {
       var s = String(txt || '')
@@ -28266,8 +28291,8 @@ function setupInteractions(shell) {
       var item = document.createElement('div');
       item.className = 'th-gal-choice-item';
       item.setAttribute('data-kind', r.kind || 'move');
-      /* ★ v164：ic 可能是 null（这一项自带 emoji，不要箭头）；
-         以前 null 会 fall through 到 '↑'，于是 emoji 旁边硬塞一颗箭头。 */
+      
+
       /* ★ v165d：不再兜 'back' —— 返回机制取消，方向只有 ↑←→↓ */
       var ic = (ri in iconMap) ? iconMap[ri] : '↑';
       if (ic) {
@@ -28284,9 +28309,9 @@ function setupInteractions(shell) {
         e.stopPropagation();
         PixelAudio.playSelect();
         if (r.kind === 'shop') { openShop(); return; }
-        /* ★ 09:1x：敲门 —— 只发一句旁白，**绝不移动**。
-           门是里面的人开的，玩家在门外干站着等，这个门才会由
-           `<开门>角色名|房间号<开门>` 打开。 */
+        
+
+
         if (r.kind === 'knock') {
           thDoorKnock(r.doorNo, r.who);
           return;
@@ -28295,57 +28320,57 @@ function setupInteractions(shell) {
           var parts = r.target.split('-');
           setSingleRoom(parts[1], parts[2]);
         } else {
-          /* ★★ 2026-11-16：**「有的选项按不了」的真因在这儿**。
-             旧代码：`switchSceneLocation(r.target);`（不传 options）
-             ──────────────────────────────────────────────────────────────
-             switchSceneLocation 的第一件正事是：
-                 if (!/^v\d/.test(...)) ...
-                 if (isApartmentScene(locName)) {
-                   var canonA = normalizeApartmentPlace(locName);
-                   if (!canonA) { popToast('不认得这个公寓地点，先留在原地：' + locName); return; }
-                   locName = canonA;
-                 }
-             而 normalizeApartmentPlace 对认不出的写法**返回空串**（不是抛错）。
-             于是：点了一个拓扑里存在、但规范化函数不认的公寓地点
-                → 弹一句 toast → **立刻 return** → 场景一点没动
-             玩家看到的就是「选项按了没反应」（而且有体力也按不动，
-             因为它压根不是精力拦截 —— 精力那条闸在更下面）。
-             ──────────────────────────────────────────────────────────────
-             现在两条一起改：
-               ① 选项点击一律 `{ free: true }`。语义上选项栏每一条都是「走到相邻一格」，
-                  本来就该跟室内前进后退一样免费；长途消耗由地图那边的
-                  thMapDoJump → thMapCost 单独算并拦截，那条闸还在。
-               ② 规范化失败时**不 return**，改成按原样切过去：
-                  拓扑里有这个键就能走，没有就靠 renderChoiceOverlay 显示 0 选项
-                  （总比"点了毫无反应"更容易被玩家看懂）。
-             这两条都是「默认放行，只认明确否」的同一原则。 */
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
           switchSceneLocation(r.target, { free: true });
         }
       };
       choiceList.appendChild(item);
     });
-    /* v28：原来这里还有一行「✕ 关闭 (下方点选项打开)」，去掉 ，
-       收起选项交给右上角那个小 ✕ 就够了。 */
+    
+
   }
 
-  /* ══ ★ v120：右下角那颗「打开关掉的选项」的唯一判据 ══
-     什么时候该出现？—— **当前地点有选项，但面板是关着的**。
-     就这一条，别在别处再写一遍（铁律八/十：判据必须单一且与显示方同源）。
+  
 
-     为什么需要它：玩家把面板右上角 ✕ 一按，选项就彻底没了；
-     以前只能回底部按钮栏再找「🧭 选项」，全屏或者按钮栏被横条卷走之后就再也找不到，
-     玩家的原话就是「关掉那些地点选项之后就找不到在哪开启了」。
 
-     注意这里**不看 DialogueReader.isOpen**：对话框开着时选项本来就该让位，
-     这正是「被对话框收起来的」，右下角不该冒一颗跟对话框打架的按钮。
-     那个状态由 data-suppressed 记着，对话框一收 syncChoiceOverlayWithDialogue(true) 会还原。 */
+
+
+
+
+
+
+
+
   function choiceRecallBtn() {
     return shell.querySelector('.th-gal-choice-recall');
   }
   function syncChoiceRecall() {
     var btn = choiceRecallBtn();
     if (!btn || !choiceOverlay) return;
-    /* 有选项内容吗？—— data-routes-n 由 renderChoiceOverlay 写，避免这里再去算一遍路线 */
+     
     var hasRoutes = choiceOverlay.getAttribute('data-routes-n') !== '0'
                  && !!choiceList && choiceList.children.length > 0;
     var isHidden = choiceOverlay.hasAttribute('hidden');
@@ -28377,8 +28402,8 @@ function setupInteractions(shell) {
       /* 对话框正占着屏幕时，先把对话框收掉，再给选项腾地方 */
       if (DialogueReader.isOpen) {
         DialogueReader.isOpen = false;
-        /* ★ 17:36：凡是玩家主动腾地方收起的框，一律落手关锁，
-           否则下一轮 700ms 心跳会把它弹回来，选项又被压住。 */
+        
+
         DialogueReader._userClosed = true;
         DialogueReader._userClosedAt = Date.now();
         DialogueReader.render();
@@ -28395,10 +28420,10 @@ function setupInteractions(shell) {
     };
   }
 
-  /* ══ ★ v120：右下角「打开关掉的选项」的点击 ══
-     它只做一件事：把选项面板重新打开（跟底部 🧭 选项同一套动作，不另开一条路）。
-     选项本来就在原地、只是被 hidden 了，所以这里**不重算路线**，
-     直接把 hidden 摘掉就行 —— 重算会在"地点没变"时白跑一遍 buildRoster，还可能闪。 */
+  
+
+
+
   (function () {
     var recall = shell.querySelector('.th-gal-choice-recall');
     if (!recall) return;
@@ -28415,17 +28440,17 @@ function setupInteractions(shell) {
           DialogueReader.render();
         }
       } catch (eD) {}
-      /* 路线可能已经因为切了地点而变了，重算一次最稳；重算完 syncChoiceRecall 会自己把按钮收掉 */
+       
       renderChoiceOverlay();
       try { syncChoiceRecall(); } catch (eSC3) {}
     };
     recall.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
   })();
 
-  /* ★ v36：正文里的  是细写法（宅邸·房间）。
-     以前直接把它当作场景名塞进 data-scene，而 MAP_TOPOLOGY 里没有这个 key，
-     选项面板会变成空的 ， 人站在屋里却没有一个能点的按钮。
-     现在先试着把「宅邸·房间」拆出来，拆得出来就走进屋那套逻辑。 */
+  
+
+
+
   function matchIndoorLocation(locName) {
 if(kxqGame)return null;
     var flat = String(locName || '').replace(/[\s\u3000]/g, '');
@@ -28435,8 +28460,8 @@ if(kxqGame)return null;
     return { house: parsed.house, room: parsed.room };
   }
 
-  /* ★ v42：主角存档位置 ， 开局从这里进场，之后每次切场景实时改写。
-     写在 主角信息.地点，格式和角色变量里的「地点」一模一样（宅邸名·房间名 或 户外地名）。 */
+  
+
   var PLACE_KEY = '地点';
   function readSavedPlace() {
     try {
@@ -28450,9 +28475,9 @@ if(kxqGame)return null;
     if (!label) return;
     writeVars({ stat_data: { 主角信息: { 地点: normalizePlaceLabel(label) } } });
   }
-  /* ★ v42：变量里的「地点」是固值枚举，里面只有「宅邸名·房间名」，没有光秃秃的宅邸名。
-     站在宅邸门口时 currentPlaceLabel() 给的就是「春日大平家」这种，直接写进去会被枚举兜底成客厅。
-     所以先归一化：宅邸名 → 宅邸名·客厅。 */
+  
+
+
   function normalizePlaceLabel(label) {
 if(kxqGame)return String(label||"").trim();
     var txt = String(label || '').trim();
@@ -28463,9 +28488,9 @@ if(kxqGame)return String(label||"").trim();
     }
     return txt;
   }
-  /* ★ v42：切场景一次 +10 分钟，实时写进 时间（跨零点 / 跨月 / 跨年顺手进位）
-     ★ v164：进位逻辑统一走 thTimeAdvance，不再自己算 dayPlus + 「第几天」。
-     旧写法在 7月31日 23:50 + 20 分钟 时会把「第几天」加一，但月日还是 7 月 —— 跨月丢失。 */
+  
+
+
   var SCENE_MINUTES = 10;
   function advanceClock(minutes) {
     if (!minutes) return;
@@ -28493,12 +28518,12 @@ if(kxqGame)return String(label||"").trim();
   function markPlace(label, free) {
     var lb = String(label || currentPlaceLabel() || '').trim();
     writeSavedPlace(lb);
-    /* ★ 22:05：地点**变量**也要跟着写。
-       以前这里只存「下次进来的落脚点」（localStorage），而地图、在场判定、
-       连携确认条读的都是 主角信息/地点 —— 于是走地图 / 被连携带过去时，
-       人到了、变量没动：地图还停在旧地方（玩家现场：人在 303，
-       地图写着「春日大平家·前院」）。
-       用 writeVars 深合并，只动 地点 一个键，不会覆盖 主角信息 下的其它字段。 */
+    
+
+
+
+
+
     try {
       if (lb && lb !== '开场白') {
         var _sd0 = null;
@@ -28532,8 +28557,7 @@ if(kxqGame&&!isKnownPlace(locName))return false;
         TH_IMG_OVERRIDE.bg = '';
         TH_IMG_OVERRIDE.bgFor = '';
       }
-    } catch (eClr) {}    /* ══ 公寓篇兼容：先把歪写法拉回 21 个固值，拉不回就原地不动
-       （不然会拿着「公寓走廊」这种没人认得的 key 切过去，选项面板空空如也） ══ */
+    } catch (eClr) {}    
 
 
 
@@ -28549,13 +28573,14 @@ if(kxqGame&&!isKnownPlace(locName))return false;
 
 
 
-    /* ══ ★★ 09:1x：**门禁闸** —— 任何一条进屋的路都要过这里 ══════════════
-       作者原话：「进别人家要敲门，不能直接进。」
-       这一道管的是**所有绕开选项栏的路**：地图跳转、连携移动、正文地点标签、
-       推演里直接写「人在 303 室-客厅」。它们最终都调 switchSceneLocation，
-       所以闸放这儿一处，四条路全堵住。
-       门关着就退到「该户门牌」——不是玄关（玄关已经是门内），
-       也不是客厅（那是原来的错）。站到门牌上，玩家自己看得到「🚪 敲门」。 */
+
+    
+
+
+
+
+
+
     try {
       var _guard = thDoorGuard(locName);
       if (_guard && _guard !== locName) {
@@ -28580,22 +28605,22 @@ if(kxqGame&&!isKnownPlace(locName))return false;
     shell.setAttribute('data-scene', locName);
 summerLayers(shell,locName);
     shell.setAttribute('data-room', '');
-    /* ★ v36：titleBadge 和 titleText 现在是同一个元素（场景图左上角那个标签），
-       以前先写 '地点' 再写 locName，等于白写一次。
-       ══ ★★ 2026-11-21 事故②：这个元素已经被「瘦身」删掉了 ══════════════════
-       作者 11-21 要求状态卡只留「年月日/时间/精力/钱/季节」，顺手把
-       `.th-gal-scene-label`（左上角地点标签）从 buildShellDOM() 里一起删了。
-       但 setupInteractions 第 25156 行还写着
-         `var titleText = shell.querySelector('.th-gal-scene-label');`
-       ⇒ 恒为 null ⇒ 这里 `titleText.textContent = ...` 抛
-         TypeError: Cannot set properties of null (setting 'textContent')
-       ⇒ switchSceneLocation / setSingleRoom 中途断掉 ⇒ 后面那句
-         `markPlace()`（写地点变量）和 `setViewportBg()`（换场景图）、
-         `renderChoiceOverlay()`（重算选项）**全部不执行**。
-       这就是玩家说的「点选项完全动不了、场景图不加载、地点变量不变」。
-       ⚠ 修法：**不要把这个元素加回去**（作者明确要求删掉地点标签，
-         加回来等于违抗他的要求，而且会在界面上多出他说要删的东西）。
-         正确做法就是——元素不存在时跳过这一句。 */
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (titleText) titleText.textContent = locName;
     if (singleRoomLayer) singleRoomLayer.style.display = 'none';
     var bgUrlOne = TH_IMG_OVERRIDE.bg || getSceneBgUrl(locName);
@@ -28606,34 +28631,34 @@ summerLayers(shell,locName);
     /* ★ v46：地点变了就存位置；只有往户外/路上走才走 10 分钟，屋里走动不计时 */
     if (changed) {
       markPlace(locName, free);
-    /* ★ v165e：跨片区走动 → 顺带把 全局.当前篇章 改掉。
-       这是「人到了、剧本没到」的正解：后台推演只认 全局.当前篇章，
-       以前只有点顶栏篇章按钮才会写，走地图 / 点选项都不写。
-       放在 markPlace 之后：先把地点落了，再按地点推篇章。 */
+    
+
+
+
       try { thSyncArcToPlace(locName); } catch (eArcSync) {}
-      /* ══ ★★★ 2026-11-17：**这里原来有一句批量补人，已删除** ═════════════
-         作者原话：「剧情连携还是没有移动人物啊，之前都是可以的，
-                   但是会给乡村篇的其他人全部写入变量。」
-         ──────────────────────────────────────────────────────────────────
-         删掉的是：thRosterEnsureForPlace(locName, { quiet: true })
-         真凶链：
-           ① placeAreaOf() 认不出的地点**默认返回「夏日乡间」**（兜底，见那个函数）；
-           ② 所以玩家走到任何一个不在三张地点表里的地方（地下停车场、超市、
-              地图上任何一格）都会被判成「在夏日乡间」；
-           ③ 于是每换一次场景就 thRosterEnsure('夏日乡间') ⇒ **整村 19 个人一次性
-              全部写进变量**（好感 20/90、在场状态 false 的骷髅全冒出来）。
-         为什么这句当初会被加进来：想让「走到公寓楼下，公寓那五位就该在」。
-         但这件事 updateContainer 里本来就有一份带 sig 去重的对账
-         （__thRosterSig，同一个地点只对一次），角色变量从不靠这里补。
-         而且「补人」这件事的正当入口是**开篇章**（startArc）和开局补种子，
-         不该挂在每一次挪动上。
-         ⚠ 保留 thSyncArcToPlace：篇章归属是真需求，跟补人是两件事。 */
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
   }
   // 直通各个房间（首站默认 living 客厅）
   function setSingleRoom(houseKey, roomKey, options) {
 if(kxqGame)return;
-    /* ★ v49：玩家自己点的（回家 / 进宅）没有 auto 标记 → 作废当前正文的标签 */
+     
     if (!(options && options.auto)) lockTagForCurrentMessage();
     var changed = shell.getAttribute('data-scene') !== 'single-room'
       || shell.getAttribute('data-current-house') !== houseKey
@@ -28652,9 +28677,9 @@ if(kxqGame)return;
     } catch (e) {}
     var hName = HOUSES[houseKey] ? HOUSES[houseKey].name : '宅邸';
     var rName = ROOM_NAMES[roomKey] || '房间';
-    /* ★ v36：只写「客厅」看不出是谁家的客厅，写成「春日大平家·客厅」
-       ★★ 2026-11-21 同上：`.th-gal-scene-label` 已被瘦身删掉，titleText 恒 null，
-         直接赋值会抛错打断 setSingleRoom（→ 地点变量不写、场景图不换、选项不重算）。 */
+    
+
+
     if (titleText) titleText.textContent = hName + '·' + rName;
     if (singleRoomLayer) singleRoomLayer.style.display = 'block';
     /* 背景统一交给图床解析（房间类型复用 + 昼夜时段），没图就保持原背景 */
@@ -28662,18 +28687,18 @@ if(kxqGame)return;
     if (roomBg) setViewportBg(bgImg, roomBg);
     renderChoiceOverlay();
     if (changed) markPlace(hName + '·' + rName, true);
-    /* ★ v165e：进宅邸房间同样可能跨片区（公寓301 vs 乡村宅邸都在 indoor 环上），
-       所以这里也要同步篇章 —— 别只在 switchSceneLocation 一条路上修。 */
+    
+
     if (changed) { try { thSyncArcToPlace(hName + '·' + rName); } catch (eArcSync2) {} }
-    /* ══ ★★★ 2026-11-17：**这里原来也有一句批量补人，已删除** ═══════════════
-       跟 switchSceneLocation 里那句同一个真凶（见那边的长注释）：
-       四户人家都在夏日乡间 ⇒ 每进一次房间就把整村 19 个人写进变量。
-       进门这件事跟「往变量里塞人」没有关系，删掉。
-       ⚠ 保留上面的 thSyncArcToPlace。 */
-    /* ★ v153：这里原来是同步直调 updateContainer(shell) ——
-       它是「updateContainer ⇄ setSingleRoom」闭环的最后一环，一进室内就无限递归。
-       改成延后一格：本函数返回之后才重排，那时壳的 data-scene 已经是 single-room，
-       重排里那句 restoreSavedPlace 看到 scene !== '开场白' 就自己跳出了，环彻底断掉。 */
+    
+
+
+
+
+    
+
+
+
     if (!shell.__thRoomRepaintQueued) {
       shell.__thRoomRepaintQueued = true;
       setTimeout(function () {
@@ -28697,22 +28722,22 @@ if(kxqGame)return;
     window.__thSwitchScene = switchSceneLocation;
     HOST.__thSetSingleRoom = setSingleRoom;
     window.__thSetSingleRoom = setSingleRoom;
-    /* ★ v165e：把「查某地点该用哪张底图」和「查某人该用哪张立绘」也开出来。
-       这两个函数本身在闭包里（getSceneBgUrl / thStandingUrl），
-       外部脚本和测试以前只能靠读源码猜，等于没有可验证的出口。
-       出口只读、不改状态，随便调，不会影响游戏。 */
+    
+
+
+
     if (typeof getSceneBgUrl === 'function') {
       HOST.__thGetSceneBgUrl = getSceneBgUrl;
       window.__thGetSceneBgUrl = getSceneBgUrl;
     }
-    /* ★ v165e：立绘查询同理 —— 玩家这轮报「结奈立绘没换」，但在外面根本调不到
-       thStandingUrl，只能靠 grep 源码猜「有没有换」。没有出口就没有可验证性。 */
+    
+
     if (typeof thStandingUrl === 'function') {
       HOST.__thStandingUrl = thStandingUrl;
       window.__thStandingUrl = thStandingUrl;
     }
-    /* ★ v165e：公寓便利店货架开出来 —— 「专人道具下架」这事必须能在运行时数一遍，
-       数源码里的对象字面量只能证明「我写了 8 个键」，证明不了玩家真看到 8 件。 */
+    
+
     if (typeof APARTMENT_CONVENIENCE_STOCK !== 'undefined') {
       HOST.__thApartmentStock = APARTMENT_CONVENIENCE_STOCK;
       window.__thApartmentStock = APARTMENT_CONVENIENCE_STOCK;
@@ -28773,13 +28798,13 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
     if (cc) cc.onclick = function(e) { e.stopPropagation(); PixelAudio.playSelect(); CharMenu.close(); };
   }
 
-  /* ══ 界面字号：★ 18:55 改成「连续增减」，不再按档位跳 ═══════════════
-     以前是 自动 / 极小 / 小 / 中 / 大 五档网格弹层：玩家想放大得先点开弹层再选，
-     而且只有 5 档，跟「对话框高度」那种直接 ± 的手感完全不一样。
-     现在同一套范式：两颗按钮（字号+ / 字号-）直接连续调，没有档位。
-     倍率乘在「按屏幕宽自动算出的基线」上 —— 手机端仍然自动缩小，
-     玩家再在这个基线上自己放大，两者互不打架。
-     默认 1.00×；FONT_MUL_MAX 只是防整块 UI 溢出屏幕的物理护栏，不是档位上限。 */
+  
+
+
+
+
+
+
   var FONT_KEY = 'thGalFontPref';
   var FONT_REF_W = 460;
   var FONT_MAX = 2.1;              /* 自动基线自己的上限（按屏宽算出来的那个值） */
@@ -28789,8 +28814,8 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
   var fontMul = 1;
   try {
     var _fp = parseFloat(localStorage.getItem(FONT_KEY));
-    /* 老版本存的是 'auto' / 'xs' / 's' / 'm' / 'l'，parseFloat 得到 NaN —— 一律回到 1.00×。
-       这样升级后老玩家的字不会突然变成极小或极大。 */
+    
+
     if (isFinite(_fp) && _fp > 0) fontMul = Math.min(FONT_MUL_MAX, Math.max(FONT_MUL_MIN, _fp));
   } catch (eFP) {}
 
@@ -28798,11 +28823,11 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
     var w = 0;
     try { w = shell.getBoundingClientRect().width || shell.offsetWidth || 0; } catch (e) { }
     if (!w) { w = FONT_REF_W; }
-    /* ★ 06:00 作者：手机端左上角 UI 太大，没有随屏幕缩小。
-       根因就在这儿 —— `Math.max(1, …)` 把下限钉死在 1 倍，屏幕比 460 窄也照样 1 倍，
-       所以手机上永远是"桌面尺寸硬塞进小屏"。
-       现在按容器宽度**纯等比**：360px 屏 → 0.78 倍，整套 UI 一起缩，
-       不会再出现"只有字变大、框没变"的错位。下限 0.55 保底可读。 */
+    
+
+
+
+
     var auto = Math.min(FONT_MAX, Math.max(0.55, w / FONT_REF_W));
     var v = Math.min(FONT_TOTAL_MAX, auto * fontMul);
     shell.style.setProperty('--ui-scale', String(Math.round(v * 1000) / 1000));
@@ -28821,8 +28846,8 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
     }
   }
 
-  /* 点一下 ± 一档步进。到顶/到底只提示，不静默失败 ——
-     否则玩家会以为按钮坏了（这个卡历史上已经吃过一次「点了没反应」的亏）。 */
+  
+
   function fontStep(dir) {
     var next = Math.round((fontMul + dir * FONT_STEP) * 100) / 100;
     if (next > FONT_MUL_MAX) next = FONT_MUL_MAX;
@@ -28856,23 +28881,23 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
     };
   }
 
-  /* ══ ★★ 2026-11-18：顶栏 🖼 = **内置插图开关**（作者点的就是这颗）════════
-     作者原话「把关掉的插图打开」「点插图按钮却显示外置插图已打开」——
-     旧实现这颗管的是 __sprExtIllust（外置智绘姬），作者当它是「打开插图」按钮，
-     点一下却开了外置那套。现在改为翻转**内置**插图（SPR_ILLUST_ON / __sprIllust），
-     就是作者要的「打开关掉的插图」。toast 也直说内置，不再出现外置字样。
-     外置智绘姬那套仍由 13-gal 的 __sprExtIllust 管，功能没删，只是不再占这颗显眼按钮。 */
+  
+
+
+
+
+
   var btnExtIllust = shell.querySelector('.th-gal-btn-extillust');
   function syncExtIllustBtn() {
     if (!btnExtIllust) return;
-    /* ★ 2026-11-18：插图常开 ⇒ 永远显示「开」，并顺手治好老存档里的 off。 */
+     
     var on = true;
     try {
       if (HOST.localStorage.getItem('SPR_ILLUST_ON') === 'off') HOST.localStorage.setItem('SPR_ILLUST_ON', 'on');
     } catch (eFix) {}
-    /* ⛔ 2026-11-19 作者：「对话那里的重新打开插图原本是兼容智绘姬的，你怎么给我改成了重新打开插图」。
-       这颗是**外置**（智绘姬 / 生图插件）的开关，不是内置图组那颗 —— 两套各管各的，
-       上一版我把两颗文案改成一样，直接把功能混了。现在改回原来的名字。 */
+    
+
+
     btnExtIllust.textContent = on ? '🖼 兼容智绘姬' : '🖼 兼容智绘姬（关）';
     btnExtIllust.classList.toggle('is-on', on);
     btnExtIllust.title = on
@@ -28896,7 +28921,7 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
     syncExtIllustBtn();
   }
 
-  /* ★ 2026-11-24（作者）：插图屏蔽模式 —— 按钮栏一颗，开启后外置/内置插图全都不显示 */
+   
   var btnIllustBlock = shell.querySelector('.th-gal-btn-illust-block');
   if (btnIllustBlock) {
     btnIllustBlock.onclick = function (e) {
@@ -28915,8 +28940,8 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
 
   if (typeof ResizeObserver === 'function') {
     try {
-      /* ★ v87：壳一变尺寸（进全屏 / 出全屏 / 拉窗口 / 转屏）就顺手把对话框重排一次，
-         别等那 700ms 的巡检，也别让用户看着一个按旧尺寸切出来的扁框。 */
+      
+
       kxqLife.observe(ResizeObserver,function () {
         applyFontScale();
         try { DialogueReader.refit(); } catch (eR) {}
@@ -28947,9 +28972,9 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
   var textarea = shell.querySelector('.th-gal-shell-textarea');
   var btnSubmit = shell.querySelector('.th-gal-shell-submit');
 
-  /* ★ v30 发送格式：
-     [{{user}}当前所在地点]:<脚本自动填入的当前地点>
-     [动作]:<动作或玩家输入> */
+  
+
+
   async function doSend(msg) {
     if (btnSubmit.classList.contains('is-generating')) {
       abortGeneration();
@@ -28957,12 +28982,12 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
     }
     var text = (msg || (textarea ? textarea.value : '') || '').trim();
     if (!text) return;
-    /* ★ v116：拼串统一走 buildSendText。
-       talkTo 平时是空串（跟以前完全一样）；只有从「💬 与她说话」发出去的那一次有值，
-       那时会在最前面多一行【user与XXX说话】：。 */
+    
+
+
     var fullText = buildSendText(text, CharMenu.talkTo);
-    /* ★ v59：说话不花力气，对话框发送不再扣精力。
-       （ENERGY_COST_ACTION 只留给「对着某人使用道具」那一种真正的动作。） */
+    
+
     executeSlashTriggerSend(fullText);
     if (textarea) textarea.value = '';
   }
@@ -28977,21 +29002,21 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
     };
   }
 
-  /* ══ ★ v163：功能面板里的输入框 / 发送键 ══
-     ─────────────────────────────────────────────────────────────────
-     玩家原话：「按钮页的输入甚至是摆设，点击发送没反应！」
-     根因很干脆：这两行只绑了 **第一个** .th-gal-shell-textarea / .th-gal-shell-submit，
-     而那一个在 .th-gal-control-deck 里（v150 起整个控制舱 display:none，只当按钮宿主）。
-     面板里那一对（.th-gal-hud-textarea / .th-gal-hud-submit）从头到尾没人接事件，
-     点上去当然一点反应都没有。
+  
 
-     ★ 为什么不让面板直接调 doSend()：doSend 无参时读的是闭包里那个
-       control-deck 的 textarea（空值）→ 直接 return。必须把文字显式传进去。
-       所以这里把 doSend 挂到壳上（shell.__thDoSend），面板那边传自己的 value。
 
-     ★ 为什么把「发送」和「打断」绑在同一颗键上：
-       酒馆原生在推进时，这颗键就该变成「打断」——跟顶栏那颗的行为保持一致。
-       状态由 setGeneratingState 统一刷新（它现在会刷**所有** .th-gal-shell-submit）。 */
+
+
+
+
+
+
+
+
+
+
+
+
   try { if (typeof shell !== 'undefined' && shell) shell.__thDoSend = doSend; } catch (eDS) {}
 
   function bindHudComposer() {
@@ -29012,8 +29037,8 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
       if (gen) { try { abortGeneration(); } catch (eA) {} return; }
       var txt = String(hta.value || '').trim();
       if (!txt) { try { hta.focus(); } catch (eF) {} return; }
-      /* 走同一个出口：buildSendText + executeSlashTriggerSend 全在 doSend 里，
-         这里只把文字喂进去，绝不在面板里另写一套发送流程。 */
+      
+
       try {
         if (typeof sh.__thDoSend === 'function') sh.__thDoSend(txt);
         else if (typeof doSend === 'function') doSend(txt);
@@ -29039,8 +29064,8 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
   }
   bindHudComposer();
 
-  /* ★ v43：这个循环会把所有 .th-gal-shell-act-btn 的 onclick 重写成 data-quick 处理。
-     新加的「主角信息」按钮没有 data-quick，落在里面就等于点了没反应 ， 必须排除。 */
+  
+
   qa('.th-gal-shell-act-btn:not(.th-gal-btn-reopen-dialogue):not(.th-gal-btn-music-toggle):not(.th-gal-btn-font-size):not(.th-gal-btn-font-size-dec):not(.th-gal-btn-extillust):not(.th-gal-btn-toggle-options):not(.th-gal-btn-hero):not(.th-gal-btn-history):not(.th-gal-btn-deduce):not(.th-gal-btn-cheat):not(.th-gal-btn-beautify):not(.th-gal-btn-dlg-h):not(.th-gal-btn-dlg-h-dec)', shell).forEach(function(btn) {
     btn.onclick = function() {
       var q = btn.getAttribute('data-quick');
@@ -29048,7 +29073,7 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
     };
   });
 
-  /* ★ v69：修改器按钮放在循环之后接线，跟主角信息一样双保险（不然会被上面那个循环吃掉 onclick） */
+   
   var btnCheatLate = shell.querySelector('.th-gal-btn-cheat');
   if (btnCheatLate) {
     btnCheatLate.onclick = function (e) {
@@ -29057,7 +29082,7 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
       openCheatSheet();
     };
   }
-  /* LCS：★ 2026-11-24 显示美化彻底下架 —— 🎨 切换按钮与其接线一并移除（恒为剔除美化） */
+   
   try { lcsPaintModeBtn(); } catch (ePB) {}
 
   /* LCS：旧「屏蔽美化」按钮及其绑定已移除（改由 🎨 美化 按钮一键切换） */
@@ -29086,7 +29111,7 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
     };
   }
 
-  /* ★ 对话框高度档位（小 / 中 / 大 / 特大）：点击轮换并立刻重写高度与重新分页！ */
+   
   var btnDlgH = shell.querySelector('.th-gal-btn-dlg-h');
   var btnDlgHD = shell.querySelector('.th-gal-btn-dlg-h-dec');
   function syncDlgHBtn() {
@@ -29099,10 +29124,10 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
       btnDlgHD.textContent = '对话框高度-1';
       btnDlgHD.title = '降低一行（每点一次正好少一行字）· 当前 ' + dlgLinesPref() + ' 行';
     }
-    /* ★ 2026-11-18：喂给 CSS 的框高必须和正文区同源（见 dialogueBoxHeightPx 的注释）。
-       以前喂 dialogueHeightPx()，比正文整整高一行 —— CSS 那条 height 一生效就空一行。 */
-    /* ★ 2026-11-19：玩家手调过框高（data-th-dlgh）就不要再自动算 ——
-       否则两边互相抢，框子会一直上下抖。 */
+    
+
+    
+
     try {
       var _stH = shell.querySelector('.th-gal-dialogue-stage');
       if (!(_stH && _stH.hasAttribute('data-th-dlgh'))) {
@@ -29113,10 +29138,10 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
   syncDlgHBtn();
   try { fitDialogueStage(shell); } catch (eF0) {}
   if (btnDlgH) {
-    /* ★ 05:34：真正的强制重排。
-       以前只调 refit()，而 refit 依赖 this.lastRaw —— 那条路没走过的话它是空的，
-       refit 就什么都不做，于是"框变高了、字还是那么几行"。
-       这里：拿不到 lastRaw 就重新从最新一楼取原文，清掉几何缓存，再完整跑一遍分页。 */
+    
+
+
+
     var _forcePaginate = function () {
       try {
         var raw = String(DialogueReader.lastRaw || '');
@@ -29146,8 +29171,8 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
       }
       var after = setDlgLines(Math.min(before + delta, _cap));
       if (after === before) { popToast('已经是' + (delta > 0 ? '最多' : '最少') + ' ' + after + ' 行'); return; }
-      /* 一句一页模式下，框多高都不影响每页几个字 —— 那这个按钮就等于没反应。
-         玩家按了加减行，意图显然是"框高决定字数"，所以自动切回「装满」。 */
+      
+
       var switched = false;
       try {
         if (dlgPageMode() === 'one') {
@@ -29193,8 +29218,8 @@ if(kxqGame){switchSceneLocation('姑姑家·玄关',{free:true});return;}
     };
   }
 
-  /* ★ 2026-11-18：分页模式按钮的绑定整段删除（DOM 也不再生成）。
-     留着 onclick 只会让「其它」分组里冒出这颗按钮，把功能页撑长。 */
+  
+
 
   /* ★ v43：主角信息按钮放在循环之后接线，双保险 */
   var btnHeroLate = shell.querySelector('.th-gal-btn-hero');
@@ -29230,9 +29255,9 @@ function refreshBgForTime() {
 }
 
 
-/* ════════════════════════════════════════════════════════════════════
-   【MVU 变量自愈引擎 · 缺失即刻挂起与 API 局部补算】
-   ════════════════════════════════════════════════════════════════════ */
+
+
+
 var MvuSelfHealing = (function() {
   var _isSuspended = false;
   var _inFlight = false;
@@ -29242,12 +29267,12 @@ var MvuSelfHealing = (function() {
   var _topbarBtn = null;
   var _timerInterval = null;
 
-  /* ★ v131：三个场景连成一个世界，登场人物速查不再按篇章三选一。
-     留着三段的老写法会让「变量补全 / 深度补算」只认当前篇章那几个人。 */
+  
+
   var ROSTER_DATA = (function () {
-    /* ★ v165L：志藤一家三口（志藤理惠 / 志藤大辅 / 志藤上林）已整家删除。
-       这张表是喂给「变量补全 / 深度推演」的登场人物速查 —— 名字留在里面，
-       等于每一轮都让模型看见这个人，她迟早自己长回来。 */
+    
+
+
     var one = {
       roles: "春日久美子、春日葵、春日静奈、吉川美穗、山上椿芽、香本千玲、白坂结奈、西村百花、神谷奈绪、桃崎千鹤、藤宫紫苑、水野千晴、松本美咲、神代凛音、月读澪、斋宫若叶",
       victims: "春日大平、吉川大田、山上左寻、西村太郎、香本拓也、吉川宏、山上和也、西村诚、香本悠、智本大和、神谷健太、冈坂日川、冈坂太郎、中村拓真、早川慎二、白石恭介",
@@ -29323,9 +29348,9 @@ var MvuSelfHealing = (function() {
       analysisBlock = '<Analysis>\n' + aMatch[1].trim() + '\n</Analysis>\n';
     } else {
       // 模型若漏写了 <Analysis>，自动根据 validOps 逆向推导并合成严密、标准的分析推演块
-      /* 时间只有 年份/月份/日期/精确时间 四个字段。
-         这里优先认 `/时间/精确时间`（现在模型只写这一个）；
-         同时兼容老存档里可能残留的 时/分 两条（读得到就拼，读不到就算了）。 */
+      
+
+
       var timeOp = validOps.find(function(o) {
         return o.path === '/时间/精确时间' || o.path === '/时间/日期';
       });
@@ -29388,11 +29413,11 @@ var MvuSelfHealing = (function() {
     return -1;
   }
 
-  /* ★★ 2026-11-24（作者：「这不他妈有吗，乱他妈来」）：
-     最新 AI 楼层是空楼层时（生成失败 / 空 swipe / 状态占位楼），
-     拿它去查变量块必然判「本楼完全没有变量块」—— 玩家明明看得到上一楼的变量块。
-     面板类检测（手动面板 / 重新检测 / 探针）一律改读「最近一条有内容的 AI 楼层」。
-     ⚠ 轮询嗅探（pollSniff）**不改**：它要用「最新楼层为空」来弹回空提示。 */
+  
+
+
+
+
   function getLatestAINonEmptyIndex() {
     try {
       var ctx = getStContext();
@@ -29409,7 +29434,7 @@ var MvuSelfHealing = (function() {
     return getLatestAIMessageIndex();
   }
 
-  /* ★ 2026-11-25：DOM 兜底 —— ctx.chat 取不到时（iframe/浅加载），用 #chat 的 mesid 定位 */
+   
   function thDomDocs() {
     var out = [];
     try { if (document) out.push(document); } catch (e0) {}
@@ -29473,16 +29498,16 @@ var MvuSelfHealing = (function() {
     return '';
   }
 
-  /* ═══ LCS：变量补丁判定（已放宽）═══
-     旧判定要求「<Analysis> + <JSONPatch> 同时存在」，于是模型只要没写分析段就会被误判成
-     「变量缺失」而弹死锁——但 MVU 真正吃的是补丁本身，分析段只是给人看的。
-     新判定：只要找到**一个能 JSON.parse 成非空数组的补丁**就算合规，Analysis 可有可无。
-     接受四种写法：
-       ① <JSONPatch>[...]</JSONPatch>          （大小写、json_patch 变体都认）
-       ② <UpdateVariable>…</UpdateVariable>   里面再套 JSONPatch
-       ③ <UpdateVariable>…</UpdateVariable>   里面直接放数组
-       ④ 被截断但数组已写完的未闭合写法（尽力解析）
-     ══════════════════════════════════════════ */
+  
+
+
+
+
+
+
+
+
+
   function lcsParsePatch(rawIn, allowEmpty) {
     var raw = String(rawIn || '').replace(/```(?:json)?/gi, '').replace(/```/g, '').trim();
     if (!raw) return false;
@@ -29496,25 +29521,25 @@ var MvuSelfHealing = (function() {
     } catch (e) { return false; }
   }
 
-  /* ═══ ★ v93：变量块判定 —— 只查「格式」，不查「缺哪个变量」═══
-     Administrator 口径：只做下面这 5 件事，其余一概不管。
-       ① 有没有 <UpdateVariable> 变量标签；
-       ② 变量标签是否闭合；
-       ③ 变量标签是不是出现了两份（每轮只许一份）；
-       ④ 变量标签里的 <JSONPatch> JSON 标签在不在；
-       ⑤ 里面那段 JSON 有没有闭合（能不能 parse 成数组）。
-     「好感度没写」「时间没更」「Analysis 有没有」「缺哪个字段」——一律不查、不报。
-     返回：问题清单（空数组＝格式正常）。 */
-  /* 剥掉思维链：这些内容里的 <UpdateVariable> 只是举例，不是这一轮真写的。
-     三种形态都要认（现场都出现过）：
-       · 成对 <think_nya>…</think_nya>
-       · 只剩闭合 </think_nya><!--</think>-->（开标签被预设吃掉）
-       · 完全没有开标签、但存在 think 类闭合标签（正文恒在它之后） */
+  
+
+
+
+
+
+
+
+
+  
+
+
+
+
   function stripThinkForVar(s) {
     var t = String(s == null ? '' : s);
     /* 注释先删：<!--</think>--> 这种假闭合会让「最靠后的闭合标签」判断错位 */
     t = t.replace(/<!--[\s\S]*?-->/g, '');
-    /* 成对的整块删（think / think_nya / thinking / reasoning / thought） */
+     
     t = t.replace(/<\s*(?:think(?:[_-][a-z]+)?|thinking|reasoning|thought|scratchpad)\b[^>]*>[\s\S]*?<\s*\/\s*(?:think(?:[_-][a-z]+)?|thinking|reasoning|thought|scratchpad)\s*>/gi, '');
     /* 还有开标签残留 = 有未闭合的推演，直接切掉，避免它的尾巴冒充正文 */
     t = t.replace(/<\s*(?:think(?:[_-][a-z]+)?|thinking|reasoning|thought|scratchpad)\b[^>]*>[\s\S]*$/i, '');
@@ -29532,17 +29557,17 @@ var MvuSelfHealing = (function() {
     if (!raw.trim()) { problems.push('本楼完全没有变量块'); return problems; }
 
     var s = stripThinkForVar(raw);
-    /* ★ 2026-11-24：不再在 s 为空时直接判「完全没有变量块」——
-       先按下面的顺序扫一遍：剥完的 s 没有 → 回原文 raw 再找。 */
+    
 
-    /* ★ 23:10【口径变更】以前按「世界书约定的三层格式」判，外壳缺失也报。
-       作者决定改成**只看 MVU 实际会执行什么** —— 也就是只看 <JSONPatch>…</JSONPatch>。
-       实测依据（MVU 官方源码逐行转译后跑过四种写法）：
-         · 删光 <UpdateVariable>、只留 <JSONPatch>  → MVU 照样执行，变量真的变了
-         · 只在 <UpdateVariable> 里放裸 JSON        → MVU 解析出 0 条，变量不动
-         · <JSONPatch> 没闭合                        → 被 closed 过滤，丢弃
-       所以判据只有一条：**有没有一个闭合、且内容是合法数组的 <JSONPatch>**。
-       MVU 会把所有闭合块都执行（flatMap），任一块能用就算这一楼有救。 */
+
+    
+
+
+
+
+
+
+
     var re = /<\s*(?:JSONPatch|json_?patch)\b[^>]*>([\s\S]*?)<\s*\/\s*(?:JSONPatch|json_?patch)\s*>/gi;
     var closed = 0, good = 0, bad = 0;
     var m;
@@ -29552,9 +29577,9 @@ var MvuSelfHealing = (function() {
       else bad++;
     }
     if (good > 0) return problems;                    /* 至少一块能执行 → MVU 会写进去 */
-    /* ★ 2026-11-24：s 里没有 → 回原文再找一次。
-       模型常把变量块写进未闭合的 think 段（预设把闭合标签吃了），
-       stripThinkForVar 会把整段删光 ⇒ 玩家明明看得见块，却判「完全没有变量块」。 */
+    
+
+
     if (String(s) !== String(raw)) {
       var reR = /<\s*(?:JSONPatch|json_?patch)\b[^>]*>([\s\S]*?)<\s*\/\s*(?:JSONPatch|json_?patch)\s*>/gi;
       var rGood = 0, rClosed = 0, rBad = 0, mr;
@@ -29731,14 +29756,14 @@ var MvuSelfHealing = (function() {
     }
   }
 
-  /* ══ ★ v129：面板按钮的「抗重建」点击绑定 ══════════════════════════════
-     问题：以前是 modalEl.addEventListener('click', ...)。
-       modal 元素一旦被替换 / 重画（换壳、热更、脚本重跑 ensureModal），
-       旧监听留在旧元素上，新按钮**完全没有人接** —— 玩家点「获取模型」毫无反应，
-       控制台也不报错，因为压根没进任何 handler。
-     现在：一次挂在 document 的**捕获阶段**，按「点击目标是否在 panel 内」分流。
-       捕获阶段先于一切冒泡监听（包括酒馆自己的），不会被 stopPropagation 截胡。
-     同一个 doc 只挂一次（挂个标记），脚本热更也不会叠出一堆重复委托。 */
+  
+
+
+
+
+
+
+
   function bindPanelClicks(panelEl, selector, handler) {
     try {
       var doc = (panelEl && panelEl.ownerDocument) || getDoc();
@@ -29792,11 +29817,11 @@ var MvuSelfHealing = (function() {
         '<div class="th-gal-mvu-desc" id="th-mvu-status-desc">实时嗅探监控中...</div>' +
         '<div class="th-gal-mvu-spinner" id="th-mvu-spinner" style="display: none;"></div>' +
         '<div class="th-gal-mvu-actions">' +
-          /* ★ v140：按天元录口径重做 —— 不再分「精简/完整」，只分「改不改内容」：
-             左 = 按正文重写（**默认·完整版**）：完整规则 + 全 16 楼上下文，让模型按正文重推一次。
-                  「精简/快速」已彻底下架 —— 补算只走完整那套，宁可贵一点也要把资料补全。
-             右 = 只补格式：把这一楼 AI 已经写好的补丁原样抽出来、补齐标签，
-                  **一个数值都不动、不调模型**。 */
+          
+
+
+
+
           '<button type="button" class="th-gal-mvu-btn th-gal-mvu-btn-deep" data-act="rewrite-repair">🧠 按正文重写（完整版·默认）</button>' +
           '<button type="button" class="th-gal-mvu-btn" data-act="format-repair">🩹 只补格式（不动内容·本地）</button>' +
           '<button type="button" class="th-gal-mvu-btn th-gal-mvu-btn-sec" data-act="open-api-cfg">⚙️ API 设置 ▸</button>' +
@@ -29843,17 +29868,17 @@ var MvuSelfHealing = (function() {
     '</div>';
 
     (shell || doc.body).appendChild(m);
-    /* ★ 2026-11-25：没有壳（文字版）时 absolute 是相对 <body> 的 ——
-       楼层滚到底部再打开，面板会出现在整个文档的最顶端，也就是「飞出屏幕外」。
-       挂 body 时必须 fixed + inset:0，永远贴着可视区。 */
+    
+
+
     if (!shell) {
       try {
         m.style.setProperty('position', 'fixed', 'important');
         m.style.setProperty('top', '0', 'important');
         m.style.setProperty('left', '0', 'important');
-        /* ⚠ 不能用 100% / inset:0：宿主 html 上有 transform:matrix(1,0,0,1,0,0)，
-           它会让 fixed 以 html 为包含块，而 html 高度是 0 ⇒ 弹层被压成 0/32 像素高，
-           整体跑到屏幕外（手机端作者报的正是这个）。vh/dvh 才是真正的可视区高度。 */
+        
+
+
         m.style.setProperty('width', '100vw', 'important');
         m.style.setProperty('height', '100vh', 'important');
         m.style.setProperty('min-height', '100dvh', 'important');
@@ -29862,9 +29887,9 @@ var MvuSelfHealing = (function() {
     }
     _modalEl = m;
 
-    /* ★ v129：不再往 m 上挂 click —— 挂 m 上的话，只要面板被重建（换壳、热更、
-       别处 innerHTML 重画），监听就丢了，按钮变成「点了没反应」。
-       改成 document 捕获阶段委托：只在 target 确实落在这个面板里时才管，天然抗重建。 */
+    
+
+
     bindPanelClicks(m, '[data-act], [data-tab]', function (btn, e) {
       var act = btn.getAttribute('data-act');
       var tab = btn.getAttribute('data-tab');
@@ -29878,10 +29903,10 @@ var MvuSelfHealing = (function() {
         showView('cfg');
         try { refreshCfgView(); } catch (eCfg0) {}
       } else if (act === 'rewrite-repair' || act === 'deep-repair' || act === 'fast-repair') {
-        /* ★ v140：老的 fast / deep 两个 act 名只做**兼容映射** ——
-           页面里若还挂着旧面板（热更中途、老 HTML 缓存），点「精简」也一律走完整版，
-           绝不因为按钮名对不上就点了没反应。
-           ⚠ 不再跟着 showView('cfg')：那次跳页会把「补算中」的进度条藏在另一个视图里。 */
+        
+
+
+
         runRepair('rewrite');
       } else if (act === 'format-repair') {
         runRepair('format');
@@ -29903,12 +29928,12 @@ var MvuSelfHealing = (function() {
     return m;
   }
 
-  /* ══ ★ v109：点对话框本体 = 按「有没有 <对话框显示>」分流 ══════════
-     用户原话：「点击对话框，只要已经存在 <对话框显示> 了，点击之后就正常展开对话框，
-     如果没有识别到 <对话框显示>，点击对话框这个按钮就会显示正在调用 api 进行补全」
-     —— 追问后澄清：**顶栏那颗按钮不要了**，触发点就是对话框本身。
-       · 有标签 → 正常展开（这就是它本来的行为）
-       · 没标签 → 打开补全面板（面板里那颗「对话框不显示点我」才是真正调API 的地方） */
+  
+
+
+
+
+
   function onDialogueBodyClick(e) {
     try {
       if (!e) return;
@@ -29923,20 +29948,20 @@ var MvuSelfHealing = (function() {
         try { hideDialogueBrokenNote(); DialogueReader.isOpen = true; DialogueReader.render(); } catch (eG0) {}
         return;
       }
-      /* ★ v119 判据同源：这里以前用裸正则 `/<\s*对话框显示(?=[\s>])/i` —— 只要有开标签就算「有」，
-         而底部 📜 按钮走的 hasDialogueTagInLatest() 是用 pickDialogBoxText（**要闭合**）。
-         半截标签（模型写到一半、或标签被截断）时两条路结论相反：
-           点对话框 → 判成「有」→ 进正文分支 → 一行字都画不出来（白开一个空框）
-           📜 按钮 → 判成「没有」→ 挂说明条
-         同一件事两套判据，玩家看到的就是「有时有解释、有时只有空框」。现在统一走 pickDialogBoxText。 */
+      
+
+
+
+
+
       var hasDlg = false;
       try { hasDlg = !!parseContentWithLayer(String(rawText || '')).text; } catch (eHJ) { hasDlg = false; }
       if (!hasDlg && TH_NATIVE_PROJECTION) { try { hasDlg = !!renderedProseFromDom(); } catch (eDomHJ) {} }
 
       if (hasDlg) {
-        /* 有标签 → 正常展开对话框。
-           v110：这里不再无条件 isOpen = true —— pages 为空时 render() 本来就会隐藏，
-           顺手设 true 只会掩盖「这一楼其实没正文」的事实。 */
+        
+
+
         try {
           hideDialogueBrokenNote();
           if (DialogueReader.pages && DialogueReader.pages.length > 0) {
@@ -29947,8 +29972,8 @@ var MvuSelfHealing = (function() {
         return;
       }
 
-      /* ★ 2026-11-21：没标签 → 照常展开对话框；原文由 setRawText 的兜底铺进来，
-         并挂「没有正文标签，已展示原文，不影响游玩」提示条。格式补全已下架。 */
+      
+
       try {
         DialogueReader.isOpen = true;
         DialogueReader.render();
@@ -29956,7 +29981,7 @@ var MvuSelfHealing = (function() {
     } catch (e) {}
   }
 
-  /* ★ v115：只把变量面板藏起来，不动 _isSuspended —— 紧接着要开格式面板 */
+   
   function closeManualPanelQuiet() {
     try {
       var m = getDoc().getElementById('th-mvu-suspend-modal');
@@ -29965,8 +29990,8 @@ var MvuSelfHealing = (function() {
   }
 
   function handleCloseRequest() {
-    /* ★ v93：关闭**永远**放行。格式异常只提示、不锁人；
-       照天元一界 v3 的口径：「绝不关不掉、不卡玩家」。 */
+    
+
     dismissSuspension();
   }
 
@@ -30064,7 +30089,7 @@ var MvuSelfHealing = (function() {
 
   async function executeApiCall(cfg, messages, maxTokens) {
     if (cfg.mode === 'main') {
-      /* LCS：对齐《后台推演外置AI》成功写法——穿透 iframe 直调 TavernHelper.generateRaw */
+       
       try {
         var TH = null;
         try { TH = (typeof HOST !== 'undefined' && HOST && HOST.TavernHelper) || null; } catch (e0) {}
@@ -30072,11 +30097,11 @@ var MvuSelfHealing = (function() {
         if (!TH) { try { TH = (typeof window !== 'undefined' && window.parent && window.parent.TavernHelper) || null; } catch (e2) {} }
         if (TH && typeof TH.generateRaw === 'function') {
           var promptText = Array.isArray(messages) ? messages.map(function(m){ return (m.role ? m.role + ': ' : '') + m.content; }).join('\n\n') : String(messages || '');
-          /* ★★ 2026-11-26（作者：推演疑似调多次 API，有一次消耗等于正文）★★
-             原来失败会依次退到 {user_input} 和裸字符串两种形态 —— 这两种酒馆助手会把
-             **整个聊天上下文**一起发过去（一次 4 万+ token），而且每退一档就是一次真生成。
-             现在只发一次 ordered_prompts（只带我们这段提示词）；失败就交给下面的中继接口，
-             不再用带上下文的形态重试。 */
+          
+
+
+
+
           var rawOut = await Promise.resolve().then(function() {
             return TH.generateRaw({ ordered_prompts: [{ role: 'user', content: promptText }] });
           });
@@ -30130,15 +30155,15 @@ var MvuSelfHealing = (function() {
     return outText;
   }
 
-  /* ══════════════════════════════════════════════════════════════════════
-     ★ v140：补算只剩一种口径 —— **完整版**
-     作者 2026-11-14：「变量补全改为完整的默认，不再存在快速了，肯定往好了完整的资料更新去」
-     ⇒ 原来的 fast（精简）/ deep（完整）合并成一条：
-       · 提示词取原来 fast 那份（它才是完整的：游戏模式、玩家信息、季节天气、篇章速查、
-         变量快照、规则铁律 —— 精简版把这些全砍了，补出来的变量当然是残的）
-       · 上下文取原来 deep 那份（往前 16 楼正文，看得到关系进展与时间跨度）
-     两样都要才叫「完整」。⚠ 不要再把「精简/快速」加回来。
-     ══════════════════════════════════════════════════════════════════════ */
+  
+
+
+
+
+
+
+
+
   async function callRewriteApi(ctx, targetIdx, prose) {
     var cfg = getActiveApiConfig();
     if (!cfg) throw new Error('未配置 API 通道，请点击「⚙️ API 设置」选择或填写');
@@ -30189,9 +30214,9 @@ var MvuSelfHealing = (function() {
       '  {"op":"replace","path":"/主要角色列表/某某/在场状态","value":true}\n' +
       ']\n</JSONPatch>\n</UpdateVariable>\n\n' +
       '【规则铁律与禁令】：\n' +
-      /* ★ 2026-11-18 20:4x 作者：「user 的位置必须随剧情而实时更新改变」。
-         以前这条是「严禁更新地点」，补算出来的位置更新被自己吃掉 —— 正文里人已经走到便利店，
-         变量里还站在原地。现在反过来：位置必须跟剧情走。 */
+      
+
+
       '1. 【地点必须跟随剧情】：正文里 {{user}} 走到哪儿，就用 replace 把 /主角信息/地点 写成哪儿（值必须是三张《地点总表》里的固值原词）。玩家说了要去某处而正文已经走过去，必须补一条。禁止输出不存在的 /地点 字段。\n' +
       '2. 【必须输出 <Analysis> 结构】：分析标签包含详细推演说明，绝不能省略或直接跳过！\n' +
       '3. 【时间自然推进】：根据剧情推进 10~30 分钟，**只改 /时间/精确时间 这一个字段**，写成 "HH:MM" 五字符字符串（21:48 / 07:40 / 00:05，冒号用半角、时和分都要补零）。**绝对不许写 /时间/时 或 /时间/分 —— 时间下面没有这两个字段，写了就是脏数据。**越过 23:59 顺手把 /时间/日期 +1，跨月自己处理月末天数，跨年把 /时间/年份 +1。若睡觉或过夜，直接把 /时间/日期 +1 且 /时间/精确时间 设 "07:40"；\n' +
@@ -30204,7 +30229,7 @@ var MvuSelfHealing = (function() {
       '【登场人物速查】：主要角色=' + roster.roles + '；苦主=' + roster.victims + '\n' +
       varSnapshot;
 
-    /* ★ v140：完整版上下文 —— 往前 16 楼正文（剥掉变量块），让模型看得到关系进展与时间跨度 */
+     
     var msgs = [{ role: 'system', content: sysPrompt }];
     var startIdx = Math.max(0, targetIdx - 16);
     for (var i = startIdx; i < targetIdx; i++) {
@@ -30216,25 +30241,25 @@ var MvuSelfHealing = (function() {
     }
     msgs.push({ role: 'user', content: userHead + '\n\n【本轮剧情正文】：\n' + prose });
 
-    /* max_tokens 取原来两档里大的那个（2200 → 2400）：完整版会多写几条补丁 */
+     
     return await executeApiCall(cfg, msgs, 2400);
   }
 
-  /* ══════════════════════════════════════════════════════════════════════
-     「只补格式」的取数：从这一楼原文里找出 AI **已经写好**的补丁，并记住它的位置
-     口径与天元录 08-外置变量补全.js 的 pickPatchText 一致（改一处必须改另一处）：
-       · 把所有闭合的 <JSONPatch> 块**全收集**，从后往前挑（最后一块最可能是定稿）
-       · 一个闭合块都没有才走兜底：未闭合的开标签 → 最像数组的 `[...]` → 裸对象 `{...}`
-     ★ 为什么要带位置：写回时必须**就地替换**那一小段，块以外的每个字都要原样保留。
-       旧写法「剥掉旧块 → 正文 + 新块拼到末尾」会把思维链吃掉、把块搬到消息最后、
-       还会让 <StatusPlaceHolderImpl/> 从收尾变成被夹在中间（天元录 v308 踩过）。
-     返回 { body, kind, st, en }；body 为空串 = 这一楼确实没有可补的内容（不许凭空编）。
-     ══════════════════════════════════════════════════════════════════════ */
+  
+
+
+
+
+
+
+
+
+
   function pickPatchAnywhere(rawText) {
     var s = String(rawText == null ? "" : rawText);
     var thinkEnd = thinkTailStart(s);
 
-    /* ① 闭合的 <JSONPatch>…</JSONPatch>：全收集（思维链里的草稿块不算） */
+     
     var re = /<\s*(?:JSONPatch|json_?patch)\b[^>]*>([\s\S]*?)<\s*\/\s*(?:JSONPatch|json_?patch)\s*>/ig;
     var blocks = [], m;
     while ((m = re.exec(s)) !== null) {
@@ -30285,8 +30310,8 @@ var MvuSelfHealing = (function() {
     return last;
   }
 
-  /* 取开标签之后那段 JSON 的结尾：到最后一个 `]` 或 `}` 为止（未闭合块专用）。
-     取不到成形的补丁就返回空串 —— 宁可报「没有内容」，也不能把正文当补丁写进去。 */
+  
+
   function takeJsonTail(rest) {
     var t = String(rest || "").replace(/```(?:json)?/gi, "").replace(/```/g, "");
     var cut = Math.max(t.lastIndexOf("]"), t.lastIndexOf("}"));
@@ -30296,8 +30321,8 @@ var MvuSelfHealing = (function() {
     return body;
   }
 
-  /* 从 from 之后找第一段**括号配对完整**的 `{...}`，跳过字符串内部的括号，
-     否则 value 里的 `{` `}` 会把配对带偏（例如 "value":"符{咒}"）。 */
+  
+
   function braceSliceAt(s, from) {
     var src = String(s || "");
     var start = src.indexOf("{", Math.max(0, from));
@@ -30321,9 +30346,9 @@ var MvuSelfHealing = (function() {
     return null;                     /* 没配对上（半截）→ 当没写 */
   }
 
-  /* 「本地没有可补内容」时的实测证据。只陈述**扫到了什么**，不下结论。
-     ⚠ 存在的唯一理由：以前那句「这一楼没有 AI 写好的更新内容」是在没有任何证据的
-       情况下断言的 —— 而实际写了，只是形状不对。凡要说「你没写」，先拿得出这几项数字。 */
+  
+
+
   function describePatchEvidence(rawText) {
     try {
       var full = String(rawText == null ? "" : rawText);
@@ -30350,16 +30375,16 @@ var MvuSelfHealing = (function() {
     } catch (eEV) { return ""; }
   }
 
-  /* 补丁白名单过滤 —— **两条路共用同一份**（只补格式 / 按正文重写）。
-     一份判断只能有一处实现，否则改一处漏一处，早晚漂成两套结论。 */
+  
+
   function sanitizeRepairOps(arr) {
     var keep = [], dropped = [];
     (arr || []).forEach(function(op) {
       if (!op || !op.path) { dropped.push("缺 path"); return; }
       var p = String(op.path).trim();
       if (p.charAt(0) !== "/") p = "/" + p;
-      /* ★ 2026-11-18 20:4x：放行 /主角信息/地点（位置要跟剧情走）。
-         只丢变量表里根本不存在的 /地点 与老的 /玩家位置。 */
+      
+
       if (p === "/玩家位置" || p === "/地点") {
         dropped.push(p + "（变量表里没有这个字段，写了也没用）");
         return;
@@ -30374,10 +30399,10 @@ var MvuSelfHealing = (function() {
     return { keep: keep, dropped: dropped };
   }
 
-  /* 把新块**就地**替换到原文里的旧块位置；块以外的每个字原样保留。
-     ⚠ 天元录 v308 的核心教训，别再退回「剥正文 + 拼到末尾」：
-       那样会 ① 把思维链一起吃 ② 把块搬到消息最后
-       ③ 让 <StatusPlaceHolderImpl/> 从收尾变成被夹在中间。 */
+  
+
+
+
   function replaceBlockInPlace(rawText, newBlock, pk) {
     var s = String(rawText || "");
     if (!pk || !pk.body || pk.st == null || pk.en == null || pk.st < 0) {
@@ -30385,7 +30410,7 @@ var MvuSelfHealing = (function() {
     }
     var st = pk.st, en = pk.en;
 
-    /* 选中的块若被 <UpdateVariable> 包着，就连外壳一起换 —— 否则会剩一个空壳 */
+     
     var uRe = /<\s*UpdateVariable\b[^>]*>/ig, last = -1, mm;
     while ((mm = uRe.exec(s)) !== null) {
       if (mm.index < st) last = mm.index;
@@ -30402,8 +30427,8 @@ var MvuSelfHealing = (function() {
     return s.slice(0, st) + newBlock + s.slice(en);
   }
 
-  /* 原文里压根没有块（纯正文）：追加，但要放在 <StatusPlaceHolderImpl/> **前面**，
-     让占位符永远收尾 —— 与天元录同一条规矩。 */
+  
+
   function appendBlockKeepingPlaceholder(s, newBlock) {
     var m = /(?:<|&lt;)StatusPlaceHolderImpl[\s\S]*?(?:>|&gt;)/i.exec(s);
     var at = m ? m.index : s.length;
@@ -30412,8 +30437,8 @@ var MvuSelfHealing = (function() {
     return head + (head ? "\n\n" : "") + newBlock + (tailPart ? "\n" + tailPart : "");
   }
 
-  /* 「只补格式」的写回：**原样**写入 finalMes（不再走 writeBackPatch 的「正文 + 块」拼装），
-     然后把补丁同步进 MVU 的 chat 层与消息层。 */
+  
+
   async function writeBackRaw(msgIndex, finalMes, opsArr) {
     var ctx = getStContext();
     if (!ctx || !Array.isArray(ctx.chat) || msgIndex < 0 || msgIndex >= ctx.chat.length) return;
@@ -30435,13 +30460,13 @@ var MvuSelfHealing = (function() {
     if (opsArr && opsArr.length) await applyOpsToStatData(opsArr, msgIndex, finalMes);
   }
 
-  /* ══════════════════════════════════════════════════════════════════════
-     ★ v140：只补格式（不调模型、不重写内容、一个数值都不改）★
-     保留这一楼 AI 已经写好的更新内容，只把 <UpdateVariable> 的形状补齐：
-     抽补丁 → 过白名单 → 重新序列化成规范块 → 写回 MVU 与消息层。
-     ⚠ 原文压根没写补丁 ⇒ 不能凭空造，明确报错让玩家改点「按正文重写」。
-     ⚠ 剔掉不合法的几条必须报出来，不静默。
-     ══════════════════════════════════════════════════════════════════════ */
+  
+
+
+
+
+
+
   async function runFormatOnly() {
     if (_inFlight) { try { showToast('正在补算中，等这一次完成再用「只补格式」', 2000); } catch (eB) {} return; }
     /* 本地路径也占 _inFlight：连点两次不会把同一楼写两遍（内容幂等，但没必要） */
@@ -30494,8 +30519,8 @@ var MvuSelfHealing = (function() {
     }
 
     var block = buildFullUpdateVariableBlock(rawText, clean.keep);
-    /* ★ 块里若自带 <StatusPlaceHolderImpl/>，就地替换会变成两份（原文那份还在）——
-       占位符归原楼层所有，这里把它从新块尾巴上摘掉。天元录的 buildBlock 本来就不带它。 */
+    
+
     block = String(block).replace(/\s*<StatusPlaceHolderImpl\s*\/?>(?=\s*$)/i, "");
     /* ★ 就地替换：只换旧块那一小段 —— 正文 / 思维链 / 占位符位置一个字都不动 */
     var finalMes = replaceBlockInPlace(rawText, block, pk);
@@ -30520,7 +30545,7 @@ var MvuSelfHealing = (function() {
     }, 700);
   }
 
-  /* ★ 全量写入 MVU 实例（chat + message）与本地 stat_data 存储，如同真实额外解析完成 */
+   
   async function applyOpsToStatData(ops, targetMsgIdx, finalMes) {
     if (!Array.isArray(ops) || !ops.length) return;
     var patchObj = {};
@@ -30619,7 +30644,7 @@ var MvuSelfHealing = (function() {
   }
 
   async function runRepair(mode) {
-    /* ★ v140：「只补格式」是完全本地的一条路 —— 不进模型补算链，不占 _inFlight、不花 token */
+     
     if (mode === 'format') return runFormatOnly();
 
     if (_inFlight) return;
@@ -30671,7 +30696,7 @@ var MvuSelfHealing = (function() {
       var validOps = sanitizeRepairOps(arr).keep;
 
       if (!validOps.length) {
-        /* ★ v165c：兜底补丁改成一条「精确时间」，走 thTimeAdvance 取新时刻 */
+         
         var nowT = null;
         try { nowT = thTimeRead(); } catch (eNT) { nowT = null; }
         if (!nowT) nowT = { 年份: 2018, 月份: 7, 日期: 26, 精确时间: '07:40' };
@@ -30725,7 +30750,7 @@ var MvuSelfHealing = (function() {
 
     var sd = null;
     try { sd = (typeof stat_data !== 'undefined' && stat_data) ? stat_data : null; } catch (eSd) {}
-    /* ★ v165c：时间落库是 年/月/日/精确时间 四件套，兜底推进走 thTimeAdvance */
+     
     var curT = null;
     try { curT = thTimeRead((sd || {}).时间); } catch (eCT) { curT = null; }
     if (!curT) curT = { 年份: 2018, 月份: 7, 日期: 26, 精确时间: '07:40' };
@@ -30748,7 +30773,7 @@ var MvuSelfHealing = (function() {
     }, 400);
   }
 
-  /* ★ 核心替换与 MVU 驱动函数：严防回滚，确保剧情正文 100% 毫发无损地保留在最前方 */
+   
   async function writeBackPatch(msgIndex, patchXml, opsArr, preservedProse) {
     var ctx = getStContext();
     if (!ctx || !Array.isArray(ctx.chat) || msgIndex < 0 || msgIndex >= ctx.chat.length) return;
@@ -30872,24 +30897,24 @@ var MvuSelfHealing = (function() {
     }
   }
 
-  /* ══ ★ v129：通过酒馆自带的同源接口拉模型列表 ══════════════════════════
-     为什么必须走它：
-       直接 fetch 用户的 base URL 是**跨域**请求。绝大多数中转（尤其自建）不在 CORS 白名单里，
-       浏览器会在网络层就拦掉 —— 表现出来就是「点了没反应」或「Failed to fetch」，
-       玩家根本看不到「HTTP 401」这种有意义的错误。
-     酒馆自己的「🔌 连接」按钮走的是 POST /api/backends/chat-completions/status，
-       后端去请求上游、再把模型列表回给前端 —— 同源，永远不会被 CORS 拦。
-     所以：**能用中转就用中转**，中转连不上（地址酒馆不知道 / 后端拒绝）再退回直连。
-     返回 Promise<string[]>；失败时 reject，由调用方决定要不要退直连。 */
+  
+
+
+
+
+
+
+
+
   function fetchModelsViaTavern(base, key) {
     return new Promise(function (resolve, reject) {
-      /* 带上 CSRF（酒馆开了 csrf 时，不带会 403）。取不到就算了，多数情况不是必需的。 */
+       
       var headers = { 'Content-Type': 'application/json' };
       function withCsrf(tok) {
         if (tok) headers['X-CSRF-Token'] = tok;
-        /* ★ v130：key 必须走 custom_include_headers 覆盖。
-           酒馆 CUSTOM 分支是 apiKey = readSecret(api_key_custom)（它自己存的那把），
-           完全不认 proxy_password；只有 include_headers 会在后面 Object.assign 覆盖 Authorization。 */
+        
+
+
         var body = {
           chat_completion_source: 'custom',
           custom_url: base,
@@ -30904,15 +30929,15 @@ var MvuSelfHealing = (function() {
           if (!res.ok) throw new Error('中转 HTTP ' + res.status);
           return res.json();
         }).then(function (j) {
-          /* ★ v130：酒馆失败时回的是 {error:true, data:{data:[]}} 或 {error:true,data:[]}，
-             这种"错误包成成功"的形态必须当失败，不能当成"0 个模型" */
+          
+
           if (j && j.error) throw new Error('酒馆中转报错（多半是 key 无效或地址不对）');
           var arr = (j && (j.data || j.models)) || [];
           if (arr && !Array.isArray(arr) && Array.isArray(arr.data)) arr = arr.data;
           if (!Array.isArray(arr)) arr = [];
-          /* ★ v130b：火山这类平台的 /models 会把**已停服**的模型一起列出来
-             （实测 138 个里 83 个 Shutdown、17 个 Retiring，只有 38 个能用）。
-             这里带上 status，可用的排前面、停服的沉底，渲染时标灰。 */
+          
+
+
           var live = [], dead = [], seen = {};
           for (var i = 0; i < arr.length; i++) {
             var it = arr[i] || {};
@@ -30954,7 +30979,7 @@ var MvuSelfHealing = (function() {
     if (resEl) resEl.innerHTML = '<span style="color:#fbbf24;">正在获取模型列表...</span>';
 
     try {
-      /* ★ v129：先走酒馆同源中转（酒馆自己「连接」按钮走的就是这条，绝不会被 CORS 拦）。 */
+       
       var list = await fetchModelsViaTavern(base.trim(), key.trim());
       if (!list.length) throw new Error('未获取到模型列表（中转回了空列表）');
     } catch (errMid) {
@@ -31032,15 +31057,15 @@ var MvuSelfHealing = (function() {
   }
 
 
-  /* ══════════════════════════════════════════════════════════
-     LCS：变量块格式嗅探（嗅探时机）
-     v95 起 = 「每 2 秒轮询一次」（pollSniff）；v96 删掉旧的「输出静默够久才判定结束」
-     判定器（lcsTick / lcsFloor）与随之失效的 tick / markEnded / sniffState 三个死接口。
-     v97 起 = 嗅到异常**只弹一条壳内轻提示**，不再弹自愈面板、不挂起游戏；
-              想看详情 / 想补算，玩家自己点顶栏「🩺 变量自愈」按钮（openManualPanel）。
-     现行口径：不在生成中 → 每 2 秒查一次最新楼层的变量块格式 → 异常则弹提示 + 顶栏亮红标；
-               同一楼只弹一次；异常需通过「二次确认」才真弹，避免解析未落库时误报。
-     ══════════════════════════════════════════════════════════ */
+  
+
+
+
+
+
+
+
+
   var _lcsArmed = false;          /* 本会话是否已观察过一轮生成（未武装时不启用嗅探） */
   var _lcsInterrupted = false;    /* 本轮是否被玩家主动打断 */
   var _sniffedKey = '';           /* ★ v93/v95：已经查过并弹过提示的楼层 —— 同一楼不重复骚扰 */
@@ -31062,17 +31087,17 @@ var MvuSelfHealing = (function() {
     _lcsInterrupted = true;    /* 玩家主动打断 —— v95 起打断也照常要查，故不再短路 */
   }
 
-  /* ★ v97：格式异常的唯一出口 = 弹一条壳内轻提示。
-     **绝不**再弹「🩺 MVU 变量自愈中心」面板、**绝不**挂起游戏壳 ——
-     玩家真要看详情 / 真要补算时，自己点顶栏「🩺 变量自愈」按钮即可。 */
-  /* ══ ★ v141：实测探针 ══════════════════════════════════════════════════
-     把脚本**真正读到的那一楼**摊开给玩家看：第几楼、多少字、JSONPatch / UpdateVariable
-     各有几个开标签、几个闭标签。
-     为什么必须有它：玩家手动把 JSON 删掉、面板却说「格式正常」时，只看结论永远分不清是
-       ① 检测没跑（没有轮询 / 被去重挡住 / 读的是缓存）
-       ② 检测跑了、但读的不是你改的那一楼（swipe 旧副本 / 读错楼层）
-     有了这一行：数字跟着变 = 读的是新内容；数字没变 = 读的不是你改的那一楼。
-     ⚠ 别把它做成「只在打开面板时算一次」—— 那样手动改完再回来看，永远看到旧数字。 */
+  
+
+
+  
+
+
+
+
+
+
+
   function buildProbeText() {
     var idx = getLatestAINonEmptyIndex();
     if (idx < 0) return "🔬 读取：没有 AI 楼层";
@@ -31082,8 +31107,8 @@ var MvuSelfHealing = (function() {
     var jt = (t.match(/<\s*\/\s*(?:JSONPatch|json_?patch)\s*>/ig) || []).length;
     var uh = (t.match(/<\s*UpdateVariable\b[^>]*>/ig) || []).length;
     var ut = (t.match(/<\s*\/\s*UpdateVariable\s*>/ig) || []).length;
-    /* 判定也一并摊在这里：desc 是「打开面板那一刻」算的，探针是实时的。
-       两个结论不一致时，玩家一眼就知道该信哪个。 */
+    
+
     var probs = checkVarFormat(raw);
     var verdict = probs.length === 0
       ? "判定：正常"
@@ -31103,9 +31128,9 @@ var MvuSelfHealing = (function() {
     } catch (eP) {}
   }
 
-  /* ══ ★ v141：手动「重新检测」（面板上的 🔄）══════════════════════════════
-     玩家手动改完楼层，不必等 2 秒轮询、也不必关掉重开面板 —— 点一下立刻按当前原文重判。
-     顺手把去重键与待确认状态清干净：这正是「改坏了却一直不报」的两个卡点。 */
+  
+
+
   function refreshStatusNow() {
     _sniffedKey = ""; _pendingKey = ""; _pendingAt = 0; _pollAt = 0;
     var idx = getLatestAINonEmptyIndex();
@@ -31127,23 +31152,23 @@ var MvuSelfHealing = (function() {
       + "<br>已按你现在的原文重新检测过。本楼写了内容只是标签坏了 → 【🩹 只补格式】；压根没写 → 【🧠 按正文重写】。", false);
   }
 
-  /* ══ ★ 23:56 作者：识别到变量有问题之后，跟顶部红条一样显示在屏幕中间最上方 ══
-     以前只有一条 toast，扫一眼就没了，玩家根本抓不到。
-     现在做成跟「有新版本」红条同款：水平居中、贴顶、红色渐变、点击进变量自愈面板。
-     ⚠ 两条红条都是 top:0 居中，会叠成一坨 —— 版本红条在的时候这条自动往下让 36px。
-     ⚠ 它只负责"提醒"，不写任何变量：点开面板后该怎么修还是那两颗按钮的事。
+  
 
-     ★★ 2026-11-18 作者两条硬要求，全在这一段：
-        ①「变量异常显示的条太长了，在手机端直接覆盖 x 轴，以至于挡住许多面板的 x，
-           我要你改短。」
-           → 宽度钉死 72vw（上限 340px），文案压到「变量块异常 · N 项」，
-             右边那颗长胶囊「点击查看 / 补算」缩成一个「查看」。
-             整条单行、ellipsis，永远不可能横着顶出屏幕。
-        ②「正在推进中偶尔会被变量提醒一直盖着。」
-           → 根因是层级：这条 2147483645、`#th-genbar`（⏳ 正在推进中）只有 2147483641，
-             高的把低的盖住了；而且生成期间 pollSniff 只 return，根本没把旧横幅收掉。
-             现在：层级降到 2147483640（低于推进条），并且生成中由 pollSniff 主动收掉。
-             两个方向同时堵 —— 只改一个，换一条路径又会复发。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   function showVarBanner(problems) {
     var doc = getDoc();
     if (!doc || !doc.body) return;
@@ -31197,25 +31222,25 @@ var MvuSelfHealing = (function() {
     el.style.top = verBar ? "30px" : "0";
 
     var n = (problems && problems.length) ? problems.length : 1;
-    /* 文案压到最短：一眼看懂「这楼变量有问题」，细节点开面板看。
-       以前那句「本楼变量块格式异常（N 项）」+ 长胶囊在手机上一定有 300px+。 */
+    
+
     el.innerHTML = '<span style="flex:0 0 auto;">⚠</span>'
       + '<span style="min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">变量块异常 · ' + n + ' 项</span>'
       + '<span style="flex:0 0 auto;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:11px;">查看</span>';
   }
 
-  /* ══ ★★ 2026-11-18：新增「回空提示」 ══
-     作者原话：「新增回空提示，回空提醒和变量提醒同理，显示回空了无法破甲请重roll。」
+  
 
-     ── 为什么单独做一条，不复用变量条 ──
-     回空（AI 这一楼一个字都没写）和变量块坏掉是**两种完全不同的结论**，
-     修法也完全不同：前者只能重 roll，后者可以补格式 / 按正文重写。
-     混成一条玩家就会点进变量面板，而那里对空楼层什么也做不了。
-     ─────────────────────────────────────────────────────────────────
-     ── 判据（唯一一处）：lcsProseEmpty ──
-       剥掉思维链 → 剥掉 <UpdateVariable>/<JSONPatch>/<Analysis> → 剥掉所有标签 → 剩下没有字。
-     只剥标签不看字数是错的：`<content></content>`（空正文）也必须算回空。
-     ⚠ 只在「这一楼确实是 AI 楼层、且已经不在生成中」时弹 —— 见 pollSniff。 */
+
+
+
+
+
+
+
+
+
+
   function showEmptyBanner() {
     var doc = getDoc();
     if (!doc || !doc.body) return;
@@ -31231,7 +31256,7 @@ var MvuSelfHealing = (function() {
       el.setAttribute("style",
         (shell ? "position:absolute;" : "position:fixed;") +
         "top:0;left:50%;transform:translateX(-50%);" +
-        /* 比变量条高 1（同一条"提醒"家族），但仍然低于 #th-genbar 的 2147483641 */
+         
         "z-index:2147483640;padding:5px 11px;border-radius:0 0 10px 10px;" +
         "font-size:11.5px;line-height:1.35;cursor:pointer;" +
         "background:linear-gradient(160deg,#9a5b12,#6b3c07);" +
@@ -31279,28 +31304,28 @@ var MvuSelfHealing = (function() {
       if (el && el.parentNode) el.parentNode.removeChild(el);
     } catch (eVEH) {}
   }
-  /* 「这一楼有没有正文」的唯一判据（回空提示与变量提示共用它，不许各写一份）
-     ══ ★ 2026-11-21 重写：修「明明有 <content> 却弹回空了」 ══════════════
-     旧实现先调 stripThinkForVar / stripAllVariableBlocks，而这两个函数对
-     **未闭合的 <thinking> / <UpdateVariable> / <Analysis>** 是「从这里一路砍到
-     结尾」的；模型只要把其中任意一个闭标签写漏（或标签名不配对），
-     <content> 及其后面整段正文就会被一起吃掉 ⇒ 判成回空、弹「无法破甲」。
-     玩家原话：「明明有content，根本没回空。」
+  
 
-     现在只认**真的一个字都没有**：
-       ① 解析器能读出正文（含已闭合的 <content> 等） ⇒ 绝不判空；
-       ② 只剥**成对闭合**的思维链 / 变量块，未闭合的开标签一律不砍内容；
-       ③ 剥完标签还剩任何可见字 ⇒ 不空。
-     ⚠ 空 <content></content> 仍然算空 —— 那确实没有可读的正文。 */
+
+
+
+
+
+
+
+
+
+
+
   function lcsProseEmpty(raw) {
     var s = String(raw == null ? '' : raw);
     if (!s.trim()) return true;
-    /* ★★ 2026-11-21（作者补充口径）：**只要存在正文标签，就绝不弹「回空了」**。
-       不只 <content> —— 对话框显示 / gametext / game / maintext / 正文 /
-       正文内容 / text / galgame / game_text / narrative / story / 对话 全算。
-       作者原话：「不只是content，我只是举个例子，实际上我要的是有正文标签的
-       情况下，不要弹那个回空了。」
-       先在「剥掉成对思维链」的文本上判：模型在思考里写标签示例时不算数。 */
+    
+
+
+
+
+
     try {
       var _noThink = s.replace(/<\s*(?:think(?:[_-][a-z]+)?|thinking|reasoning|thought|scratchpad)\b[^>]*>[\s\S]*?<\s*\/\s*(?:think(?:[_-][a-z]+)?|thinking|reasoning|thought|scratchpad)\s*>/gi, '');
       var _alt = V147_TEXT_TAGS.join('|');
@@ -31337,31 +31362,31 @@ var MvuSelfHealing = (function() {
     } catch (eN) {}
   }
 
-  /* ★★ v95：嗅探改为「每 2 秒轮询一次」。
-     不看是谁触发的：点推进 / 切聊天 / 翻历史楼层 / swipe 换回复 /
-     重新生成 / 自动续写 / 中途打断 —— 全都会查。
-     唯一抑制条件：**正在生成中**（正文还在流、MVU 还没落库，此刻查必误报）。
-     同一楼只弹一次（_sniffedKey 去重）—— 不会每 2 秒反复骚扰。
+  
 
-     ══ ★★ 2026-11-18：这一版把四个作者报的问题一起收拾 ══
-     ① 「正在推进中偶尔会被变量提醒一直盖着」
-        → 生成中**主动收掉两条横幅**（以前只 return，旧的留在屏幕上），
-          而且横幅层级已经降到推进条下面（见 showVarBanner）。
-     ② 「变量提醒似乎连玩家楼层都检测，这是 bug，只能检测最近的 ai 回复楼层」
-        → getLatestAIMessageIndex 收紧到「role/enum 都不是 user」；
-          DOM 兜底那条也按 .is_user 跳过（见该函数）。这里再加一道保险：
-          拿到 idx 之后核一次「这一楼到底是不是用户楼层」，是就直接收手。
-     ③ 「空楼层会一直出现变量提示」
-        → 先判 lcsProseEmpty：这一楼没有正文 ⇒ 走**回空提示**，不报变量异常。
-          以前空正文会被 checkVarFormat 判成「完全没写变量块」，于是一直挂着红条。
-     ④ 「新增回空提示，显示回空了无法破甲请重roll」
-        → showEmptyBanner()，与变量条互斥。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   function pollSniff(shell) {
     var now = Date.now();
     if (now - _pollAt < POLL_SNIFF_MS) return;   /* 2 秒节流 */
     _pollAt = now;
-    /* ★ 生成中：一条横幅都不许留。这是「推进中被变量提醒盖住」的正面修法 ——
-       光调层级只是让它挪到下面，仍然能盖住一半；这里直接收干净。 */
+    
+
     var _genNow = false;
     try { if (typeof isGenerating === 'function' && isGenerating()) _genNow = true; } catch (eG0) {}
     if (_isGeneratingPersistentLock) _genNow = true;
@@ -31371,15 +31396,15 @@ var MvuSelfHealing = (function() {
       return;
     }
     /* 面板已经开着 / 正在补算 → 不重复弹 */
-    /* ★ 22:18：格式补全面板被别的路径关掉时，_isSuspended 会卡在 true，
-       这之后嗅探再也不跑（变量检测「突然消失」）。面板不在就自动解除。 */
+    
+
     if (_isSuspended) {
       try {
         var _d0 = getDoc();
-        /* ★ v141：这里原来只看 #th-fmt-modal（格式补全面板）。
-           变量自愈面板是另一个 id（#th-mvu-suspend-modal），它开着时会被误判成
-           「面板不在了」⇒ _isSuspended 被强行解除 ⇒ 面板里的探针不再刷新、
-           嗅探也开始照常跑（玩家在面板里改楼，外面却弹提示）。两个都要认。 */
+        
+
+
+
         var _visOf = function (el) {
           if (!el) return false;
           try {
@@ -31397,22 +31422,22 @@ var MvuSelfHealing = (function() {
     /* ★ v141：面板开着时不再整个停摆 —— 只刷新「实测探针」，不弹提示 */
     if (_isSuspended) { paintProbe(); return; }
     if (_inFlight) return;
-    /* ★ v97：本会话还没观察过一轮完整生成（刚载页 / 刚切聊天）→ 不嗅，免得拿历史楼层误报 */
+     
     if (!_lcsArmed) return;
     var idx = getLatestAIMessageIndex();
-    /* ★ v140：第 0 层是开场白（greeting），不是 AI 生成的楼层，本来就不带变量契约块。
-       开局还没进游戏时把它当「最新 AI 楼层」查变量格式，必然误报「变量有问题」。
-       这里直接跳过并熄灭可能已经亮起的红标；正文显示仍照常读第 0 层，不受影响。 */
+    
+
+
     if (idx <= 0) {
       _pendingKey = ''; _pendingAt = 0; _sniffedKey = '';
       if (_hasIssue) { _hasIssue = false; try { updateTopbarBtnState(); } catch (eZ) {} }
       try { hideEmptyBanner(); } catch (eZ2) {}
       return;
     }
-    /* ★ 2026-11-18 保险二：这一层必须真的是 AI 楼层。
-       20-heal 那边的 getLatestAIMessageIndex 少判 role==='user'，会把玩家楼层当 AI 查
-       （那就是「变量提醒连玩家楼层都检测」）。主判据已经修好，这里再核一次，
-       两边都挡住 —— 只修一边，另一条路径还会漏。 */
+    
+
+
+
     try {
       var _ctxV = getStContext();
       var _mV = _ctxV && _ctxV.chat && _ctxV.chat[idx];
@@ -31424,10 +31449,10 @@ var MvuSelfHealing = (function() {
     } catch (eVC) {}
     var key = 'p' + idx;
     var rawText = getMsgRawText(idx);
-    /* ★★ 2026-11-18：空正文不再走变量判定，走回空提示。
-       以前这里 `if (!rawText) return;` —— 空楼层既不提示也不清旧横幅，
-       于是「空楼层会一直出现变量提示」（旧的那条一直挂着）。
-       现在：明确判一次「这一楼有没有正文」，没有就弹回空提示并清掉变量条。 */
+    
+
+
+
     if (lcsProseEmpty(rawText)) {
       if (_sniffedKey !== key + '#empty') {
         _sniffedKey = key + '#empty';
@@ -31441,9 +31466,9 @@ var MvuSelfHealing = (function() {
     }
     try { hideEmptyBanner(); } catch (eEB3) {}
     var problems = checkVarFormat(rawText);
-    /* ★ v141：去重只该省「同一份内容反复骚扰」，不该把这一楼永久判死。
-       以前一旦提示过就把 key 记死 —— 玩家之后把这楼改坏了（或改好又重新改坏）
-       再也不会报，还以为检测挂了。**恢复即解锁**，下一次坏了还能重新走确认流程。 */
+    
+
+
     if (_sniffedKey === key) {
       if (problems.length === 0) {
         _sniffedKey = "";
@@ -31460,15 +31485,15 @@ var MvuSelfHealing = (function() {
       hideVarBanner();
       return;
     }
-    /* ★ v96 二次确认：首次发现「不对劲」只记下，不立刻弹。
-       长楼层 / MVU 解析慢时，正文刚落地这一刻变量块可能还没写完，
-       立刻弹＝误报骚扰玩家。等它持续到下一个轮询周期仍然异常，才真弹。 */
+    
+
+
     if (_pendingKey !== key) { _pendingKey = key; _pendingAt = now; return; }
     if (now - _pendingAt < CONFIRM_ISSUE_MS) return;
     _pendingKey = ''; _pendingAt = 0;
     _sniffedKey = key;
     try { console.warn('🔎 轮询嗅探：最新楼层变量块格式不对（' + problems.length + ' 项）→ 弹轻提示'); } catch (eW) {}
-    /* ★ v97：只弹提示 + 亮顶栏红标。**绝不**再走 checkAndIntercept() 那条自动弹面板的路。 */
+     
     _hasIssue = true;
     updateTopbarBtnState();
     notifyIssue(problems);
@@ -31485,9 +31510,9 @@ var MvuSelfHealing = (function() {
   return {
     isSuspended: function() { return _isSuspended; },
     isInFlight: function() { return _inFlight; },
-    /* LCS：嗅探接口（v95 起主路 = 心跳每 700ms 调 pollSniff，内部按 2 秒节流）
-       v96 已删除静默判定器残留的 tick / markEnded / sniffState 三个死接口。
-       v97 再删 sniffNow（自动弹面板那条路的入口）—— 嗅到异常只弹提示。 */
+    
+
+
     markStreaming: function() { lcsMarkStreaming(); },
     markFinished: function() { markFinished(); },
     pollSniff: function(shell) { pollSniff(shell); },
@@ -31498,7 +31523,7 @@ var MvuSelfHealing = (function() {
     markInterrupted: function() { lcsMarkInterrupted(); },
     openManualPanel: function(shell) {
       var targetIdx = getLatestAINonEmptyIndex();
-      /* ★ 2026-11-25：ctx 取不到楼层时用 DOM 兜底（作者实机：面板误判「还在开场白」） */
+       
       if (targetIdx <= 0) { var _di = thDomLatestAiIdx(); if (_di > 0) targetIdx = _di; }
       /* ★ v140：只有开场白时不判定变量格式（开场白不是 AI 楼层） */
       var greetingOnly = (targetIdx <= 0);
@@ -31508,7 +31533,7 @@ var MvuSelfHealing = (function() {
       var valid = (problems.length === 0);
       var modal = ensureModal(shell);
       showView('main');
-      /* ★ v97：手动开面板 = 挂起界面刷新（与「✖ 关闭」走的 dismissSuspension 成对） */
+       
       _isSuspended = true;
       updateTopbarBtnState();
       modal.style.display = 'flex';
@@ -31537,14 +31562,14 @@ var MvuSelfHealing = (function() {
 })();
 
 
-/* ══ ★ v116：当前篇章的唯一读取口（模块级）══
-   为什么必须在这里、而不是放在某个闭包里：
-     · paintArcBtn（模块级，每 700ms 由 updateContainer 调）要读它；
-     · 篇章切换控制器（另一个脚本）要读它；
-     · 核心内部那些 2 空格缩进的闭包要读它。
-   三个方向都要读，就只能有一份实现 —— 铁律八：判据必须单一。
-   ⚠ 读不到时不许直接回「夏日乡间」：刚点完切换、变量还没落地的那一小段时间会闪一下
-     夏日乡间的名字和配色。先看 TH_ARC_HINT（startArc 第一件事就是写它）。 */
+
+
+
+
+
+
+
+
 function thCurrentArcName() {
   var v = '';
   try {
@@ -31562,20 +31587,20 @@ function thNextArcName(cur) {
   return '夏日乡间';
 }
 
-/* ★ v117：点篇章按钮后，往壳的输入框**追加**一行「已切换篇章【XXX】」。
-   为什么需要它：AI 只看得到聊天楼层，看不见我们偷偷改的变量。
-   光换变量 + 换场景，AI 下一轮还是会接着写上一个地方 —— 玩家就感觉"切了跟没切一样"。
-   把这一句摆进输入框，玩家再点发送时它就跟着正文一起上去，AI 自然知道要换地方写。
 
-   ⚠ 三个"不许"：
-     ① 不许覆盖玩家已经打了一半的字 —— 必须是**追加**（原字在前，提示在后）。
-        玩家可能正写到一半顺手切个篇章，冲掉就是灾难。
-     ② 不许自动发送 —— 只放进输入框，发不发、什么时候发归玩家。
-     ③ 不许在多个地方各拼一遍这句话 —— 唯一实现就是这里，
-        控制器调 __thAppendArcNote，格式要改只改这一处。 */
+
+
+
+
+
+
+
+
+
+
 function arcSwitchNoteText(arc) {
-  /* 就一句，别加戏。玩家原话要的就是「已切换篇章【xxxx】」——
-     多写的解释会占满输入框，玩家还得自己删。 */
+  
+
   /* ★ v131：三处地方在同一个世界里，点按钮只是换个落脚点，不是换线 */
   return '已移动到【' + arcDisplayName(arc) + '】一带（三处地方都在同一个世界里，人物与剧情连续不变）';
 }
@@ -31665,12 +31690,12 @@ if(kxqBlocked())return false;
   try { refreshBgForTime(); } catch (e) {}
   var timeEl = shell.querySelector('.th-gal-shell-time');
   if (timeEl) timeEl.textContent = timeLabel();
-  /* ★ v116：顶栏篇章扁框的外观 —— 在这里刷，不在别的脚本里刷。
-     壳被酒馆重画之后新按钮没有旧状态，这个函数每 700ms 都会跑，天然自愈。 */
+  
+
   try { paintArcBtn(shell); } catch (eArcBtn) {}
-  /* ★ v165：角色变量兜底自愈 —— 每轮（700ms）按「人现在站的地方」对一次账。
-     已经齐了的时候 thRosterEnsure 一条 op 都不产生，等于空转，可以放心放这儿。
-     加 sig 去重：同一个地点只对一次账，免得十秒写十遍变量。 */
+  
+
+
   try {
     var __ensLoc = '';
     try {
@@ -31688,26 +31713,26 @@ if(kxqBlocked())return false;
   var isGen = _isGeneratingPersistentLock;
   var rawText = await getLatestAIRawText();
 
-  /* LCS：嗅探时机由心跳里的 MvuSelfHealing.pollSniff（每 2 秒轮询）负责。
-     这里只读挂起状态：挂起中就停止刷新界面，等玩家补算。 */
+  
+
   try {
     if (MvuSelfHealing.isSuspended()) return;
   } catch (eMvu) {}
 
   DialogueReader.setRawText(rawText, isGen);
 
-  /* ★ v47：先试着按存档位置进场。
-     只有在「还停在开场白」时才会读 ， 一旦人已经在别的地方（自己走的、正文带的），就再也不碰他。 */
+  
+
   try { restoreSavedPlace(shell); } catch (e) {}
 
-  /* ★ v46：地点标签在**原文**上认。
-     以前只在翻页时查当前页文本，而分页前面会 stripInnerTags ，
-     <地点>…</地点> 是被当成「嵌套小标签」整块剥掉的，所以永远认不到。
-     ★ v47：这里原来是死循环的入口：切场景 → setSingleRoom → 结尾又调 updateContainer
-     → 又认到同一个标签 → 一直转，一秒几十圈 + 每圈写一次变量，浏览器直接卡死。
-     现在三道闸：同地点不动、标签必须合法、加忙锁。 */
-  /* ★ v49：认标签这件事收进 applyPageLocationTag ， 一条消息只生效一次，
-     玩家自己点的移动会把它作废，所以旧正文里的地点再也拽不动人。 */
+  
+
+
+
+
+
+  
+
   try { applyPageLocationTag(checkPageLocationTag(rawText)); } catch (e) { window.__thTagSwitchBusy = false; }
 
   /* ★★ 09:1x：开门标签。一轮里有人给你开门时，问"要不要进去"。 */
@@ -31715,8 +31740,8 @@ if(kxqBlocked())return false;
     var _doorInfo = checkDoorTag(rawText);
     if (_doorInfo) applyDoorTag(_doorInfo);
   } catch (eDr) {}
-  /* 人在别人家屋里、这一轮的门却不是给他开的 → 关掉。
-     门禁只服务"这一轮"，站在客厅里聊两轮就自动作废，不用玩家记着关门。 */
+  
+
   try {
     var _here = '';
     try { _here = currentPlaceLabel(); } catch (eH0) {}
@@ -31745,7 +31770,7 @@ if(kxqBlocked())return false;
   var sd = getSD();
   /* ★ v45：跨天就发零花钱（幂等，只认「第几天 变大」） */
   checkDailyAllowance(sd);
-  /* ★ v60：主 AI 正文里那份 + 外置推演那份（切场景后现算的，更新，覆盖同名条目） */
+   
   var deductions = mergeExternalDeductions(parseDeductions(rawText, isGen));
   _lastSd = sd;
   _lastDed = deductions;
@@ -31753,13 +31778,13 @@ if(kxqBlocked())return false;
   var curScene = shell.getAttribute('data-scene') || '开场白';
 summerLayers(shell,curScene);
 
-  /* ══ ★ v99：图标签覆盖层 —— 每轮「先清空、再按当前正文重填」 ══
-     以前只加不减：正文里写过一次 <图床>URL / 插图 URL，那张图就永远粘在背景图上
-     （只有换场景才清）—— 玩家把标签删了图还在，这就是「删了插图标签也不消失」的另一条根。
-     现在每轮先 thClearImgOverride()：正文里没有标签，覆盖自然就没了，
-     背景图跟着回落到当前场景自己的图。
-     另外：<插图> 的显示完全交给 07 图组脚本（它就是这一屏的场景图），
-     这里不再拿插图 URL 去盖背景 / 立绘 —— 否则同一张图会被画两遍。 */
+  
+
+
+
+
+
+
   try { thClearImgOverride(); } catch (eClear) {}
   try {
     var uTags = parseImageUrlTags(rawText);
@@ -31776,15 +31801,15 @@ summerLayers(shell,curScene);
 
   var cgLayer = shell.querySelector('.th-gal-event-cg-layer');
   if (cgLayer) {
-    /* ★ 事件 CG 统一交给 07 的图组脚本去画（v99 起它嵌在游戏视口里当场景图）。
-       02 这层要是在视口里再画一张，就跟 07 那张叠在一起 —— 那就是「裂开」。
-       所以这里永久停用。 */
+    
+
+
     cgLayer.classList.remove('active');
   }
 
-  /* ★ v34：立绘匹配分两种场景
-     室内（single-room）：宅邸 + 房间双重匹配
-     户外（小卖铺里、林间小溪、村口大门…）：只认地点跟当前场景完全一致、且不属于任何宅邸的人 */
+  
+
+
   var standingStage = shell.querySelector('.th-gal-standing-stage');
   var leftSlot = shell.querySelector('.th-gal-slot-left');
   var rightSlot = shell.querySelector('.th-gal-slot-right');
@@ -31797,15 +31822,15 @@ summerLayers(shell,curScene);
   var heroVarLoc = '';
   try { heroVarLoc = String((sd && sd.主角信息 && sd.主角信息.地点) || ''); } catch (eHV) {}
 
-  /* ★ v36 根因修复：把「玩家站在哪一屏」翻译成「这一屏该看谁」。
-     开场白那一屏要求 item.loc === '开场白'、宅邸门口那一屏要求 locHouse 为空，
-     两条都不可能成立，所以这两屏永远一个人都没有 ， 而玩家一进卡看到的就是开场白。
-     现在开场白和四座宅邸门口，都按「该宅邸的客厅」算。 */
-  /* ★ v41：立绘只在「精确地点」显示 ， 你人不在那一格，就不画人。
-       · 室内房间：该宅邸 + 该房间
-       · 户外地名 / 路段：地点跟你完全一致
-       · 开场白、宅邸门口：都不画人（没进去之前当然也看不到有谁）
-     v39 那两条特例（开场白按客厅算、门口按客厅算）连同门口那行提示一起撤掉。 */
+  
+
+
+
+  
+
+
+
+
   var lookIndoor = isIndoor;
   var lookHouse = houseKey;
   var lookRoom = curRoomKey;
@@ -31822,8 +31847,8 @@ summerLayers(shell,curScene);
       matchLoc = (item.locHouse === lookHouse && item.locRoom === lookRoom);
     } else {
       matchLoc = (!item.locHouse && item.loc === curScene);
-      /* ★ 2026-11-20：逐字相等不上 → 用「同一处」判定；
-         还不上 → 和**玩家变量里的地点**比（人已经跟过去了，只是场景 key 没对上）。 */
+      
+
       if (!matchLoc) matchLoc = thSamePlace(item.loc, curScene);
       if (!matchLoc) matchLoc = thSamePlace(item.loc, heroVarLoc);
     }
@@ -31840,13 +31865,13 @@ summerLayers(shell,curScene);
 
 
 
-  /* ★ v38：左右立绘位真正跟着 RoomStandingState 的索引走。
-     以前这两个索引只被 reset，渲染写死 occupants[0]/[1]，「换人」等于不存在。 */
+  
+
   var slotN = occupants.length;
   var slotNorm = function (v) { return slotN ? ((v % slotN) + slotN) % slotN : 0; };
-  /* ★ 18:10：「切换展示」弹层选中的人优先占左位（主视角）。
-     只在这里改索引，渲染仍走下面原本的分支；用一次就清，换场景不会残留。
-     选中者若正好在右位 ⇒ 左右对调，绝不把同一个人画两次。 */
+  
+
+
   try {
     if (TH_SWITCH_OVERRIDE) {
       var _ov = -1;
@@ -31873,10 +31898,11 @@ summerLayers(shell,curScene);
     slotR = (slotL + 1) % slotN;
     RoomStandingState.rightIndex = slotR;
   }
+  var standingGroupMode = (occupants.length >= 3) && !thIsNarrowScreen();
 
-  /* ★ v38：房里超过两个人时，右上角出「多」。
-     点开是小框，列出房里所有人；点某个人 → 出现「左替换 / 右替换」，
-     直接把他塞到左边或右边的立绘位；名字后面的「左 / 右」就是当前占位的人。 */
+  
+
+
   var MultiCharUI = window.__thMultiCharUI || (window.__thMultiCharUI = { open: false, pick: -1, sig: '' });
   function renderMultiWidget(list) {
     var wrap = shell.querySelector('.th-gal-multi-wrap');
@@ -31909,9 +31935,9 @@ summerLayers(shell,curScene);
     var swapEl = wrap.querySelector('.th-gal-multi-swap');
 
     var n = list.length;
-    /* ★ v66：一个地点有几个人，右上角直接报出来（立绘加载慢也不影响看数字）。
-       超过两个人还是老样子：点开小框换左右立绘。 */
-    var canPick = n > 2;
+    
+
+    var canPick = (n > 2) && !standingGroupMode;
     if (n <= 0) {
       wrap.style.display = 'none';
       panel.setAttribute('hidden', '');
@@ -31994,10 +32020,10 @@ summerLayers(shell,curScene);
   try { TH_LIVE_OCCUPANTS = occupants.slice(); } catch (eLive) { TH_LIVE_OCCUPANTS = []; }
   renderMultiWidget(occupants);
 
-  /* ★ v116：现场立绘刚被重排完（display / innerHTML 都动过），
-     这时候必须让"说话立绘 vs 现场立绘"的覆盖关系重算一次 ——
-     否则会出现"上一页说话的人还站着，现场的人已经换了一批"。
-     syncDialogueStanding 幂等：旁白页会立刻把现场层 display 还原。 */
+  
+
+
+
   try { syncDialogueStanding(shell); } catch (eDS5) {}
 
   if (standingStage && leftSlot && rightSlot) {
@@ -32005,28 +32031,47 @@ summerLayers(shell,curScene);
     var showStanding = isIndoor || occupants.length > 0;
     if (singleRoomLayer) singleRoomLayer.style.display = showStanding ? 'block' : 'none';
     if (!showStanding) {
+      thClearExtraStandingSlots(standingStage);
       leftSlot.innerHTML = '';
       rightSlot.innerHTML = '';
     } else if (occupants.length === 0) {
+        thClearExtraStandingSlots(standingStage);
         standingStage.className = 'th-gal-standing-stage is-solo';
         var emptyText = '房内空无一人';
         leftSlot.innerHTML = '<div style="color:#94a3b8;background:rgba(15,17,23,0.75);padding:6px 14px;border-radius:6px;font-size:calc(10px * var(--ui-scale, 1));margin-bottom:20px;">' + emptyText + '</div>';
         rightSlot.innerHTML = '';
       } else if (occupants.length === 1) {
+        thClearExtraStandingSlots(standingStage);
         standingStage.className = 'th-gal-standing-stage is-solo';
         var oneFit = standingPlacement(occupants[0].name);
         leftSlot.innerHTML = renderStandingChar(occupants[0], oneFit[0]);
         rightSlot.innerHTML = '';
       } else if (thIsNarrowScreen()) {
-        /* ★ 11-14 18:00：手机宽度只画一个人 —— 在**渲染代码里**就不生成第二张，
-           不是用 CSS 把第二张藏起来（藏起来照样加载图、照样可能露出半个人）。
-           保留左位（玩家选中的主视角人物），右位彻底清空，舞台切成单人居中布局。
-           定位也用单人版 standingPlacement(name)，避免沿用双人版的 translateX 偏移。 */
+        thClearExtraStandingSlots(standingStage);
         standingStage.className = 'th-gal-standing-stage is-solo';
         var narrowFit = standingPlacement(occupants[slotL].name);
         leftSlot.innerHTML = renderStandingChar(occupants[slotL], narrowFit[0]);
         rightSlot.innerHTML = '';
+      } else if (standingGroupMode) {
+        standingStage.className = 'th-gal-standing-stage is-group';
+        var gSlots = Array.prototype.slice.call(standingStage.querySelectorAll('.th-gal-standing-slot'));
+        while (gSlots.length < occupants.length) {
+          var gs = leftSlot.ownerDocument.createElement('div');
+          gs.className = 'th-gal-standing-slot th-gal-slot-extra';
+          standingStage.appendChild(gs);
+          gSlots.push(gs);
+        }
+        for (var gi = 0; gi < gSlots.length; gi++) {
+          if (gi < occupants.length) {
+            gSlots[gi].style.display = '';
+            gSlots[gi].innerHTML = renderStandingChar(occupants[gi], 'height:auto;max-height:70%;max-width:100%;transform:none');
+          } else {
+            gSlots[gi].style.display = 'none';
+            gSlots[gi].innerHTML = '';
+          }
+        }
       } else {
+        thClearExtraStandingSlots(standingStage);
         standingStage.className = 'th-gal-standing-stage is-duo';
         var duoFit = standingPlacement(occupants[slotL].name, occupants[slotR].name);
         leftSlot.innerHTML = renderStandingChar(occupants[slotL], duoFit[0]);
@@ -32053,10 +32098,10 @@ summerLayers(shell,curScene);
   var titleBranchBox = shell.querySelector('#th-gal-title-branch-box');
   /* ★ v1.27：开局第一屏「游戏版 / 文字版」 */
   var titlePlayBox = shell.querySelector('#th-gal-title-play-box');
-  /* ★ 测试开场：新建聊天 → 直接把「玄关 + 美雪」这一幕摆出来
-     ⚠ 酒馆新建聊天会整片重画，壳被重建、标题屏重新出现 ——
-       所以不能只收一次，要在 6 秒内反复收（每 400ms 一次），
-       并且每次都按当前 DOM 重新取壳，不缓存旧元素。 */
+  
+
+
+
 
 
 
@@ -32128,7 +32173,7 @@ summerLayers(shell,curScene);
   var btnSeasonWinter = shell.querySelector('#th-season-card-winter');
   var btnSeasonBack = shell.querySelector('#th-season-btn-back');
   var seasonArcLabel = shell.querySelector('#th-season-arc-name');
-  /* ★ 2026-12-13：玩家信息 / 开局类型 / 开局方式（默认或自定义）/ 汇总确认 */
+   
   var titlePlayerBox = shell.querySelector('#th-gal-title-playerinfo-box');
   var titleStartTypeBox = shell.querySelector('#th-gal-title-starttype-box');
   var titleOpenModeBox = shell.querySelector('#th-gal-title-openmode-box');
@@ -32167,20 +32212,20 @@ summerLayers(shell,curScene);
   var titleInner = shell.querySelector('.th-gal-title-inner');
   var _fitSig = '', _fitLastSt = '', _fitInnerRef = null;
 
-  /* ★ 18:00：设备模式二选一已按作者要求整个撤掉。
-     全屏仍由原来的悬浮球触发；窄屏该显示几个立绘由渲染代码按屏幕宽度决定。 */
+  
 
-  /* ══ 标题页自适应：宽高两个方向都算，超出就整体等比缩小 ══════════════════
-     ★ 2026-11-21 作者：「显示框里有个更大的画板，右边和底部看不到」「滑轮都出来了」。
-     旧版只按**高度**缩（need > vp-6），宽度一点没管 ——
-     于是壳比 520px 窄的时候，右边那截直接被 overflow:hidden 切掉，
-     看着就像「只显示了画板的 7/8」。这一版：
-       · 可用宽 / 可用高都扣掉标题屏自己的内距；
-       · k = min(1, 可用宽/内容宽, 可用高/内容高)，等比缩小，不拉伸；
-       · transform-origin 用 top center：缩完仍然贴着顶部，
-         和「每屏从同一个 y 开始」的规则一致，转场不会上下跳；
-       · 用 scrollWidth/scrollHeight 取内容真实尺寸（offsetWidth 会被父级夹住，量不出溢出）。
-     ⚠ 不靠滚动条兜底：作者要的是「一屏看全」，不是「滚着看」。 */
+
+  
+
+
+
+
+
+
+
+
+
+
   function fitTitleScreen() {
     try {
       if (!titleScreen || !titleInner) return;
@@ -32215,35 +32260,35 @@ summerLayers(shell,curScene);
     } catch (e) {}
   }
 
-  /* ══ 标题页状态机：menu / branch / playing ══
-     存在 sessionStorage（绑聊天 id），所以壳被酒馆重画重建之后状态也不会丢，
-     绝不会出现「点完开始又弹回主菜单」的闪回。
+  
 
-     ══ ★★ 2026-11-18：**「换卡后存档回到开始界面」的最后一道口子在这里** ══
-     作者原话：「替换更新卡之后，明明原先有的存档，会回到开始游戏界面」。
 
-     旧逻辑末尾是 `return isGameStarted() ? 'playing' : 'menu';` —— 方向没错，
-     但当时 isGameStarted() 只认「活内存 + sessionStorage」，换卡后两者全空，
-     于是这里诚实地返回了 'menu'，开始界面就盖上来了。
-     现在 isGameStarted() 已经补上「问存档」这第三条通道；这里再补两条保险：
 
-       · stored 读不到（换卡后 currentChatId 的键变了）**不等于**没开局。
-         不能因为 stored 是空串就当作 'menu' —— 它只说明"这个 sessionStorage 键没见过"。
-       · stored 若停在向导中间页（play/branch/mode/season/...），而存档里明显
-         已经有进度（走出了开场白），那是**上次开关卡时没写完就断了** ——
-         按有进度处理，直接回游戏，别把玩家塞回向导第一步。
-         （向导那几页做不到幂等重放，硬塞回去等于让他重新选一遍。
-          真想重开，主菜单有「开始游戏」，那条路会显式写 play。）
 
-     ⚠ 绝不允许把这条改成「stored 为空就 playing」——新聊天也是空串，
-       那样开局向导会被整个跳过，等于废掉八步流程。所以判据永远是
-       「**存档里有证据**」，不是「状态读不到」。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var TITLE_STATE_KEY = 'thGalTitleStateSummer';
   function readTitleState() {
 if(kxqGame&&kxqRoute.read().saved==='summer'&&!shell.__summerMenu)return 'playing';
     var stored = '';
     try { stored = sessionStorage.getItem(TITLE_STATE_KEY + '::' + currentChatId()) || ''; } catch (e) {}
-    /* 存档里有没有真进度 —— 这个判定与 sessionStorage 无关，换卡后照样成立 */
+     
     var started = false;
     try { started = !!isGameStarted(); } catch (eSt) { started = false; }
     if (stored === 'showing' || stored === 'menu') return 'menu';
@@ -32275,8 +32320,8 @@ if(st==='playing')shell.__summerMenu=false;
     }
     titleScreen.style.display = 'flex';
     titleScreen.removeAttribute('hidden');
-    /* ★ 2026-12-08：只在步骤真的变了才重新量；量之前先清旧缩放，放到 rAF（首帧绘制前）
-       再算，避免「先按旧尺寸画一帧、下一拍才缩」；200ms 再兜一次，接晚到的字体/图片。 */
+    
+
     try {
       if (titleInner !== _fitInnerRef) { _fitInnerRef = titleInner; _fitSig = ''; _fitLastSt = ''; }
       if (_fitLastSt !== st) {
@@ -32287,7 +32332,7 @@ if(st==='playing')shell.__summerMenu=false;
         try { setTimeout(_fitNow, 200); } catch (eT1) {}
       }
     } catch (eFts) {}
-    /* ★ 2026-12-13：各屏互斥（已移除插图选择页、新增 openmode 开局方式页） */
+     
     var showMenu = (st !== 'play' && st !== 'branch' && st !== 'mode' && st !== 'season'
       && st !== 'playerinfo' && st !== 'starttype' && st !== 'openmode' && st !== 'customopen' && st !== 'confirm');
     if (titleMenuBox) { if (showMenu) titleMenuBox.removeAttribute('hidden'); else titleMenuBox.setAttribute('hidden', ''); }
@@ -32330,15 +32375,15 @@ shell.__summerMenu=true;
     titleScreen.setAttribute('hidden', '');
   }
 
-  /* ══ 把开场正文写进第 0 楼（不新开聊天、不碰别的楼层）══
-     ★ 防闪屏：这是本卡唯一会「改聊天内容」的地方，而壳就住在最新那一楼——
-     第一次开局时壳往往就住在第 0 楼，写第 0 楼会把壳连根拆掉，酒馆重画、壳重建。
-     所以这里三道锁：同一聊天同一篇只写一次（signature 记进 sessionStorage，
-     iframe 被重建也不丢）；写的时候 refresh:'none'，不让酒馆重画；
-     一旦发现壳在疯重建，就把这条路彻底冻结。
-     1. 酒馆助手的 setChatMessages（首选）
-     2. 老写法：直接改 SillyTavern 的 chat 上下文
-     （界面上的正文由对话框 DialogueReader 另描一份，所以就算两条都写不进去，屏幕上也是对的） */
+  
+
+
+
+
+
+
+
+
   function floor0Sig(t) { return String(t.length) + ':' + String(t).slice(0, 24); }
   function floor0Lock() {
     try { return sessionStorage.getItem('thGalNoFloor0Write::' + currentChatId()) === '1'; } catch (e) { return false; }
@@ -32396,9 +32441,9 @@ shell.__summerMenu=true;
     return '';
   }
 
-  /* ★ 自愈：已经开局（选了篇章），但第 0 楼还挂着标题页占位 → 把该篇章的开场补进去。
-     整个聊天只做一次（记在 sessionStorage 里，iframe 被重建也不会重做），
-     并且壳在疯重建时（floor0Lock）一条都不写。 */
+  
+
+
   var __thHealedFloor0 = false;
   function healFloorZeroOnce() {
     if (__thHealedFloor0) return;
@@ -32420,20 +32465,20 @@ shell.__summerMenu=true;
       try { sessionStorage.setItem(doneKey, '1'); } catch (eF) {}
     }
   }
-  /* ★ 自愈已停用：它会在开局 1.5 秒后抢着往第 0 楼写“当前篇章”的开场，
-     而那个时候变量还没写进去（读回来是空的 → 默认成夏日乡间），
-     于是点公寓篇会先闪一下乡村的开场与音乐。开场现在完全由 startArc 的四层跳转负责。 */
+  
+
+
   // setTimeout(function () { try { healFloorZeroOnce(); } catch (e) {} }, 1500);
-  /* ══════════════════════════════════════════════════════════
-     ★ 开场白跳转（照玄幻那张卡的做法）
-     酒馆里「开场白」就是第 0 楼的 swipe：
-       swipes[0] = 主开场（首页）  swipes[1] = 备选 1（夏日乡间篇）  swipes[2] = 备选 2（公寓篇）
-     所以跳转 = 把 chat[0].swipe_id 拨到目标那位、mes 换成对应文本，
-     再 emit MESSAGE_UPDATED(0) 让酒馆自己重画那一楼；
-     同时点一下酒馆自己的 swipe 箭头，把计数器拨过去；
-     变量不指望酒馆去解析消息里的 <UpdateVariable>，由脚本直接把开场白自带的
-     JSONPatch 写进变量（applyInitPatch）。
-     ══════════════════════════════════════════════════════════ */
+  
+
+
+
+
+
+
+
+
+
   /* ★ v164：<对话框显示> 已全面下架，开场白统一写 <content> 容器 */
   var GREETING_HOME_TEXT = '<content>\n— 春日狂想曲 —\n\n请在标题界面选择你要走的篇章。\n</content>';
 
@@ -32463,13 +32508,13 @@ if(kxqBlocked())return false;
     return writeVars({ stat_data: st });
   }
 
-  /* ★ 第 0 楼的显示层：直接把那一楼正文换成目标开场白。
-     酒馆的 swipe / 助手接口都可能被版本差异拦下来，所以再加这一层保底 ——
-     跟玄幻那张卡的 updateGreetingDOMText 一个思路：不管数据层成没成，屏幕上一定对。 */
-  /* ══ 第 0 楼的显示层：暴力重写那一楼的正文 ══
-     照参考卡（玄幻世界的「开局创角」）的做法，不再跟原有节点斗智：
-     直接找到第 0 楼，把它的 .mes_text 内容整块换掉。
-     壳现在已经挂在 #chat 的锚点上、不在楼层里了，所以整块重写是安全的。 */
+  
+
+
+  
+
+
+
   function thGreetingPlainHtml(text) {
     var raw = String(text || '')
       .replace(/<\/?content>/g, '')
@@ -32502,10 +32547,10 @@ if(kxqBlocked())return false;
     return null;
   }
   function patchGreetingDom(idx) {
-    /* ★ 默认关闭：这一段是“直接重写第 0 楼正文”，是我自己加的、
-       也会改动对话框读到的内容。你反馈“人物对话识别没了”，而之前它是好的，
-       所以先把它停了 —— 开场白改由酒馆自己的 swipe 切换（你手动切一下就正常的那条路）。
-       真要启用：控制台执行 localStorage.setItem('thGalDomPatch','1') 再刷新。 */
+    
+
+
+
     try { if (localStorage.getItem('thGalDomPatch') !== '1') return false; } catch (eOff) { return false; }
     try {
       var body = (idx === 3) ? SHRINE_OPENING_CONTENT : (idx === 2) ? APARTMENT_OPENING_CONTENT : (idx === 1 ? VILLAGE_OPENING_CONTENT : GREETING_HOME_TEXT);
@@ -32525,9 +32570,9 @@ if(kxqBlocked())return false;
     } catch (e) { try { console.warn('⚠️ 显示层出错：' + e); } catch (e5) {} return false; }
   }
 
-  /* ★ 脚本替你点酒馆自己的 swipe 箭头（你手动能切 → 脚本也该能切）。
-     你手动切一下就好了，说明酒馆原生切换会自己重画，所以这才是正路。
-     点一下、等一拍、再看计数器，直到到目标张数；最多试八次。 */
+  
+
+
   function thSwipeTo(idx, tries) {
     tries = tries || 0;
     var go = function () {
@@ -32552,8 +32597,8 @@ if(kxqBlocked())return false;
       }
       var step = (want > cur) ? right : left;
       if (!step) {
-        /* ★ 箭头被隐藏 / 找不到：改用酒馆原生的换张命令 /swipe
-           （箭头只是 UI，命令才是底层；键盘与脚本都走它） */
+        
+
         var need = want - cur;
         var slash = null;
         try {
@@ -32585,21 +32630,21 @@ if(kxqBlocked())return false;
     setTimeout(go, 60);
   }
 
-  /* ══ ★ 2026-11-18：开场白里的 <插图> 标签不该被开局冲掉 ══
-     作者原话：「开场白为什么不识别标签了，我在开场白写<插图>标签组居然没识别，
-                还是说其实是坏了」
+  
 
-     ── 根因（不是标签解析坏了，标签压根没活到被解析那一步）──
-     开局 / 换篇章时 jumpToGreeting 会把第 0 楼正文**整篇换成脚本内嵌的开场**
-     （VILLAGE / APARTMENT / SHRINE_OPENING_CONTENT），作者写在卡里开场白
-     （或手改第 0 楼）的 <插图> 标签跟着一起没了。
-     而 07（13-gal）的插图队列是**从第 0 楼聊天数据里**读标签的
-     ⇒ 标签没了 = 一张图都不出，看着就像"标签不被识别"。
 
-     ── 做法 ──
-     换正文之前先把旧正文里的插图标签摘出来，接在新正文末尾（**只动数据层**，
-     对话框仍然用内嵌那份，屏幕上不会多出标签字）。
-     只在旧正文**不是我们自己的内嵌开场**时才搬 —— 否则换篇章会把上一篇的图带过来。 */
+
+
+
+
+
+
+
+
+
+
+
+
   function thIlluTagsOf(text) {
     var out = [], m;
     var re = /<\s*插图\s*>([^\n<]*)(?:<\s*\/\s*插图\s*>)?/g;
@@ -32637,7 +32682,7 @@ var arr=[VILLAGE_OPENING_CONTENT];
       }
     } catch (e1) {}
 
-    /* ① 数据层 B：直改酒馆 chat 上下文（照参考卡：swipes + swipe_id + 存盘 + 重画） */
+     
     try {
       var ctx = getStContext();
       if (ctx && ctx.chat && ctx.chat[0]) {
@@ -32659,11 +32704,11 @@ var arr=[VILLAGE_OPENING_CONTENT];
     /* ② 显示层：暴力重写第 0 楼 */
     try { okDom = patchGreetingDom(idx); } catch (e3) {}
 
-    /* ③ 让酒馆自己去翻（参考卡最关键一步）：
-       点它自己的 swipe 箭头，把第 0 楼翻到目标那一条。
-       卡里三条开场白就是第 0 楼的 1/3、2/3、3/3（首页 / 乡村 / 公寓）。 */
-    /* ③ 让酒馆自己去翻（参考卡最关键一步）：点它自己的 swipe 箭头，
-       直到第 0 楼到目标张数 —— 你手动切一下就正常，说明这条路子是对的。 */
+    
+
+
+    
+
     try { thSwipeTo(idx); } catch (e6) {}
 
     try {
@@ -32673,24 +32718,25 @@ var arr=[VILLAGE_OPENING_CONTENT];
     try { window.__thJumpDetail = { data: !!okData, dom: !!okDom }; } catch (e5) {}
     return okData || okDom;
   }
-  /* ★ 开始一条篇章：变量（开场白自带的补丁）+ 据点 + 清单 + 开场白跳转 + 对话框 + 音乐 */
-  /* ★ v116：两种用法，一个开关。
-       · 默认（不传 / rewriteGreeting 为真）= 开局、选篇章那条路：连第 0 楼开场白一起换。
-       · opts.rewriteGreeting === false = **轻换线**：只写篇章变量 + 清上一篇名单 +
-         切场景 + 换 BGM + 刷界面，**绝不碰第 0 楼和对话框**。
-         顶栏那颗篇章扁框走的就是这条 —— 玩家正玩着，点一下不该把开场白冲掉。 */
+   
+  
+
+
+
+
   function startArc(idx, arc, opts) {
 if(kxqBlocked())return false;
     opts = opts || {};
     var rewriteGreeting = (opts.rewriteGreeting !== false);
     arc = normArc(arc);
     var dest = arcHomePlace(arc);
-    /* ★ 先把篇章记进本地提示：变量写入要一小会儿才读得到，
-       这段空窗期以前会被当成“夏日乡间”，先闪一下乡村的图和歌 */
+    if (kxqGame && rewriteGreeting && arc === '夏日乡间') dest = '姑姑家·客厅';
+    
+
     try { thSetArcHint(arc); } catch (eHint) {}
-    /* ★ v131：三个地方连成一个世界，按钮只是「换个落脚点」——
-       不再清人（purge 已改成全保留），也**不再重置变量**（applyInitPatch 会把
-       天数 / 时间 / 零花钱冲回初始值，那才是真正把三个世界隔开的东西）。 */
+    
+
+
     try { if (typeof HOST.__thPurgeRoster === 'function') HOST.__thPurgeRoster(arc); } catch (eP) {}
     var patchOk = false;
     if (rewriteGreeting) {   /* 只有「开局选落脚点」才做初始化补丁 */
@@ -32699,20 +32745,20 @@ if(kxqBlocked())return false;
       patchOk = true;        /* 轻换线：变量原样保留，只改地点与片区标记 */
     }
     writeVars({ stat_data: { 全局: { 当前篇章: arc }, 主角信息: { 地点: dest } } });
-    /* ★ switchSceneLocation 是壳内部的闭包函数，startArc 这里拿不到它，
-       必须通过 setupInteractions 这个出口调（以前直调 → ReferenceError →
-       后面的跳转/音乐/背景图全部不执行，这就是“点了没反应”的根源）。 */
+    
+
+
     try {
       if (typeof switchSceneLocation === 'function') switchSceneLocation(dest, { free: true });
       else if (setupInteractions && typeof setupInteractions.switchSceneLocation === 'function') setupInteractions.switchSceneLocation(dest, { free: true });
       else if (typeof HOST !== 'undefined' && HOST && typeof HOST.__thSwitchScene === 'function') HOST.__thSwitchScene(dest, { free: true });
     } catch (eSw) { try { console.warn('⚠️ 切场景失败：' + eSw); } catch (eSw2) {} }
 
-    /* ══ ★ 开局后核对：不管向导哪一环断了，1.2 秒后强制对齐模式 ══
-       玩家的原话：「选牛头，开局还是纯爱」。前面 chooseMode → beginGameConfirmed
-       → arcInitPatch 三级传递，任何一环哑了最终都读不到值（读不到默认纯爱）。
-       这里是最后一道闸：以 opts.gameMode 为准，读回来的不对就补写一次。
-       1.2 秒延迟是给 MVU 落库留的空窗，之前读过它写完立刻读还是旧值。 */
+    
+
+
+
+
     try {
       (function (_wantArc, _wantGm) {
         setTimeout(function () {
@@ -32727,16 +32773,16 @@ if(kxqBlocked())return false;
           } catch (eG1) {}
         }, 1200);
       })(arc, opts.gameMode || (function () {
-        /* ★ 20:05：没传就按**当前模式**核对，绝不默认纯爱。
-           这段核对在 rewriteGreeting 外面 —— 也就是说「轻换线」（顶栏点篇章）
-           也会走到；以前这里兜 '纯爱'，于是点一下顶栏篇章同样把牛头改纯爱。 */
+        
+
+
         try { return thGameModeNow(); } catch (eGmNow2) { return '牛头'; }
       })());
     } catch (eGm0) {}
     var jumpOk = false;
     if (rewriteGreeting) {
-      /* ★ 2026-11-18：开场正文的**数据层**要带上玩家写在开场白里的插图标签
-         （见 thIlluTagsOf 上面的长注释）。对话框那一层仍用内嵌正文，一个字不变。 */
+      
+
       var _openTxt = arcOpeningContent(arc);
       var _floorBody = _openTxt;
       try {
@@ -32747,7 +32793,7 @@ if(kxqBlocked())return false;
         }
       } catch (eTag) {}
       try { jumpOk = jumpToGreeting(idx, _floorBody); } catch (eJ) {}
-      /* 酒馆 swipe 那条路没成：把正文直接写进第 0 楼的数据（屏幕那一层由 patchGreetingDom 保证） */
+       
       if (!jumpOk) {
         try { writeFloorZero(_floorBody); } catch (eW) {}
       }
@@ -32757,7 +32803,7 @@ if(kxqBlocked())return false;
         DialogueReader.render();
       } catch (eD) {}
     } else {
-      /* ★ v131 轻换线：正文原样留着，只换落脚点（地点 / 片区标记 / 场景 / BGM），不重置变量、不清名单 */
+       
       jumpOk = true;
     }
     try { BgmPlayer.syncArc(); } catch (eB) {}
@@ -32776,10 +32822,10 @@ if(kxqBlocked())return false;
     } catch (eBg) {}
     /* ★ 第 0 楼显示层：屏幕上一定看到目标开场白（轻换线时不动它） */
     if (rewriteGreeting) { try { patchGreetingDom(idx); } catch (eDom) {} }
-    /* ★ v165：把这一篇的角色变量补齐。
-       —— 用户原话「切换篇章之后因为没有人物变量，导致那些人没见」。
-       放在最后：前面已经把 全局.当前篇章 和 主角信息.地点 写进变量了，
-       这里补人只 insert 不存在的，不会把刚写的篇章/地点冲掉；幂等，重复点也没事。 */
+    
+
+
+
     try {
       var rEns = thRosterEnsure(arc, {});
       if (rEns && rEns.total) {
@@ -32793,18 +32839,18 @@ if(kxqBlocked())return false;
     return { patchOk: patchOk, jumpOk: jumpOk };
   }
 
-  /* ══ ★ v116：篇章切换的三个受控出口 ══════════════════════════════════
-     顶栏那颗扁框（以及任何别的脚本）都只认这三个，不许自己再写一套
-     getCurrentArc / setCurrentArc —— 以前就是这样，两套判据各认各的，
-     结果「切了篇章但名单/音乐/开场白没跟上」全靠运气。
-     ══════════════════════════════════════════════════════════════════ */
+  
 
-  /* 三篇章循环 / 当前篇章：本体都在模块级，这里只做转发（唯一实现只有那一份）。
-     ⚠ 别在这里再写一遍逻辑 —— 顶栏那颗扁框读的是模块级那份，两处一旦写歪就是两套判据。 */
+
+
+
+
+  
+
   function nextArcOfName(cur) { return thNextArcName(cur); }
 
-  /* 读当前篇章（归一化）—— 本体在模块级（currentArcName 上面那个），这里只是转发。
-     放在闭包里是因为本段别处还要用；但**唯一的实现只有一份**。 */
+  
+
   function currentArcName() { return thCurrentArcName(); }
 
   /* 换篇章的唯一入口 */
@@ -32813,13 +32859,13 @@ if(kxqGame)return false;
     var a = normArc(arc);
     var r = { patchOk: false, jumpOk: false };
     try {
-      /* ══ ★ 20:05 严重 bug：切篇章会把游戏模式改掉 ══════════════════════
-         玩家原话：「我不小心点了一下公寓，它就显示从牛头人切换到纯爱…找不到苦主」。
-         根因：调用方只传了篇章，没传 gameMode ⇒ startArc 里
-         `opts.gameMode || '纯爱'` 兜成纯爱 ⇒ 1.2 秒后 thSetGameMode('纯爱') 强写，
-         而它会连苦主列表一起清空。
-         修法：这里不猜，直接读**玩家当前选定的模式**补进去；只有真正的开局
-         （向导那条路显式传了 gameMode）才按传进来的值走。 */
+      
+
+
+
+
+
+
       var _o = {};
       var _src = opts || {};
       for (var _k in _src) { if (Object.prototype.hasOwnProperty.call(_src, _k)) { _o[_k] = _src[_k]; } }
@@ -32847,12 +32893,12 @@ if(kxqGame)return false;
     setupInteractions.switchArc = switchArcTo;
     setupInteractions.currentArc = currentArcName;
     setupInteractions.nextArc = nextArcOfName;
-    /* ★ 外观刷新的唯一实现（paintArcBtn）也导出：别的脚本刷这颗按钮必须调它，
-       不许各自抄一遍 —— 抄一遍就是两套外观判据，改配色时必然漏一处。 */
+    
+
     HOST.__thPaintArcBtn = paintArcBtn;
     window.__thPaintArcBtn = paintArcBtn;
-    /* ★ v117：切完篇章往输入框追加「已切换篇章【XXX】」。
-       文案与追加逻辑都在核心这一份，控制器只负责在切完之后调一下。 */
+    
+
     HOST.__thAppendArcNote = appendArcSwitchNote;
     window.__thAppendArcNote = appendArcSwitchNote;
     HOST.__thArcNoteText = arcSwitchNoteText;
@@ -32920,18 +32966,18 @@ if(kxqGame)return false;
       if (isGameStarted()) {
         popToast('本聊天已有进度：重新选择开局将会开启新对话。');
       }
-      /* ★ v1.27：多插一屏「用哪种方式玩」。作者要求「开始游戏的第一页就弄出来」，
-         所以这一屏排在选篇章**之前** —— 玩家点开始游戏，第一眼看到的就是它。 */
+      
+
       writeTitleState('play');
       applyTitleState();
     };
   }
 
-  /* ★ 2026-11-18：首页「📢 公告查看 / 📜 版本查看」的绑定。
-     ⚠ 两个都不改标题页状态机、不写 sessionStorage：
-       它们只是「看一眼」的弹层，关掉还留在主菜单，不打断开局向导。
-     ⚠ 版本走 __thOpenChangelog（功能页那颗用的同一个），公告走 __thOpenNotice；
-       都做了「函数还没就绪」的明确提示，绝不点了没反应。 */
+  
+
+
+
+
   /* ★ 2026-12-13：玩法查看按钮已删除，仅保留版本查看 */
   if (btnTitleVersion) {
     btnTitleVersion.onclick = function (e) {
@@ -32947,10 +32993,10 @@ if(kxqGame)return false;
     };
   }
 
-  /* ★ v1.27：开局第一屏的两个选择。
-     ① 游戏版 → 继续走原来的八步向导（选篇章 → 模式 → 季节 → 插图 → …）
-     ② 文字版 → 真去切模式。切换要写卡数据 + 刷网页，走 00-switcher 暴露的
-        __SPR_SWITCH_MODE__；切换成功后那边自己会 location.reload()，本屏不用管后续。 */
+  
+
+
+
   (function bindPlayChoice() {
     var cardGal = shell.querySelector('#th-play-card-gal');
     var cardText = shell.querySelector('#th-play-card-text');
@@ -33070,16 +33116,16 @@ var entry=playConfirmModal&&playConfirmModal.__kxqChoice;var fnGo=entry?(entry.k
     btnBranchBack.onclick = function (e) {
       e.stopPropagation();
       try { PixelAudio.playSelect(); } catch (eA) {}
-      /* ★ v1.27：上半程多了一屏「用哪种方式玩」，所以选篇章的「返回」退回到那一屏，
-         而不是直接跳回主菜单 —— 否则玩家会觉得自己跳过了一步。 */
+      
+
       writeTitleState('play');
       applyTitleState();
     };
   }
 
-  /* ★ 开局前先把「要不要开新聊天」问清：
-     本聊天已经聊起来了（不止第 0 楼那条开场）→ 走酒馆自己的【新开聊天】，
-     把这次选的篇章记下来，新聊天一进来脚本自动初始化；还是不行就在原地开局。 */
+  
+
+
   function needFreshChat() {
     try {
       var ctx = getStContext();
@@ -33130,22 +33176,22 @@ var entry=playConfirmModal&&playConfirmModal.__kxqChoice;var fnGo=entry?(entry.k
     return false;
   }
 
-  /* ══ ★ v139：八屏开局
-     menu → play → branch → season → playerinfo → starttype → openmode → [customopen] → confirm → playing
-     前面七步只记选择，最后一步「✅ 确认开局」才真正 startArc。 */
+  
+
+
   var thPendingArc = '';
   var thPendingMode = '纯爱';
   var thPendingSeason = '夏';
-  /* ★ v165g：这里原来是写死的 '旧插图'。
-     ────────────────────────────────────────────────────────────
-     为什么那一个字错了还没人发现：底层的 thNormArt() 早就把「空值」默认到
-     新插图了（v153 改的），读存档、顶栏、真正开局全都走 thNormArt，所以
-     **功能上确实是新插图**。但开局向导的默认高亮位读的是这个变量本身 ——
-     它写死 '旧插图'，于是玩家看到的默认选中卡永远是「旧插图」，
-     点「确认开局」时又把这个 '旧插图' 原样传下去，把底层默认盖掉。
-     玩家原话：「还有，默认新插图，而不是旧的。」
-     改法：初始值直接取 thNormArt('')，让向导默认值和底层默认值是**同一个来源**，
-     以后改默认只改 thNormArt 一处，不会再出现两边不一致。 */
+  
+
+
+
+
+
+
+
+
+
   var thPendingArt = '新插图';
   var thPendingStartType = '正常开局';
   var thPendingPlayerInfo = thNormPlayerInfo({});
@@ -33153,7 +33199,7 @@ var entry=playConfirmModal&&playConfirmModal.__kxqChoice;var fnGo=entry?(entry.k
   var thPendingCustomLoc = '';
   var thPendingCustomText = '';
 
-  /* ══ 2026-12-13：自定义开局可选落点表（选项式，均为局内真实有图场景） ══ */
+   
 var TH_CUSTOM_LOCS_BY_ARC={'夏日乡间':summerData.places};
 
 
@@ -33400,11 +33446,11 @@ if(kxqBlocked())return false;
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function thPiCollect() {
-    /* ★ 每次现查活的 DOM（thEl 会跨 document 找）。
-       原来只用加载时抓的 piName / piBody / piAge / piMind 四个引用：
-       壳一重建，那几个节点就成了游离节点，.value 永远是空串 ——
-       玩家明明填了字，收上来全是空，确认页于是永远显示「未指定」，
-       而且它一声不吭，静默丢数据。 */
+    
+
+
+
+
     var n = thEl('th-pi-name') || piName;
     var b = thEl('th-pi-body') || piBody;
     var a = thEl('th-pi-age') || piAge;
@@ -33437,8 +33483,8 @@ if(kxqBlocked())return false;
   }
   function renderConfirm() {
     if (!confirmList) return;
-    /* ★ 以 window 上那份为准。标题页重建成新闭包时 thPendingMode 会回到初始值，
-       而 window.__SPR_PICK 是玩家真正点过的东西，跨闭包唯一可信。 */
+    
+
     try {
       var _pk = window.__SPR_PICK || {};
       if (_pk.arc) thPendingArc = normArc(_pk.arc);
@@ -33455,14 +33501,14 @@ if(kxqBlocked())return false;
     thPendingArt = '新插图';
     var pi = thNormPlayerInfo(thPendingPlayerInfo);
     var rows = [
-      /* ★ arcDisplayName 自带「篇」字（神社篇 / 幸福公寓篇 / 夏日乡间篇），
-         这里再拼一个就是「神社篇篇」—— 玩家截图里那个重复就是这么来的。 */
+      
+
       ['起始篇章', arcDisplayName(thPendingArc), false],
       /* ★ 2026-11-21：模式概念整个取消 —— 确认页不再列「游戏模式」。 */
       ['季节', TH_SEASON_META[thPendingSeason].icon + ' ' + thPendingSeason, false],
       ['插图版本', TH_ART_META[thPendingArt].icon + ' ' + thPendingArt, false],
-      /* 未填写「未指定」。原来那串「（未填写 → 不定义 u，正文只用「你」）」是
-         写给模型看的规则说明，印在确认页上像调试日志，玩家看不懂要它干嘛。 */
+      
+
       ['玩家姓名', pi['玩家姓名'] || '未指定', !pi['玩家姓名']],
       ['外貌身材', pi['玩家外貌身材'] || '未指定', !pi['玩家外貌身材']],
       ['玩家年龄', pi['玩家年龄'] || '未指定', !pi['玩家年龄']],
@@ -33486,7 +33532,7 @@ if(kxqBlocked())return false;
     thPendingArc = normArc(arc);
     try { sessionStorage.setItem('thGalSummerPendingArcChoice', thPendingArc); } catch (eC) {}
     thSyncArcLabels();
-    /* ★ 2026-11-21：模式概念取消 —— 选完篇章直接进「选季节」，不再有选模式这一屏。 */
+     
     thPendingMode = '牛头';
     try {
       window.__SPR_PICK = window.__SPR_PICK || {};
@@ -33500,10 +33546,10 @@ if(kxqBlocked())return false;
     /* 诊断：点「牛头」时这行必须出现。没出现就是按钮绑定失效（DOM 被重建过）。 */
     try { console.log('[SPR] chooseMode =', mode); } catch (eDg1) {}
     thPendingMode = thNormGameMode(mode);
-    /* ★ 关键：同时写一份到 window。
-       确认页 renderConfirm 和开局 beginGameConfirmed 用的是**另一个闭包**里的
-       thPendingMode（标题页每重建一次就是一套新闭包），只改本闭包那个变量，
-       确认页永远读到初始值「纯爱」—— 这就是「点了牛头、确认页仍是纯爱」的根因。 */
+    
+
+
+
     try {
       window.__SPR_PICK = window.__SPR_PICK || {};
       window.__SPR_PICK.mode = thPendingMode;
@@ -33513,10 +33559,10 @@ if(kxqBlocked())return false;
     writeTitleState('season');
     applyTitleState();
   }
-  /* ★ 把选择函数挂到 window，供事件委托调用。
-     标题页每次 applyTitleState 都会重建 DOM，直接绑在节点上的 onclick 会
-     随旧节点一起失效 —— 玩家点了「牛头」什么也没发生，就是这么来的。
-     委托挂在 document 上，节点换了也照样命中。 */
+  
+
+
+
   try { window.__thChooseMode = chooseMode; } catch (eE1) {}
   try { window.__thChooseSeason = chooseSeason; } catch (eE2) {}
   try { window.__thChooseArt = chooseArt; } catch (eE3) {}
@@ -33577,12 +33623,12 @@ if(kxqBlocked())return false;
   function chooseArt() { thPendingArt = '新插图'; }
   function choosePlayerInfo() {
     thPendingPlayerInfo = thPiCollect();
-    /* ★ 必须和 mode / season / art / startType 一样落一份到 window.__SPR_PICK。
-       其它四个选择函数都写了，唯独这里漏了 —— 而 renderConfirm / beginGameConfirmed
-       都是「闭包里那份为空就以 __SPR_PICK 为准」。标题页重建成新闭包时
-       thPendingPlayerInfo 会回到 thNormPlayerInfo({})，
-       这时 __SPR_PICK.pi 又是 undefined，确认页就只能显示「未指定」。
-       少这一行，玩家填什么都不会出现在确认页上。 */
+    
+
+
+
+
+
     try {
       window.__SPR_PICK = window.__SPR_PICK || {};
       window.__SPR_PICK.pi = thPendingPlayerInfo;
@@ -33617,10 +33663,10 @@ if(kxqBlocked())return false;
       if (typeof _pk2.customText === 'string') thPendingCustomText = _pk2.customText;
     } catch (ePk2) {}
     av = '新插图';
-    /* ★ 和 sessionStorage 对一次。标题页每次 applyTitleState 都会重建 DOM，
-       按钮的 onclick 绑在旧节点上会失效 —— 那种情况下 chooseMode 里的
-       `thPendingMode = ...` 根本没执行，只有 sessionStorage 那行落了。
-       这里补读，保证「玩家点过什么」就是「开局用什么」。 */
+    
+
+
+
     try {
       var _svGm = sessionStorage.getItem('thGalSummerPendingModeChoice');
       if (_svGm) gm = thNormGameMode(_svGm);
@@ -33697,7 +33743,7 @@ if(kxqBlocked())return false;
     /* ★ 2026-11-21：没有「选模式」那一屏了，返回直接回选篇章。 */
     writeTitleState('branch'); applyTitleState();
   };
-  /* ★ 2026-12-13：玩家信息 / 开局类型 / 开局方式（默认或自定义）/ 汇总确认 */
+   
   if (btnPiNext) btnPiNext.onclick = function (e) {
     e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {} choosePlayerInfo();
   };
@@ -33768,30 +33814,30 @@ if(kxqBlocked())return false;
   };
   if (btnConfirmGo) btnConfirmGo.onclick = function (e) {
     e.stopPropagation(); try { PixelAudio.playSelect(); } catch (eA) {}
-    /* ★ v143：先过一次素材闸门（否则刚进场那几秒全是黑底）。
-       ★ v150：改成分级放行 —— 闸门只等「首屏必看」那 8~12 张，
-       剩下的交给进游戏后的后台预热（thImgWarmBoot）。
-       以前等全量（夏日乡间 50 张 / 公寓 41 / 神社 30），
-       按 0.5MB 一张算要传 25MB，中间一张卡 9 秒超时进度条就肉眼停住 ——
-       玩家原话「要加载特别久，甚至会卡住」就是这么来的。
-       闸门挂了也不能把人卡死：拿不到 urls 就直接进。 */
+    
+
+
+
+
+
+
     var urls = [];
     try {
-      /* ★ 2026-11-15：**省流模式**（不带参数）。
-         场景图只取当前季节那一套，插图一律不进开局闸门。
-         玩家原话：「别鸡巴加载这么多」「以他妈当前季节为主」。
-         实测神社那 19 组图：全量 246 张 → 当前季 82 张。
-         要全量得显式传 'all'，那是「🖼 重载全部」按钮的事，不要在这里传。 */
+      
+
+
+
+
       if (typeof thImgUrlsEverything === 'function') urls = thImgUrlsEverything();
       if (!urls || !urls.length) {
         var __arc0 = thPendingArc || '夏日乡间';
         if (typeof thImgUrlsForArc === 'function') urls = thImgUrlsForArc(__arc0);
       }
     } catch (eGate0) {}
-    /* ★★ 2026-11-26（作者第 5 次要求：取消确认开局的素材载入）★★
-       以前这里会先弹一块「载 入 素 材」遮罩，把整篇图拉完才放行 —— 每次开局都要干等。
-       现在**直接进游戏**，图交给进游戏后的后台预热（thImgWarmStart）慢慢灌缓存：
-       玩到下一个场景时那张图通常已经在了，不再堵在开局。 */
+    
+
+
+
     try { beginGameConfirmed(); } catch (eEnter) {}
     try {
       if (typeof thImgWarmStart === 'function') {
@@ -33863,20 +33909,20 @@ if(kxqBlocked())return false;
   applyTitleState();
 }
 
-/* ★ v42：开局按存档位置进场。
-   每个聊天只恢复一次（用聊天 id 认，换聊天会重新读一次），不扣精力也不走时间。 */
-/* ★ v47：存档进场。
-   以前是按「聊天 id」记一个 token，只恢复一次 ， 可新聊天和老聊天可能撞上同一个 token，
-   于是新聊天永远读不到档。现在换个判据：**只看场景是不是还停在开场白**。
-     · 还停在开场白（新聊天、刚刷新）→ 按 主角信息.地点 进场；
-     · 已经在别的地方了 → 一个字都不动他。
-   这个判据天然幂等，所以每 700ms 调一次也没关系。 */
-/* ★ v153：防重入锁。
-   递归环是：updateContainer → restoreSavedPlace → switchSceneLocation
-             → setSingleRoom → updateContainer → restoreSavedPlace → …
-   v47 只给「地点标签」那条加了 __thTagSwitchBusy，这条路一直敞着。
-   只要深度 >1 就直接跳出 —— 恢复存档位置这件事**一次就够**，
-   恢复过程中被重入，说明壳正在切场景，绝不该再恢复一遍。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var _thRestoreDepth = 0;
 var _thRestoreDoneKey = '';
 
@@ -33887,8 +33933,8 @@ if(kxqGame&&shell&&kxqRoute.read().saved==='summer'&&!shell.__summerMenu){var ol
   if (_thRestoreDepth > 0) return;                 /* ★ 防重入：正在恢复，直接走开 */
   var scene = shell.getAttribute('data-scene') || '开场白';
   if (scene !== '开场白') return;
-  /* ★ 同一个壳只恢复一次：壳有 data-scene 之后 scene 就不是「开场白」了，
-     但万一有别的路径把它写回「开场白」，这里兜住，不让它再来第二遍。 */
+  
+
   try {
     var sk = (shell.__thRestoreSig || '');
     var nowSig = (function () {
@@ -33907,9 +33953,9 @@ if(kxqGame&&shell&&kxqRoute.read().saved==='summer'&&!shell.__summerMenu){var ol
 /* 旧夏日“村口”原是麦田背景，读档回玄关，沿用下方免费恢复和地点写回。 */
 if(kxqGame&&(saved==='村口'||saved==='夏日乡间·村口'))saved='姑姑家·玄关';
 if(kxqGame&&!summerData.places.includes(saved))return;
-  /* ══ 存档位置认不出的时候（地点改自由文本之后会出现）：
-     不把人扔在开场白空屏上，也不乱传送：先试归一化，归一化不了就按当前篇章给一个能走的据点，
-     顺手把变量写正，下一轮就不认了。 ══ */
+  
+
+
   if (!saved || saved === '自定义开局') return;     /* 读不到或处于系统过渡场景「自定义开局」时不动它 */
   if (!isKnownPlace(saved)) {
     var fix = '';
@@ -33933,23 +33979,23 @@ if(kxqGame&&!summerData.places.includes(saved))return;
     finally { _thRestoreDepth--; }
     return;
   }
-  /* ★ v48：存档位置就是当前场景（新聊天：两边都是 开场白）时什么都不做，
-     免得每 700ms 白切一次场景、顺手把开场白掰走。 */
+  
+
   if (saved === currentPlaceLabel()) return;
   if (typeof setupInteractions.switchSceneLocation !== 'function') return;
-  /* ★ v57：用存档位置进场之后，把「当前这条正文的地点标签」就地作废。
-     不然开场白那条正文里的  会在同一轮（或下一轮）把人从存档位置拽回开场白，
-     还顺手把 主角信息.地点 也改写成开场白，等于存档被吃掉。
-     存档是玩家的真实位置，旧正文里的开场白标签不该压过它。
-     （存档位置本来就是开场白时上面就 return 了，不会锁，正文照样能带路。） */
+  
+
+
+
+
   lockTagForCurrentMessage();
   _thRestoreDepth++;
   try { setupInteractions.switchSceneLocation(saved, { free: true, auto: true }); }
   finally { _thRestoreDepth--; }
 }
 
-/* ★ v83：找出「最新那一楼的 AI 消息」。
-   壳要挂在这儿，对话框也要读这儿的正文。skipped 自己发的消息。 */
+
+
 function latestAiMesEl(doc) {
   try {
     var all = doc.querySelectorAll('#chat .mes');
@@ -33963,11 +34009,11 @@ function latestAiMesEl(doc) {
 }
 /* 这一楼里该往哪儿放：优先旧的挂点，没有就 .mes_text */
 function shellMountPointIn(mes) {
-  /* ══ ★ 壳的挂载点：固定锚点，不放在楼层里 ══
-     以前壳住在最新那一楼的 .mes_text 里，酒馆每流式输出一段就把那一楼重画一次，
-     把壳一起冲掉（屏幕上一瞬回到酒馆正文），巡检再捞回来 —— 就是那个「一直闪」。
-     现在壳挂在 #chat 里的专用锚点上，酒馆重画楼层碰不到它。
-     （被外置全屏脚本搬到 body 底下时，mountInSlot 里那个判断不会去动它。） */
+  
+
+
+
+
   try {
     var doc = getDoc();
     var anchor = doc.getElementById('th-gal-shell-anchor');
@@ -33986,14 +34032,14 @@ function shellMountPointIn(mes) {
   if (slots && slots.length) return slots[slots.length - 1];
   return mes.querySelector('.mes_text') || mes;
 }
-/* ★ v83：壳永远待在**最新那一楼**的 .mes_text 里。
-   以前只有「造壳」那一次会挑楼层，而且是从第 0 楼往下找、找到就挂上，
-   之后每 700ms 只在原地 updateContainer，一辈子不挪窝。
-   页面一刷新，壳就停在开场白那一楼，对话框读 DOM 读到的自然是开场白那份正文。
-   （外置《全屏》脚本把壳搬到 body 底下时，这里不碰它，免得跟它抢。） */
-/* ══ ★ v88：壳还活着吗？ ══
-   「活着」＝ 还在文档里、还能量出面积、而且不是被关掉的全屏弹窗扣在里面。
-   只有活着才给 body 挂 th-gal-shell-live，CSS 那边才敢藏别的楼层。 */
+
+
+
+
+
+
+
+
 var _shellDeadTicks = 0;
 /* ★ 防闪屏：壳在 4 秒内被造了几次。爆量就冻结「自动改写第 0 楼」那条路 */
 var _shellMountTimes = [];
@@ -34003,11 +34049,11 @@ function refreshShellLiveFlag(shell) {
     if (shell && shell.isConnected !== false) {
       var r = (shell.getBoundingClientRect ? shell.getBoundingClientRect() : null);
       live = !!(r && r.width > 2 && r.height > 2);
-      /* ★ v153：图没加载 / 正在换场景的那一刻，壳可能被压到只有几像素。
-         以前这会判成「壳死了」→ rescueShell 重建壳 → 新壳里的图又没加载好
-         → 又被压小 → 又重建 —— 这就是用户看到的「折成一条、疯狂闪」。
-         现在只要结构还在（有 viewport 子节点、还在 DOM 里），就认定它活着，
-         尺寸交给 CSS 自己恢复，绝不因为量出来小就去重建。 */
+      
+
+
+
+
       if (!live && shell.parentNode && shell.querySelector &&
           shell.querySelector('.th-gal-shell-viewport')) {
         live = true;
@@ -34025,8 +34071,8 @@ function refreshShellLiveFlag(shell) {
   } catch (e2) {}
   return live;
 }
-/* ★ v88：壳被关掉的全屏弹窗扣在里面 / 掉出 DOM 了，就把它捞回来。
-   以前这种情况整页空白，只能刷新。 */
+
+
 function rescueShell(shell) {
   var doc = getDoc();
   var target = latestAiMesEl(doc);
@@ -34066,8 +34112,8 @@ if(kxqBlocked())return;
   var target = latestAiMesEl(doc);
   var want = shellMountPointIn(target);
 
-  /* ★ v31：全屏时壳被挪到 body 底下，这里必须按 id 全局找，
-     否则每 700ms 就会重新造一个出来。 */
+  
+
   var anywhere = doc.getElementById('th-gal-shell-root');
   if (anywhere) {
     var host = null;
@@ -34078,10 +34124,10 @@ if(kxqBlocked())return;
       try { host.classList.remove('th-pinned-game-floor'); } catch (eR) {}
     }
     if (target) { try { target.classList.add('th-pinned-game-floor'); } catch (eA) {} }
-    /* ★ 2026-11-21 性能：壳已就位时，不再每 700ms 做一次完整重绘。
-       updateContainer 里要读最新正文、跑分页、量几何、重排对话框 —— 是整条心跳里最贵的一步。
-       现在：生成中照旧每拍都跑（要跟字），空闲时最多 1.8 秒一次。
-       玩家能感知的差异：静止看字时不再每 700ms 抖一下；换楼 / 出新正文仍是下一拍就刷。 */
+    
+
+
+
     var __genNow = false;
     try { __genNow = !!_isGeneratingPersistentLock; } catch (eGen0) {}
     var __nowU = Date.now();
@@ -34105,7 +34151,7 @@ if(kxqBlocked())return;
   }
 
   /* 还没有壳：造在最新那一楼 */
-  /* ★ 2026-11-24：文字版不造游戏壳 —— 文字版加载 10-core 只为补全/检测/版本显示。 */
+   
   try {
     if (thUiIsTextMode()) {
       /* 文字版：清掉任何残留的游戏壳，保证界面就是酒馆原生聊天 */
@@ -34113,8 +34159,8 @@ if(kxqBlocked())return;
         var _old = doc.getElementById('th-gal-shell-root');
         if (_old && _old.parentNode) _old.parentNode.removeChild(_old);
       } catch (eRm) {}
-      /* ★ 2026-11-25：样式照旧注入 —— 文字版功能页的弹层（自愈中心 / 修改器 /
-         背包）全部用 .th-gal-* 类，不注入就是一堆没排版的裸元素，手机上直接飞出屏幕。 */
+      
+
       try {
         if (!doc.getElementById('th-gal-shell-style') && doc.head) doc.head.insertAdjacentHTML('beforeend', STYLE);
       } catch (eSt) {}
@@ -34151,8 +34197,8 @@ if(kxqBlocked())return;
   if (!el) return;
   mountInto.appendChild(el);
   setupInteractions(el);
-  /* ★ v148：三栏折叠 + 功能面板（必须在 setupInteractions 之后 ——
-     面板要克隆快捷栏按钮，那些按钮得先存在） */
+  
+
   try { setupHudFold(el); } catch (eHud) { try { console.warn('v148 setupHudFold 失败：', eHud); } catch (eW) {} }
   /* ★ v149：进游戏后后台预热素材缓存（30 秒后开始，不抢首屏带宽） */
   try { thImgWarmBoot(); } catch (eWarm) {}
@@ -34161,13 +34207,13 @@ if(kxqBlocked())return;
   restoreSavedPlace(el);
 }
 
-/* ══ ★ v81 生成态：三路证据，任何一路成立就是「生成中」 ══
-   以前只看 #send_but 里有没有 .fa-spinner / .fa-stop，酒馆换个版本或者
-   事件没接上，就一直「不转圈」。现在改成：
-     ① 酒馆按钮上有停止图标 → 生成中
-     ② 最后一条是刚发出去的我方消息，回复还没落地 → 生成中（最多等 12 秒）
-     ③ 最后一条 AI 消息的正文还在变长 → 生成中（停 2.6 秒才算结束）
-   只有三路都没有迹象，才把按钮变回「发送」。 */
+
+
+
+
+
+
+
 var _genLockAt = 0;
 var _genSeenAt = 0;
 var _genDoneAt = 0;
@@ -34177,9 +34223,9 @@ var _hostSeenAt = 0;          /* 酒馆那颗「停止」最近一次亮着的�
 var _sawHostSignal = false;   /* 这一轮里见过酒馆的信号没有（见过就以它为准） */
 var STREAM_IDLE_MS = 2600;    /* ★ v93：8 秒太长（正文早停了按钮还在转），压到 2.6 秒兜底 */
 var REPLY_WAIT_MS = 20000;    /* 刚发出去、回复还没落地：最多认这么久 */
-/* ★ v93：本轮是否已经收到过「停止 / 生成结束 / 收到回复」的信号。
-   一旦收到，这一轮就再也不许被「正文又在变长」重新点亮 ——
-   这就是「酒馆原生停了、它还在转」的根子：MVU 落库会改正文，旧逻辑一看到变长就又亮。 */
+
+
+
 var _roundStopSeen = false;
 var _roundStopAt = 0;
 function genRoundStart() { _roundStopSeen = false; _roundStopAt = 0; }
@@ -34228,9 +34274,9 @@ function hostGenEvidence() {
   } catch (e2) {}
   return false;
 }
-/* ★ v85：这一路只回答「原文现在是什么情况」：
-   growth = 这一刻变长了；idle = 没变、但还在静默窗口内；
-   done = 没变、而且已经静默够久（或者已经收到回复）；wait = 最后一条还是我们刚发出去的。 */
+
+
+
 function streamEvidence() {
   try {
     var now = Date.now();
@@ -34247,9 +34293,9 @@ function streamEvidence() {
       lastIsUser = !!(el0 && el0.classList && el0.classList.contains('is_user'));
     }
     if (lastIsUser) return (_genLockAt > 0 && (now - _genLockAt) < REPLY_WAIT_MS) ? 'wait' : 'done';
-    /* ★ v85：长度量的是**聊天记录里的原文**，不是 DOM。
-       DOM 里混着我们自己挂上去的壳，壳里时间 / 计时器一直在变，量它就会永远在长，
-       于是转圈停不下来（这就是「一直转」）。原文里没有我们的东西。 */
+    
+
+
     var txt = '';
     try { txt = getLatestAIRawText() || ''; } catch (e1) {}
     if (_streamWatchLen < 0) {
@@ -34282,8 +34328,8 @@ function syncGenerationState() {
       /* 酒馆自己还在转 → 跟着转 */
       keep = true;
     } else if (_roundStopSeen && (now - Math.max(_hostSeenAt, _roundStopAt)) > 900) {
-      /* ★ v93 主路：本轮已经收到酒馆的「停止 / 生成结束 / 收到回复」→ 立刻收掉，
-         不再等静默窗口。酒馆原生停了，这里就跟着停。 */
+      
+
       clearGenLock();
     } else if (_sawHostSignal && (now - _hostSeenAt) > 1500) {
       /* ★ v85：见过酒馆那颗「停止」按钮，它灭了 1.5 秒就收尾 */
@@ -34294,7 +34340,7 @@ function syncGenerationState() {
       keep = true;
     }
   } else {
-    /* ★ v93：本轮已经收过停止信号 → 不许再被「正文还在变长」重新点亮（MVU 落库会改正文）。 */
+     
     keep = byHost || (!_roundStopSeen && (grew || waiting));
   }
   if (keep) {
@@ -34309,9 +34355,9 @@ function syncGenerationState() {
 
 setInterval(function() {
   var __t0 = Date.now();
-  /* ★ 2026-11-21 性能：页面在后台时整拍跳过。
-     这些巡检是给「玩家正在看」准备的，后台跑只会白烧 CPU / 掉电；
-     切回来时下一拍（≤700ms）会把状态补齐，不会漏。 */
+  
+
+
   try { if (getDoc().hidden) return; } catch (eHidden) {}
   try {
     watchChatSwitch();
@@ -34320,7 +34366,7 @@ setInterval(function() {
     try { EnergyManager.watch(); } catch (eE) {}
     syncGenerationState();
     try { if (typeof window.__thPollCustomOpening === 'function') window.__thPollCustomOpening(); } catch (eCoTick) {}
-    /* ★ v95：每 2 秒轮询嗅探变量块格式（节流在 pollSniff 内部，心跳本身仍跑 700ms） */
+     
     try { MvuSelfHealing.pollSniff(getDoc().getElementById('th-gal-shell-root')); } catch (ePoll) {}
   } catch (eTick) {}
   /* ★ 自动熔断：巡检连续超时就自己开安全模式（宁可少点效果，也不能卡死） */
@@ -34340,17 +34386,17 @@ setInterval(function() {
   } catch (eCost) {}
 }, 700);
 
-/* ══ ★ 22:20：开机任务不再挂 load 事件 ═══════════════════════════
-   ★ 这是本文件里最隐蔽的一次「代码在、但永远不会跑」：
-     热更脚本是 loader 用 createElement('script') 注入的，注入时机在
-     页面 load 之后 —— 而 kxqLife.on(window,'load', …) 在 load
-     已经触发过的页面上**永远不会被调用**。
-     所以挂在这里的世界书自动同步、背景音乐自动播放，一次都没执行过。
-     现在改成：readyState 已是 complete 就延时直接跑，否则才等 load。 */
 
-/* 世界书自动同步：分几次重试。
-   第一次常常失败 —— 酒馆助手接口还没就绪、条目包（JSONP）还没到。
-   旧版失败一次就整会话封死，于是「世界书永远不跟着更新」。 */
+
+
+
+
+
+
+
+
+
+
 window.__thWbAutoKick = function () {
   var tries = 0;
   var gaps = [6000, 14000, 30000, 60000, 120000];   /* 5 次，覆盖 6s~3.5min */
@@ -34404,22 +34450,22 @@ try {
     thBootTasks();                    /* 注入时页面已 load 完：直接跑 */
   } else {
     kxqLife.on(window,'load', thBootTasks, { once: true });
-    /* 双保险：万一 load 也错过了（iframe 里 readyState 不报 complete），12 秒后兜一次 */
+     
     setTimeout(function () { try { if (!window.__thWbAuto) thBootTasks(); } catch (eD) {} }, 12000);
   }
 } catch (eBoot) {
   try { thBootTasks(); } catch (eB2) {}
 }
 
-/* ══ ★ 21:58：变量补丁自动落库（MVU 没接住时兜一手）════════════════
-   现场：玩家反映「变量是不报错了，但也不更新了，好感一直 25」。
-   推断链：模型把补丁写在正文里，MVU 没接住（格式细节/版本差异），
-   而我们上一版为了让误报消失，把格式检查放宽了 —— 于是既没人报错、
-   也没人去点「补算」，变量就停在那儿。
-   这里做一个**幂等**的兜底：每条新回复落地后 1.6 秒，
-   把消息里 <JSONPatch> 的 op 逐条跟当前值比一遍，
-   **只应用「目标值还没到位」的那几条**（已经生效的绝不再写一次，避免好感 +5 变 +10）。
-   想关掉：localStorage 里设 SPR_MVU_AUTODRIVE = 'off'。 */
+
+
+
+
+
+
+
+
+
 function thPathParts(p) {
   return String(p || '').split('/').slice(1).map(function (x) {
     return String(x).replace(/~1/g, '/').replace(/~0/g, '~');
@@ -34461,9 +34507,9 @@ function thParseMsgOps(raw) {
 }
 var _thAutoDriveKey = '';
 var _thAutoDriveAt = 0;
-/* ★ 22:52：自动落库的去重键也要带存档。
-   原来只有「楼层号|正文长度」—— 两个存档从同一张开场白开始时长度一模一样，
-   新档第一楼直接被判「已经写过」，一个变量都不落。 */
+
+
+
 var _thAutoDriveChat = '';
 var _thAutoDriveChatAt = 0;
 function thAutoDriveChatSig() {
@@ -34474,7 +34520,7 @@ function thAutoDriveChatSig() {
   try {
     var ctx = getStContext();
     if (ctx) {
-      /* 与 20-heal 同一口径：优先 chatMetadata 里那个随存档保存的 key */
+       
       var md = null;
       try { md = ctx.chatMetadata || null; } catch (eMd0) { md = null; }
       if (md && typeof md === 'object') {
@@ -34497,14 +34543,14 @@ function thAutoDriveChatSig() {
   if (sig) _thAutoDriveChat = sig;
   return _thAutoDriveChat;
 }
-/* ★ 22:30：这条兜底以前也是「试一次，失败就永久放弃」——
-   key 在写入之前就设了，MVU 没就绪 / 写入抛错，同一条消息就再也不会重试。
-   现在：key 只在**真的写进变量之后**才设；MVU 没就绪按 2.4s / 6s 再试两次。
-   每一步的结果都记进 window.__thAutoDrive，下次玩家报「不更新」能直接看出卡在哪。 */
-/* ══ ★ 22:56：补丁路径校验（照天元录 v568 的口径）═══════════════════════
-   返回 '' 表示没问题；否则返回一句人能看懂的话，指明坏在哪一层。
-   为什么要它：replace 在 MVU 里被翻成 _.set，路径不存在会**静默新建**。
-   模型把 /好感度 写成 /好感 时，变量看起来「没更新」，实际是多了一个错字段。 */
+
+
+
+
+
+
+
+
 function thDiagPath(op, base) {
   var p = String((op && op.path) || '');
   if (!p) return '路径是空的';
@@ -34527,8 +34573,8 @@ function thDiagPath(op, base) {
   return '';
 }
 
-/* 同层有没有「长得很像」的字段 —— 用来把「写错字」和「真的新增」分开。
-   只报告，不自动改：自动纠错一旦猜错，比不修更坏。 */
+
+
 function thNearKey(base, path) {
   try {
     var parts = String(path || '').split('/').slice(1);
@@ -34625,8 +34671,8 @@ function thAutoDriveMvu(retry) {
       if (JSON.stringify(cur) !== JSON.stringify(op.value)) todo.push(op);
     }
     if (!todo.length) {
-      /* ★ 22:56：一条都没剩下，要分清是「本来就不用写」还是「路径全坏了」。
-         后者绝不能记账 —— 否则这一楼永远不再检查，变量就真的停在原地。 */
+      
+
       if (badPaths.length) {
         note('补丁路径有问题，一条都没写：' + badPaths[0],
           { idx: idx, ops: ops.length, bad: badPaths.slice(0, 6), blocked: blocked.length ? blocked : null });
@@ -34649,9 +34695,9 @@ function thAutoDriveMvu(retry) {
       note('没有可写的键（全是 remove 或路径非法）', { idx: idx, blocked: blocked.length ? blocked : null });
       return;                                            /* 不记账，还有机会 */
     }
-    /* ★ 22:40：writeVars 的返回值必须看。
-       它内部两条通道（mvu.replaceMvuData / insertOrAssignVariables）都不可用时
-       返回 false —— 旧代码照样当成功、照样记账，这就是「显示已写入、变量没变」。 */
+    
+
+
     var wrote = null;
     try {
       if (typeof writeVars === 'function') wrote = writeVars({ stat_data: patchObj });
@@ -34660,8 +34706,8 @@ function thAutoDriveMvu(retry) {
       note('writeVars 返回 false：MVU 与 insertOrAssignVariables 两条通道都不可用', { idx: idx });
       return;                                             /* 不记账，留机会 */
     }
-    /* ★ 22:40：写完必须回读。宿主可能「resolve 了但没落库」，
-       光看返回值等于自证 —— 这正是世界书同步当初踩过的同一个坑。 */
+    
+
     var _paths = todo.map(function (x) { return String(x.path); });
     var _verify = function () {
       var b2 = null;
@@ -34693,7 +34739,7 @@ function thAutoDriveMvu(retry) {
         bad: badPaths.length ? badPaths.slice(0, 6) : null });
       try { var sh = getDoc().querySelector('#th-gal-shell-root'); if (sh) updateContainer(sh); } catch (eUp) {}
     };
-    /* 立刻读一次；没到位就等 350ms 再读（replaceMvuData 可能是异步落盘） */
+     
     if (_verify()) { _finish(true); }
     else {
       try {
@@ -34728,17 +34774,17 @@ try {
       /* ★ v93：「回复已落地」＝这一轮推进结束 → 打停止闩锁 + 在这里嗅探一次 */
       genRoundStop();
       try { MvuSelfHealing.markFinished(); } catch (eMvuRecv) {}
-      /* ★ v165i：梦幻开局自愈。每收到一条回复查一次「是不是还有没满 100 的人」。
-         成本：一次 getSD() + 一次遍历，正常开局直接 return，不写盘。
-         为什么要挂在这里：老存档不会重新走开局向导，只能靠运行时补。 */
+      
+
+
       try { thDreamFavHeal(); } catch (eDreamHeal) {}
       try { setTimeout(thAutoDriveMvu, 1600); } catch (eAD) {}
     });
     kxqLife.listen(eventOn,evs.GENERATION_STARTED || 'GENERATION_STARTED', function() {
       genRoundStart();   /* ★ v93：新的一轮，清掉停止闩锁 */
-      /* ★ v96：新的一轮必须清掉上一轮的宿主信号记忆 ——
-         否则上一轮记下的「见过酒馆停止」会残留，
-         导致新一轮刚点推进、酒馆停止按钮还没亮时就被抢收。 */
+      
+
+
       _sawHostSignal = false;
       _hostSeenAt = 0;
       _isGeneratingPersistentLock = true;
@@ -34755,8 +34801,8 @@ try {
       try { setTimeout(thAutoDriveMvu, 1600); } catch (eAD) {}
     });
 
-    /* ★ v93：GENERATION_ENDED 是新一代酒馆的「推进结束」，有就一定要接上。
-       独立 try：这条路酒馆版本不认、eventOn 抛错，也不许带崩下面所有注册。 */
+    
+
     try {
       kxqLife.listen(eventOn,evs.GENERATION_ENDED || 'GENERATION_ENDED', function() {
         _isGeneratingPersistentLock = false;
@@ -34779,21 +34825,21 @@ try {
     } catch (eMs) { try { console.warn('MESSAGE_SENT 事件不可用，已跳过'); } catch (e3) {} }
 
     kxqLife.listen(eventOn,evs.CHARACTER_MESSAGE_RENDERED || 'CHARACTER_MESSAGE_RENDERED', function(msgId) {
-      /* LCS：这个事件在流式输出期间会反复触发，此刻正文还是半截，
-         直接嗅探必然误判成「变量缺失」。这里只把判定器标成「还在输出」。 */
+      
+
       try { MvuSelfHealing.markStreaming(); } catch (eMvuRen) {}
     });
 
-    /* ═══ ★ v95：嗅探时机 = 「每 2 秒轮询一次」═══
-       不看是谁触发的：点推进 / 切聊天 / 翻历史楼层 / swipe 换回复 /
-       重新生成 / 自动续写 / 中途打断，全都会查。
-       唯一抑制条件 = **正在生成中**（正文还在流、MVU 还没落库）—— 此刻查必误报。
-       入口：
-         ① 心跳每 700ms 调 pollSniff()，函数内部按 2 秒节流（主路）；
-         ② GENERATION_ENDED / STOPPED / MESSAGE_RECEIVED → markFinished() 立刻补查一次（快速通道）；
-         ③ 玩家手动点顶栏「🩺 变量自愈」（只有这里才会弹面板）。
-        ★ v97：嗅到异常**只弹一条轻提示**，不弹面板、不挂起游戏。
-        同一楼只弹一次（_sniffedKey 去重）；切聊天时 resetChat() 清掉去重键。 */
+    
+
+
+
+
+
+
+
+
+
   }
 } catch (e) {}
 
@@ -34802,42 +34848,42 @@ mountInSlot();
 try { console.log("🎨 LCS 双模式：当前 = " + (LCS_BEAUTIFY_ENABLED ? "显示美化（直通）" : "完全不显示美化（拦截）") + "；控制舱「🎨 美化」按钮可一键切换"); } catch (eLcsSw) {}
 console.log('✅ v152 多立绘系统已就绪｜点人物 →「🖼 更换立绘」→ ◀ ▶ 当场换｜极简高透与直通客厅拓扑 v64.0｜识别前会剥掉后台推演 / 变量块；控制舱有「🎲 推演」按钮；外置推演切场景自动跑；对话框不扣精力；查看信息不重复身材；开场白专属去路；立绘轻轻浮动 5px；音乐开关走浏览器缓存；正文识别三层；历史楼层可看可改可删');
 
-/* ═══════════════════════════════════════════════════════════════════════
-   ★ v163 修：节日模块已移进本 IIFE 内部。
-   ─────────────────────────────────────────────────────────────────────
-   它原来在文件顶层（IIFE 闭合之后）。IIFE 首行是 'use strict'，
-   里面的 684 个顶层声明不泄漏成全局 —— 于是节日模块里：
-     stateTime() / thCalToday() / thSeasonOf() / getDoc() /
-     getStContext() / currentChatId()
-   六个调用全部 ReferenceError，又被各自 try/catch 吞掉。
-   thFestNow 因 stateTime 断掉而永远 return null，
-   thFestShouldPlay 永远拿不到东西 → 节日过场一次都不可能触发。
-   这就是「手改第几天 + 8:00 还是不弹」的真凶。
-   ═══════════════════════════════════════════════════════════════════════ */
 
-/* ══════════════════ ★ v145：节日过场（Festival Interlude） ══════════════════
-   用户：「到了这一天，早上 7 点之后，会出现一个固定文本，说这一天怎么怎么样、
-          什么人流涌动，过完这段节日文本就没了，对话框就变回去正文文本了。」
 
-   ── 触发条件（三个全中才播）──
-     ① 今天是节日（用核心的 TH_FEST_MAP，与村历、@@if 世界书同一份数据）
-     ② 精确时间 ≥ 07:00（用户明确要求「早上 7 点之后」）
-     ③ 这一天还没播过（按「季节 + 第几天」记，跨天自动重置）
 
-   ── 为什么记「季节+第几天」而不是只记「第几天」──
-     换季节不改第几天，但会换一套日期锚点。只记第几天的话，
-     夏天第 5 天播过，切到秋天第 5 天（另一个节）就播不出来。
-     记成 '夏|5' 这种串，切季节也能正常播。
 
-   ── 为什么是纯展示层、不接管对话框 ──
-     过场层盖在对话框（z 80）上面（z 88）。过场期间 DialogueReader
-     的 pages / isOpen / currentIndex 一个字节都不动，所以淡出之后
-     玩家看到的还是原来那一页正文 —— 不需要「恢复」，因为没有破坏。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_FEST_SCENE = {"元日":["天还没亮透，远处神社的方向先响了一声钟。","你推开窗，冷气一下子涌进来。门框上插着的门松还带着露水，注连绳垂下来，纸垂被风掀得哗啦响。","厨房那边传来锅盖碰响的声音。杂煮的香气顺着走廊漂过来——年糕、萝卜、还有一点酱油的焦味。","今天是正月的头一天。村里每一户人家的门都朝着神社，穿新衣的人从四面八方往上走，石阶上的霜被踩化了。"],"七草":["井边有人在劳动。菜刀落在砧板上的声音，一下，一下，隔着两家都听得见。","七种草摊在竹筛上，还带着泥。芹菜、荠菜、鼠曲草，剩下几种你叫不上名字。","正月里吃伤了的肠胃，今天要歇一歇。灶上那锅粥还没开，米香里混着草叶的青气。"],"十日えびす":["小卖铺门口比平时早开了半个钟头。香本千玲正在把一枚褪色的木牌擦干净，挂回门框上。","那是惠比寿。手里抱着鲷鱼，脸上笑得很开。","过来买东西的人会顺手拜一下，嘴里念念有词。求的多半是生意、家业、还有别亏本。"],"どんど焼き":["村口的空地上堆起了一座小山——门松、注连绳、旧护符、还有去年求来的破木牌。","火是早上点的。松枝里的油一遇见火就噼啪炸开，白烟冲到半空，纸垂卷成黑色的蝴蝶往上飞。","有人把团子串在长竹竿上，伸到火边烤。烤焦的地方有点苦，但村里人说这是把一年的病一起烤掉了。"],"小正月":["灶上煮着小豆粥。红色的，稠得能立住勺子。","屋檐下挂出一串茧玉——糯米团子染了色，一粒一粒串起来，像结在树上的花。","这一天不干重活。老人说，小正月是给年初这一串忙乱收个尾，收完了才算真正开始一年。"],"节分":["傍晚，家家户户的门都开着。","有人抓了一把豆子，站在门口，深吸一口气，然后用力撒出去——「鬼出去！福进来！」","豆子打在门板上，掉在雪里，滚到台阶下面。孩子们追着捡，捡起来就往嘴里塞，说是吃了能一年不生病。","玄关挂着一条沙丁鱼头，旁边插着冬青枝。气味很冲。老人说，鬼受不了这个味道，绕着走。"],"初午":["稻荷神社在半山腰。今天那条小路上人多。","红色的鸟居一座接一座，被雨洗过，颜色发亮。狐狸石像的脖子上系了新的红布。","来的人带着油豆腐，摆在供台上。稻荷神的使者是狐狸，狐狸爱吃这个。","有人求丰收，有人求生意，也有人只是来走一趟，顺便把去年的旧护符换成新的。"],"雏祭":["楼梯下面那间屋子把雏人形摆出来了。","红布铺了七层，最上面是天皇和皇后，往下是三个宫女、五个乐师，再往下是轿子和道具。灯一亮，整个台子像一小块别处的世界。","桌上摆着白酒、菱饼、还有桃花。女孩们被叫过来，在台子前坐一会儿，拍张照。","这家人没有女孩，但每年还是会摆。老人说，摆出来就是给女儿祈福，哪怕女儿已经嫁出去二十年。"],"春彼岸":["墓地在村子最高处。今天的风比下面大。","石头墓碑擦得很干净，前面摆着花、线香、还有牡丹饼——红豆沙裹着糯米，甜得发腻。","扫墓的人一个接一个上来。有的人站着不说话，有的人蹲下来，慢慢地拔墓碑缝里的草。","烟从线香上袅袅地升，被风一吹就散。"],"花见":["神社后面的坡上，樱花开了。","不是几棵，是整整一面坡。风一过，花瓣就落下来一层，铺在草上、铺在铺开的塑料布上、落在别人端着的酒盏里。","天刚过午，坡上就坐满了。有人带了便当，有人带了收音机，有人在树下睡得四仰八叉。","孩子们在树之间跑，用裙子接花瓣。老人坐着，眯着眼睛，说今年的花开得比去年好。"],"花祭":["林子里那座小庙，今天门口摆了一只水盆。","盆里是甘茶，甜甜的，颜色浅黄。佛像很小，被请到外面的台子上，头顶有个小小的龙头。","来的人拿勺子舀一点茶，从佛像头顶浇下去。水顺着肩膀流到莲座上，聚成一小滩。","据说这一天是佛诞生的日子，天上有龙吐水给他洗身。村里的做法，就是照着这个来。"],"端午":["鲤鱼旗升起来了。竹竿是新换的，比去年又高了一节。","不是一户，是好几户。蓝的、红的、黑的，一串串挂在竹竿上，被风吹得鼓起来，尾巴噼里啪啦地响。","屋檐下插着菖蒲。气味很冲，像药。老人说这东西能驱邪，也能防虫。","厨房里在蒸柏饼。糯米的甜味混着柏叶的清香，从蒸笼缝里冒出来。"],"田植":["天刚亮，田里就有人了。远处有人在喊，声音穿过水汽，听不太清。","水是凉的，泥是软的。一脚踩下去，泥从脚趾缝里挤出来。秧苗握在手里，一小把一小把，往水里按。","今天全村换工——你家插完来我家，我家插完去他家。中午田埂上摆饭团和味增汤，谁都可以过来吃。","一天要把这一片插完。太阳升起来之后，水面反光，晃得人睁不开眼。"],"入梅":["雨是从半夜开始下的。屋顶的瓦被打得响，一直响到天亮。","不是暴雨，是那种细密的、没完没了的雨。屋檐下挂起一道水帘，滴滴答答，一整天不停。","墙根开始发霉。木头的味道变了，变得潮、变得沉。衣服晾在屋里，三天也干不了。","紫阳花倒是开得正好。蓝的、紫的、白的，一丛一丛地泡在雨里，越淋越亮。","有人在山路上看见了蛇。梅雨一到，它们就出来了。"],"夏越祓":["神社的境内立起了一个巨大的草圈。","茅草扎的，直径比人高一倍。人从中间钻过去，绕一圈，再从另一边出来。","神主在旁边念着什么。钻圈的人手里拿着人形——一张纸剪成人的样子，往上面吹一口气，把自己的秽气吹进去，然后交给神主烧掉。","一年过了一半。上半年的错、脏、倒霉，今天全都留在那个草圈里。","钻完出来，风一吹，人会觉得轻一点。"],"七夕":["竹枝是从山上砍的，青的，还带着叶。","短册发了下去。五色的纸，人们把愿望写在上面，然后系到竹枝上。","孩子们的愿望写得很大，字歪歪扭扭。大人的愿望写得小，写得含糊，写完了还会折一下，好像怕被别人看见。","傍晚，竹枝挂满了。风一吹，五色的纸片一起翻，像开了一树的花。"],"土用丑":["今天是一年里最热的一天。","蝉在树上叫得像要把自己叫破。路面上的热气往上冒，看远处的东西是晃的。","小卖铺的冰柜今天空得特别快。鳗鱼是从镇上进的，一早就被订完了。","土用丑吃鳗鱼，据说是为了补力气。这么热的天，人确实需要点什么东西撑着。"],"夏越祭":["傍晚开始，村子就不一样了。","穿浴衣的人从四面八方往神社走。木屐踩在石板路上，咔、咔、咔，一声一声，越来越多，到最后连成一片。","参道上摆满了摊子。章鱼烧的铁板上滋滋冒油，烤鱿鱼的酱汁滴在炭上，冒起一小股白烟。钓水球的水槽里，彩色的球浮浮沉沉。","神轿从上组抬下来了。过木桥的时候，抬轿的年轻人抢着往前挤，桥板被踩得咯吱响，栏杆外就是河。","天完全黑下来之后，河滩上放了花火。不大，几百发，够看半个钟头。整个村子的人都抬着头。","神社的境内挂满提灯。光是暖的。你站在人群里，会觉得这个村子一年就等这一夜。"],"盆の入り":["天快黑的时候，家家户户门口都点起了火。","不是大火，是一小堆。麻秆、松脂、还有一点稻草。火光很小，但在没有路灯的村子里，一路走过去，能看到一整条路都是这样的小火。","这是迎火。把祖先的魂从那边接回来。","有人在门口摆了水、花、还有茄子做的牛和黄瓜做的马——据说祖先骑黄瓜马回来，骑茄子牛回去，走得慢一点，能多留几天。","空气里有烟味，也有一点甜味。"],"盆中日":["一大早，墓地就有人了。石阶上还留着昨夜的水痕，踩上去有点滑。","扫墓的人提着水桶，拿着花和线香。墓碑一块一块地擦，擦完了倒水，水顺着石阶往下流。","傍晚，神社的境内搭起了台子。太鼓一响，盆踊就开始了。","不是跳得好看的那种。是全村人围成一个圈，手一挥一挥，脚一踏一踏，往前走，往后退。谁都可以进去，谁都可以出来。","天黑之后，人的脸看不太清了，只剩下灯笼的光和影子的移动。"],"送り火":["今天要把祖先送回去。河边的风比前几天凉，吹在胳膊上有点起鸡皮。","傍晚，河边聚了很多人。每个人手里都有一个灯笼——纸糊的，里面插一根小蜡烛。","灯放到水里，顺着河往下漂。一开始是一两点，后来是一整条河的光。","有人站在岸上看着，一直看到看不见为止。","山上也点了火。远远地，一个字，慢慢地烧完。"],"地藏盆":["路边那几尊地藏菩萨，今天换了新围兜。","红色的布，一块一块系在石像脖子上。石像的脸被风雨磨得看不清了，但围兜是新的，红得很亮。","供台上摆着果子、糖、还有一小堆硬币。孩子们跑过来，抓一把就走。","据说这一天是地藏菩萨的日子，也是孩子的日子。村里有孩子的人家，都会来一趟。"],"二百十日":["今天是一个数字——从立春数起，第二百一十天。","老人一早就开始看天。看云的形状，看风的方向，看远处的海面。","这段时间台风最爱来。稻子快熟了，一场风就能把一年的收成全刮倒。","所以今天，村里的气氛有一点紧。谁都说话，但谁都在看天。"],"十五夜":["今晚的月亮是一年里最亮的。","神社的境内摆出了供台。月见团子堆成金字塔，十五个，白的。旁边插着芒草，穗子在夜风里摇。还有芋头、毛豆、柿子。","孩子们提着灯笼在境内跑。有人抬头看月亮，看了很久。","空气凉下来了。夏天真的过去了。"],"秋彼岸":["秋分前后，又是扫墓的日子。","这次供的是おはぎ——和春天的牡丹饼一样，只是豆沙裹在外面。老人说，春天裹在里面，秋天裹在外面，是因为季节反过来。","墓地的草已经黄了。风一过，草穗一起往一个方向倒。","来的人比春天少一些。农忙还没结束，很多人是傍晚才上来的。"],"亥の子":["今天要吃亥子饼。灶间的蒸笼一早就上汽了，白气从门缝里往外冒。","小豆和糯米，揉成一团，压扁，烤一下。甜，也顶饱。","被炉从储藏间搬出来了。木框有点旧，被子拿出来晒了太阳，有股干燥的味道。","老人说，亥の子过了就该开被炉了。开早了不好，开晚了也不好——这一天刚刚好。"],"稻刈":["稻子熟了。整片田都是金的，从村口一直铺到山脚下。","风一过，稻穗一起低头，又一起抬起，像水在动。","今天开始割。镰刀是磨过的，刀刃很薄。一把抓住稻秆，一刀下去，声音很脆。","割下来的稻子扎成一束一束，架在木架上晒。田埂上摆着茶和饭团，谁累了就过来吃。","这几天是全村最忙的时候。天不亮就下田，天黑了才收工。"],"七五三":["神社今天有孩子。石阶上有人在给孩子理衣领，蹲着，弄了很久。","三岁的、五岁的、七岁的，穿着和服，被父母牵着。头发梳得很整齐，脸上有点不自在。","神主给他们念祝词，父母在旁边低着头。孩子东张西望，看见石狮子就想去摸。","参拜完，每人一袋千岁糖——红色的长条糖，装在印着鹤的纸袋里。","境内有几家人在拍照。孩子站不住，父母一遍一遍地摆姿势。"],"新尝祭":["新米下来了。第一袋就摆在神社的供台上，袋口敞着，能看见里面的白。","第一碗饭不给人吃，先供到神龛前。米是白的，饭是热的，热气一直往上冒。","神社的境内摆着今年的收成——稻穗、蔬菜、柿子、还有一小坛酒。","神主念完祝词，大家才动筷。新米的味道和旧米不一样，甜一点，也软一点。","这一年算是收下来了。田里空了，仓里满了。"],"事始":["今天开始大扫除。一早院子里就堆满了东西，连走路都要侧着身。","所有的东西都搬到院子里。柜子、被褥、锅碗、还有一年没动过的箱子。","墙上拿刷子刷，地上拿水冲。水很凉，手一会儿就红了。","这是一年里最麻烦的几天之一。但老人说，不扫干净，年就过不好。","村子里到处是拍打被子的声音。"],"冬至":["今天白天最短。早上七点多，天还灰着，看不出要不要晴。","下午四点，天就开始暗了。五点钟，已经要点灯。","浴室里在烧柚子汤。整颗的柚子浮在水面上，热水一泡，香气整个屋子都是。","厨房在煮南瓜。甜的，软烂的，一大锅。","据说冬至吃南瓜、泡柚子汤，一年不感冒。"],"大晦日":["一年的最后一天。家家户户的门都开着，里面在忙。","从早上开始，家家户户就在忙。荞麦面要现打，跨年的时候吃。门前要摆好门松，等岁神来。","傍晚，远处镇上的钟声传过来。一百零八下。据说每一下，能消掉一种烦恼。","神社那边已经有人排队了。都是等着零点参拜的人。","你站在门口，能听见风。今天夜的村子，比平时安静，也比平时醒着。"]};
 
 var TH_FEST_STORE_KEY = 'thFestSeen';
 
-/* ── 读 / 写「已播过」的记录（走 chat_metadata.variables，随存档走）── */
+ 
 function thFestSeenGet() {
   var out = {};
   try {
@@ -34880,14 +34926,14 @@ function thFestSeenHas(key) {
 
 /* ── 现在几点、今天几号、今天是哪个节 ── */
 function thFestNow() {
-  /* ★ v164：改造前的样子是直接读 t.第几天 / t.精确时间。
-     第几天变量已经删掉，精确时间也拆成 时+分，这两个读法都会拿到 undefined，
-     于是 thFestNow 返回 null（或者 mins 算不出来也返回 null），
-     节日过场一次都播不出来 —— v163 修好的那条链会被这次重构重新踩断。
-     现在改成走 thTimeRead，新老结构都能读到。
+  
 
-     顺带把记账 key 从「季节|第几天」换成「YYYY-MM-DD」：
-     季节现在由月份推导，再用季节做 key 是冗余的；而年月日是唯一且不会重复的。 */
+
+
+
+
+
+
   var tv = null;
   try { tv = thTimeRead(); } catch (e1) { return null; }
   if (!tv) return null;
@@ -34995,8 +35041,8 @@ var FestScene = {
       if (foot) foot.style.visibility = '';
     } catch (eHead) {}
 
-    /* ★ v145-B：按「壳高」算高度系数。基准 700px = 满尺寸；
-       矮壳（手机横屏约 394px）压到 0.56，让 head 不再吃掉半个屏。 */
+    
+
     try {
       var vpEl = el.parentNode;
       var vpH = 0;
@@ -35054,9 +35100,9 @@ var FestScene = {
       try { p.classList.add('is-shown'); } catch (e) {}
     });
 
-    /* ★ v145-B：不再写死「留 4 段」——按真实高度裁。
-       两轮：先守 4 段上限（长文本不至于糊成一片），
-       再守高度（矮壳 / 大字号下继续挪最老的，至少留 1 段）。 */
+    
+
+
     var all = bodyEl.querySelectorAll('.th-gal-fest-para');
     while (all.length > 4) {
       try { bodyEl.removeChild(all[0]); } catch (eRm) { break; }
@@ -35098,9 +35144,9 @@ var FestScene = {
     var key = this.meta ? this.meta.key : '';
     var festKey = (this.meta && this.meta.fest) ? this.meta.fest.key : '';
 
-    /* ★ v160：只有玩家真的点过「确认」（看过幕、进到正文）才记账。
-       以前这里一进来就记，于是自动弹过一次（哪怕立刻被生成打断）之后，
-       玩家再手动改时间也永远不会再触发 —— 这正是「改了时间没反应」的根因。 */
+    
+
+
     try { if (key && this.confirmed) thFestSeenMark(key); } catch (eMark) {}
 
     if (!el) { this.paras = null; this.meta = null; return; }
@@ -35145,13 +35191,13 @@ var FestScene = {
   }
 };
 
-/* ══════════ ★ v160：幕式过场 ══════════
-   和 v145 的区别只有一点：v145 一上来就把正文一段段滚出来，
-   玩家还没反应过来今天是什么节。现在先落一层幕：
-     · 上半深、下半淡、中间渐变（CSS 里做的）
-     · 节日 emoji + 名字从正上方浮现，日历行随后淡入，简介最后浮现
-     · 点「确认」→ 幕慢慢散开 → 正文才在底部一段段浮出来
-   记账（今天不再弹）仍然在 finish() 里，读完才记。 */
+
+
+
+
+
+
+
 (function () {
   var proto = FestScene;
 
@@ -35340,9 +35386,9 @@ function thFestBindOnce() {
   }, true);
 }
 
-/* ── 巡检：每 1.2 秒看一眼该不该播 ──
-   不用 hook 渲染链路，因为播放时机和「正文什么时候更新」没关系；
-   时间 / 日期 / 跨天才是判据。1.2 秒的延迟玩家完全感知不到。 */
+
+
+
 var _thFestTickAt = 0;
 function thFestTick() {
   var now = Date.now();
@@ -35352,9 +35398,9 @@ function thFestTick() {
   var generating = false;
   try { generating = (typeof _isGeneratingPersistentLock !== 'undefined' && !!_isGeneratingPersistentLock); } catch (eG0) {}
 
-  /* ★ 过场正在播的时候玩家又发起了推进 → 立刻收场（已记账，今天不再弹）。
-     不能让一层过场盖住正在流出来的新正文：玩家点了发送就是想看剧情，
-     这时候还不让开会让人以为卡死了。 */
+  
+
+
   if (FestScene.playing) {
     if (generating) { try { FestScene.finish(); } catch (eFin) {} }
     return;
@@ -35370,16 +35416,16 @@ function thFestTick() {
     if (title && !title.hasAttribute('hidden')) return;
     var guide = getDoc().getElementById('th-gal-guide-modal');
     if (guide && !guide.hasAttribute('hidden')) return;
-    /* ★ 玩家正在输入框里打字 → 别弹。
-       过场盖上来会挡视线，也容易让下一次按键落到过场上。
-       等他松手（失焦 / 发出去）下一轮巡检自然会播，不丢。 */
+    
+
+
     var act = getDoc().activeElement;
     if (act && (act.tagName === 'TEXTAREA' || act.tagName === 'INPUT')) {
       var v0 = String(act.value || '').trim();
       if (v0) return;
     }
-    /* 有别的全屏弹层开着（地图 / 村历 / 背包 / 推演 / 角色菜单）→ 别弹，
-       过场是「进入这一天的仪式」，不该打断玩家正在看的面板。 */
+    
+
     var odm = getDoc().querySelector('.th-gal-mapmodal:not([hidden]), .th-gal-calmodal:not([hidden])');
     if (odm) return;
   } catch (eS) {}
@@ -35423,14 +35469,14 @@ try {
   }
 } catch (eExp) {}
 
-/* ══ 游戏内实时版本检查（照抄天元录 v610 的思路）════════════════════════
-   玩家在玩的时候每 20 秒问一次 COS 的 ver.js —— 一个 30 字节的 <script>：
-     · 用 <script> 而不是 XHR ⇒ 不需要 CORS（COS 跨域头那套折腾全免）
-     · 带 ?t= ⇒ 中间层/浏览器缓存都绕开
-     · 拿到的号比**当前正在跑的**新 ⇒ 右下角挂一条角标，说明刷新后生效
-   ⚠ 只提示：**绝不自动 reload**，也不做「一键刷新」按钮 ——
-     iframe 里 location.reload() 会把酒馆那块刷成白板（11-14 真踩过）。
-   ⚠ 页面不可见时跳过、不发请求：挂机 8 小时 = 1440 次，纯浪费。 */
+
+
+
+
+
+
+
+
 function __thLiveVerCmp(a, b) {
   var x = String(a || '').replace(/^v/i, '').split('.');
   var y = String(b || '').replace(/^v/i, '').split('.');
@@ -35443,25 +35489,25 @@ function __thLiveVerCmp(a, b) {
   return 0;
 }
 
-/* ══ ★ 19:05：三个版本，各说各的，谁也不许冒充谁 ═══════════════════════
-   卡版本   = __SPR_CARD_VER                         这张卡打出来时写死的
-   运行版本 = __SPR_HOT_VER__ + __SPR_SEQ__          loader 这次实际加载的那份
-   线上版本 = __CQ_OSS_VER__ + __CQ_OSS_SEQ__ + __CQ_OSS_LABEL__   COS 上此刻的
 
-   为什么必须拆开：三个都叫 v1.22 的时候，**只有 seq 能分出谁新谁旧**。
-   第 6 次更新（seq65）的错误就是把版本页「线上」那一栏写成 thHotLabel() ——
-   而 thHotLabel 优先读的正是线上自己的 label，等于让线上自己证明自己最新，
-   于是永远显示绿色「没问题」，明明有新版本也看不出来。
-   红条的另一个毛病在判定：只在 seq 都拿得到时才比 seq，拿不到就退回版本号
-   字符串；三个都是 v1.22 ⇒ 永远判「没新版」⇒ 红条一次都不弹。
-   这里补上「从自己脚本 ?s= 挖 seq」的兜底，并把判定收进同一个函数。 */
-/* ★ 19:10：可视区域（px）。
-   为什么不用 100% / 100vh / 100dvh：
-     · 100% 相对父元素 —— 全屏视窗自己是 100dvh，老 WebView 不认 dvh 时整条声明失效，
-       壳被内容撑到几千像素，弹层的 100% 就跟着超出屏幕（玩家报的就是这个）；
-     · 100vh 在内置浏览器里包含地址栏，底部照样露出去；
-     · visualViewport 给的是**玩家此刻真正看得见的那块矩形**，还带 offsetLeft/Top，
-       软键盘弹出、页面缩放时也准。拿不到才退回 innerWidth/innerHeight。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function __thViewportBox() {
   var vv = null;
   try { vv = (HOST && HOST.visualViewport) || window.visualViewport || null; } catch (e0) { vv = null; }
@@ -35479,37 +35525,37 @@ function __thViewportBox() {
   return { left: 0, top: 0, width: Math.round(w || 360), height: Math.round(h || 640) };
 }
 
-/* ══ ★ 21:35：热更目录必须是「实际加载脚本的那个目录」，不能再写死 chunri/ ══
-   开发者卡把脚本换成 chunri-dev/ 之后，下面这些「再去问一次线上」的地方以前
-   还是写死 chunri/ —— 于是：
-     · 每 20 秒的版本巡查问的是玩家通道 ⇒ 开发者卡永远判「已是最新」，红条不弹
-     · 版本页读的是玩家通道的 chg.js ⇒ 明明更新了，更新记录还是旧的
-   现在统一走 thHotBase()：先看 loader 广播的 __SPR_HOT_BASE__，没有再从我自己的
-   <script src> 反推。
 
-   ★ 2026-11-17 转回 GitHub 后的第二个「旧判据变恒假」：
-   反推那步以前只认路径结尾是不是 /chunri(-dev)，因为 COS 只有这两种目录。
-   GitHub 的地址是
-     https://fastly.jsdelivr.net/gh/<user>/<repo>@<ref>/haruharu/10-core.js?s=900024
-   路径结尾永远是 /haruharu ⇒ 反推**永远失败** ⇒ 一律回落到下面那个写死的
-   COS 地址 ⇒ COS 已停 ⇒ ver.js / chg.js 全 404 ⇒ 红条不亮、更新记录读不到。
-   所以现在反推要认「热更脚本的三种真实形状」：
-     COS      …/chunri(-dev)/10-core.js
-     jsDelivr …/gh/<u>/<r>@<ref>/haruharu/10-core.js
-     raw      …/<u>/<r>/<ref>/haruharu/10-core.js
-   ⚠ 兜底地址也要跟着换：COS 已经不是唯一的源了，写着 COS 只会把故障藏起来。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var TH_HOT_BASE_DEFAULT = 'https://fastly.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu';
-/* ⚠ 2026-11-19 审查：这里原本是**第二份** thDocList（同名函数后者胜），
-   它不含 HOST 文档 ⇒ 前一份白写了。已删除，统一用上面那份。 */
-/* 从一个 <script src> 里反推「热更目录」基址；认不出返回 ''。
-   抽成函数是为了让 thHotBase 与测试共用同一套判据 —— 两处各写一份必然走偏。 */
+
+
+
+
 function thHotDirOf(u) {
   var m = /^(https?:\/\/[^\s?#]+?)\/[^\/?#]+\.js(?:[?#]|$)/.exec(String(u || ''));
   if (!m) return '';
   var dir = m[1];
   /* COS：…/chunri 或 …/chunri-dev */
   if (/\/chunri(?:-dev)?$/i.test(dir)) return dir;
-  /* jsDelivr / raw：必须是 …/<...>/haruharu 这一层（BASE_DIR） */
+   
   if (/jsdelivr\.net\/gh\/[^/]+\/[^/]+@[^/]+\/haruharu$/i.test(dir)) return dir;
   if (/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\/haruharu$/i.test(dir)) return dir;
   return '';
@@ -35536,17 +35582,17 @@ function thHotUrl(path) {
   return thHotBase() + p;
 }
 
-/* ══ ★ 2026-11-17 19:40：「我这版」与「线上最新」必须用两个不同的地址 ═════════
-   thHotBase() 是从**自己脚本的 src** 反推出来的，在 sha 路由下它带着
-   `@<本次加载的 sha>` ⇒ thHotUrl('/ver.js') 读到的是**我自己这份代码**的
-   ver.js，seq 与我完全相同。拿它当「线上最新」去比，结论永远是「已是最新」，
-   红条一次都不会亮 —— 这和原来「红条常驻」是同一个错误的另一面：
-   **两边取值同源，比较就没有意义**。
 
-   ⇒ 想拿线上最新，必须走**分支**（main / dev），分支头会往前走。
-   ⚠ 分支地址正是 jsDelivr 长缓存（s-maxage=43200）的重灾区，所以 60 秒
-     冷却 + 每次不同的 ?t= 必须有；而且这个值**只用于提示**，
-     绝不参与「该不该加载什么」的决策。 */
+
+
+
+
+
+
+
+
+
+
 function thHotBranchRef() {
   /* loader 现在直接广播分支，优先用它（准确值 > 猜） */
   var br = '';
@@ -35556,8 +35602,8 @@ function thHotBranchRef() {
   try { c = String(window.__SPR_HOT_CHAN__ || (HOST && HOST.__SPR_HOT_CHAN__)
     || window.__SPR_LOCAL_CHAN__ || (HOST && HOST.__SPR_LOCAL_CHAN__) || ''); } catch (e0) {}
   if (!c) {
-    /* loader 没广播通道（旧卡）：从自己脚本地址里认 —— dev 脚本的路径带 -dev
-       或 @dev，玩家脚本是 @main。认不出就当玩家通道，最保守。 */
+    
+
     try {
       var u = String(thHotBase() || '');
       if (/@dev\//.test(u) || /\/haruharu-dev\//.test(u) || /-dev$/.test(u)) c = 'dev';
@@ -35574,14 +35620,14 @@ function thHotLiveUrl(path) {
 function __thSeqFromScript() {
   var q = 0;
   var docs = thDocList();
-  /* ★ 2026-11-17：判据不能再看路径里有没有 'chunri'。
-     COS 时代靠 chunri/ 与 chunri-dev/ 区分通道，所以前面写过
-     `if (u.indexOf('chunri') < 0) continue;` —— 但转回 GitHub 之后，
-     脚本地址是 .../haruharu-card@<sha>/haruharu/10-core.js?s=900024，
-     **路径里没有 chunri 这个词** ⇒ 每个 script 都被 continue 掉 ⇒ 恒返回 0
-     ⇒ 「↑ 有新更新」红条永远不亮、版本页永远「已是最新」。
-     这个 bug 只在换托管之后才出现，走 COS 时永远是绿的 —— 典型的"换了地基、
-     旧判据变成恒假"。现在改成认「热更目录」这个真正的特征。 */
+  
+
+
+
+
+
+
+
   function isHotScript(u) {
     return /\/haruharu(?:-dev)?\//.test(u) || u.indexOf('chunri') >= 0
       || /jsdelivr\.net\/gh\/[^/]+\/[^/]+@/.test(u)
@@ -35605,20 +35651,20 @@ function __thLiveVerState() {
   var w = window, h = HOST;
   var card = '', cardSeq = 0, runVer = '', runSeq = 0, runSeqSrc = '';
   var ossVer = '', ossSeq = 0, ossLabel = '';
-  /* ══ ★★ 2026-11-18：作者报「卡版本 / 运行版本 / 线上版本 / 世界书，全部显示为未知」══
-     四个一起空 ⇒ 不是某个字段名写错，而是**读的位置不对**。
-     酒馆助手把每个脚本塞进各自的隐藏 iframe：
-       · 00-loader 的 `window` 是 iframe A
-       · 10-core 的 `window` 是 iframe B
-       ⇒ loader `bcast` 写的 `window.xxx` 和这里读的 `window.xxx` **根本不是同一个对象**，
-         唯一共享的只有 `window.top`（= HOST），以及 `window.parent`。
-     以前只试 window / HOST 两层，HOST 判定失败（跨域被拒 / top 还没 document）时
-     就全部落空 —— 界面于是四项齐刷刷「未知 / 未取到」。
-     ─────────────────────────────────────────────────────────────
-     现在统一走 pick()：**top → parent → 自己** 三层挨个问，任何一个有值就用。
-     别名也补齐（loader 同时广播了带下划线与不带下划线两种名字）。
-     ⚠ 这是「读」的加固，不改变任何判定逻辑 —— seq 的语义仍然只认 loader 的
-       __SPR_SEQ__，绝不回落到 CARD_SEQ（那条错路在下面注释里写着，别再走）。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
   function pick(names) {
     var scopes = [];
     try { if (window.top) scopes.push(window.top); } catch (eT0) {}
@@ -35646,8 +35692,8 @@ function __thLiveVerState() {
   try { ossVer = String(pick(['__CQ_OSS_VER__', '__SPR_LIVE_VER__']) || ''); } catch (e4) {}
   try { ossSeq = Number(pick(['__CQ_OSS_SEQ__', '__SPR_LIVE_SEQ__']) || 0) || 0; } catch (e5) {}
   try { ossLabel = String(pick(['__CQ_OSS_LABEL__', '__SPR_LIVE_LABEL__', '__SPR_LIVE_NEW__']) || ''); } catch (e6) {}
-  /* ★ 2026-11-22：loader 用 tag 探到的「线上」放在 __SPR_LIVE_*；
-     分支嗅探可能拿回 12h 旧值（seq 更小），这里取更大的 seq，绝不被降级。 */
+  
+
   try {
     var _lsq = Number(pick(['__SPR_LIVE_SEQ__']) || 0) || 0;
     if (_lsq > ossSeq) {
@@ -35656,8 +35702,8 @@ function __thLiveVerState() {
       try { ossLabel = String(pick(['__SPR_LIVE_LABEL__', '__SPR_LIVE_NEW__']) || ossLabel || ''); } catch (e6b) {}
     }
   } catch (eLv0) {}
-  /* loader 读 @<ref> 的 ver.js 后留了一份结构化快照 —— 前面几项都空时用它补。
-     ⚠ 只补「显示用」的版本号与 seq 来源，不碰 newer 判定。 */
+  
+
   if (!runVer || !runSeq) {
     try {
       var _rs = pick(['__SPR_RUN_VER_STATE__']);
@@ -35669,31 +35715,31 @@ function __thLiveVerState() {
     } catch (eRs) {}
   }
 
-  /* ⛔ ★ 2026-11-17 19:45：这一段是本轮「一直提醒有新版本、刷新也不消」的**根治**。
-     ══════════════════════════════════════════════════════════════════════
-     【曾经的两条错路，都试过，都是错的】
+  
 
-     ① 回落到卡的 CARD_SEQ
-        `if (!runSeq) runSeq = CARD_SEQ` —— 「卡是哪一版打出来的」被当成
-        「我正在跑的是哪一版」。sha 路由下脚本永远是最新的（seq 900026），
-        卡却停在被构建那一刻（900024） ⇒ ossSeq > runSeq **恒成立** ⇒
-        红条常驻，点刷新也没用（刷新重开的还是那张卡，CARD_SEQ 不变）。
-        → 这就是作者截图里那个 bug。
 
-     ② 回落到 __thSeqFromScript()
-        它挖的是自己 <script src> 里的 `?s=`。但 loader 拼这个 query 用的就是
-        CARD_SEQ（见 00-loader.js 的 qsFor）⇒ **挖出来的还是卡的号**，
-        等于换了个写法重犯 ①。同一份错误的量，改个来源照样错。
 
-     【现在的判据：宁可不说，也不许瞎说】
-     runSeq 只认 loader 读完 `@<ref>` 的 ver.js 后广播的 __SPR_SEQ__。
-     拿不到 ⇒ 不猜，直接走「版本号字符串比对」；同一份代码的 ver.js 与
-     脚本来自同一个 commit，版本号一定相同 ⇒ 判「已是最新」。
-     宁可漏报一次，也不要每次开机都撒谎说有新版。 */
-  /* ⚠ 初值必须是空串，不能写 'none'。
-     上一版写成 `basis = 'none'` 又在下面用 `if (!basis)` 判「还没判定过」——
-     'none' 是真值 ⇒ 那个分支永远进不去 ⇒ unknown-run 永远标不出来。
-     同一个变量同时承担「判定结果」和「是否已判定」两个含义，必错。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
   var newer = false, basis = '';
   if (ossSeq && runSeq) {
     newer = ossSeq > runSeq;
@@ -35702,9 +35748,9 @@ function __thLiveVerState() {
     newer = __thLiveVerCmp(ossVer, runVer) > 0;
     basis = 'ver';
   } else if (ossVer || ossSeq) {
-    /* ★ 2026-11-25（作者：更新了提示没了、版本其实没更）：拿不准运行版本时，
-       绝不再「默认判已最新」把提示消掉。线上有版本、又确认不了已真正更新 ⇒
-       保守提示「有新版本」——宁可一直提醒，也不假消误导。 */
+    
+
+
     newer = true;
     basis = 'unknown-run';
   } else {
@@ -35719,14 +35765,14 @@ function __thLiveVerState() {
   };
 }
 
-/* ★ 19:20：版本页那三行的**唯一**渲染函数，放全局。
-   上一版把它藏在 thOpenChangelog 的闭包里，靠 window.__thVlogRefresh 转发，
-   实测转发没生效：红条更新了、这三行纹丝不动。绕一层闭包就多一个失效点，
-   现在直接把「字符串」和「重画」都提出来，谁要刷新都调同一个函数。 */
-/* ★ 19:26：把「构建序号 seq」翻译成「第几次修复更新」。
-   作者原话：「这个 seq 和第几次更新冲突了啊，多余显示，改成只显示第几次更新」。
-   seq 是内部只增编号，玩家看不懂。这里拿运行中的 seq 去线上条目包里反查
-   对应的「第 N 次」；查不到（条目包还没加载）就退回显示版本号，**不显示 seq**。 */
+
+
+
+
+
+
+
+
 function __thFixNoFromSeq(seq) {
   if (!seq) return 0;
   try {
@@ -35744,13 +35790,13 @@ function __thFixNoFromSeq(seq) {
   return 0;
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ 2026-11-25：文字版状态栏「版本」页的唯一数据口。
-   状态栏跑在**另一个 iframe** 里，直接读 __SPR_* 会因作用域不同而全空
-   （作者报的「卡版本 / 世界书不显示、运行中没第几次」就是这个）。
-   这里在核心自己的作用域里把四项一次算好，广播到 top，状态栏只负责画。
-     card = 卡版本；wb = 世界书实际版本（附应为多少）；run = 运行中 + 第几次；live = 线上版本
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
 function __thStatusVerSnapshot() {
   var s = {};
   try { s = __thLiveVerState() || {}; } catch (e0) { s = {}; }
@@ -35766,13 +35812,13 @@ function __thStatusVerSnapshot() {
   var fix = 0;
   try { fix = Number(winGet('__SPR_HOT_FIXNO__') || 0) || 0; } catch (e4) { fix = 0; }
   if (!fix) { try { fix = __thFixNoFromSeq(s.runSeq || 0); } catch (e5) { fix = 0; } }
-  /* ★ 2026-11-25（作者：运行中显示 seq 算什么东西）：本地卡没有 loader，
-     「第几次」来自构建时注入的 __SPR_LOCAL_FIXNO__ / __SPR_CARD_LABEL__。 */
+  
+
   var localFix = 0, cardLabel = '';
   try { localFix = Number(winGet('__SPR_LOCAL_FIXNO__') || 0) || 0; } catch (e4b) { localFix = 0; }
   try { cardLabel = String(winGet('__SPR_CARD_LABEL__') || ''); } catch (e4c) { cardLabel = ''; }
   if (!fix) fix = localFix;
-  /* 「第几次」优先用 loader 广播的 fixNo；没有就按线上条目包反查；都没有就退回 label 里的「第 N 次」 */
+   
   var runTxt = '';
   if (s.runVer) {
     runTxt = String(s.runVer);
@@ -35795,10 +35841,10 @@ function __thStatusVerSnapshot() {
   else liveTxt = String(winGet('__SPR_HOT_LABEL__') || winGet('__SPR_HOT_VER__') || '');
   var wbNow = '';
   try { wbNow = String(_thWbVer.ver || ''); } catch (e7) {}
-  /* ★ 2026-11-25（作者：世界书读取呢）：_thWbVer.ver 只有跑过一次异步读取才有值，
-     文字版没有任何地方会去踢它 ⇒ 版本页永远「书里没读到」。
-     这里**同步**扫一遍卡内嵌 character_book（不依赖 API、不等 Promise），
-     有就直接用；顺手踢一次异步刷新，供后面显示「应为本」对比。 */
+  
+
+
+
   if (!wbNow) {
     try {
       var _lb = thWbLocalBags();
@@ -35830,64 +35876,64 @@ try { window.__thWbDebug = function () { return thWbSelfRead(); }; } catch (eWbD
 try { if (window.top && window.top !== window) window.top.__thWbDebug = window.__thWbDebug; } catch (eWbD2) {}
 try { if (window.top && window.top !== window) window.top.__thStatusVer = __thStatusVerSnapshot; } catch (eSV1) {}
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★ v167：世界书版本检测
 
-   作者原话：「酒馆的世界书有时容易不更新，容易误导玩家。你参考天元录那边，
-   它的世界书版本号检查很成熟。」
 
-   天元录那套的核心就一句：**把版本号写进世界书，再把读回来的号摆在界面上比。**
-   书里的号 vs 线上该有的号 —— 两个数一摆，同不同步不用猜。
-   （只印一个号是没用的，印了也判断不了谁新谁旧。）
 
-   三种「没拿到」必须分开说，混成一个「未知」玩家就不知道该动哪一手：
-     · 切换器还没就绪      → 灰，等一下自己会重读
-     · 读到了、书里没这条  → 橙「书里没有版本号」+ 让他点同步
-     · 读到了、号是旧的    → 橙「落后于线上」，并写出应该是多少
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
+
 var _thWbVer = { at: 0, ver: '', wb: '', count: 0, err: '', loading: false, books: '', probe: null,
                  state: '', hit: 0, sample: '', ejsBad: 0, ejsNames: [],
                  verSrcUid: '', verSrcName: '', verSrcIdx: 0, verBy: '',
-                 /* ★ 2026-11-18 00:10：done = 「这一枪有没有结论」。
-                    没有它的时候，只要读数失败/切换器没就绪，界面就永远停在
-                    「检测中」——作者原话「一直检测中」。done 一旦为真，界面必须给结论
-                    （哪怕结论是「读不到」），不许再装成还在忙。 */
+                 
+
+
+
                  done: false,
                  fresh: false, stale: false, staleWhy: '' };
-/* ★ 必须和 00-switcher.js 里的 WB_VER_ENTRY 一致，否则界面会去找一个不存在的条目名 */
+ 
 var TH_WB_VER_ENTRY = '春日狂想曲·版本号';
 
-/* ══════════════════════════════════════════════════════════════════════
-   ★★★ 2026-11-18 19:3x：世界书**自读**（抄天元录那四段的结构）★★★
 
-   作者原话（第二次说，带火气）：
-     「功能页的世界书还是没法读取，我不是叫你抄天元录的界面脚本的世界书版本号
-       显示了吗」
 
-   ── 以前为什么一直「读不到」──────────────────────────────────────────
-   本卡把「读世界书」这件事整个外包给了 00-switcher.js 的 __TH_WB_READ__：
-       核心 → 问切换器 → 切换器问宿主
-   切换器那边只要有一条路没通（接口没挂上 / 书没绑对 / 绑的不是 primary /
-   脚本顺序不对 / 热更时切换器被重建），核心这边就**只能干等**，最后报「状态未知」。
-   而天元录是**反的**：读世界书的代码住在核心脚本里，界面只负责画。
-   ⇒ 界面能不能显示，不取决于另一个脚本活没活。
 
-   ── 所以这里照它抄，一条都不省 ──────────────────────────────────────
-   ① thWbPickFn     取接口：酒馆助手对象 → ST getContext → 裸全局 → 宿主 window
-                    （天元录 xzPickFn 的四级；少一级就会在某种宿主里静默失效）
-   ② thWbBookNames  候选书**全部并进来**：primary + additional + 聊天书 + 所有书名
-                    （天元录 xzWBNames。「拿到一本就停」踩过一次：primary 指向一本
-                      不含目标条目的书时，永远搜不到）
-   ③ thWbCollectAll 每本都读、拍平成一个数组，按**条目名**找，不猜是哪本
-   ④ 本地兜底      卡内嵌 character_book + 宿主 world_info（跨 window），带 content
-   ⑤ 三种「没读到」分开报，绝不伪造版本号
 
-   ⚠ 与切换器那份的关系：**两条腿，不是两份真相**。
-     切换器先跑（它还有 EJS 自检、同步等能力），它说没读到，这里再读一遍；
-     谁读到用谁。两边找的是同一个条目名 TH_WB_VER_ENTRY。
-   ══════════════════════════════════════════════════════════════════════ */
-/* 宿主 window 候选：脚本跑在 iframe 里，API 常常只挂在 parent / top 上。
-   只扫 window 等于永远扫不到 —— 天元录 xzHostWins 同款。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function thWbWins() {
   var ws = [];
   function add(w) { try { if (w && ws.indexOf(w) < 0) ws.push(w); } catch (e) {} }
@@ -35895,14 +35941,14 @@ function thWbWins() {
   try { add(HOST); } catch (e1) {}
   try { if (window.parent && window.parent !== window) add(window.parent); } catch (e2) {}
   try { if (window.top && window.top !== window) add(window.top); } catch (e3) {}
-  /* ★★★ 2026-11-18 21:1x：**兄弟 iframe** —— 没扫它们，`__TH_WBPATCH_LOCAL__` 永远找不到。
-     酒馆助手把每个脚本塞进**各自的隐藏 iframe**（top 的子节点，彼此是兄弟关系）：
-       · 切换器执行 `window.__TH_WBPATCH_LOCAL__=…` 时，那个 window 是**它的** iframe；
-       · core 从 top / parent 往下看，看见的是 top —— 不是兄弟；
-       · top/parent 两个方向都到不了兄弟 ⇒ 全局只在兄弟手里，core 这边永远是空。
-     作者版本页上的「本卡是 v1.26（第 68 次）· seq 137」就是这个：
-     期望号明明构建进了卡，core 却因为扫不到兄弟 iframe 而一路降级到 ver.js。
-     ⇒ 把页面上所有 iframe 的 contentWindow 也扫一遍（同源才能读，读不到就跳过）。 */
+  
+
+
+
+
+
+
+
   var docs = [];
   try { docs.push(document); } catch (eD0) {}
   try { if (window.top && window.top.document) docs.push(window.top.document); } catch (eD1) {}
@@ -35932,7 +35978,7 @@ function thWbPickFn(name) {
       if (th && typeof th[name] === 'function') return th[name].bind(th);
     } catch (e1) {}
   }
-  /* ② SillyTavern.getContext()：loadWorldInfo / saveWorldInfo 只挂在这里 */
+   
   for (i = 0; i < ws.length; i++) {
     try {
       var st = ws[i] && ws[i].SillyTavern;
@@ -35942,7 +35988,7 @@ function thWbPickFn(name) {
       }
     } catch (e2) {}
   }
-  /* ③ 裸全局 —— 必须静态判断，不能写 window[name]：这些是顶层变量，不在 window 上 */
+   
   var f = null;
   try {
     if (name === 'getLorebookEntries' && typeof getLorebookEntries !== 'undefined') f = getLorebookEntries;
@@ -36003,7 +36049,7 @@ function thWbCollectAll() {
         var r = null;
         try { r = getE ? getE(nm) : (getW ? getW(nm) : null); } catch (e) { sawErr = true; r = null; }
         return thWbAwait(r).then(function (list) {
-          /* getWorldbook 返回的是 { entries: {uid: {...}} }；getLorebookEntries 返回数组 */
+           
           if (list && !Array.isArray(list) && list.entries && typeof list.entries === 'object') {
             var arr = [], k;
             for (k in list.entries) {
@@ -36031,8 +36077,8 @@ function thWbCollectAll() {
     });
   });
 }
-/* 本地兜底：完全不依赖任何 API 的两处（卡内嵌 + 宿主运行时 world_info）。
-   ⚠ 必须带 content —— 版本号那一条的全部价值就是正文。 */
+
+
 function thWbLocalBags() {
   var out = [];
   function scan(bag, book) {
@@ -36059,7 +36105,7 @@ function thWbLocalBags() {
     } catch (eS) {}
   }
   var ws = thWbWins();
-  /* ① 角色卡内嵌 character_book（最可靠：导入卡时就在 characters 里） */
+   
   for (var i = 0; i < ws.length; i++) {
     try {
       var st = ws[i] && ws[i].SillyTavern;
@@ -36082,7 +36128,7 @@ function thWbLocalBags() {
       }
     } catch (e1) {}
   }
-  /* ② 宿主运行时世界书对象 world_info.entries（可能按书名字典包一层） */
+   
   for (var j = 0; j < ws.length; j++) {
     try {
       var w = ws[j];
@@ -36106,8 +36152,8 @@ function thWbLocalBags() {
   }
   return out;
 }
-/* 读一次世界书版本号（自读版）。返回的字段与切换器 __TH_WB_READ__ 同形，
-   上层 thWbVerRefresh 的消费逻辑不用改。 */
+
+
 function thWbSelfRead() {
   var out = { ok: false, wb: '', ver: '', count: 0, hit: 0, sample: '', books: '',
     verSrcUid: '', verSrcName: '', verSrcIdx: 0, verBy: '',
@@ -36128,10 +36174,10 @@ function thWbSelfRead() {
     }
     return null;
   }
-  /* ★ 2026-11-25（作者：世界书读取呢）：本地卡的世界书就在角色数据的
-     character_book 里（导入卡时原样带进来）。这条路**同步、不依赖任何宿主接口**，
-     先去这里找；找到就直接给结论，不再等 TavernHelper / 切换器
-     （它们没就绪时整条链会一直挂着，界面只能报「书里没读到」）。 */
+  
+
+
+
   try {
     var lb0 = thWbLocalBags();
     var hit0 = findVer(lb0);
@@ -36221,14 +36267,14 @@ function thWbApi(name) {
 }
 function thWbWantLabel() {
   var v = '';
-  /* ★★★ 2026-11-18 21:0x：**跨 iframe 找**，别只看 window / HOST。
-     作者的截图：书明明同步到了 v1.27（第 81 次），界面却说
-     「本卡是 v1.26（第 68 次）· seq 137」——因为构建时写在切换器槽前面的
-     `__TH_WB_EXPECT_VER__` 挂在**切换器自己的 iframe** 的 window 上，
-     而这里只看 window / HOST，永远看不见 ⇒ 一路降级到 ver.js 的旧号。
-     这和 31440 那次「卡版本/运行版本/线上版本/世界书全部未知」是同一个病：
-     酒馆助手给每个脚本一个独立 iframe，唯一可靠的办法是 top→parent→自己 挨个问。
-     thWbWins() 就是干这个的（自读那节已经写好）。 */
+  
+
+
+
+
+
+
+
   function winGet(name) {
     var ws = thWbWins();
     for (var i = 0; i < ws.length; i++) {
@@ -36250,7 +36296,7 @@ function thWbWantLabel() {
   }
   /* ① 构建时写死进卡的本卡版本号（最权威，本地卡靠它） */
   v = String(winGet('__TH_WB_EXPECT_VER__') || '');
-  /* ② 卡内嵌 __TH_WBPATCH_LOCAL__ 里那条版本号条目（本地卡权威源，同步也用它） */
+   
   if (!v) v = verEntryOf(winGet('__TH_WBPATCH_LOCAL__'));
   /* ③ 热更卡拉下来的条目包（书会被同步成它，该是什么以它为准） */
   if (!v) v = verEntryOf(winGet('__TH_WBPATCH__'));
@@ -36266,16 +36312,16 @@ function thWbVerRefresh(force) {
   var now = Date.now();
   if (!force && _thWbVer.at && (now - _thWbVer.at) < 20000) return;
   var fn = thWbApi('__TH_WB_READ__');
-  /* ★★★ 2026-11-18 19:3x：**不再干等切换器**。
-     作者第二次说「功能页的世界书还是没法读取」。根因就是原来这一段：
-     拿不到 __TH_WB_READ__ 就只挂个定时器等，等不到就报「状态未知」——
-     界面的命门被攥在另一个脚本手里。天元录是反的：读世界书的代码住在核心里，
-     界面只负责画。所以这里改成两条腿走路：
-       ① 切换器在 → 先问它（它还带 EJS 自检 / 书内诊断，信息更全）
-       ② 它说没读到 / 它不在 / 它抛错 → **自己读**（thWbSelfRead，抄天元录）
-       ③ 两条都没版本号 → 如实报「读不到」，done=true，绝不假装还在忙
-     ⚠ 以前那个 500ms × 12 的重试定时器整个删了 —— 它只会把「没接口」
-       拖成「检测中」，作者已经骂过一次。现在没接口就直接自己读。 */
+  
+
+
+
+
+
+
+
+
+
   function thWbGet() {
     if (!fn) return thWbSelfRead();
     return Promise.resolve().then(function () { return fn(); }).then(function (r) {
@@ -36293,9 +36339,9 @@ function thWbVerRefresh(force) {
       }, function () { return { ok: false, msg: msg }; });
     });
   }
-  /* ★★ 2026-11-18 硬看门狗：宿主的世界书接口一旦永不 resolve
-     （世界书 API 卡死 / 权限弹窗没确认），.then 永远不跑 ⇒ 界面同样永远「检测中」。
-     10 秒后强制收尾给结论：宁可说「读不到」，也绝不装作还在忙。 */
+  
+
+
   try { if (_thWbVer.hardTimer) clearTimeout(_thWbVer.hardTimer); } catch (eh0) {}
   _thWbVer.hardTimer = setTimeout(function () {
     if (!_thWbVer.loading) return;
@@ -36325,18 +36371,18 @@ function thWbVerRefresh(force) {
     _thWbVer.sample = String((r && r.sample) || '');
     _thWbVer.ejsBad = Number((r && r.ejsBad) || 0);
     _thWbVer.ejsNames = (r && r.ejsNames) || [];
-    /* ★★ 2026-11-17 02:45：版本号条目的**证据链**。作者原话：「这个版本号是假显示，
-       条目里连一个版本号的条目都没有，完全纯假显示」。光回一个号没法自证，
-       所以把「哪一条 / 叫什么 / 第几条 / 靠什么认出来的」一起存下来，界面上摆出来。
-       verSrcIdx === 0 ⇒ 书里真的没有这条，界面必须说「没有」，不许拿线上号顶上。 */
+    
+
+
+
     _thWbVer.verSrcUid = String((r && r.verSrcUid) || '');
     _thWbVer.verSrcName = String((r && r.verSrcName) || '');
     _thWbVer.verSrcIdx = Number((r && r.verSrcIdx) || 0);
     _thWbVer.verBy = String((r && r.verBy) || '');
-    /* ★★ 2026-11-18：作者原话「直接以版本号为显示」「每次改世界书就版本号改一下」。
-       判据唯一：书里版本号正文（_thWbVer.ver）≠ 本卡期望版本号（want）⇒ stale。
-       不再依赖 switcher 那套特征指纹（永远补不完、还会假绿）。
-       读不到版本号（空）时不判 stale —— 宁可放行，不要把「还没读到」误报成旧。 */
+    
+
+
+
     var _want = thWbWantLabel();
     _thWbVer.want = _want;
     var _have = _thWbVer.ver;
@@ -36348,12 +36394,12 @@ function thWbVerRefresh(force) {
       _thWbVer.staleWhy = _thWbVer.stale
         ? ('书里是 ' + _have + '，本卡是 ' + _want) : '';
     } else if (!_have && _want) {
-      /* 没读到版本号。这里必须再分一层，否则会「谎报非最新」：
-           · 书**读到了**、里面确实没这条（count > 0 / state === 'no-entry'）
-             ⇒ 一定是旧包（新包每条都带号）⇒ stale
-           · 一本都没读到（没接口 / 没绑书 / 读报错）
-             ⇒ 这是「不知道」，不是「旧」—— 报 stale 就是凭空栽赃，
-               玩家会去导一次书，导完还是同一个样。 */
+      
+
+
+
+
+
       var _readAny = Number(_thWbVer.count || 0) > 0 || _thWbVer.state === 'no-entry';
       _thWbVer.stale = _readAny;
       _thWbVer.fresh = false;
@@ -36384,13 +36430,13 @@ function thWbVerRefresh(force) {
     try { __thVlogRedraw(); } catch (e2) {}
   });
 }
-/* ★ 23:4x 把「世界书最新/非最新」直接画到功能面板（HUD）—— 作者原话：
-   「版本号测试直接写在功能分页，检测到不是最新的就显示红字说世界书非最新」。
-   面板是 thBuildHudPanel 一次性 innerHTML 出来的，这里只改一个固定 id 的节点，
-   不重建面板、不碰一次性守卫，读完世界书就能亮。用 getDoc() 不写裸 document。 */
+
+
+
+
 function thWbFreshPaint() {
-  /* ★ 2026-11-18 21:3x：把世界书状态镜像到 localStorage —— 文字版状态栏的版本弹窗读它
-     （作者：两边版本对齐，世界书也要显示）。跨 iframe 直接摸 window 不可靠，localStorage 同源共享最稳。 */
+  
+
   try {
     localStorage.setItem('__TH_WB_VER_STATE__', JSON.stringify({
       ver: _thWbVer.ver || '', want: _thWbVer.want || '',
@@ -36410,9 +36456,9 @@ function thWbFreshPaint() {
       el.setAttribute('title', String(_thWbVer.staleWhy || '') + ' —— 点开「📜 版本」→ 同步世界书');
       el.setAttribute('data-th-wbfresh', 'stale');
     } else if (_thWbVer.fresh) {
-      /* ★ 2026-11-18：作者要「直接以版本号为显示」。
-         书里的号可能很长（「v1.26（第 78 次修复更新 · 开发者通道）」），
-         面板上只留号本体（括号/空格前那一段），完整串放 title。 */
+      
+
+
       var _short = String(_thWbVer.ver || '').split(/[（(\s]/)[0] || '';
       el.innerHTML = '✓ 世界书最新 ' + (_short ? '<b>' + _short + '</b>' : '');
       el.setAttribute('style', 'color:#86efac;font-size:12px;padding:6px 10px;'
@@ -36421,8 +36467,8 @@ function thWbFreshPaint() {
         + (_thWbVer.books ? '\n' + _thWbVer.books : ''));
       el.setAttribute('data-th-wbfresh', 'fresh');
     } else if (_thWbVer.done) {
-      /* ★ 读完了但没结论（读不到书 / 拿不到期望号）——必须说出来。
-         以前这里落进「检测中」，作者就永远看着这三个字。 */
+      
+
       el.innerHTML = '⚠ 世界书状态未知';
       el.setAttribute('style', 'color:#fcd34d;font-weight:600;font-size:12px;padding:6px 10px;'
         + 'border:1px solid rgba(252,211,77,.45);border-radius:8px;background:rgba(110,80,10,.22);'
@@ -36460,12 +36506,12 @@ function thWbVerLine() {
   var small = function (t) {
     return '<br><span style="font-size:10px;color:#6f6a63;word-break:break-all;">' + t + '</span>';
   };
-  /* ★ 22:22：把「自动同步」的状态摆出来。
-     以前它失败在日志里，版本页只显示「未同步」，作者和玩家都以为没做这件事。
-     现在直接写：还没开始 / 第 N 次失败（原因）/ 第 N 次成功（改了几条）。
-     ★ 11-15 02:40：内核 kick 的那份写在 __thWbAuto；而「打开世界书面板时顺手同步」
-     那条路（00-switcher 里的 openHook）把结果写在 __thWbAutoResult。
-     两处都要看 —— 否则玩家开了面板、同步明明跑过了，版本页还写「还没开始」。 */
+  
+
+
+
+
+
   var autoLine = '';
   try {
     var _auto = null;
@@ -36482,8 +36528,8 @@ function thWbVerLine() {
     if (!_auto) {
       autoLine = small('自动同步：还没开始（进游戏约 6 秒后自动检测，不用点）');
     } else if (_auto.ok && _auto.skipped) {
-      /* ★ 09:1x：心跳自检的常态。以前这里会显示成「跳过（30 分钟内已同步过）」，
-         看着像"什么都没做"，作者以为坏了。现在说清楚：书已经是新的。 */
+      
+
       autoLine = small('自动同步 ✓ 书与卡一致（' + (_auto.total || 0) + ' 条），无需改动'
         + (Array.isArray(_auto.diag) && _auto.diag.length ? '｜' + _auto.diag.join('｜') : ''));
     } else if (_auto.ok) {
@@ -36503,10 +36549,10 @@ function thWbVerLine() {
     }
   } catch (eAutoL) {}
 
-  /* 接口都取不到 **且** 一条都没读到：只报真正卡住的那一个，不把可选接口列成「缺」。
-     ⚠ 2026-11-18：以前这里**只看 probe** —— 本地扫描（卡内嵌 / world_info）明明
-       已经把版本号读出来了，界面还是印一句「（读不到）」，因为「我调用的那个接口
-       不存在」。这两件事必须分开：接口没有 ≠ 书里没有。所以加了 `!have`。 */
+  
+
+
+
   if (!have && (!_thWbVer.probe
     || (!_thWbVer.probe.getLorebookEntries && !_thWbVer.probe.getWorldbook))) {
     return line + '<b style="color:#f0a95c;">（读不到）</b>'
@@ -36537,15 +36583,15 @@ function thWbVerLine() {
   }
 
   var same = want && have === want;
-  /* ★★★ 2026-11-17 02:45：**证据链**（作者原话「这个版本号是假显示，条目里连一个
-     版本号的条目都没有，完全纯假显示」）。
-     ────────────────────────────────────────────────────────────────
-     光摆一个号，谁也判断不了它是从书里读出来的、还是界面自己拿线上 label 填的。
-     所以把「这条在书里第几条 / 叫什么 / uid 多少 / 靠标题还是靠正文认出来的」
-     直接印在同一行下面。玩家/作者一眼就能对：
-       · 「第 N 条 · 名字 ✓ · uid X」 ⇒ 书里真有，号是读出来的
-       · 「书里没有这一条」           ⇒ 没读出来，界面上那个号是**线上该有的号**（只作参照）
-     绝不把 want（线上号）当成 have 显示 —— 那就是「假显示」。 */
+  
+
+
+
+
+
+
+
+
   var proof = '';
   try {
     var _idx = Number(_thWbVer.verSrcIdx || 0);
@@ -36562,8 +36608,8 @@ function thWbVerLine() {
         + '⚠ 找不到这条的实体（号是从别处来的，不可信）</span>';
     }
   } catch (ePr) {}
-  /* ★ 21:40：书里有 EJS 语法错就点名报出来 —— ST 自己只报「第几条」，
-     作者没法知道是哪一条。放在版本页是为了不占地方、又能一眼看到。 */
+  
+
   var ejsLine = '';
   if (_thWbVer.ejsBad) {
     var nmList = (_thWbVer.ejsNames || []).map(function (x) {
@@ -36579,8 +36625,8 @@ function thWbVerLine() {
     + btn + autoLine + ejsLine + proof;
 }
 /* 点「同步世界书」：只写世界书，不切模式、不刷页面，做完把结果说出来 */
-/* ★ 00:47：同步结果挂顶部横幅 —— toast 一闪就没了，玩家/作者根本没看清就「还是不行」。
-   12 秒后自动收，点一下立刻收。内容就是同步的真实回读值，不是推测。 */
+
+
 function thWbSyncBanner(html, ms) {
   try {
     var doc = getDoc();
@@ -36648,7 +36694,7 @@ function thWbDoSync(btn) {
       msg = '同步失败：' + ((r && r.msg) || '未知原因');
       if (r && r.books) msg += '　·　' + r.books;
     }
-    /* ★ 00:47：除了 toast，再挂一条横幅 —— 关键几项一眼能看到，不用去翻版本页 */
+     
     try {
       var _b = (r && r.ok ? '📖 已同步' : '📖 同步未成功')
         + '｜通道 ' + ((r && r.how) || '无')
@@ -36673,12 +36719,12 @@ function thWbDoSync(btn) {
   });
 }
 
-/* ══ ★ 2026-11-22：本地模式卡的「线上」探测 ═══════════════════════════════
-   本地卡没有 loader，没人广播线上；作者要求「开发者版本的卡也要有线上显示」。
-   同步时在 10-core 前面注入了 __SPR_LOCAL_CHAN__ / __SPR_LOCAL_CARD_SEQ__。
-   这里按 tag 直探（新 tag = 新 URL，不吃缓存）：
-     dev 卡 → dev-<seq+1>…；玩家卡 → 由 EXPECT_VER 往上探 vX.Y。
-   只影响「线上」显示与「有新更新」提示，绝不改本地已内联的脚本。 */
+
+
+
+
+
+
 var _localProbeAt = 0;
 function thLocalTagProbe() {
   try {
@@ -36750,8 +36796,8 @@ function __thVerInfoHtml() {
       .replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  /* ★ 2026-11-22：统一短格式「v1.56 · 第 N 次修复更新」——
-     版本号和次数都要看得到（作者：「v1.56呢，怎么就显示个第一次更新」）。 */
+  
+
   function _shortVer(s) {
     s = String(s == null ? '' : s);
     var m = /v(\d+)\.(\d+)/.exec(s);
@@ -36773,17 +36819,17 @@ function __thVerInfoHtml() {
   var _cmpTxt = _vs.newer
     ? '<span style="color:#fca5a5;font-weight:700;">↑ 有新更新</span>'
     : '<span style="color:#86efac;">已是最新</span>';
-  /* ★ 19:26：刷新按钮跟着三行一起渲染。
-     上一版它在外面的 span 里，被「重画三行」的 innerHTML 整个覆盖掉，
-     所以就算检测到新版本也看不到「点击刷新」。 */
+  
+
+
   var _reload = _vs.newer
     ? '<button type="button" id="th-vlog-reload" style="margin-left:8px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,150,150,.6);background:linear-gradient(160deg,#b91c1c,#7f1d1d);color:#fff;font-size:11px;cursor:pointer;">点击刷新</button>'
     : '';
-  /* ★★★ 2026-11-18 20:5x 作者原话：「你这个世界书同不同步肯定是和卡比的啊，
-     内嵌版就别他妈写线上了，看着乱死了，乱的要死，一大堆字符在那」。
-     ── 内嵌版（卡里带 __TH_WBPATCH_LOCAL__）根本没有"线上"这回事 ──
-     它的同步判据 = 书 vs 卡内嵌包，ver.js / seq / 热更探测全是噪音。
-     ⇒ 内嵌版只画两行：卡版本（内嵌版） + 世界书对比，其余整块砍掉。 */
+  
+
+
+
+
   var _isLocalCard = false;
   try {
     var _wsL = thWbWins();
@@ -36792,8 +36838,8 @@ function __thVerInfoHtml() {
     }
   } catch (eLoc) {}
   if (_isLocalCard) {
-    /* ★ 2026-11-18 21:1x：内嵌版没有 loader，没人广播 __SPR_CARD_VER ⇒ 卡版本永远「未知」。
-       但期望号（__TH_WB_EXPECT_VER__）就是这张卡打出来时的版本号 —— 直接拿它当卡版本。 */
+    
+
     var _cvLocal = String(_vs.card || '') || String(thWbWantLabel() || '');
     var _onLocal = _vs.ossLabel ? _shortVer(_vs.ossLabel)
       : (_vs.ossVer ? _shortVer(_vs.ossVer) : '（检查中…）');
@@ -36829,13 +36875,13 @@ function __thVerInfoHtml() {
     + 'font-size:10px;line-height:1.55;color:#cfc6e8;white-space:pre-wrap;word-break:break-all;"></pre>';
 }
 
-/* ★ 22:34：变量兜底（thAutoDriveMvu）最近一次到底写没写、为什么没写。
-   「小概率不更新」这种问题，没有这一行就只能靠猜。 */
-/* ★ 00:42：条目同步到底走到哪一步 —— 版本页常驻一行。
-   作者报「条目还是没变，之前明明能变的」，没有这一行就只能靠猜：
-     通道空 = 宿主一个写入接口都没走通；改写 0 = 内容本来就一致；
-     order 全同 = 宿主不吃 order；displayIndex 读不到 = 宿主不回这个字段。
-   ⚠ 这一行是给作者/玩家自证用的，别删。 */
+
+
+
+
+
+
+
 function thWbSyncDiagLine() {
   function dEsc(s) {
     return String(s == null ? '' : s)
@@ -36851,11 +36897,11 @@ function thWbSyncDiagLine() {
   if (!r.orderSpread) bad.push('order 全是同一个值');
   if (!r.dispCount) bad.push('读不到 displayIndex');
   var col = bad.length ? '#fca5a5' : '#86efac';
-  /* ★★ 2026-11-17 02:30：多出来的条目现在会被**删掉**（作者命令「该删删」）。
-     所以这里两句分开：
-       · 已删 N 条 —— 我们做的事，正常（绿色）
-       · 仍残留 N 条 —— 删不掉 / partial 不许删，警告（橙色）
-     以前「一致 97/97 · 删除 0」看着像没事，实际书里 111 条、14 条垃圾一直进上下文。 */
+  
+
+
+
+
   var extraLine = '';
   if (r.extraGone) {
     extraLine += '<br><span style="color:#86efac;font-size:10px;line-height:1.7;word-break:break-all;">'
@@ -36929,8 +36975,8 @@ function thVarDriveLine() {
     + ' <span style="color:#8b8175;word-break:break-all;">' + vEsc(why) + '</span>' + diagBtn + badTxt;
 }
 
-/* ★ 22:44：变量诊断。玩家报「两种更新方式都不更新」时，
-   让他在版本页点一下，把 MVU 的真实状态一次性导出来 —— 不用再猜。 */
+
+
 function thWbDump() {
   var out = [];
   function add(k, v) { out.push(k + '：' + v); }
@@ -37098,9 +37144,9 @@ function __thVlogRedraw() {
           thWbDoSync(sb);
         };
       }
-      /* ★★ 2026-11-17 02:55：世界书体检 —— 一键把书里每一条列出来。
-         作者说「条目里连一个版本号的条目都没有，完全纯假显示」。
-         争论没意义，让他自己看一眼清单：哪条在、第几条、开着关着、uid 多少。 */
+      
+
+
       var wbDump = el.querySelector('#th-wb-dump');
       if (wbDump) {
         wbDump.onclick = function (e) {
@@ -37108,8 +37154,8 @@ function __thVlogRedraw() {
           try { thWbDump(); } catch (e1) { showDiag('体检失败：' + ((e1 && e1.message) || e1)); }
         };
       }
-      /* ★★ 2026-11-22：玩家条目保护 —— 「恢复官方」：清保护账本 + 强制重同步。
-         玩家改过的条目从此让位官方版本（想再改可以再改，会重新被保护）。 */
+      
+
       var wbRestore = el.querySelector('#th-wb-restore');
       if (wbRestore) {
         wbRestore.onclick = function (e) {
@@ -37154,8 +37200,8 @@ function __thLiveVerCur() {
   return v;
 }
 
-/* ★ 刷新：在酒馆的脚本 iframe 里 location.reload() 只会把这一小块刷成白板
-   （srcdoc/blob 环境没有可重新加载的地址），必须刷**顶层窗口**。 */
+
+
 function __thDoReload() {
   try {
     if (window.top && window.top !== window) { window.top.location.reload(); return; }
@@ -37166,8 +37212,8 @@ function __thDoReload() {
 /* 左上角/顶栏那个「📜 版本」按钮 —— 有新版本就整颗变红，玩家一眼看到就点进去 */
 function __thMarkVerBadge(on) {
   try {
-    /* ★ 05:47：这里原来查的是 `document` —— 脚本自己那个**隐藏 iframe**，
-       里面根本没有顶栏按钮，所以徽章永远变不红。必须查宿主页面。 */
+    
+
     var _d = getDoc();
     var list = _d.querySelectorAll('[data-th-verlog]');
     for (var i = 0; i < list.length; i++) {
@@ -37195,21 +37241,21 @@ function __thMarkVerBadge(on) {
   } catch (e1) {}
 }
 
-/* ★ 顶部常驻横幅：读到有新版就挂在最上方，**没有关闭按钮、不会自动消失**。
-   玩家点它 = 刷新到新版；刷新完版本就对上了，横幅自然不再出现。 */
+
+
 function __thLiveVerShow(v) {
-  /* ★ 05:47 关键：横幅必须画在**玩家看得见的那个文档**里。
-     以前写的是 `document` —— 也就是脚本所在的隐藏 iframe，
-     节点确实建出来了，但玩家永远看不到（版本页能刷新、横幅却不弹，就是这个）。 */
+  
+
+
   var doc = null, d = null;
   try { doc = getDoc(); } catch (eG) { doc = null; }
   if (!doc) { try { doc = document; } catch (eG2) { doc = null; } }
   try { if (!doc || !doc.body) return; } catch (e0) { return; }
   try { d = doc.getElementById('th-newver-banner'); } catch (e1) { d = null; }
-  /* ★ 05:50 作者要求：提示要挂进**游戏界面自己的最上方**，不是浏览器视口顶部。
-     理由很实在 —— 手机端视口顶部可能被状态栏/地址栏吃掉，fixed 定位在不同容器里
-     还容易被 overflow / transform 裁掉。挂进 #th-gal-shell-root 之后，
-     它跟界面同生共死：界面在哪儿它就在哪儿，缩放、全屏、移动端都不会漂。 */
+  
+
+
+
   var _shell = null;
   try { _shell = doc.querySelector('#th-gal-shell-root'); } catch (eSh) { _shell = null; }
   if (!d) {
@@ -37225,8 +37271,8 @@ function __thLiveVerShow(v) {
       'box-shadow:0 10px 26px rgba(120,0,0,.55);font-family:inherit;' +
       'display:flex;align-items:center;gap:7px;white-space:nowrap;' +
       'max-width:96%;box-sizing:border-box;');
-    /* ★ 19:21 作者要求：红条点一下**打开版本页**，刷不刷由玩家自己决定。
-       以前是直接 __thDoReload() —— 手机上一碰就整页重载，正在看的东西全没了。 */
+    
+
     d.onclick = function (e) {
       try { e.stopPropagation(); } catch (eS) {}
       try {
@@ -37234,8 +37280,8 @@ function __thLiveVerShow(v) {
         else { __thDoReload(); }
       } catch (eBannerOpen) { try { __thDoReload(); } catch (eB2) {} }
     };
-    /* absolute 定位需要一个已定位的祖先。壳本身没写 position 的话，
-       banner 会跑到别的地方去 —— 这里兜一层。 */
+    
+
     if (_shell) {
       try {
         var _sp = window.getComputedStyle(_shell).position;
@@ -37260,20 +37306,20 @@ function __thLiveVerShow(v) {
     + '<span style="font-size:11px;opacity:.78;">刚推送约需 3 分钟，拉不到就稍后再点</span>'
     + '<span style="padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:12px;">点击查看更新</span>';
   __thMarkVerBadge(true);
-  /* ★ 19:26：这里原先往 #th-vlog-live 里塞「已有 + 点击刷新」。
-     现在刷新按钮由 __thVerInfoHtml() 自己渲染，那条路已删掉，避免出现两颗按钮。 */
-  /* ★ 19:10：版本页开着就把三行原地重画（运行中 / 线上 / 是否最新），不用关掉重开 */
+  
+
+   
   try { __thVlogRedraw(); } catch (eVRf) {}
 }
 
 
-/* ══ ★★ 2026-11-26（作者：更新提醒一直弹，但点了根本更新不了，玩家还看不出来）★★
-   病象：红条说「有新版本」，玩家点了、刷新了、还是老版本，红条继续弹 —— 因为
-         jsDelivr 对新推的 commit 有 1~3 分钟缓存空窗，这段时间脚本根本取不到。
-   修法：**弹条之前先确认 CDN 上真的已经能取到这一版**（带 ?t= 绕缓存重问一次）。
-         · 取到了   → 弹（这时点了一定有效）
-         · 没取到   → 不弹，静默等下一轮（30 秒冷却，不刷屏、不骗人）
-   只用于「提示该不该弹」，绝不参与「加载什么」。 */
+
+
+
+
+
+
+
 function __thVerReady(targetSeq, cb) {
   /* ★ 2026-11-30：测试卡是单卡，不再比对春日线上版本，永远不弹「有新版本」。 */
   try { cb(false); return; } catch (eKxq) {}
@@ -37310,21 +37356,21 @@ function __thVerReady(targetSeq, cb) {
   } catch (e) { cb(false); }
 }
 
-/* ══ ★ 版本状态同步 ══════════════════════════════════════════════════
-   loader 开机时已读过 ver.js 并注入全局变量。
-   非强制（force）时直接从内存做状态比对并更新 UI，绝不重复网络请求。
-   仅当玩家主动点开版本页（force=true）且距上次嗅探超过 60 秒时，才向线上问一次。
-   ⚠ 只看不刷：刷不刷由玩家点，绝不自动 reload。 */
+
+
+
+
+
 function __thLiveVerTick(force) {
   /* 面板重绘会把内联红色冲掉，每次进来先补一次 */
   try {
     var _nv0 = String(window.__SPR_LIVE_NEW__ || '');
     if (_nv0) __thLiveVerShow(_nv0);
   } catch (eNv0) {}
-  /* ★ 05:23 真凶：这一句原来判的是**脚本自己那个 iframe** 的 visibilityState。
-     酒馆助手把脚本塞在隐藏 iframe 里跑，那个 document 永远是 hidden
-     ⇒ 每次轮询都在这里 return，实时嗅探等于从来没跑过（刷新后才看到新版本）。
-     改成看**宿主页面**（TOP.document）——玩家真正在看的那一页。 */
+  
+
+
+
   var _vis = 'visible';
   try {
     if (window.top && window.top.document && window.top.document.visibilityState) {
@@ -37339,19 +37385,19 @@ function __thLiveVerTick(force) {
     if (done) return;
     done = true;
     if (!/^v\d+(\.\d+)+$/.test(v)) return;
-    /* ★ 05:22：先用构建序号比（只增不减）。版本号会被作者回退（v1.53→v1.22），
-       只比字符串的话，回退之后永远认为"没有新版"。seq 拿不到才退回字符串比。 */
-    /* ★ 19:05：判定收进 __thLiveVerState() 一处。
-       旧写法只在 seq 两个都拿得到时才比 seq，否则退回版本号字符串 ——
-       三个都叫 v1.22 就永远判「没新版」，红条一次都不弹。
-       新写法：运行 seq 拿不到时从自己脚本的 ?s= 挖（这个值永远是真的）。 */
+    
+
+    
+
+
+
     var _st = __thLiveVerState();
-    /* ★ 19:45：删掉 `if (!_st.ossVer) { _st.ossVer = v; }`。
-       那一句在 `v`（本次刚嗅到的线上版本号）非空时会覆盖 ossVer，在 `v` 为空时
-       什么也不做 —— 但它让「拿不到线上版本」和「线上版本等于刚读到的这个值」
-       两种情况在后续代码里长得一模一样，判定就永远走不到正确的分支。
-       现在 fetch 结果直接写进全局（__CQ_OSS_*），由 __thLiveVerState() 统一读，
-       **只保留一个来源**；这里不再给状态对象打补丁。 */
+    
+
+
+
+
+
     var newer = _st.newer;
     /* 诊断出口：卡住时看这一段就知道是没拉到、还是判定成"不比卡内新" */
     try {
@@ -37365,7 +37411,7 @@ function __thLiveVerTick(force) {
     if (newer) {
       /* 横幅/徽章显示「第 X 次修复更新」，别再只挂一个永远不变的 v1.22 */
       var _lab = _st.ossLabel || (_st.ossVer ? ('v' + String(_st.ossVer).replace(/^v/i, '')) : '') || v;
-      /* ★ 2026-11-26：先确认 CDN 上真的能取到这一版，取不到就不弹（别再骗玩家） */
+       
       var _tseq = Number(_st.ossSeq || 0) || 0;
       __thVerReady(_tseq, function (ok) {
         try { if (window.__SPR_LIVE_DBG__) window.__SPR_LIVE_DBG__.cdnReady = !!ok; } catch (eR0) {}
@@ -37375,8 +37421,8 @@ function __thLiveVerTick(force) {
         __thLiveVerShow(_lab);
       });
     } else {
-      /* ★ 19:05：已经是最新就把残留清掉。旧写法只加不减 ——
-         刷新完红条还挂在最上面，玩家以为一直有新版本。 */
+      
+
       try { window.__SPR_LIVE_NEW__ = ''; } catch (e3) {}
       try { if (window.top && window.top !== window) window.top.__SPR_LIVE_NEW__ = ''; } catch (e4) {}
       try {
@@ -37404,23 +37450,23 @@ function __thLiveVerTick(force) {
   __thLiveVerTick._lastNet = now;
 
   try {
-    /* ★ 20:26：**问多个镜像，取最大的 seq**。
-       ------------------------------------------------------------------
-       病象（实测 20:14）：同一刻问四个 jsDelivr 节点要 @dev/ver.js，回来的是
-         fastly      seq 900026   ← 落后 6 个版本
-         gcore       seq 900031
-         cdn         seq 900031
-         testingcf   seq 900032   ← 正确
-       只问 fastly 一个的话，刚推的新版会被读成"没有新版"（或者读成很旧的号），
-       而这恰好是「推了他刷新看不到」最像的一种故障。
-       ------------------------------------------------------------------
-       为什么原来只问一个：COS 时代只有一个源。换了 GitHub 之后镜像有五个，
-       同一时刻各个节点的缓存进度不一样，**问一个就等于随机抽样**。
-       ⇒ 现在四个 jsDelivr 并发问，谁先回来先记着，等 900ms 收网，
-         把这一轮里 seq 最大的当成"线上最新"。
-         seq 只增不减 ⇒ 取 max 一定不会把旧版当新版；
-         某个节点还没跟上，只会让它这一票偏小，不影响正确结果。
-       ⚠ 只用于提示，绝不参与「该不该加载什么」。 */
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     var LIVE_NODES = ['testingcf', 'cdn', 'gcore', 'fastly'];
     var _best = { ver: '', seq: 0, label: '', fix: 0 };
     var _pending = LIVE_NODES.length;
@@ -37440,8 +37486,8 @@ function __thLiveVerTick(force) {
     function _close() {
       if (_closed) return;
       _closed = true;
-      /* 收网：把这一轮最好的结果写回全局，让 __thLiveVerState() 统一读 —— 
-         **只保留一个来源**，不给状态对象打补丁。 */
+      
+
       if (_best.seq) {
         try {
           window.__CQ_OSS_VER__ = _best.ver || window.__CQ_OSS_VER__ || '';
@@ -37477,10 +37523,10 @@ function __thLiveVerTick(force) {
 }
 
 
-/* ══ 生成状态条（推进中 / 推进结束）══════════════════════════════════════
-   作者要求：只能显示在**游戏界面最上方**，不许浮在页面上。
-   所以挂进 #th-gal-shell-root，absolute 居中，跟界面同生共死。
-   结束态留 2.5 秒再收，让玩家看见"这一轮完了"。 */
+
+
+
+
 var __thGenHideTimer = null;
 var __thGenWasOn = false;
 function __thGenBanner(on) {
@@ -37499,13 +37545,13 @@ function __thGenBanner(on) {
         'font-size:12px;line-height:1.4;letter-spacing:.03em;pointer-events:none;' +
         'font-family:inherit;white-space:nowrap;box-sizing:border-box;max-width:96%;' +
         'display:none;');
-      /* 不碰 shell 的 position：上次怀疑就是这句把绝对定位的基准改了，
-         导致对话框高度算错一行。static 也能挂，只是定位基准变成更上层容器。 */
+      
+
       try { shell.appendChild(el); } catch (eA) { return; }
     }
     if (__thGenHideTimer) { try { clearTimeout(__thGenHideTimer); } catch (eT) {} __thGenHideTimer = null; }
     if (!on && __thGenWasOn !== true) {
-      /* 不是"刚刚结束"，就别再弹一次 —— 否则心跳每次调 false 都重新显示 2.5 秒，永远不消失 */
+       
       try { el.style.display = 'none'; } catch (eH0) {}
       return;
     }
@@ -37533,9 +37579,9 @@ function __thGenBanner(on) {
   } catch (eGen) {}
 }
 
-/* ══ 重 roll：常驻在主角 UI 的右边 ═════════════════════════════════════
-   作者原话：「我tm的重roll按钮呢，在游戏界主角ui的紧贴的右边常驻显示的那个按钮。」
-   做法：直接塞进状态卡内部末尾（它就是 flex 行），天然紧贴右边，且随卡一起常驻。 */
+
+
+
 function __thDoReroll() {
   var done = false;
   try {
@@ -37556,7 +37602,7 @@ function __thMountReroll() {
   try {
     var d = getDoc();
     if (!d) return false;
-    /* ★ 07:16 作者：挪到对话框右边的空白处（正文右边本来就留了 46px 给页码按钮） */
+     
     var card = d.querySelector('.th-gal-dialogue-stage');
     if (!card) return false;
     if (d.getElementById('th-reroll-btn')) return true;
@@ -37591,31 +37637,31 @@ try {
 try { setTimeout(__thLiveVerTick, 4000); } catch (eLv) {}
 try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
 
-/* ============================================================
-   ★★ 关系网预览（2026-11-16）
-   作者原话：「加个人物关系预览在点击角色的角色菜单里，点击后查看我们绘制的
-   该所有的关系网，然后从这个角色这里点的，就直接定位了。然后功能页里也加个
-   关系网预览，点开一样的界面，但是不定位。user 也算一个角色，也要写其他人
-   对于 user 的，包括经历，如吉川美穗被 user 抢过奶喝，user 对她来说是什么人。」
 
-   ⚠ 关系网是**脚本自己的数据**，不进世界书、不进提示词 —— 玩家点开才看见，
-      不烧 AI 的 token。权威来源：03-deduce.js 的三份 RELATION_FALLBACK
-      + 世界书《关系网》《关系》《人物总览》。
-   ⚠ 结点 id 全库唯一：白坂结奈跨村/公寓两篇，用 arc:'村,公寓' 画两次，
-      但详情只有一份，不能做成两个角色。
-   ============================================================ */
+
+
+
+
+
+
+
+
+
+
+
+
 (function () {
   var REL_VER = 'v2-3d-20261116';
 
-  /* ══ ★ 2026-11-16 22:29：关系网必须在 **UI 真正所在的 document** 里建 ════
-     ⛔ 这是「点击没反应」的最后一个真凶，也是本项目最容易反复栽的坑：
-        脚本跑在酒馆的 iframe 里，裸 `document` = **iframe 自己的文档**；
-        而游戏壳 / 按钮全部渲染在 `window.top`（HOST 优先取 top）。
-        旧代码到处写裸 document ⇒ 弹层被塞进 iframe 那个空文档里
-        （玩家看不见），委托挂在 iframe 上 ⇒ top 里的按钮点击收不到。
-        项目统一约定是 `getDoc()` = `HOST.document || document`，
-        版本弹层 thOpenChangelog 早就这么写了，只有关系网漏了。
-     ⇒ 这里统一走 RDOC()，不再出现裸 document。 */
+  
+
+
+
+
+
+
+
+
   function RDOC() {
     try {
       if (typeof HOST !== 'undefined' && HOST && HOST.document && HOST.document.body) return HOST.document;
@@ -37625,30 +37671,30 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     return document;
   }
 
-  /* id / 名字 / 篇章 / 家族 / 身份 / 对 user 是什么人 / 关键经历 */
-  /* ══ ★★★ 2026-11-18 16:05：关系网必须分两套（作者强制命令）════════════════
-     作者原话：「关系网有没有分两套显示，纯爱就别显示苦主，牛头就显示，然后点击后
-     查看的信息也不一样，纯爱就显示纯爱那套，牛头就显示牛头那套。检查好。」
+   
+  
 
-     ── 两条互不相同的维度，别混成一件事 ─────────────────────────────────
-     ① **苦主节点本身**（丈夫 / 男友 / 儿子辈）：
-        纯爱模式下这些人**根本不存在**，不是"存在但不显示"。
-        判据来自《纯爱模式女角色现状》：久美子丧夫、美穗离异、椿芽丧夫、百花离异，
-        结奈没恋人、五位公寓女主全都没有配偶 —— 所以这些男性在纯爱局里就是不存在。
-        ⇒ 节点带 `niuOnly: true`，纯爱模式下**整个节点不出现**（球、边、侧栏全没有）。
-     ② **同一个人的两套文案**（女角色自己）：
-        她两种模式都在，只是身份/旧事不一样。
-        ⇒ 节点带 `roleNiu / toUserNiu / storyNiu`，纯爱取基础字段，牛头取 *Niu。
 
-     ⛔ 一个节点不许用两套算法判断可见性：只认 `niuOnly` 一个字段，
-        `visibleNodes()` 是**唯一**的筛法，layout / buildHTML / sideFor / findNode 全走它。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
   var NODES = [
     { id: 'user', name: '你（{{user}}）', arc: 'all', fam: '主角', role: '主角',
       toUser: '你自己', story: '夏日乡间：寄住在春日大平家的远房外甥；幸福公寓：301 室的普通上班族；神社：顺着鸟居误闯、发现自己出不去了。' },
 
     /* ── 夏日乡间 ── */
-    /* ⚠ 春日大平 = 久美子的丈夫。纯爱模式下久美子是丧夫的寡妇（见《纯爱模式女角色现状》），
-       所以他在纯爱局**不存在** ⇒ niuOnly。 */
+    
+
     { id: '春日大平', name: '春日大平', arc: '村', fam: '春日家', role: '户主 · 长途货车司机',
       niuOnly: true,
       toUser: '妻弟家的孩子，寄住在他家的外甥', story: '常年在外跑车，家里的事全交给久美子。你寄住在他家，他把你当自家小辈，不多话。' },
@@ -37658,8 +37704,8 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       toUser: '表姐', story: '只有暑假回家。把你当弟弟看，见你回来会觉得家里一下子热闹了。' },
     { id: '春日葵', name: '春日葵', arc: '村', fam: '春日家', role: '次女 · 镇立高三',
       toUser: '表姐', story: '镇立高中三年级，跟你熟，但总爱端一点姐姐的架子。' },
-    /* ⚠ 山上和也 = 椿芽的丈夫。纯爱模式椿芽丧夫 ⇒ 他不在场 ⇒ niuOnly。
-       （儿子 山上左寻 两种模式都在，不加标记。） */
+    
+
     { id: '山上和也', name: '山上和也', arc: '村', fam: '山上家', role: '木匠',
       niuOnly: true,
       toUser: '邻家叔叔', story: '常年在外做木工，家里是椿芽一个人带着左寻。' },
@@ -37667,8 +37713,8 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       toUser: '邻家婶子', story: '山上左寻的妈妈，跟村里其余人一样：不熟也不生，见面点头搭两句话。' },
     { id: '山上左寻', name: '山上左寻', arc: '村', fam: '山上家', role: '小学三年级',
       toUser: '儿时玩伴', story: '你不在的这些年他一直在村里长大，见你回来最新奇，跟西村太郎一样把你当大哥哥。' },
-    /* ⚠ 西村诚 = 百花的丈夫。纯爱模式百花已离异（对方先有了别人，她带着太郎搬来）
-       ⇒ 他不在村里 ⇒ niuOnly。（儿子 西村太郎 两种模式都在。） */
+    
+
     { id: '西村诚', name: '西村诚', arc: '村', fam: '西村家', role: '村公所职员',
       niuOnly: true,
       toUser: '邻家叔叔', story: '西村家的户主，在村公所上班。家里在村里算大家族，房子最大。' },
@@ -37676,8 +37722,8 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       toUser: '邻家婶子', story: '西村太郎的母亲，跟其他村人一样认得你，但谈不上多深的交情。' },
     { id: '西村太郎', name: '西村太郎', arc: '村', fam: '西村家', role: '小学三年级',
       toUser: '儿时玩伴', story: '和你、左寻小时候一起玩大的。你回村这件事，在孩子堆里是件新鲜事。' },
-    /* ⚠ 吉川宏 = 美穗的丈夫。纯爱模式美穗早已协议离婚、对方去了外地
-       ⇒ 他不在村里 ⇒ niuOnly。（儿子 吉川大田 两种模式都在。） */
+    
+
     { id: '吉川宏', name: '吉川宏', arc: '村', fam: '吉川家', role: '建材公司营业员',
       niuOnly: true,
       toUser: '远房姻亲的丈夫', story: '吉川美穗的丈夫、大田的爸爸。他知道你小时候吃过美穗奶那件旧事，却从没跟你计较。' },
@@ -37689,21 +37735,21 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       toUser: '同村姐姐', story: '住在「三上商店」后面，一个人看店养家，还要带弟弟悠。你回来会跟她打声招呼、买点东西。' },
     { id: '香本悠', name: '香本悠', arc: '村', fam: '香本家', role: '小学六年级',
       toUser: '同村弟弟', story: '千玲的弟弟，跟大田同级。对「从城里回来的你」好奇得很。' },
-    /* ⛔ 2026-11-18 15:51：志藤理惠 / 志藤上林 **已整家删除**，这两条从 NODES 里拿掉。
-       上面 v165L 的注释早就写着「志藤一家三口已删」，但只删了 VILLAGE_EXTRA / ROSTER，
-       NODES 与 EDGES 里这两条一直留着 ⇒ 关系网照画、人物总览照列，
-       作者原话「没开启的人你他妈丢进来人物总览干你妈逼呢」。 */
-    /* ★★ 2026-11-18：作者「关系网里有两个白坂结奈」——以前 arc 写 '村,公寓'，
-       layout() 的 copies 规则会把她画两份（白坂结奈 + 白坂结奈#公寓）。
-       现在只归**公寓**一篇：她是公寓篇亲姐 / 301 同住，是主要角色；
-       村篇她只是白坂家的一员，不单列节点。角色设定没删，只是关系网不重复画。 */
+    
+
+
+
+    
+
+
+
     { id: '白坂结奈', name: '白坂结奈', arc: '公寓', fam: '白坂家', role: '上班族',
       toUser: '亲姐姐／在公寓篇与你同住 301', story: '从小把你带大，说话直、爱逗你。夏日乡间篇她是白坂家的人；幸福公寓篇她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家，不是串门子。她男朋友是智本大和，但他没有搬进这栋楼。',
       roleNiu: '上班族 · 智本大和的女朋友',
       toUserNiu: '亲姐姐／在公寓篇与你同住 301 · 苦主智本大和的女朋友',
       storyNiu: '从小把你带大，说话直、爱逗你。她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家。男朋友智本大和**没有搬进这栋楼**，201 一直空置，他随剧情过来找她。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
-    /* ⚠ 智本大和 = 结奈的男朋友。纯爱模式结奈没有恋人（「她不是没人要，是懒得将就」）
-       ⇒ 他不在场 ⇒ niuOnly。 */
+    
+
     { id: '智本大和', name: '智本大和', arc: '村', fam: '白坂家', role: '结奈的男朋友',
       niuOnly: true,
       toUser: '姐姐的男朋友', story: '只跟结奈交往，**没有搬进公寓**。别把他写成 201 的住户——201 一直是空房。' },
@@ -37721,9 +37767,9 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       roleNiu: '303 住户 · 早川慎二之妻',
       toUserNiu: '隔壁邻居 · 苦主早川慎二的妻子',
       storyNiu: '住你隔壁 303，温柔大姐姐，说话慢、尾音软，会主动搭话也会调侃你两句。丈夫早川慎二是商社营业课长，常年出差，回家就把行程表往桌上一放、等着她熨衬衫收行李——把「被照顾」当成了家的定义。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
-    /* ★★ 2026-11-18：作者「我牛头模式，水野千晴还显示一个人住的温柔阿姨，没做区分」。
-       纯爱模式她单身独居；牛头模式她有丈夫冈坂日川 + 儿子冈坂太郎（也是苦主），
-       305 是一家三口。详情面板按当前模式取下面 *Niu 字段，不写死纯爱那套。 */
+    
+
+
     { id: '水野千晴', name: '水野千晴', arc: '公寓', fam: '公寓', role: '305 住户 · 单身',
       toUser: '同楼邻居', story: '三十后半、一个人住的温柔阿姨，白天在家，声音轻、手很稳，习惯性多煮一份饭。楼里的小孩都叫她千晴阿姨。',
       roleNiu: '305 住户 · 冈坂日川之妻 / 太郎之母',
@@ -37735,11 +37781,11 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       toUserNiu: '同楼邻居 · 苦主白石恭介的妻子',
       storyNiu: '在家调香，寡言、眼睛厉害，看人像在试香。丈夫白石恭介替几家香水品牌跑原料，能一口报出任何一批新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出一点别人的味道——他坚信自己最懂她，这份自信正是他最看不见东西的地方。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
 
-    /* ══ ★★ 2026-11-18 16:05：补上公寓五位苦主节点（作者「关系网有没有分两套显示」）══
-       《苦主阶段》里写着公寓 6 位苦主，但关系网原来只有「智本大和」一个 ——
-       神谷健太 / 早川慎二 / 白石恭介 / 冈坂日川 / 冈坂太郎 五个**根本不在网上**，
-       牛头模式点开女角色的关系栏只有「夫妻」两个字指向不存在的节点。
-       全部 niuOnly：纯爱模式这些人不存在，球、边、侧栏一律不出现。 */
+    
+
+
+
+
     { id: '神谷健太', name: '神谷健太', arc: '公寓', fam: '公寓', role: '203 住户 · IT 工程师',
       niuOnly: true,
       toUser: '203 的丈夫 · 苦主',
@@ -37785,7 +37831,7 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     ['user', '神谷奈绪', '203 邻居'], ['user', '桃崎千鹤', '303 隔壁'],
     ['user', '水野千晴', '305 邻居'], ['user', '藤宫紫苑', '407 邻居'],
     ['user', '管理员小姐', '租客'],
-    /* ★ 2026-11-18 16:05：公寓五位苦主对 {{user}} 是什么人（只在牛头模式显示） */
+     
     ['user', '神谷健太', '203 的丈夫'],
     ['user', '早川慎二', '303 的丈夫'],
     ['user', '白石恭介', '407 的丈夫'],
@@ -37805,9 +37851,9 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     ['吉川宏', '吉川大田', '父子'],
     ['香本千玲', '香本悠', '姐弟'],
     ['白坂结奈', '智本大和', '恋人'],
-    /* ★ 2026-11-18 16:05：公寓五位女主的夫妻/母子线（牛头模式才显示，边本身恒在）。
-       ⚠ 边不需要 niuOnly 标记 —— 端点节点在纯爱模式下不渲染，
-         buildHTML 的「p/q 取不到就 skip」自然把它一起吃掉，不会留悬空线。 */
+    
+
+
     ['神谷健太', '神谷奈绪', '夫妻'],
     ['早川慎二', '桃崎千鹤', '夫妻'],
     ['白石恭介', '藤宫紫苑', '夫妻'],
@@ -37818,16 +37864,16 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     ['月读澪', '斋宫若叶', '同住']
   ];
 
-  /* ══ ★★★ 2026-11-18 16:05：关系网的两套显示，唯一判据在这里 ═══════════════
-     作者强制命令：「纯爱就别显示苦主，牛头就显示，然后点击后查看的信息也不一样」。
+  
 
-     ⛔ 这是**全模块唯一**的模式判据。layout / buildHTML / sideFor / open(focus) /
-        nearSet / 公开 API 全部走 relNiu() 与 visNodes()，绝不各写一份。
-        「同一个量两套算法」在本项目已经复发过多次（苦主闸门、世界书开关），
-        那类 bug 从不报错，只表现为「某个入口还是旧的一套」。
 
-     ⚠ 读不到模式 ⇒ 纯爱（与 v132 定下的规矩一致：开新聊天默认不是牛头）。
-        绝不猜成牛头 —— 猜错的后果是纯爱局里冒出五个不存在的丈夫。 */
+
+
+
+
+
+
+
   function relNiu() {
     try {
       var gm = (typeof window !== 'undefined' && window.__thGameModeNow)
@@ -37849,8 +37895,8 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     if (n.niuOnly && !relNiu()) return false;
     return true;
   }
-  /* 当前模式下的可见节点表。**每次现算**，不缓存 ——
-     缓存会让「切完模式再打开还是旧的那套」，这是本模块最容易踩的坑。 */
+  
+
   function visNodes() {
     return NODES.filter(nodeVisible);
   }
@@ -37872,57 +37918,57 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     return node.arc === 'all' || node.arc === arc || String(node.arc).indexOf(arc) >= 0;
   }
 
-  /* ══════════════════════════════════════════════════════════════════════
-     ★★★ 2026-11-17：布局改成 **四面八方散开**（作者原话）
-       「不是这么弄啊，是散开啊，四面八方啊，我草」
-     ──────────────────────────────────────────────────────────────────────
-     上一版是三列矩形 + 家族逐行排，出来的效果：所有球挤在左边竖着叠成一堆，
-     名字互相盖住，只有「你」孤零零在顶上。**根因是布局本身**：
-       · 一列只有 322px 宽，塞 8 个 38px 的节点 ⇒ 间距 38px，而球是 54px ⇒ 必然重叠；
-       · 家族逐行排 ⇒ 一家人挤在同一行，行与行之间只差 34px ⇒ 垂直也压在一起。
-     ──────────────────────────────────────────────────────────────────────
-     现在换成**以「你」为中心的放射环，三个篇章各占一段圆周**：
-       · 「你」在环心；其余 30 个人按篇章切成三段连续圆周（村 228° / 公寓 72° / 神社 60°，
-         按人数比例分），所以整圈都有人 = 四面八方；
-       · 每段圆周上的人分在**两圈**里（内圈半径 R0、外圈 R0+RSTEP），
-         角度在各自弧段里用 (i+0.5)/k 均分 —— 半格偏移让相邻两段不会在边界上撞在一起；
-       · **每圈能放几个是算出来的，不是拍的**：
-           cap(R) = ⌊2π · sy · R / D⌋
-         含义：一圈的周长（纵向压扁后按较短的那条算）除以「最小球心距 D」。
-         R=210 得 14 个、R=310 得 21 个，再按弧段占比分配。
-         这样「放得下几个」和「画多大圈」是同一套算法，不可能出现算少了重叠、算多了空旷。
-       · D（最小球心距）= 78 = 球径 54 + 名字行 24，这是硬约束，测试也按它验。
-     ⚠ 上一版错在哪：三个 104° 的楔形扇区，村那 19 个人要挤进 104° ——
-       R=96 时 104° 的弧长只有 174px，按 D=78 只能放 2 个，19 个人要 10 圈，
-       第 10 圈半径 900+ ⇒ 直接画到画布外，实际渲染就是「全叠在左边」。
-       **弧长容量不算，怎么调参数都是重叠。**
-     ⚠ 为什么不用力导向（force layout）：节点只有 30 个、每次打开都要重算，
-       力导向不收敛就抖，而且它保证不了「绝不重叠」——
-       作者骂的就是重叠。确定性布局才能一次画对。
-     ⚠ 横竖比：屏幕是横的，所以横向不压、纵向压到 0.86，看起来更匀。 */
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var STAGE_W = 980, STAGE_H = 640;
   /* 极坐标中心 */
-  /* ★ CY 从 330 挪到 322：纵轴被 SY 压过之后，最下面那一圈离画布底只剩 44px，
-     而一个球（半径 27）加名字行（约 25）要 52px —— 实测「吉川宏」的名字被切掉半行。
-     上方同距离只占 27px，所以整张网往下挪 8px 比缩半径更划算（缩半径会把球挤到一起）。 */
+  
+
+
   var CX = 490, CY = 322;
   /* 内圈半径 / 圈间距 / 纵向压扁 / 最小球心距 */
   var R0 = 210, RSTEP = 100, SY = 0.86, MIN_D = 78;
-  /* 三段圆周：从正上方（-90°）起顺时针分给 神社 → 公寓 → 村。
-     角度用「0 = 正右、90 = 正下」（跟屏幕坐标一致）。
-     跨度按**人数比例**分：村 19/30、公寓 6/30、神社 5/30 —— 人多的篇章占的弧就长，
-     这样每个人的弧长间距才一致，不会出现「人少的那段稀稀拉拉、人多的那段挤爆」。 */
+  
+
+
+
   var ARC_ORDER = ['神社', '公寓', '村'];
   /* 扇区由 nodeCounts 动态算，这里只留「起点」给测试与铭牌用 */
   var ARC_START = -90;
 
-  /* 一圈放得下几个：周长（纵向压扁后按较短边算）÷ 最小球心距。
-     这是布局的核心公式 —— 容量与半径绑在一起，改半径自动改容量。 */
+  
+
   function ringCap(radius) {
     return Math.max(1, Math.floor((2 * Math.PI * SY * radius) / MIN_D));
   }
-  /* 极坐标 → 舞台坐标。**唯一**的一处换算，铭牌和节点都走它，
-     免得「两套算法」又一次让铭牌飘到别处。 */
+  
+
   function polarToXY(deg, r) {
     var rad = deg * Math.PI / 180;
     return {
@@ -37931,8 +37977,8 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     };
   }
 
-  /* 算三段圆周的 { from, span }。span 按人数比例，
-     保证「弧长 / 人数」在三段上尽量相同 ⇒ 间距均匀。 */
+  
+
   function arcSectors() {
     var cnt = {}, total = 0;
     var vis = visNodes();
@@ -37954,25 +38000,25 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     var SECT = arcSectors();
     /* 「你」在环心 */
     pos.user = { x: CX, y: CY };
-    /* ★ 先按篇章分桶算坐标，最后再统一决定「哪个副本拿裸 id」。
-       ⚠ 为什么要分两步：`白坂结奈` 的 arc 是 '村,公寓'，两篇都要画一份。
-         如果边算边写 pos（先到先得），裸 id 落在哪一篇就取决于 ARC_ORDER 的顺序 ——
-         那就是「同一个量两套算法」：换个遍历顺序，这个人就跑到另一篇的位置上。
-         现在规则是死的：**裸 id 永远给 arc 字段里的第一篇**（split(',')[0]），
-         其余篇章一律 'id#篇章'。 */
+    
+
+
+
+
+
     var byArc = {};
     ARC_ORDER.forEach(function (a) { byArc[a] = {}; });
     ARC_ORDER.forEach(function (arc) {
       var sec = SECT[arc];
       if (!sec || !sec.count) return;
-      /* 该弧段在每一圈上分到几个位置：整圈容量 × 弧段占比。
-         ⚠ 至少 1 —— 否则小弧段在 0.55 环上算成 0，人就永远排不上。 */
+      
+
       var frac = sec.span / 360;
       var cap0 = Math.max(1, Math.floor(ringCap(R0) * frac));
       var cap1 = Math.max(1, Math.floor(ringCap(R0 + RSTEP) * frac));
-      /* 名单按家族排序：同一家人角度相邻，但每人占自己的位置（不再逐行挤压）
-         ⚠ 用 visNodes() 而不是 NODES：纯爱模式要把苦主整段剔掉，
-           否则那段圆周白白空出一块（arcSectors 的 count 也是按可见节点算的）。 */
+      
+
+
       var vr = visNodes();
       var list = vr.filter(function (nd) { return nd.id !== 'user' && inArc(nd, arc); });
       var famIdx = {}, famN = 0;
@@ -37992,8 +38038,8 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
         if (i < cap0) { ring = 0; slot = i; slotTotal = Math.min(cap0, list.length); }
         else { ring = 1 + Math.floor((i - cap0) / cap1); slot = (i - cap0) % cap1;
           slotTotal = Math.min(cap1, list.length - cap0); }
-        /* ★ (slot + 0.5) / slotTotal：两端各留半格，
-           相邻弧段在边界上因此错开半格，不会撞在同一点。 */
+        
+
         t = slotTotal <= 1 ? 0.5 : (slot + 0.5) / slotTotal;
         deg = sec.from + sec.span * t;
         byArc[arc][node.id] = polarToXY(deg, R0 + ring * RSTEP);
@@ -38027,18 +38073,18 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     var st = doc.createElement('style');
     st.id = id;
     st.textContent = [
-      /* ⛔ 关系网**只许在游戏界面内**（作者原话「又违反了我的只在游戏界面内显示」）。
-         以前：position:fixed + inset:0 + 挂在 body 上 ⇒ 它铺的是整个浏览器视口，
-         手机竖屏下宽高都按 vw/vh 算，比游戏壳大一圈 ⇒ 球和侧栏一起跑到屏幕外，
-         全屏弹窗时还会被 1000000 的容器压在下面（看得见、点不到）。
-         现在：absolute + inset:0 ⇒ 相对**壳**铺满，壳多大它就多大；
-         它被 append 进 #th-gal-shell-root，跟着壳进全屏 / 出全屏，永远不出界面。
-         没有壳时才退回 fixed（文字版兜底），这一条不删。 */
+      
+
+
+
+
+
+
       '.th-relnet-mask{position:absolute;inset:0;z-index:2147483200;background:rgba(7,6,10,.88);display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box;overflow:hidden;}',
-      /* ★ 2026-11-25（作者：关系网依旧在屏幕外）：这条跟 26-relnet 共用同一个 style id，
-         10-core 先注入 ⇒ 它这条短规则赢了， mask fixed 后宽高塌成 8px。补齐。 */
+      
+
       '.th-relnet-mask.is-fixed{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;}',
-      /* 宽高一律 100%：跟着 mask 走，mask 跟着壳走 ⇒ 三层同一个基准，不可能越界。 */
+       
       '.th-relnet-box{width:100%;max-width:1180px;height:100%;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(160deg,#191620,#100e15);border:1px solid rgba(217,187,122,.45);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.6);color:#e8dfd1;font-family:inherit;overflow:hidden;box-sizing:border-box;}',
       '.th-relnet-head{display:flex;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid rgba(217,187,122,.22);}',
       '.th-relnet-head b{color:#e6c884;font-size:15px;letter-spacing:.5px;}',
@@ -38115,9 +38161,9 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       '.rn-act{border:1px solid rgba(217,187,122,.35);background:rgba(255,255,255,.03);color:#cfc3ae;',
       '  border-radius:6px;font-size:11px;padding:3px 9px;cursor:pointer;font-family:inherit;}',
       '.rn-act:hover{border-color:#e6c884;color:#f0d79a;}',
-      /* 窄屏：侧栏折到下方，头部与底栏都收紧，画布吃掉剩下的全部高度。
-         ⚠ 手机竖屏只有 360~430px 宽，原来 284px 固定侧栏 + 97vw 的盒子
-           必然把画布挤成一条缝、侧栏顶出屏幕 —— 现在侧栏改成「可滚动的一小段」。 */
+      
+
+
       '@media (max-width:820px){' +
       '.th-relnet-mask{padding:4px;}' +
       '.th-relnet-box{border-radius:9px;}' +
@@ -38142,53 +38188,53 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     if (host && host.appendChild) host.appendChild(st);
   }
 
-  /* ══════════════════════════════════════════════════════════════════════
-     ★★★ 2026-11-16 23:5x：关系网改成 **3D 平面**（作者原话）
-       「我要你做成3d的那种啊，就是两个头像，连在一起，线的上端就写关系啊。
-         任何可以拖拽，移动」「3d平面的」
-     ──────────────────────────────────────────────────────────────────────
-     做法（刻意**不引 three.js**：热更只有 13 个脚本、没有构建管线，
-     为了一个弹层加 600KB 的库并不可取）：
-       · CSS `perspective` + `rotateX` 做出俯视倾斜的「桌面」观感 ⇒ 是 3D 平面，不是假透视；
-       · 节点 = **头像球**（圆形裁切 + 球面高光 + 地面投影），有立绘的用立绘，没有的用首字；
-       · 连线在球体下层（SVG），**关系名贴在连线靠上的一端** —— 这是作者点名的要求；
-       · 整个舞台可拖动平移、滚轮缩放；**单个头像球可拖拽移动**，连线与标签实时跟随。
-     ──────────────────────────────────────────────────────────────────────
-     ⚠ 拖拽必须用 pointer 事件 + setPointerCapture：
-       鼠标、触屏、触控笔一套代码；否则手机上拖不动（touch-action:none 已加）。
-     ⚠ 坐标系统一用「设计坐标」980×640，再由 stage 尺寸缩放换算成像素 ——
-       这样窗口大小变化、缩放、拖拽都不会错位，且与 `_layout()` 的自检坐标一致。
-     ⚠ 绝对不许写裸 document（见上面 RDOC 的注释）。 */
-  /* ══════════════════════════════════════════════════════════════════════
-     ★★★ 2026-11-16 23:5x：关系网改成 **3D 平面**（作者原话）
-       「我要你做成3d的那种啊，就是两个头像，连在一起，线的上端就写关系啊。
-         任何可以拖拽，移动」「3d平面的」
-     ──────────────────────────────────────────────────────────────────────
-     做法（刻意**不引 three.js**：热更只有 13 个脚本、没有构建管线，
-     为了一个弹层加 600KB 的库不可取）：
-       · CSS perspective + rotateX  做出俯视倾斜的「桌面」⇒ 是 3D 平面，不是贴图透视；
-       · 节点 = **头像球**（圆形裁切 + 球面高光 + 投影），有立绘用立绘，没有的用首字；
-       · 连线画在球体下层（SVG，带一点弧度），**关系名贴在连线靠上的一端**；
-       · 整个舞台可拖动平移、滚轮缩放；**单个头像球可拖拽**，连线与标签实时跟随。
-     ──────────────────────────────────────────────────────────────────────
-     ⚠ 拖拽用 pointer 事件 + setPointerCapture：鼠标/触屏/触控笔一套代码。
-     ⚠ 坐标一律用「设计坐标 980×640」，渲染时换算成百分比 ⇒
-       窗口缩放、拖拽、3D 倾斜都不会错位，且与 _layout() 的自检坐标一致。
-     ⚠ 绝对不许写裸 document。
-     ⚠ **渲染只有一份实现**：buildHTML() 产出字符串（测试钩子 _svgFor 直接用它），
-       mountScene() 把它变成 DOM 并挂拖拽。两条路不允许各写一套。 */
-  /* ⚠ STAGE_W / STAGE_H 已在上面（放射布局那一段）声明，这里不许再声明一次 ——
-     同一个量两份声明，谁读到哪份就看声明顺序，迟早出事。 */
+  
 
-  /* 拖拽后的位置：首次打开从 layout() 拷一份，之后只改这里。
-     key = 'id' 或 'id#篇章'（跨篇副本）。 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+  
+
   var DRAG_POS = null;
-  /* ★★ 2026-11-18 16:05：缓存必须带**模式指纹**。
-     ⛔ 这是「切完模式再打开关系网还是旧的那一套」的根因：
-        DRAG_POS 一旦生成就不再重算，纯爱局里开过一次，切到牛头再开，
-        坐标表里还是那 28 个（五个苦主没有位置，balls 渲染时被 nodeVisible 挡掉，
-        等于少画了人却还占着弧段）。反过来牛头→纯爱更糟：苦主位置残留。
-     ⇒ 记住生成时是哪个模式，模式一变就整份重算。 */
+  
+
+
+
+
+
   var DRAG_POS_MODE = null;
   function basePos() {
     var _nowMode = relNiu() ? 'niu' : 'jun';
@@ -38203,12 +38249,12 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
   }
   function resetPos() { DRAG_POS = null; DRAG_POS_MODE = null; }
 
-  /* 关系名标签的位置。
-     ★★ 作者原话：「这个关系不能写在线的中间吗，贴这么近主角的球」
-     —— 原来是 t=0.30（从上端往中点收 30%），视觉上紧贴「你」那颗球。
-     现在放**线正中**。以这一版为准（早先「写在线上端」那版已作废）。
-     ⚠ 线是弯的（二次贝塞尔），不能简单取 p/q 的中点，否则标签飘在线旁边：
-       二次贝塞尔 B(0.5) = 0.25·P0 + 0.5·C + 0.25·P1，C 由 arcCtl 统一给。 */
+  
+
+
+
+
+
   function labelAt(p, q) {
     var c = arcCtl(p, q);
     return { x: 0.25 * p.x + 0.5 * c.x + 0.25 * q.x,
@@ -38228,11 +38274,11 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     return near;
   }
   function arcCN(arc) { return arc === '村' ? '夏日乡间' : arc === '公寓' ? '幸福公寓' : '神社 · 神域'; }
-  /* 头像 URL：优先走 10-core 自己的统一入口 thStandingUrl（立绘池 → 覆盖 → 新图 → 旧图）。
-     ⚠ 不读 21-avatar 的 CHAR_IMAGES —— 那是另一个文件的私有表，在 iframe 里才有。
-     ⚠ 必须有三级兜底：thStandingUrl 不存在（单独切片跑测试时就是这样）/ 抛异常 /
-       返回空串时，退回 CHAR_STANDINGS，再退回 NEW_ART_STANDINGS。
-       少了兜底 ⇒ 整个关系网一个头像都没有（就是「退回首字」那种退化）。 */
+  
+
+
+
+
   function avatarOf(id, name) {
     if (id === 'user') return '';
     var u = '';
@@ -38253,8 +38299,8 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     var near = nearSet(sel);
     var h = [];
 
-    /* 篇章铭牌：放在各自弧段的**中段外侧**，别压在球上。
-       半径比最外圈再远一点；铭牌跟着弧段走，所以「哪一片是谁」一眼就看得出。 */
+    
+
     var _SECT = arcSectors();
     ARC_ORDER.forEach(function (arc) {
       var sec = _SECT[arc];
@@ -38276,10 +38322,10 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       if (!edgeVisible(e)) return;
       var p = pos[e[0]], q = pos[e[1]];
       if (!p || !q) return;
-      /* ★★ 选中某人 ⇒ 只画「他和『你』」这一条线。
-         因为他以外的人**都没渲染**（球没了），连到空处的线毫无意义 ——
-         上一版就是这样：只剩两个球，却有一根线从「她」伸到画布外的空气里。
-         他本人的其他关系不丢，全在右侧栏逐条列着（含关系名和对谁）。 */
+      
+
+
+
       if (sel && !(e[0] === 'user' && e[1] === sel) && !(e[1] === 'user' && e[0] === sel)) return;
       var on = !!sel;
       h.push('<path data-rnwire="' + esc(e[0]) + '|' + esc(e[1]) + '" class="rn-wire'
@@ -38287,10 +38333,10 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     });
     h.push('</svg>');
 
-    /* ★★ 关系名：不选中 ⇒ 一个都不画；选中 ⇒ 只画「他和『你』」这一条。
-       作者原话：「就只要一个关系显示就行了，多余的显示在右边」。
-       以前这里是 EDGES 全量画，三十来个名字糊在中间、层层叠在一起，谁也看不清。
-       同一个人的其余关系（夫妻 / 母子 …）全在右侧栏列出来，一条都不丢。 */
+    
+
+
+
     if (sel) {
       EDGES.forEach(function (e) {
         if (!edgeVisible(e)) return;
@@ -38310,13 +38356,13 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       var id = key.split('#')[0];
       var n = findNode(id);
       if (!n) return;
-      /* ★ 2026-11-18：模式过滤。纯爱模式下苦主连球都不出 ——
-         pos 由 layout() 按可见节点算，正常不会有它们的 key；
-         这一句是**双保险**（DRAG_POS 缓存里可能残留旧坐标）。 */
+      
+
+
       if (!nodeVisible(n)) return;
-      /* ★★ 选中某人 ⇒ 别人**不渲染**（不是 is-dim 半透明）。
-         作者原话：「选择了某人之后其他人会消失，这样子清晰明朗，不然太多了看不清」。
-         只留被选中的人和「你」——「你」永远在，因为所有关系都是相对你而言的。 */
+      
+
+
       if (sel && id !== sel && id !== 'user') return;
       var url = avatarOf(id, n.name);
       var cls = 'rn-sphere' + (id === 'user' ? ' is-user' : '')
@@ -38327,17 +38373,17 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       if (url) {
         h.push('<img src="' + esc(url) + '" alt="' + esc(n.name) + '" draggable="false"'
           + ' onerror="(function(t){t.style.display=\'none\';var p=t.parentNode;'
-          /* ★ 用 p.ownerDocument 而不是裸 document：这段字符串最终插进 RDOC()（顶层）里，
-             但写在源码里的裸 document 谁读都得猜一次是哪个窗口 —— 明确写出来。 */
+          
+
           + 'var d=p.querySelector(\'.rn-ini\');if(!d){d=p.ownerDocument.createElement(\'div\');d.className=\'rn-ini\';'
           + 'd.textContent=\'' + esc(id === 'user' ? '你' : String(n.name).slice(0, 1)).replace(/'/g, "\\'") + '\';p.appendChild(d);}})(this)">');
       } else {
         h.push('<div class="rn-ini">' + esc(id === 'user' ? '你' : String(n.name).slice(0, 1)) + '</div>');
       }
       h.push('</div>');
-      /* ★★ 「你」不画名字行：球心里已经写着一个「你」了，下面再挂一行就是同一个字
-         叠两层（作者原话：「球里已经是你了，为什么还要写个你在下面挡着」）。
-         其他人照旧画名字。 */
+      
+
+
       if (id !== 'user') h.push('<div class="rn-cap">' + esc(n.name) + '</div>');
       h.push('</div>');
     });
@@ -38346,9 +38392,9 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
   }
 
   /* 带一点弧度的连线：直线太硬，两球之间弯一点更像立体空间里的缆线 */
-  /* 连线 + 标签的唯一几何来源。
-     弯度控制点只在这里算一次：curveD（画线）和 labelAt（放关系名）都调它。
-     分成两份写 = 同一个量两套算法，改一处必漏一处（标签会飘到线外）。 */
+  
+
+
   function arcCtl(p, q) {
     var mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
     var dx = q.x - p.x, dy = q.y - p.y;
@@ -38423,7 +38469,7 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       });
     });
 
-    /* 舞台级：空白处拖动 = 平移；滚轮 = 缩放。两者都只改 .rn-layer 的 transform。 */
+     
     var panX = 0, panY = 0, zoom = 1, tilt = 16;
     function applyTf() {
       layer.style.transform = 'rotateX(' + tilt + 'deg) translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
@@ -38475,15 +38521,15 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     }
     var n = findNode(id);
     if (!n) return '<h4>未找到</h4>';
-    /* ★ 2026-11-18：当前模式下不存在的节点（纯爱局的苦主）不给详情 ——
-       否则从角色菜单带 focus 打开时，会显示一个「本局根本没有的人」。 */
+    
+
     if (!nodeVisible(n)) {
       return '<h4>' + esc(n.name) + '</h4><div class="rn-v">这个人在当前模式下不存在。' +
         '（纯爱局没有苦主，切到牛头模式才会出现。）</div>';
     }
-    /* ★ 这里就是作者说的「多余的显示在右边」：
-       图上只留该人自己的关系名，**其余全部逐条列在这一栏**，一条都不丢。
-       每条写成「关系名：对方」，并且把对方的名字点得出来 —— 侧栏是唯一能看全的地方。 */
+    
+
+
     var rows = [];
     EDGES.forEach(function (e) {
       if (!edgeVisible(e)) return;
@@ -38494,10 +38540,10 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       rows.push('<div class="rn-link"><b>' + esc(e[2]) + '</b>'
         + '<span class="rn-link-to">→ ' + esc(label) + '</span></div>');
     });
-    /* ★ 2026-11-18 16:05：详情文案按当前「纯爱 / 牛头」模式取。
-       ⛔ 模式判据走 relNiu()（全模块唯一一份），不再就地重写一遍 ——
-          原来这里自己读了一次 __thGameModeNow，和别处各写一套，
-          正是「同一个量两套算法」的典型；切模式后只改一处，另一处还是旧的。 */
+    
+
+
+
     var _niu = relNiu();
     var _role = (_niu && n.roleNiu) ? n.roleNiu : n.role;
     var _toUser = (_niu && n.toUserNiu) ? n.toUserNiu : n.toUser;
@@ -38539,8 +38585,8 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
           }
         }
       }
-      /* ★ 2026-11-18：纯爱局里点一个苦主（角色菜单带过来的 focus）⇒ 不定位，
-         退回总图。否则会定位到一个不存在的球，界面空一半。 */
+      
+
       focus = (hit && nodeVisible(hit)) ? hit.id : '';
     }
     closeRelNet();
@@ -38559,14 +38605,14 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       '<div class="th-relnet-hint"><b>拖头像球可移动</b>·<b>拖空白处平移</b>·<b>滚轮缩放</b>' +
       '<span class="rn-acts"><button type="button" class="rn-act" data-rnact="reset">复位</button>' +
       '<button type="button" class="rn-act" data-rnact="flat">摆平</button></span></div></div>';
-    /* ⛔ 挂载点 = **游戏壳**，不是 body。
-       作者的硬要求：「只在游戏界面内显示」。挂 body 时它铺的是浏览器视口，
-       手机端比壳宽一圈 ⇒ 球和侧栏超出屏幕；全屏弹窗时还会被容器压住。
-       壳在就挂壳（absolute + inset:0 跟壳同生共死）；壳不在才退回 body（文字版兜底，
-       那时加 is-fixed 让 position:fixed 生效，否则 absolute 会缩成 0 高）。 */
+    
+
+
+
+
     var _shell0 = null;
     try { _shell0 = _rd.querySelector('#th-gal-shell-root'); } catch (eSh0) { _shell0 = null; }
-    /* ★ 2026-11-25：文字版会把壳删掉 / 藏在别的 document。抓到隐藏壳就 absolute inset:0 ⇒ 屏幕外。 */
+     
     var _shellOk = false;
     if (_shell0) {
       try {
@@ -38601,10 +38647,10 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       /* 换选中的人：只重建场景（结构变了），但保留已拖动过的位置 */
       scene = mountScene(stage, id, pick);
     }
-    /* ★★ 点球 = 选中；再点同一个人 = 退回总图。
-       作者原话：「选择了某人之后其他人会消失……然后再点击一下这个人就退出到总图」。
-       这个判断放在**外面**：mountScene 只负责把 id 传回来，
-       它不该知道「同一个 id 算不算取消」这种业务规则。 */
+    
+
+
+
     function pick(id) {
       paint(id && id === cur ? '' : id);
     }
@@ -38640,16 +38686,16 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
   var API = { open: open, close: closeRelNet, nodes: NODES, edges: EDGES, ver: REL_VER,
       /* ★ 2026-11-18：把模式判据也导出去，测试与外部入口用同一份，不许各写一套 */
       isNiu: relNiu, nodeVisible: nodeVisible, visNodes: visNodes,
-    /* 自检钩子：给 _t_relnet.mjs 验布局/详情用，界面本身不读它们。
-       ⚠ _svgFor 名字保留（老测试在用），但现在返回的是 **HTML 片段**（3D 版），
-         不再是 SVG —— 断言要按 data-rn / rn-sphere / rn-rel 来认。 */
+    
+
+
     _svgFor: function (sel) { return buildHTML(sel || ''); },
     _sideFor: sideFor, _layout: layout, _reset: resetPos,
-    /* 给截图/自检用：把整份 CSS 交给调用方（它会往传进来的 doc 上挂一个 <style>）。
-       外面自己从源码抠样式字符串迟早对不上（改一个换行就散架）。 */
+    
+
     _injectStyle: ensureStyle,
-    /* ★ 放射布局的自检钩子：测试要验「真的是四面八方」「真的不重叠」，
-       就必须能拿到中心、半径、容量公式、弧段 —— 不许测试自己抄一份常量。 */
+    
+
     _geo: function () {
       return { cx: CX, cy: CY, r0: R0, rStep: RSTEP, sy: SY, minD: MIN_D,
         w: STAGE_W, h: STAGE_H, sectors: arcSectors(), order: ARC_ORDER.slice(),
@@ -38658,18 +38704,18 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
   try { window.__TH_RELNET__ = API; } catch (eW) {}
   try { if (window.top) window.top.__TH_RELNET__ = API; } catch (eT) {}
 
-  /* ══ ★ 2026-11-16 22:29：「点击没反应」的最终修法 —— RDOC 委托 ════════
-     ⛔ 真凶是 document 用错：脚本跑在 iframe，UI 和按钮在 window.top（HOST）。
-        · open() 拿裸 document 建弹层 ⇒ 塞进 iframe 那个空文档，玩家看不见；
-        · 委托挂 iframe 的 document ⇒ top 里的按钮点击永远收不到。
-        上面已把 open/close/ensureStyle 全改走 RDOC()，这里委托也挂 RDOC()。
+  
 
-     委托只负责**功能页那颗按钮**（data-th-relnet）：它的绑定写在
-     thBuildHudPanel() 里，受 `host.__thBuilt` 一次性构建守卫影响，
-     老页面热更新后拿不到绑定，所以必须用委托兜住。
-     角色菜单那颗（data-cm="relnet"）**故意不进委托** —— 它每次打开菜单都
-     重新 innerHTML + 重新绑 onclick（能正确取到 self.current.name 做焦点定位），
-     本来就不会失效；交给委托反而拿不到当前角色（那是闭包值，全局读不到）。 */
+
+
+
+
+
+
+
+
+
+
   try {
     (function bindRelnetDelegation() {
       function onClick(e) {
@@ -38682,10 +38728,10 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
           try { if (typeof showToast === 'function') showToast('关系网打不开：' + ((eOpen && eOpen.message) || '未知'), 3200); } catch (eT2) {}
         }
       }
-      /* ⛔ 委托必须挂在 **UI 所在的 document**（RDOC），不是脚本自己的 document。
-         iframe 场景下按钮在 top 文档里，挂在 iframe 文档上永远收不到点击 ——
-         这正是「脚本明明更新了、按钮点了没反应」的最后一层原因。
-         三个候选全挂（去重），任一成功即可。 */
+      
+
+
+
       var seenDocs = [];
       function addTo(d) {
         if (!d || !d.addEventListener) return;
@@ -38858,21 +38904,21 @@ try {
 
 
 
-/* ══════════════════════════════════════════════════════════════════════
-   夏日狂想曲 · 五层场景 + 点击出立绘（测试卡）
-   ──────────────────────────────────────────────────────────────────────
-   原著实测：
-     底层  img/parallaxes/Morning.png（模糊稻田，全室内共用，永不切换）
-     上层  房间 = map_<房间> @(0,0) + 细节件 @(38,7) + 前景件（高位 ID）
-     角色  D <房间>_<人> 小图 @固定坐标，2 帧往复 = 呼吸（1.17 秒一步）
-     点击  PictureCallCommon：矩形 + alpha 掩码（透明像素不算点中）
-   ──────────────────────────────────────────────────────────────────────
-   本卡的做法（按作者要求简化）：
-     · 场景里点人 → 浮出大立绘（3 帧呼吸）
-     · 点大立绘 → 打开「查看」弹层（复用卡里 CharMenu.info / Sheet）
-     · 不再做原著那种道具/门/电视交互按钮
-     · 谁在场 = 读变量「主要角色列表」的 地点 / 在场状态；没有变量就写一份种子名单
-   ══════════════════════════════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (function () {
   var BASE = "https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/kxq-assets/537b5fe61adfe13517209f273c3117fe55585af6/";
   var CW = 816, CH = 624;
@@ -39066,8 +39112,8 @@ try {
   }
 
   /* ── 谁在场：变量优先，没变量就用种子名单 ── */
-  /* ★ 架空篇章：直接把「主要角色列表」整体替换成夏日四人 —— 不合并，
-     否则乡村篇那七位会一直留在变量里，切换立绘/人物页/关系网全串味。 */
+  
+
   function kxqReplaceChars() {
     var mvu = null;
     try { mvu = findMvuGlobal(); } catch (e0) {}
@@ -39104,9 +39150,9 @@ try {
     var loc = '';
     try { loc = String(((kxqSD() || {}).主角信息 || {}).地点 || ''); } catch (e0) {}
     if (!loc) return;
-    /* ★ 2026-12-03（作者：别用 enum，旧存档会不兼容）：
-       不再把「不认识的地点」回写成姑姑家·客厅。只把明确认得的老地名做别名翻译，
-       认不出来的一律原样保留 —— 旧存档写什么就还是什么。 */
+    
+
+
     if (kxqIsSummerPlace(loc)) return;
     var canon = '';
     if (/春日大平家|西村太郎家|吉川大田家|山上左寻家|大平家/.test(loc)) {
@@ -39164,8 +39210,8 @@ try {
   }
   function inRoom(row, key) {
     if (!row) return false;
-    /* ★ 只按「地点」判定 —— 不能再看在场状态：syncPresence 会写它，
-       再用它判人就死锁了（人一被标 false 就永远回不来） */
+    
+
     var loc = String(row.地点 || '');
     if (!loc) return false;
     var p = ROOM_PAT[key];
@@ -39245,7 +39291,7 @@ try {
         moveTo(sp.getAttribute('data-kxq-room'));
       });
     }
-    /* ★ 按壳实际可用区算图宽：宽=壳宽92%，但不能让图高（宽*139/115）超过壳高-标题 */
+     
     try {
       var body = node.querySelector('.kxq-bm-body');
       var sr = S.shell ? S.shell.getBoundingClientRect() : { width: (window.innerWidth || 900), height: (window.innerHeight || 700) };
@@ -39258,10 +39304,10 @@ try {
     try { if (typeof thMapClose === 'function') thMapClose(); } catch (eMC) {}
   }
 
-  /* ── 动画插图：三阶段（前夕 / 插入 / 射精），由正文标签驱动 ──
-     做爱-前夕 → 静止第 0 帧
-     做爱-插入 → 0..13 帧循环，速度可调
-     做爱-射精 → 14..19 帧播一次，停在最后一帧 */
+  
+
+
+
   function ensureAnimNode() {
     if (!S.shell) return null;
     var doc = dOf(S.shell);
@@ -39298,8 +39344,8 @@ try {
     return '速度 ' + t + '×';
   }
 
-  /* ★ 每个角色一套 HCG：按 角色+姿势 取，没有就用默认姿势
-     ★ 非阶段动作（口交/乳交/后入/授乳/手交/臀部）走事件CG，整组循环 */
+  
+
   function animCfgFor(who, pose, phase) {
     if (phase === 'loop') {
       var a = ACTS[who + '|' + pose];
@@ -39463,7 +39509,7 @@ try {
       if (!_sel._done) { stage.style.display = 'none'; _sel.style.display = 'flex'; }
     } catch (eSel) {}
   }
-  /* 图片按 cover 铺满，热区跟着渲染后的图算（百分比是原图的：x 9~39%，y 45/56.5/68%，高 9%） */
+   
   function kxqTitleLayout(stage) {
     try {
       var img = stage.querySelector('img');
@@ -39504,11 +39550,11 @@ try {
     } catch (e0) {}
   }
 
-  /* ★ 村子大地图：完全照抄原著 CE136（玄関ドア）的布局 ——
-     底图 map_genkanA 铺满 + miniMAP_* 小图节点，坐标就是 showPicture 的原值。
-     原著注册：pic8=山@246,61 / pic9=河原@352,139 / pic10=学校@148,112 /
-     pic11=家@246,151 / pic12=粗点心屋@346,213 / pic13=海@148,222。
-     「Go out」按钮原著放 @580,240 —— 家里是出不去的，这里不放。 */
+  
+
+
+
+
   var VMAP = {
     nodes: [
       { n: '山上', img: 'kxq/hud/vmap/mini_mountain.webp', x: 246, y: 61, w: 138, h: 102 },
@@ -39574,7 +39620,7 @@ try {
     try { S.shell.classList.add('kxq-map-on'); } catch (eMO) {}
     node.removeAttribute('hidden');
   }
-  /* ★ 舞台 816×624 尽量占满壳 —— 只留关闭键那一圈，不再留 24px 边距，别再「显示过小」 */
+   
   function layoutVmap(node) {
     try {
       var st = node.querySelector('.kxq-vmap-stage');
@@ -39649,8 +39695,8 @@ try {
       });
 
     }
-    /* ★ 立绘源图本身是「上半身」，65% 处有一条弧形裁边。
-       把它对齐到对话框顶边，裁边就藏进框后面，看起来就是人站在框后。 */
+    
+
     try {
       var vh = window.innerHeight || 700;
       var shellH = vh;
@@ -40043,7 +40089,7 @@ try {
       return;
     }
     try { kxqTitleSkin(shell); } catch (eTS) {}
-    /* ★ 读档：data-scene 还停在「开场白」时，按变量里的地点把场景接上（含村子） */
+     
     try {
       var _sc0 = String(shell.getAttribute('data-scene') || '');
       if (!_sc0 || _sc0 === '开场白') {
@@ -40102,8 +40148,8 @@ try {
       } else if (_tt) { try { delete window.__KXQ_TEST_TITLE__; } catch (eDel) {} }
     } catch (eTT) {}
     var scene = shell.getAttribute('data-scene') || '';
-    /* ★ 活场景优先：山上/公园/商店/海边本身有可交互房间图，先走房间画布；
-       只有 roomOf 认不出、且确实在 KXQ_OUTDOOR 里的背景名才走 renderOutdoor。 */
+    
+
     var key = roomOf(scene);
     if (!key) {
       var _isOut = false;
@@ -40126,14 +40172,14 @@ try {
       shell.classList.toggle('kxq-dlg-open', !!_open);
     } catch (eDlg) {}
     try {
-      /* ★ 按「当前这一页」判，不按整条正文：翻到有 做爱-* 的那一页才触发，跟剧情连携移动一个道理 */
+       
       var _pg = '';
       try {
         var _dr = (typeof DialogueReader !== 'undefined') ? DialogueReader : null;
         if (_dr && _dr.pages && _dr.pages.length) _pg = String(_dr.pages[_dr.currentIndex] || '');
       } catch (ePg) {}
-      /* ★ 卡的正文管线会吃掉 <插图> 开标签（变成 HTML 标签），页面上常常只剩「结衣｜做爱-插入」。
-         所以不依赖包裹标签：直接找「角色｜动作」。 */
+      
+
       var _who = '', _act = '';
       var _m1 = /(结衣|莉音|美雪|镜|灯里|凉花|雫|美月)[s]*[｜|][s]*(做爱[1-3]?(?:[－-](?:前夕|插入|射精))?|口交|乳交|后入|授乳|手交|臀部)/.exec(_pg);
       if (_m1) {
@@ -40172,8 +40218,8 @@ try {
       var _lbs = shell.querySelectorAll('[class*=scene-label]');
       for (var _lb = 0; _lb < _lbs.length; _lb++) _lbs[_lb].style.setProperty('display', 'none', 'important');
     } catch (eLB) {}
-    /* ★ 粉色地点UI/小地图 JS 强制兜底：CSS 钉不住的（跨 document / 后注入样式），每轮 sync 硬关。
-       状态卡只留信息行，minimap / 分支屏 / 地点胶囊一律不给露脸。 */
+    
+
     try {
       var _kills = ['#th-gal-minimap', '.th-gal-mapmodal', '.th-gal-branch-cards', '.th-gal-season-cards', '.th-gal-btn-map', '.th-gal-btn-arc', '[data-th-relnet]', '[data-cm="relnet"]', '[class*=scene-label]', '[data-ts-loc]', '.ts-line0'];
       var _docs2 = [shell.ownerDocument || document];
@@ -40235,8 +40281,8 @@ if(!kxqGame){
     var _isKxqLoc = (_loc0 === '开场白');
     for (var _q in LOC_OF) { if (LOC_OF[_q] === _loc0) { _isKxqLoc = true; break; } }
     if (!_isKxqLoc) { for (var _qo = 0; _qo < KXQ_OUTDOOR.length; _qo++) { if (KXQ_OUTDOOR[_qo].n === _loc0) { _isKxqLoc = true; break; } } }
-    /* ★ 2026-12-03：不再把不认识的地点回写成客厅（enum 会干掉旧存档）。
-       认不出的地点原样保留，场景能按别名/背景兜就兜，兜不了就维持上一张图。 */
+    
+
   } catch (eLocFix) {}
   try { injectCss(getDoc()); } catch (eCSS) {}
   try { if (window.document && window.document !== getDoc()) injectCss(window.document); } catch (eCSS2) {}
@@ -40267,7 +40313,7 @@ if(!kxqGame){
           _sheets[BASE + _st.p] = { cols: _st.cols, rows: _st.rows, frames: _st.frames, fw: _st.fw, fh: _st.fh, ms: 200 };
         }
       }
-      /* ★ 2026-12-01：事件 CG（口交/乳交/授乳/自慰…）也当雪碧图播，池里才能用 SHEET: */
+       
       for (var _ak in ACTS) {
         var _as = ACTS[_ak];
         if (_as && _as.p) _sheets[BASE + _as.p] = { cols: _as.cols, rows: _as.rows, frames: _as.frames, fw: _as.fw, fh: _as.fh, ms: 200 };
@@ -40361,14 +40407,14 @@ if(!kxqGame){
       window.__KXQ_GALLERY_URLS = _galleryUrls;
       /* ★ 2026-12-04：春日版插图查看器数据。只收春日女角，苦主剪影不进图鉴。 */
       try {
-        var _sprOrder = ['白坂结奈','藤宫紫苑','西村百花','山上椿芽','春日久美子','春日葵','神代凛音','朝仓茜野','水野千晴','神谷奈绪','桃崎千鹤','吉川美穗','春日静奈','香本千玲','月读澪','斋宫若叶'];
+        var _sprOrder = ['白坂结奈','藤宫紫苑','西村百花','山上椿芽','春日久美子','春日葵','神代凛音','朝仓茜野','水野千晴','神谷奈绪','桃崎千鹤','吉川美穗','春日静奈','香本千玲','月读澪','斋宫若叶','白蔵主','御神木之灵',"月读铃","黑川纱纪","花守千夏","朝仓日和"];
         var _sprGallery = {};
         for (var _sgi = 0; _sgi < _sprOrder.length; _sgi++) {
           var _sgn = _sprOrder[_sgi];
           var _sga = CHAR_STANDINGS_MULTI[_sgn];
           if (_sga && _sga.length) {
             _sprGallery[_sgn] = { '便服': _sga[0] };
-            if (_sga[1]) _sprGallery[_sgn]['泳装'] = _sga[1];
+            for (var pi=1; pi<_sga.length; pi++) if (_sga[pi]) _sprGallery[_sgn]['便服 '+(pi+1)] = _sga[pi];
           } else if (CHAR_STANDINGS[_sgn]) {
             _sprGallery[_sgn] = { '便服': CHAR_STANDINGS[_sgn] };
           }
@@ -40377,8 +40423,8 @@ if(!kxqGame){
         if (window.top && window.top !== window) window.top.__SPR_GALLERY_URLS = _sprGallery;
         if (window.parent && window.parent !== window) window.parent.__SPR_GALLERY_URLS = _sprGallery;
       } catch (eSprGallery) {}
-      /* __KXQ_HALF_FIX__ 2026-12-04：原作图床的「半脱」合成把表情层眼睛叠重了（脸上/胸口多出眼睛）。
-         这里用 kxq/actor/<角色>/nude_a0 的干净脸，裁脸区盖到 bra_a0 的服装身体上，重新合成。 */
+      
+
       try {
         var _halfFix = {
     '结衣': 'data:image/webp;base64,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',
