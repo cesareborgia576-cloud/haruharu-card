@@ -27,15 +27,19 @@ var kxqRoute=(function route(H){
  // Only look at data belonging to the current chat. A blank title has schema defaults, not a selected story.
  function read(){
    let c={};try{c=H.SillyTavern.getContext()}catch(_){}
-   const ch=(c.characters||[])[c.characterId]||{}, id=c.chatId||c.chat_metadata?.chat_id||ch.chat||'';
-   const key=id?'KXQ.work.1/'+JSON.stringify([ch.avatar||c.characterId||'',id]):'';
+   const ch=(c.characters||[])[c.characterId]||{}, id=c.chatId||(typeof c.getCurrentChatId==='function'&&c.getCurrentChatId())||c.chatMetadata?.chat_id||c.chat_metadata?.chat_id||ch.chat||'';
+   const effId=id||((ch.avatar||c.characterId!==undefined)?'__pending__':'');
+   const key=effId?'KXQ.work.1/'+JSON.stringify([ch.avatar||c.characterId||'',effId]):'';
    const a=c.chat||[], last=a[a.length-1], first=a[0]?.mes||'';
+   const isBlankZero=a.length<=1&&(!a.length||/【开局(?:\s*[·・][^】]*)?】|请在标题界面/.test(first));
+   const startDone=!!(c.chatMetadata?.variables?.thStartDone||c.chat_metadata?.variables?.thStartDone);
    let chosen='',saved='';
-   try{if(key)chosen=H.localStorage.getItem(key)}catch(_){}
+   try{if(key)chosen=H.localStorage.getItem(key)||''}catch(_){}
+   if(!chosen&&H.__kxqMemChoice&&H.__kxqMemChoice.key===key)chosen=H.__kxqMemChoice.work||'';
    function story(v){
      const sd=v?.stat_data;if(!sd)return '';
      const list=sd.主要角色列表||{}, arc=sd.全局?.当前篇章, loc=sd.主角信息?.地点;
-     if(a.length<=1&&(!loc||loc==='开场白')&&/【开局\s*·|请在标题界面/.test(first))return '';if(list.结衣||list.莉音||list.美雪||/^(姑姑家·|莉音的房间|结衣的房间)/.test(loc))return 'summer';
+     if(a.length<=1&&(!loc||loc==='开场白')&&/【开局(?:\s*[·・][^】]*)?】|请在标题界面/.test(first))return '';if(list.结衣||list.莉音||list.美雪||/^(姑姑家·|莉音的房间|结衣的房间)/.test(loc))return 'summer';
      if(list.白坂结奈||list.神代凛音||list.神谷奈绪)return 'spring';
      if(a.length>1||loc&&loc!=='开场白'){
        if(arc==='夏日乡间'&&sd.全局?.作品模式==='原作'||arc==='村子')return 'summer';
@@ -44,12 +48,32 @@ var kxqRoute=(function route(H){
      }
      return ''
    }
-   const v=last?.variables;
-   saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
-   if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
-   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
+   function savedProgress(){
+ const played=a.some((m,i)=>i>0&&m&&!m.is_system&&!m.is_user&&m.role!=='user'&&String(m.mes||'').trim());
+ const cv=c.chatMetadata?.variables||c.chat_metadata?.variables;
+ if(!a.length||isBlankZero&&!startDone)return {};
+ function accept(v){
+   const s=v?.stat_data,place=String(s?.主角信息?.地点||'').trim();
+   if(!s||!s.全局||!place||place==='开场白'||place==='未知地点')return;
+   const work=story(v);if(work)return {saved:work,snapshot:s};
+ }
+ for(let n=a.length-1,nai=0;n>=0&&nai<8;n--){
+   const m=a[n];if(!m||m.is_user||m.is_system||m.role==='user')continue;
+   nai++;const v=m.variables,slot=m.swipe_id??0;
+   const hit=accept(Array.isArray(v)?v[slot]:v);
+   if(hit)return {...hit,played};
+ }
+ return { ...accept(cv),played };
+}
+   const progress=savedProgress();
+if(!(isBlankZero&&!startDone)){
+     const v=last?.variables;
+     saved=progress.saved||story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
+     if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
+     if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
+   }
    const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
-   return {key,saved,work};
+   return {key,saved,work,progress:progress.snapshot,resume:!!saved&&!!(progress.snapshot||progress.played||startDone)};
  }
  function get(mode){
    const state=read();
@@ -64,8 +88,10 @@ var kxqRoute=(function route(H){
    return w||(mode!=='text'&&H.__kxqActiveGame==='summer'?'summer':'spring')
  }
  function remember(w){
-   const r=read();if(!r.key||r.saved&&r.saved!==w)return false;
-   try{H.localStorage.setItem(r.key,w);H.localStorage.setItem('SPR_OPEN_VER',w);H.localStorage.setItem('SPR_CONTENT_MODE',w);return true}catch(_){return false}
+   const r=read();if(r.saved&&r.saved!==w)return false;
+   try{H.__kxqMemChoice={key:r.key||'',work:w};}catch(_){}
+   try{if(r.key)H.localStorage.setItem(r.key,w);H.localStorage.setItem('SPR_OPEN_VER',w);H.localStorage.setItem('SPR_CONTENT_MODE',w);}catch(_){}
+   return true;
  }
  function boot(work){
    try{H.sessionStorage.setItem('KXQ.reloadWork',JSON.stringify({key:read().key,work,until:Date.now()+180000}))}catch(_){}
@@ -331,6 +357,53 @@ var games=(function installGames(H,route){
   activate(first);
   return {activate,ready:k=>Array.from(modules.values()).some(m=>m.core&&m.work===k)}
 })(HOST,kxqRoute);
+function tryHealCoreScript(k){
+ try{
+   const TH=HOST.TavernHelper||window.TavernHelper||(window.parent&&window.parent.TavernHelper);
+   if(!TH||typeof TH.updateScriptTreesWith!=='function')return false;
+   const targetName=k==='spring'?'[共用] 核心v88·春日':'[共用] 核心v88';
+   let touched=false;
+   const p=TH.updateScriptTreesWith(function(trees){
+     (function walk(list){
+       (list||[]).forEach(function(item){
+         if(!item)return;
+         if(Array.isArray(item.scripts)){walk(item.scripts);return;}
+         if(String(item.name||'')===targetName&&!item.enabled){item.enabled=true;touched=true;}
+       });
+     })(trees);
+     return trees;
+   },{type:'character'});
+   if(p&&typeof p.catch==='function')p.catch(()=>{});
+   return touched;
+ }catch(_){return false;}
+}
+function ensureWaitBar(sel){
+ if(!sel)return null;
+ let bar=sel.querySelector('.kxq-load-prog');
+ if(!bar){
+   bar=getDoc().createElement('div');
+   bar.className='kxq-load-prog';
+   bar.style.cssText='position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(10,8,5,.78);backdrop-filter:blur(4px);padding:16px;box-sizing:border-box;';
+   bar.innerHTML='<div style="width:min(340px,90%);padding:18px 22px;border-radius:14px;border:1px solid rgba(226,184,87,.55);background:linear-gradient(160deg,rgba(32,25,16,.97),rgba(14,11,7,.98));box-shadow:0 18px 48px rgba(0,0,0,.72);text-align:center;color:#f6e6c2;font-family:system-ui,-apple-system,\'Noto Sans SC\',sans-serif;">'
+     +'<div data-lp-t style="font-size:14px;font-weight:700;letter-spacing:.06em;margin-bottom:6px;">正在准备作品引擎…</div>'
+     +'<div data-lp-s style="font-size:11.5px;color:rgba(222,205,172,.82);line-height:1.5;min-height:18px;"></div>'
+     +'<div style="margin:12px auto 0;width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;">'
+     +'<div data-lp-f style="height:100%;width:10%;border-radius:999px;background:linear-gradient(90deg,#c8a45c,#f2d590);transition:width .18s ease;"></div>'
+     +'</div></div>';
+   sel.appendChild(bar);
+ }
+ return bar;
+}
+function paintCardReady(sel){
+ if(!sel)return;
+ ['spring','summer'].forEach(function(k){
+   const sp=sel.querySelector('.kgA-card.'+k+' .kgA-foot span:first-child');
+   if(!sp)return;
+   const rdy=games.ready(k);
+   const want=rdy?(k==='spring'?'进入春日线':'进入夏日线'):(k==='spring'?'⏳ 正在加载春日引擎…':'⏳ 正在加载夏日引擎…');
+   if(sp.textContent!==want)sp.textContent=want;
+ });
+}
 async function choose(sel,k){
  if(switching||!['summer','spring'].includes(k))return;
  const state=kxqRoute.read(),active=HOST.__kxqActiveGame;
@@ -343,12 +416,36 @@ async function choose(sel,k){
    return
  }
  switching=true;
+ let waitBar=null;
  try {
-   // A late-loading script can register after the title. Stay on this page until it is ready.
-   for(let n=0;n<100&&!games.ready(k);n++)await new Promise(resolve=>setTimeout(resolve,50));
+   if(!games.ready(k)){
+     tryHealCoreScript(k);
+     waitBar=ensureWaitBar(sel);
+     const label=k==='spring'?'春日狂想曲':'夏日狂想曲';
+     const tEl=waitBar&&waitBar.querySelector('[data-lp-t]');
+     const sEl=waitBar&&waitBar.querySelector('[data-lp-s]');
+     const fEl=waitBar&&waitBar.querySelector('[data-lp-f]');
+     const MAX_N=400;
+     for(let n=0;n<MAX_N&&!games.ready(k);n++){
+       if(!sel.isConnected)return;
+       const pct=Math.min(95,Math.round(8+(n/MAX_N)*87));
+       const sec=(n*0.05).toFixed(1);
+       let hotSub='';
+       try{const hs=getDoc().getElementById('th-boot-sub');if(hs&&hs.textContent)hotSub=' · '+hs.textContent.trim();}catch(_){}
+       if(tEl)tEl.textContent='正在加载'+label+'核心引擎… '+pct+'%';
+       if(sEl)sEl.textContent='已等待 '+sec+'s'+hotSub;
+       if(fEl)fEl.style.width=pct+'%';
+       await new Promise(resolve=>setTimeout(resolve,50));
+     }
+     if(waitBar&&waitBar.parentNode){waitBar.remove();waitBar=null;}
+   }
    if(kxqRoute.read().key!==state.key||!sel.isConnected)return;
-   if(!games.ready(k)||!kxqRoute.remember(k)){
-     await kxqAsk(HOST,'作品还没准备好','请等待角色卡加载完成后再选择。');return
+   if(!games.ready(k)){
+     await kxqAsk(HOST,'作品还没准备好',(k==='spring'?'春日':'夏日')+'核心脚本尚未加载完成，请稍候再试或刷新网页。');return
+   }
+   if(!kxqRoute.remember(k)){
+     const sv=kxqRoute.read().saved;
+     await kxqAsk(HOST,'这份存档属于'+(sv==='summer'?'夏日':'春日')+'狂想曲','请新建聊天后再开始另一部作品，原存档会保留。');return
    }
    window.__kxqGameChosen=k;
    if(k!==active){
@@ -369,7 +466,10 @@ async function choose(sel,k){
      await new Promise(resolve=>setTimeout(resolve,30))
    }
    window.__kxqGameChosen='';
- }finally{switching=false}
+ }finally{
+   if(waitBar&&waitBar.parentNode)waitBar.remove();
+   switching=false;
+ }
 }
 
   function bind(sel) {
@@ -432,7 +532,17 @@ async function choose(sel,k){
       } else if (ts && !_seenTitleNode) {
         _seenTitleNode = ts;
       }
-      if (window.__kxqGameChosen || window.__kxqGameSelectDismissed) {
+      
+    if(cr.resume&&cr.saved===live&&ts&&!window.__kxqForceSelect){
+      const sh=ts.closest('#th-gal-shell-root');
+      if(!sh?.__explicitMenu&&!sh?.__summerMenu){
+        if(!ts.hidden){ts.hidden=true;ts.style.display='none';}
+        const overlay=d.querySelector('.'+OVERLAY_CLASS);if(overlay)overlay.remove();
+        return;
+      }
+    }
+
+if (window.__kxqGameChosen || window.__kxqGameSelectDismissed) {
         _revealTitle(d);
         return;
       }
@@ -450,12 +560,14 @@ async function choose(sel,k){
         return;
       }
       /* 遮罩挂壳根，不挂标题屏：标题重画不会把它洗掉，避免「盖上去→被洗→再盖上」的闪 */
-      if (d.querySelector('.' + OVERLAY_CLASS)) { _revealTitle(d); return; }
+      var _exSel = d.querySelector('.' + OVERLAY_CLASS);
+      if (_exSel) { paintCardReady(_exSel); _revealTitle(d); return; }
       ensureStyle(d);
       var sel = d.createElement('div');
       sel.className = OVERLAY_CLASS;
       sel.innerHTML = '<div class="kg-stage">' + htmlA() + '</div>';
       bind(sel);
+      paintCardReady(sel);
       (ts.parentNode || ts).appendChild(sel);
       _revealTitle(d);
       window.__kxqForceSelect = false;

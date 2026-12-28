@@ -36,7 +36,7 @@
   var ID = 'th-boot-mask';
   var STYLE_ID = 'th-boot-mask-style';
   var T0 = Date.now();
-  var HARD_MS = 12000;
+  var HARD_MS = 25000;
   var MIN_MS = 350;
   var timer = null;
   var hbTimer = null;
@@ -67,7 +67,7 @@
         w.setAttribute('data-t0', String(T0));
         w.setAttribute('data-hb', String(Date.now()));
         w.setAttribute('style',
-          'position:fixed;inset:0;width:100vw;height:100vh;margin:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;'
+          'position:fixed;inset:0;width:100vw;height:100vh;margin:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;'
           + 'background:rgba(10,8,5,.66);pointer-events:none;animation:thBootFade .22s ease-out;transition:opacity .2s ease;');
         w.innerHTML =
           '<div id="th-boot-box" style="pointer-events:auto;min-width:240px;max-width:82vw;padding:20px 26px;border-radius:14px;text-align:center;'
@@ -79,7 +79,10 @@
           + '<div id="th-boot-main" style="font-size:15px;font-weight:700;letter-spacing:.06em;color:#f6e6c2;'
           + 'font-family:system-ui,-apple-system,\'Microsoft YaHei\',\'Noto Sans SC\',sans-serif;">脚本加载中…</div>'
           + '<div id="th-boot-sub" style="margin-top:7px;font-size:11.5px;line-height:1.55;color:rgba(222,205,172,.78);'
-          + 'font-family:inherit;">正在初始化卡牌界面</div></div>';
+          + 'font-family:inherit;">正在初始化卡牌界面</div>'
+          + '<div style="margin:12px auto 0;width:220px;max-width:72vw;height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;">'
+          + '<div id="th-boot-bar" style="height:100%;width:8%;border-radius:999px;background:linear-gradient(90deg,#c8a45c,#f2d590);transition:width .22s ease;"></div>'
+          + '</div></div>';
         (d.body || d.documentElement).appendChild(w);
       } else {
         w.setAttribute('data-hb', String(Date.now()));
@@ -87,6 +90,33 @@
       var a = d.getElementById('th-boot-main'); if (a && main) a.textContent = main;
       var b = d.getElementById('th-boot-sub'); if (b && sub) b.textContent = sub;
     } catch (e) {}
+  }
+
+  function setProgress(pct, main, sub) {
+    if (closed) return;
+    try {
+      var d = topDoc(); if (!d) return;
+      var a = d.getElementById('th-boot-main'); if (a && main) a.textContent = main;
+      var b = d.getElementById('th-boot-sub'); if (b && sub) b.textContent = sub;
+      var bar = d.getElementById('th-boot-bar');
+      if (bar && typeof pct === 'number') bar.style.width = Math.max(6, Math.min(100, Math.round(pct))) + '%';
+    } catch (e) {}
+  }
+
+  function coreState() {
+    var hasSum = false, hasSpr = false;
+    try {
+      var tw = topWin();
+      var mods = tw && tw.__kxqGameModules;
+      if (mods && typeof mods.forEach === 'function') {
+        mods.forEach(function (m) {
+          if (!m || !m.core) return;
+          if (m.work === 'summer' || m.id === 2) hasSum = true;
+          if (m.work === 'spring' || m.id === 15) hasSpr = true;
+        });
+      }
+    } catch (e) {}
+    return { summer: hasSum, spring: hasSpr, count: (hasSum ? 1 : 0) + (hasSpr ? 1 : 0) };
   }
 
   function hide() {
@@ -126,8 +156,18 @@
         if (d.querySelector('.hb-tabs, #haru-status-host')) return true;
         if (d.getElementById('haru-txt-skin')) return true;
       } else {
-        if (d.getElementById('th-gal-shell-root')) return true;
-        if (d.querySelector('#th-gal-title-screen, #spr-open-mask, .kxq-open-wrap')) return true;
+        var cs = coreState();
+        var uiOk = !!(d.getElementById('th-gal-shell-root') || d.querySelector('#th-gal-title-screen, #spr-open-mask, .kxq-open-wrap'));
+        if (uiOk && cs.count >= 2) return true;
+        if (cs.count === 0) {
+          setProgress(22, '脚本加载中…', '正在初始化双核引擎 (0/2)…');
+        } else if (!cs.spring) {
+          setProgress(62, '脚本加载中…', '正在初始化双核引擎 (1/2 · 等待春日核心)…');
+        } else if (!cs.summer) {
+          setProgress(62, '脚本加载中…', '正在初始化双核引擎 (1/2 · 等待夏日核心)…');
+        } else {
+          setProgress(88, '脚本加载中…', '双核引擎已就绪 (2/2)，正在挂载界面…');
+        }
       }
     } catch (e0) {}
     if (Date.now() - T0 > HARD_MS) return true;
@@ -142,7 +182,7 @@
       if (bm && bm.getAttribute('data-owner') === 'hot-loader') { closed = true; return; }
       if (bm) bm.setAttribute('data-hb', String(Date.now()));
       if (Date.now() - T0 > HARD_MS) { hide(); return; }
-      if ((Date.now() - T0) >= MIN_MS && ready()) { hide(); return; }
+      if ((Date.now() - T0) >= MIN_MS && ready()) { setProgress(100, '加载完成', detectMode() === 'text' ? '界面已就绪' : '双核引擎已就绪 (2/2)'); hide(); return; }
       timer = setTimeout(tick, 180);
     } catch (e) { hide(); }
   }

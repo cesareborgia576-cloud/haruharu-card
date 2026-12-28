@@ -48,15 +48,19 @@ var kxqRoute=(function route(H){
  // Only look at data belonging to the current chat. A blank title has schema defaults, not a selected story.
  function read(){
    let c={};try{c=H.SillyTavern.getContext()}catch(_){}
-   const ch=(c.characters||[])[c.characterId]||{}, id=c.chatId||c.chat_metadata?.chat_id||ch.chat||'';
-   const key=id?'KXQ.work.1/'+JSON.stringify([ch.avatar||c.characterId||'',id]):'';
+   const ch=(c.characters||[])[c.characterId]||{}, id=c.chatId||(typeof c.getCurrentChatId==='function'&&c.getCurrentChatId())||c.chatMetadata?.chat_id||c.chat_metadata?.chat_id||ch.chat||'';
+   const effId=id||((ch.avatar||c.characterId!==undefined)?'__pending__':'');
+   const key=effId?'KXQ.work.1/'+JSON.stringify([ch.avatar||c.characterId||'',effId]):'';
    const a=c.chat||[], last=a[a.length-1], first=a[0]?.mes||'';
+   const isBlankZero=a.length<=1&&(!a.length||/【开局(?:\s*[·・][^】]*)?】|请在标题界面/.test(first));
+   const startDone=!!(c.chatMetadata?.variables?.thStartDone||c.chat_metadata?.variables?.thStartDone);
    let chosen='',saved='';
-   try{if(key)chosen=H.localStorage.getItem(key)}catch(_){}
+   try{if(key)chosen=H.localStorage.getItem(key)||''}catch(_){}
+   if(!chosen&&H.__kxqMemChoice&&H.__kxqMemChoice.key===key)chosen=H.__kxqMemChoice.work||'';
    function story(v){
      const sd=v?.stat_data;if(!sd)return '';
      const list=sd.主要角色列表||{}, arc=sd.全局?.当前篇章, loc=sd.主角信息?.地点;
-     if(a.length<=1&&(!loc||loc==='开场白')&&/【开局\s*·|请在标题界面/.test(first))return '';if(list.结衣||list.莉音||list.美雪||/^(姑姑家·|莉音的房间|结衣的房间)/.test(loc))return 'summer';
+     if(a.length<=1&&(!loc||loc==='开场白')&&/【开局(?:\s*[·・][^】]*)?】|请在标题界面/.test(first))return '';if(list.结衣||list.莉音||list.美雪||/^(姑姑家·|莉音的房间|结衣的房间)/.test(loc))return 'summer';
      if(list.白坂结奈||list.神代凛音||list.神谷奈绪)return 'spring';
      if(a.length>1||loc&&loc!=='开场白'){
        if(arc==='夏日乡间'&&sd.全局?.作品模式==='原作'||arc==='村子')return 'summer';
@@ -65,12 +69,32 @@ var kxqRoute=(function route(H){
      }
      return ''
    }
-   const v=last?.variables;
-   saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
-   if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
-   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
+   function savedProgress(){
+ const played=a.some((m,i)=>i>0&&m&&!m.is_system&&!m.is_user&&m.role!=='user'&&String(m.mes||'').trim());
+ const cv=c.chatMetadata?.variables||c.chat_metadata?.variables;
+ if(!a.length||isBlankZero&&!startDone)return {};
+ function accept(v){
+   const s=v?.stat_data,place=String(s?.主角信息?.地点||'').trim();
+   if(!s||!s.全局||!place||place==='开场白'||place==='未知地点')return;
+   const work=story(v);if(work)return {saved:work,snapshot:s};
+ }
+ for(let n=a.length-1,nai=0;n>=0&&nai<8;n--){
+   const m=a[n];if(!m||m.is_user||m.is_system||m.role==='user')continue;
+   nai++;const v=m.variables,slot=m.swipe_id??0;
+   const hit=accept(Array.isArray(v)?v[slot]:v);
+   if(hit)return {...hit,played};
+ }
+ return { ...accept(cv),played };
+}
+   const progress=savedProgress();
+if(!(isBlankZero&&!startDone)){
+     const v=last?.variables;
+     saved=progress.saved||story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
+     if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
+     if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
+   }
    const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
-   return {key,saved,work};
+   return {key,saved,work,progress:progress.snapshot,resume:!!saved&&!!(progress.snapshot||progress.played||startDone)};
  }
  function get(mode){
    const state=read();
@@ -85,8 +109,10 @@ var kxqRoute=(function route(H){
    return w||(mode!=='text'&&H.__kxqActiveGame==='summer'?'summer':'spring')
  }
  function remember(w){
-   const r=read();if(!r.key||r.saved&&r.saved!==w)return false;
-   try{H.localStorage.setItem(r.key,w);H.localStorage.setItem('SPR_OPEN_VER',w);H.localStorage.setItem('SPR_CONTENT_MODE',w);return true}catch(_){return false}
+   const r=read();if(r.saved&&r.saved!==w)return false;
+   try{H.__kxqMemChoice={key:r.key||'',work:w};}catch(_){}
+   try{if(r.key)H.localStorage.setItem(r.key,w);H.localStorage.setItem('SPR_OPEN_VER',w);H.localStorage.setItem('SPR_CONTENT_MODE',w);}catch(_){}
+   return true;
  }
  function boot(work){
    try{H.sessionStorage.setItem('KXQ.reloadWork',JSON.stringify({key:read().key,work,until:Date.now()+180000}))}catch(_){}

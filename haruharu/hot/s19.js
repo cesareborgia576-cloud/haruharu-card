@@ -74,15 +74,19 @@ var kxqRoute=(function route(H){
  // Only look at data belonging to the current chat. A blank title has schema defaults, not a selected story.
  function read(){
    let c={};try{c=H.SillyTavern.getContext()}catch(_){}
-   const ch=(c.characters||[])[c.characterId]||{}, id=c.chatId||c.chat_metadata?.chat_id||ch.chat||'';
-   const key=id?'KXQ.work.1/'+JSON.stringify([ch.avatar||c.characterId||'',id]):'';
+   const ch=(c.characters||[])[c.characterId]||{}, id=c.chatId||(typeof c.getCurrentChatId==='function'&&c.getCurrentChatId())||c.chatMetadata?.chat_id||c.chat_metadata?.chat_id||ch.chat||'';
+   const effId=id||((ch.avatar||c.characterId!==undefined)?'__pending__':'');
+   const key=effId?'KXQ.work.1/'+JSON.stringify([ch.avatar||c.characterId||'',effId]):'';
    const a=c.chat||[], last=a[a.length-1], first=a[0]?.mes||'';
+   const isBlankZero=a.length<=1&&(!a.length||/【开局(?:\s*[·・][^】]*)?】|请在标题界面/.test(first));
+   const startDone=!!(c.chatMetadata?.variables?.thStartDone||c.chat_metadata?.variables?.thStartDone);
    let chosen='',saved='';
-   try{if(key)chosen=H.localStorage.getItem(key)}catch(_){}
+   try{if(key)chosen=H.localStorage.getItem(key)||''}catch(_){}
+   if(!chosen&&H.__kxqMemChoice&&H.__kxqMemChoice.key===key)chosen=H.__kxqMemChoice.work||'';
    function story(v){
      const sd=v?.stat_data;if(!sd)return '';
      const list=sd.主要角色列表||{}, arc=sd.全局?.当前篇章, loc=sd.主角信息?.地点;
-     if(a.length<=1&&(!loc||loc==='开场白')&&/【开局\s*·|请在标题界面/.test(first))return '';if(list.结衣||list.莉音||list.美雪||/^(姑姑家·|莉音的房间|结衣的房间)/.test(loc))return 'summer';
+     if(a.length<=1&&(!loc||loc==='开场白')&&/【开局(?:\s*[·・][^】]*)?】|请在标题界面/.test(first))return '';if(list.结衣||list.莉音||list.美雪||/^(姑姑家·|莉音的房间|结衣的房间)/.test(loc))return 'summer';
      if(list.白坂结奈||list.神代凛音||list.神谷奈绪)return 'spring';
      if(a.length>1||loc&&loc!=='开场白'){
        if(arc==='夏日乡间'&&sd.全局?.作品模式==='原作'||arc==='村子')return 'summer';
@@ -91,12 +95,32 @@ var kxqRoute=(function route(H){
      }
      return ''
    }
-   const v=last?.variables;
-   saved=story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
-   if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
-   if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
+   function savedProgress(){
+ const played=a.some((m,i)=>i>0&&m&&!m.is_system&&!m.is_user&&m.role!=='user'&&String(m.mes||'').trim());
+ const cv=c.chatMetadata?.variables||c.chat_metadata?.variables;
+ if(!a.length||isBlankZero&&!startDone)return {};
+ function accept(v){
+   const s=v?.stat_data,place=String(s?.主角信息?.地点||'').trim();
+   if(!s||!s.全局||!place||place==='开场白'||place==='未知地点')return;
+   const work=story(v);if(work)return {saved:work,snapshot:s};
+ }
+ for(let n=a.length-1,nai=0;n>=0&&nai<8;n--){
+   const m=a[n];if(!m||m.is_user||m.is_system||m.role==='user')continue;
+   nai++;const v=m.variables,slot=m.swipe_id??0;
+   const hit=accept(Array.isArray(v)?v[slot]:v);
+   if(hit)return {...hit,played};
+ }
+ return { ...accept(cv),played };
+}
+   const progress=savedProgress();
+if(!(isBlankZero&&!startDone)){
+     const v=last?.variables;
+     saved=progress.saved||story(Array.isArray(v)?v[last.swipe_id||0]:v)||story(c.chatMetadata?.variables||c.chat_metadata?.variables);
+     if(!saved&&/车窗外的稻田一直铺到山脚|\/主要角色列表\/结衣"/.test(first))saved='summer';
+     if(!saved&&/那些关于夏天的旧事|你刚从爸妈的车上下来|来之前，你在山脚的镇子上|山脚下的暑气还没散尽/.test(first))saved='spring';
+   }
    const work=saved||(/^(spring|summer)$/.test(chosen)?chosen:'');
-   return {key,saved,work};
+   return {key,saved,work,progress:progress.snapshot,resume:!!saved&&!!(progress.snapshot||progress.played||startDone)};
  }
  function get(mode){
    const state=read();
@@ -111,8 +135,10 @@ var kxqRoute=(function route(H){
    return w||(mode!=='text'&&H.__kxqActiveGame==='summer'?'summer':'spring')
  }
  function remember(w){
-   const r=read();if(!r.key||r.saved&&r.saved!==w)return false;
-   try{H.localStorage.setItem(r.key,w);H.localStorage.setItem('SPR_OPEN_VER',w);H.localStorage.setItem('SPR_CONTENT_MODE',w);return true}catch(_){return false}
+   const r=read();if(r.saved&&r.saved!==w)return false;
+   try{H.__kxqMemChoice={key:r.key||'',work:w};}catch(_){}
+   try{if(r.key)H.localStorage.setItem(r.key,w);H.localStorage.setItem('SPR_OPEN_VER',w);H.localStorage.setItem('SPR_CONTENT_MODE',w);}catch(_){}
+   return true;
  }
  function boot(work){
    try{H.sessionStorage.setItem('KXQ.reloadWork',JSON.stringify({key:read().key,work,until:Date.now()+180000}))}catch(_){}
@@ -144,23 +170,21 @@ var kxqRoute=(function route(H){
      把面板挂上去，再把标签文本抹掉（玩家看不到，AI 也不会把它当正文读）。
      ⚠ 不用 chatLen()<=1 猜楼层数：老档/多楼/上下文取不到时那种猜测恒假。*/
   var MARK_RE = /【开局(?:\s*[·・][^】]*)?】/;
+  /* ★ 2026-12-26：严锁只认第 0 楼（mesid="0" 且非玩家消息），绝不扫或兜底其他楼层 */
   function scanStartMes(doc) {
-    var list = null, firstAi = null, marked = null;
-    try { list = doc.querySelectorAll('#chat .mes'); } catch (e1) {}
-    if (!list || !list.length) { try { list = doc.querySelectorAll('.mes'); } catch (e2) {} }
-    if (!list) return { firstAi: null, marked: null };
-    for (var i = 0; i < list.length; i++) {
-      var el = list[i];
-      try {
-        if (el.classList && el.classList.contains('is_user')) continue;
-        if (el.getAttribute && el.getAttribute('is_user') === 'true') continue;
-        var mt = el.querySelector('.mes_text');
-        if (!mt) continue;
-        if (!firstAi) firstAi = mt;
-        if (!marked && MARK_RE.test(mt.textContent || '')) marked = mt;
-      } catch (e3) {}
+    var el = null;
+    try { el = doc.querySelector('#chat .mes[mesid="0"]') || doc.querySelector('.mes[mesid="0"]'); } catch (e1) {}
+    if (!el) return { firstAi: null, marked: null };
+    try {
+      if (el.classList && el.classList.contains('is_user')) return { firstAi: null, marked: null };
+      if (el.getAttribute && el.getAttribute('is_user') === 'true') return { firstAi: null, marked: null };
+      var mt = el.querySelector('.mes_text');
+      if (!mt) return { firstAi: null, marked: null };
+      var isMarked = MARK_RE.test(mt.textContent || '');
+      return { firstAi: mt, marked: isMarked ? mt : null };
+    } catch (e2) {
+      return { firstAi: null, marked: null };
     }
-    return { firstAi: firstAi, marked: marked };
   }
   /* 抹掉标签文本（只动 .mes_text 里的文本节点，绝不碰面板 DOM）*/
   function scrubMark(mesText) {
@@ -316,13 +340,52 @@ var kxqRoute=(function route(H){
   /* ★ 2026-11-25（作者：开局脚本新聊天后不会返回第一页）：
      脚本 iframe 里 kxqLife.listen(eventOn,chat_changed) 经常收不到。改用聊天对象身份指纹：
      ST 切聊天时会换掉 ctx.chat 数组，认这个就够，不受同聊天内 swipe / 刷新影响。 */
-  var chatFp = null;
+  var chatFp = '';
   function chatFingerprint() {
     try {
       var ctx = getStContext();
-      if (!ctx || !ctx.chat) return null;
-      return { arr: ctx.chat, cid: String(ctx.characterId || '') };
-    } catch (e) { return null; }
+      if (!ctx) return '';
+      var ch = (ctx.characters && ctx.characters[ctx.characterId]) || {};
+      var chatId = String(ctx.chatId || (typeof ctx.getCurrentChatId === 'function' ? ctx.getCurrentChatId() : '') || (ctx.chatMetadata && ctx.chatMetadata.chat_id) || ch.chat || '');
+      var m0 = (Array.isArray(ctx.chat) && ctx.chat[0]) || null;
+      var m0Date = m0 ? String(m0.send_date || m0.create_date || '') : '';
+      var len = Array.isArray(ctx.chat) ? ctx.chat.length : 0;
+      return String(ctx.characterId == null ? '' : ctx.characterId) + '|' + chatId + '|' + m0Date + '|' + len;
+    } catch (e) { return ''; }
+  }
+  function fpSessionKey(fp) {
+    if (!fp) return '';
+    var parts = String(fp).split('|');
+    return parts.slice(0, 3).join('|');
+  }
+  function resetForNewChat() {
+    state.step = 1;
+    state.done = false;
+    state.markSeen = false;
+    state.open = false;
+    
+    draft = defaultDraft();
+    unmountPanel();
+  }
+  /* ★ 2026-12-26：开局脚本唯一硬门槛 —— 只允许出现在未开局的「开场白0」，
+     严禁出现在其他开场白（swipe_id != 0）或任何非第 0 层楼层。 */
+  function isOpeningGreetingZero() {
+    try {
+      if (readChatFlag() === true) return false;
+      var ctx = getStContext();
+      if (!ctx || !Array.isArray(ctx.chat) || ctx.chat.length !== 1) return false;
+      var m0 = ctx.chat[0];
+      if (!m0 || m0.is_user) return false;
+      if (currentSwipeIdx() !== 0) return false;
+      var raw0 = String(m0.mes || '');
+      if (!MARK_RE.test(raw0)) return false;
+      var sd = readStatData();
+      var loc = (sd && sd.主角信息 && sd.主角信息.地点 != null) ? String(sd.主角信息.地点).trim() : '';
+      if (loc && loc !== '开场白') return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   var draft = defaultDraft();
@@ -606,8 +669,8 @@ var kxqRoute=(function route(H){
     if (!arr.some(function (op) { return String(op.path || '') === '/全局/天气'; })) {
       arr.push({ op: 'insert', path: '/全局/天气', value: '晴朗' });
     }
-    var visitors={"公寓":{"黑川纱纪":{"姓名":"黑川纱纪","地点":"公寓楼下","在场状态":false},"朝仓日和":{"姓名":"朝仓日和","地点":"公寓3楼走廊","在场状态":false}},"神社":{"月读铃":{"姓名":"月读铃","地点":"神社小铺外","在场状态":false},"花守千夏":{"姓名":"花守千夏","地点":"樱花巨树下","在场状态":false}}}[String(opt&&opt.arc||"")];
-    if(visitors)arr.push({op:"insert",path:"/NPC列表",value:visitors});
+    var visitors={"公寓":{"黑川纱纪":{"姓名":"黑川纱纪","心里话":"刚才打招呼是不是太冷淡了，下次遇见他再认真解释一句吧。","剧情线":"初始日常","好感度":20,"小穴":"干净粉嫩的少女花唇紧致闭合，敏感易湿。","奶子":"水手领下饱满挺翘的雪白酥胸，软弹紧实，乳尖浅粉娇嫩。","足部":"白净秀气的纤巧裸足，足弓柔和，害羞时脚趾会轻轻绷紧。","大腿":"百褶短裙下匀称白嫩的美腿，肉感紧致滑腻。","穿着":"白色水手领上衣配深色百褶短裙，肩背挂着手工小布偶的红背包","服装":"便服","服装状态":"不漏","角色状态":"正常","警惕值":0,"恶堕值":0,"被偷拍照片":0,"地点":"公寓楼下","在场状态":false,"正在做":"赶路","具体正在做":"抱着挂有小布偶的红背包停在一楼信箱前查看信件"},"朝仓日和":{"姓名":"朝仓日和","心里话":"301室搬来了新邻居呢，改天整理好书店的新点心再去拜访吧。","剧情线":"初始日常","好感度":20,"小穴":"温婉娇嫩的浅粉花唇干净细致，敏感羞怯。","奶子":"白衬衫下圆润柔和的雪乳曲线温软饱满，透着少女清香。","足部":"纤细白净的秀雅玉足，踝骨小巧圆润。","大腿":"裙摆下白皙柔腻的匀称双腿，并拢站立时线条乖巧。","穿着":"藏蓝色贝雷帽，宽袖白衬衫系水蓝领带，下身深色半身裙","服装":"便服","服装状态":"不漏","角色状态":"正常","警惕值":0,"恶堕值":0,"被偷拍照片":0,"地点":"公寓3楼走廊","在场状态":false,"正在做":"做家务","具体正在做":"怀里抱着麻绳捆好的几本旧书，在走廊边核对夹着的书签"}},"神社":{"月读铃":{"姓名":"月读铃","心里话":"姐姐又把小铺摊子丢给我看管，账簿还得我来核对。","剧情线":"初始日常","好感度":20,"小穴":"紧致粉润的少女花瓣娇嫩敏感，稍受撩拨便湿热轻颤。","奶子":"巫女白衣下挺翘浑圆的雪乳弹性十足，乳尖粉嫩俏立。","足部":"白足袋下足弓优美纤巧，粉趾圆润秀气。","大腿":"绯袴下紧实滑腻的白皙大腿，线条年轻匀称。","穿着":"袖口束得利落的巫女白衣，腰结端正的绯袴","服装":"便服","服装状态":"不漏","角色状态":"正常","警惕值":0,"恶堕值":0,"被偷拍照片":0,"地点":"神社小铺外","在场状态":false,"正在做":"上工","具体正在做":"站在小铺檐下清点货架上的御守，低头在账簿上记数"},"花守千夏":{"姓名":"花守千夏","心里话":"今天山风真舒服呀，等会儿有人路过花树下就逗他一下。","剧情线":"初始日常","好感度":20,"小穴":"带着淡淡花香的柔嫩花唇白净粉润，娇小敏感。","奶子":"桃红和服下柔软饱满的雪白酥胸，肌肤透粉细腻。","足部":"花影下白净透粉的秀巧裸足，脚踝纤细灵动。","大腿":"和服裙摆间若隐若现的白嫩双腿，匀称柔滑。","穿着":"金色蝶饰花冠，桃红花纹晕染至暖橙宽袖的和服","服装":"便服","服装状态":"不漏","角色状态":"正常","警惕值":0,"恶堕值":0,"被偷拍照片":0,"地点":"樱花巨树下","在场状态":false,"正在做":"娱乐","具体正在做":"坐在老樱树的花荫结界边轻晃双脚，拢着落在袖口的花瓣"}}}[String(opt&&opt.arc||"")];
+    if(visitors){if(st==='梦幻开局'){Object.keys(visitors).forEach(function(nk){if(visitors[nk]&&typeof visitors[nk]==='object')visitors[nk]['好感度']=100;});}arr.push({op:"insert",path:"/NPC列表",value:visitors});}
     if (!arr.some(function (op) { return String(op.path || '') === '/全局/插图版本'; })) {
       arr.push({ op: 'insert', path: '/全局/插图版本', value: '自动' });
     }
@@ -784,6 +847,7 @@ var kxqRoute=(function route(H){
       state.done = true;
       state.markSeen = false;        /* ★ 清 latch，否则下一拍 tick 又把面板弹回来 */
       state.open = false;
+      state.step = 1;
       state.scrolled = false;
       /* 从刚合成的 statObj 里取所在地，喂给补写拍（见 reassertPack 注释） */
       var place0 = '';
@@ -1081,7 +1145,7 @@ var kxqRoute=(function route(H){
     if (step === 1) {
       /* ── 第 1 页：标题页（天元录式）── */
       h += '<div class="thso-cover">' +
-        '<div class="thso-cover-title">春日/夏日狂想曲</div>' +
+        '<div class="thso-cover-title">夏日狂想曲</div>' +
         '<div class="thso-cover-line"></div>' +
         '<div class="thso-cover-sub">七位熟女 · 三位巫女 · 八位苦主 —— 一座走不出去的山村，一段说不出口的夏天。</div>' +
         '</div>';
@@ -1095,12 +1159,12 @@ var kxqRoute=(function route(H){
         '开局后可在「功能」页随时调整模式、屏蔽与美化；剧情由模型推演，变量由 MVU 落库。' +
         '</div>';
       h += '<div class="thso-actions" style="margin-top:34px;">' +
-        '<button type="button" class="thso-btn thso-btn-confirm" data-thso-act="next">开始 ›</button>' +
+        '<button type="button" class="thso-btn thso-btn-confirm" data-thso-act="next">开始</button>' +
         '</div>';
     } else {
       /* ── 第 2 页：设置页 ── */
       h += '<div class="thso-head">' + sakuraSvg(22) +
-        '<span class="thso-title">春日/夏日狂想曲 · 开局设置</span>' +
+        '<span class="thso-title">夏日狂想曲 · 开局设置</span>' +
         '<span class="thso-sub">第 2 / 2 页</span></div>';
 
       h += '<div class="thso-playtip" data-thso-playtip="1">' +
@@ -1179,12 +1243,12 @@ h += '<div class="thso-sect"><div class="thso-sect-t">⑤ 开局类型</div><div
   /* 挂载：找第 0 楼（第一个 AI 楼）的 .mes_text 末尾 append。
      已挂且是本版本（rev 一致）就跳过 —— 输入框里的字不能被心跳打断。 */
   function findGreetingMes() {
+    if (!isOpeningGreetingZero()) return null;
     var r = scanStartMes(getDoc());
-    /* 关键词触发优先：带【开局】标签的楼；标签被抹过/老档 → 兜底第一个 AI 楼 */
     return r.marked || r.firstAi;
   }
   function mountPanel() {
-    try { if (currentSwipeIdx() !== 0) return; } catch (eSw0) {}
+    if (!isOpeningGreetingZero()) { unmountPanel(); return; }
     var doc = getDoc();
     ensureStyle();
     var mesText = findGreetingMes();
@@ -1344,15 +1408,14 @@ h += '<div class="thso-sect"><div class="thso-sect-t">⑤ 开局类型</div><div
   function tick() {
     try {
       if (state.busy) return;
-      /* ★ 换聊天 → 强制回第一页（不依赖 eventOn 事件） */
+      /* ★ 换聊天 / 新开聊天 → 强制回第一页（兼容原地清空 ctx.chat 数组） */
       try {
         var fpNow = chatFingerprint();
-        if (fpNow && chatFp && (fpNow.arr !== chatFp.arr || fpNow.cid !== chatFp.cid)) {
-          state.step = 1; state.markSeen = false; state.open = false;
-          draft = defaultDraft();
+        if (fpNow && chatFp && fpSessionKey(fpNow) !== fpSessionKey(chatFp)) {
+          resetForNewChat();
         }
         if (fpNow) chatFp = fpNow;
-      } catch (eFp) {}                    /* 确认流程中不动界面（拨 swipe 会重画楼层） */
+      } catch (eFp) {}
       /* ★ 2026-11-25（作者：开局脚本呢）：恢复文字版自动弹面板。
          滚动已单独去掉（mountPanel 里不再 scrollIntoView），不会再跳回第 0 层。 */
       /* ★ v10.6：先扫【开局】标签，再判 done —— 顺序反了会把该弹的面板拆掉。
@@ -1362,15 +1425,16 @@ h += '<div class="thso-sect"><div class="thso-sect-t">⑤ 开局类型</div><div
         var sm = scanStartMes(getDoc());
         if (sm.marked) state.markSeen = true;
       } catch (eMark) {}
-      try { if (currentSwipeIdx() !== 0) { unmountPanel(); unmountChip(); return; } } catch (eSw) {}
-      state.done = guessDone();
-      /* 楼里还带【开局】标签 = 明确没开局 → 面板锁死常驻。
-         状态栏 iframe / 气泡渲染重画楼层把面板洗掉时，下一拍自动挂回来。 */
-      if (state.markSeen && !state.done) state.open = true;
-      if (state.open) { mountPanel(); unmountChip(); return; }
-      unmountPanel();
-      if (state.done) { unmountChip(); return; }
-      if (chatLen() <= 1) { state.open = true; mountPanel(); unmountChip(); return; }
+      if (!isOpeningGreetingZero()) {
+        state.open = false;
+        state.done = guessDone();
+        unmountPanel();
+        unmountChip();
+        return;
+      }
+      state.done = false;
+      state.open = true;
+      mountPanel();
       unmountChip();
     } catch (e) { warn('tick 异常', e); }
   }
@@ -1395,7 +1459,7 @@ h += '<div class="thso-sect"><div class="thso-sect-t">⑤ 开局类型</div><div
     w0.forEach(function (w) {
       try {
         if (w && w.eventOn) {
-          w.eventOn('chat_changed', function () { state.open = false; state.markSeen = false; state.step = 1; /* ★ 作者：新聊天必须回第一页 */ unmountPanel(); draft = defaultDraft(); tick(); });
+          w.eventOn('chat_changed', function () { resetForNewChat(); tick(); });
           w.eventOn('MESSAGE_UPDATED', function () { if (!state.busy) tick(); });
           /* ★ 2026-12-04：滑到别的开场白必须立刻拆面板，不等 1.5 秒 tick。 */
           w.eventOn('MESSAGE_SWIPED', function () {
@@ -1410,6 +1474,28 @@ h += '<div class="thso-sect"><div class="thso-sect-t">⑤ 开局类型</div><div
       } catch (eE) {}
     });
   } catch (eEv) {}
+
+  /* 监听酒馆原生 chat_id_changed（新开聊天 0 延迟复位到扉页第一页） */
+  try {
+    var _ctxEv = getStContext();
+    var _etEv = (_ctxEv && (_ctxEv.eventTypes || _ctxEv.event_types)) || {};
+    var _evName = _etEv.CHAT_CHANGED || 'chat_id_changed';
+    if (_ctxEv && _ctxEv.eventSource && typeof _ctxEv.eventSource.on === 'function') {
+      var _onStChatChanged = function () {
+        chatFp = chatFingerprint();
+        resetForNewChat();
+        setTimeout(function () { if (!state.busy) tick(); }, 50);
+      };
+      _ctxEv.eventSource.on(_evName, _onStChatChanged);
+      window.addEventListener('pagehide', function () {
+        try {
+          if (_ctxEv.eventSource && typeof _ctxEv.eventSource.removeListener === 'function') {
+            _ctxEv.eventSource.removeListener(_evName, _onStChatChanged);
+          }
+        } catch (eRmL) {}
+      }, { once: true });
+    }
+  } catch (eStEv) {}
 
   /* 调试出口：控制台手动开面板 / 看状态 */
   try {

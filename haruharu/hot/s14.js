@@ -43,14 +43,41 @@ for(var i=0;i<WL.length;i++){var n=WL[i],r=tbl[n];if(r&&(r['在场状态']===tru
 return out;}
 var CSS='人物立绘{display:none!important}.thpl-box{margin:10px auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:8px 12px;border-radius:10px;background:rgba(20,16,12,.38);border:1px solid rgba(200,164,92,.35)}.thpl-box.is-empty{padding:8px 14px;font-size:12px;color:#b3a68c}.thpl{width:calc(200px * var(--th-stand-scale,1));max-width:100%;text-align:center}.thpl img{display:block;width:100%;height:auto;max-height:calc(380px * var(--th-stand-scale,1));object-fit:contain;margin:0 auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}.thpl-name{font-size:12px;font-weight:700;color:#e8cd96;margin-top:4px}.thpl-nav{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}.thpl-btn{font-size:11px;padding:4px 9px;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(200,164,92,.4);color:#f0e6d2}.thpl-btn.on{background:#c8a45c;color:#1a1610;font-weight:700}.thpl-pg{font-size:11px;color:#c9b892}body.haru-skin-white .thpl-box{background:#fbf7ee!important;border:2px solid #2b2b2b!important;border-radius:0!important;box-shadow:3px 3px 0 #000!important}body.haru-skin-white .thpl-box.is-empty,body.haru-skin-white .thpl-pg{color:#5a4f3c!important}body.haru-skin-white .thpl-name{color:#1a1610!important}body.haru-skin-white .thpl-btn{background:#f0e6d2!important;border-color:#2b2b2b!important;color:#1a1610!important}body.haru-skin-white .thpl-btn.on{background:#c8a45c!important}';
 function ensureCss(d){var s=d.getElementById('thpl-style');if(!s){s=d.createElement('style');s.id='thpl-style';(d.head||d.documentElement).appendChild(s);}if(s.getAttribute('data-ver')!=='v2'){s.textContent=CSS;s.setAttribute('data-ver','v2');}}
-function stripTag(mt){
-try{var ts=mt.querySelectorAll('人物立绘');for(var i=0;i<ts.length;i++)ts[i].remove();
-var w=(mt.ownerDocument||document).createTreeWalker(mt,4,null,false),hit=[];
-while(w.nextNode()){var v=w.currentNode.nodeValue||'';if(v.indexOf('<人物立绘')>=0||v.indexOf('</人物立绘>')>=0)hit.push(w.currentNode);}
-for(var j=0;j<hit.length;j++)hit[j].nodeValue=(hit[j].nodeValue||'').replace(/<人物立绘>[\s\S]*?<\/人物立绘>/g,'').replace(/<\/?人物立绘(?:\s*\/)?>/g,'');
-var cm=[],w2=(mt.ownerDocument||document).createTreeWalker(mt,128,null,false);
-while(w2.nextNode())if((w2.currentNode.nodeValue||'').indexOf('人物立绘')>=0)cm.push(w2.currentNode);
-for(var c=0;c<cm.length;c++)cm[c].remove();}catch(e){}}
+function portraitSlot(mt,raw){
+ const d=mt.ownerDocument;
+ const cached=mt.querySelector('.thpl-slot');
+ if(cached)return cached;
+ const node=d.createElement('div');node.className='thpl-slot';
+ const tag=mt.querySelector('人物立绘');
+ if(tag){tag.replaceWith(node,...tag.childNodes);return node}
+ const it=d.createTreeWalker(mt,132);
+ while(it.nextNode()){
+   const n=it.currentNode;
+   if(n.parentElement?.closest('.thpl-box,code,pre,script,style'))continue;
+   const hit=/<人物立绘\s*\/?>|&lt;人物立绘\s*\/?&gt;/.exec(n.nodeValue||'');
+   if(n.nodeType===8&&/^\s*人物立绘\s*\/?\s*$/.test(n.nodeValue)){n.replaceWith(node);return node}
+   if(!hit||n.nodeType!==3)continue;
+   const end=n.splitText(hit.index);end.splitText(hit[0].length);end.replaceWith(node);return node
+ }
+ // 部分宿主清洗掉空标签。只定位相邻正文，无法定位时等下一次重绘。
+ const pos=raw.search(/<人物立绘\s*\/?>/);if(pos<0)return null;
+ const clean=t=>t.replace(/<[^>]+>|[\s*_~]/g,'');
+ const right=clean(raw.slice(pos).replace(/<\/content>[\s\S]*/i,'')).slice(0,10);
+ const left=clean(raw.slice(0,pos)).slice(-10);
+ const walk=d.createTreeWalker(mt,4);
+ let last=null;
+ while(walk.nextNode()){
+   const n=walk.currentNode;if(n.parentElement?.closest('code,pre,style,script,.thpl-box,.haru-ink-top,.haru-ink-bot'))continue;
+   const t=n.nodeValue||'',s=clean(t);
+   if(right&&s.includes(right)){
+     let k=s.indexOf(right),j=0;while(j<t.length&&clean(t.slice(0,j)).length<k)j++;
+     if(!j)n.before(node);else n.splitText(j).before(node);return node
+   }
+   if(left&&s.endsWith(left))last=n;
+ }
+ if(last){last.after(node);return node}
+ return null
+}
 function paintBox(d,box,list){
 box.innerHTML='';
 if(!list.length){box.className='thpl-box is-empty';var em=d.createElement('div');em.className='thpl-empty';em.textContent='暂无有立绘的角色在场';box.appendChild(em);return;}
@@ -78,12 +105,12 @@ var cut=Math.max(0,ai.length-2);
 for(var oi=0;oi<cut;oi++){var ob=ai[oi].querySelector('.thpl-box');if(ob)ob.remove();}
 for(var j=cut;j<ai.length;j++){
 var el=ai[j],raw=rawOf(el),mt=el.querySelector('.mes_text');if(!mt)continue;
-var has=/<人物立绘(?:\s*\/)?>/.test(raw)||/<人物立绘/.test(mt.textContent||'')||!!mt.querySelector('人物立绘');
+var has=!!mt.querySelector('.thpl-slot[data-origin]')||/<人物立绘(?:\s*\/)?>/.test(raw)||/<人物立绘/.test(mt.textContent||'')||!!mt.querySelector('人物立绘');
 var box=el.querySelector('.thpl-box');
 if(!has){if(box)box.remove();continue;}
-stripTag(mt);
+var slot=portraitSlot(mt,raw);if(!slot)continue;
 var list=presentWL(el),sig=list.map(function(x){return x.name+'='+x.url;}).join('|')||'__EMPTY__';
-if(!box){box=d.createElement('div');box.className='thpl-box';mt.appendChild(box);}
+if(!box){box=d.createElement('div');box.className='thpl-box';slot.appendChild(box);}else if(box.parentNode!==slot)slot.appendChild(box);
 if(box.getAttribute('data-pl-sig')!==sig||!box.firstChild){box.setAttribute('data-pl-sig',sig);paintBox(d,box,list);}}}
 try{var ls=(HOST&&HOST.localStorage)||localStorage,sc=parseFloat(ls.getItem('th_stand_scale'));if(isFinite(sc)&&sc>0){var d0=gd();if(d0&&d0.body)d0.body.style.setProperty('--th-stand-scale',String(sc));}}catch(e){}
 var onD=function(){setTimeout(render,100);setTimeout(render,420);};

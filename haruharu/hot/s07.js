@@ -84,7 +84,7 @@
   /* ★ v99：样式只要动过就必须换版本号 —— 否则老页面上旧样式会一直赖着不走 */
   /* ★ v170：加了关闭键样式 + 外置 ✕ 归位规则，必须换号，否则玩家看到的还是旧布局 */
   /* ★ v171：加沉浸式观看（按钮 + 折叠状态卡/小地图 + 控制条飞左上角），再换一次 */
-  var STYLE_VER = 'v171-20261115';
+  var STYLE_VER = 'v172-20261226';
   /* ★ v100：常驻读秒嗅探的周期（毫秒）。玩家手写进正文的 <插图> 标签，
      最迟一拍（1 秒）内就会被读到并显示；删掉标签同样一拍内消失。 */
   var POLL_MS = 1000;
@@ -522,17 +522,6 @@
       '  margin: 0 !important;',
       '  box-sizing: border-box !important;',
       '}',
-      /* ★ v170：外置插图那颗 ✕ 现在也住在控制条里，样式统一托管。
-         它靠 inline display:none / flex 控制显隐（老代码就是这套），
-         所以这里不再写 display，只补视觉与 hover，避免和 inline 打架。 */
-      '#gal-ext-illust-btn {',
-      '  position: static !important;',
-      '  left: auto !important; right: auto !important;',
-      '  top: auto !important; bottom: auto !important;',
-      '  margin: 0 !important;',
-      '}',
-      '#gal-ext-illust-btn:hover { transform: translateY(-2px) !important; border-color: #f87171 !important; color: #fca5a5 !important; }',
-      '#gal-ext-illust-btn:active { transform: scale(0.94) !important; }',
       /* ══════════ ★ v171：沉浸式观看 ══════════════════════════════════════
          作者原话：「再搞个沉浸式观看插图的按钮，也就是插图出来的时候。
                    默认地图和玩家UI折叠起来，此时播放按钮在最左上角。」
@@ -885,43 +874,16 @@
        ② 否则 → 关内置（写 SPR_ILLUST_ON=off，paint() 会把整层收干净）
      两套都关完还留着图是不可能的 —— 这就是「关得掉」的保证。
 
-     ★ 为什么不一次全关：外置关掉后内置会**原地接着播**（extRender 的 yieldCg 只藏不销毁），
-       一起关掉的话玩家点一下就没图了，想回来看还得两个开关都打开，太粗暴。
-       先关看得见的那个，再点一次才关另一个 —— 符合直觉。 */
+     ★ 2026-12-26：游戏版已下架外置插图，这颗键只负责关掉当前会话的内置 CG。 */
   function onCloseCg() {
-    var did = '';
+    /* ★ 2026-12-26：游戏版已下架外置插图，关闭键只关内置 CG（会话级） */
     try {
-      /* ① 外置优先：它 z-index 70 压在内置之上，玩家眼里的「这张图」就是它 */
-      if (typeof extOn !== 'undefined' && extOn && extQueue && extQueue.length) {
-        extOn = false;
-        try { HOST.localStorage.setItem('SPR_EXT_ILLUST', 'off'); } catch (e1) {}
-        extQueue = []; extIdx = 0;
-        try { extRender(); } catch (e2) {}
-        try { extPaintBtn(); } catch (e3) {}
-        did = 'ext';
-      } else {
-        /* ★ 2026-11-18：内置插图**不再可关**（作者：插图默认打开，无论如何都是默认打开，
-           这颗开关只用来把关掉的打开，不是给玩家关插图用的）。
-           以前这里写 SPR_ILLUST_ON=off —— 作者就是这么把插图关掉的，
-           然后第二天打开游戏发现"插图完全不识别"，白查半天。
-           现在只提示，不写任何"关"的状态。 */
-        _illustClosedSession = true;
-        try { paint(); } catch (e5) {}
-        did = 'cg';
-      }
+      _illustClosedSession = true;
+      try { paint(); } catch (e5) {}
     } catch (e) {}
-
-    try {
-      extToast(did === 'ext' ? '🖼 外置插图已关闭（可在面板重新打开）'
-        : (did === 'cg' ? '🖼 插图已关闭（下次进游戏会自动打开）'
-        : (did === 'builtin-keep' ? '🖼 插图是常开的（这颗开关只用来把关掉的打开）'
-          : '🖼 外置插图已关闭（可在面板重新打开）')));
-    } catch (eT) {}
-    /* 通知 10-core 那边同步面板上「重新打开插图」的可用状态 */
-    /* ★ 2026-11-19：回忆模式里，退出插图 = 退出回忆（作者口径），回到楼层列表 */
+    try { extToast('🖼 插图已关闭（下次进游戏会自动打开）'); } catch (eT) {}
     try { if (HOST.__TH_RECALL__ && HOST.__TH_RECALL__.onCgClosed) HOST.__TH_RECALL__.onCgClosed(); } catch (eRC) {}
-    try { if (HOST.__thSyncExtIllustBtn) HOST.__thSyncExtIllustBtn(); } catch (eS) {}
-    return did;
+    return 'cg';
   }
 
   function paintAutoBtn() {
@@ -1120,13 +1082,9 @@
     immersiveApply(false);
   }
 
-  /* ★ v171：当前**任一**插图通道是否在显示。
-     两套插图（内置 SPR_ILLUST_ON / 外置 SPR_EXT_ILLUST）必须一起判 ——
-     只认内置的话，玩家开着智绘姬那种外置图时，沉浸态会立刻被 paint 判成「没图」而退出，
-     表现就是「点了沉浸，一秒后自己弹回去」。 */
+  /* ★ v171：当前内置插图通道是否在显示（2026-12-26：游戏版已下架外置插图）。 */
   function anyIllustShown() {
     try { if (illustEnabled() && (state.queue || []).length) return true; } catch (e1) {}
-    try { if (typeof extOn !== 'undefined' && extOn && extQueue && extQueue.length) return true; } catch (e2) {}
     return false;
   }
 
@@ -1847,36 +1805,11 @@
   /* -------------------------------------------------------------
      挂载与观测
      ------------------------------------------------------------- */
-  /* ══ 外置插图：接住 st-chatu8 这类生图插件产出的图 ══════════════════
-     插件把生成的图插进 mes_text（<img> 或 iframe 里的画布/背景图），
-     GAL 壳会把消息区盖住，玩家看不见。这里把它们抓出来，铺在壳的背景层，
-     层级压过内置插图（2147483631），并且给一个开关：默认关，点一下显示，再点关掉。 */
-  var EXT_ID = 'gal-ext-illust';
-  var EXT_BTN = 'gal-ext-illust-btn';
-  var EXT_MAX = 12;
-  var extQueue = [];
-  var extIdx = 0;
-  /* ★ 21:45：默认**关**。
-     以前默认开，于是每 1.5 秒扫一遍 #chat 里所有 <img>，把别的插件 / 素材库的
-     图标、缩略图也当成"外置插图"抓进来（玩家反映：莫名其妙冒出各种图标）。
-     现在默认显示我们自己的插图；玩家点「🖼 兼容智绘姬」才切到外置那一套，
-     再点一下切回来。 */
-  var extOn = false;
-  var extTimer = null;
-
-  /* 内置插图总开关。★ 2026-11-18 作者命令：「插图改成默认打开，无论如何都是默认打开，
-     这个开启只是给玩家把关掉的打开，而不是玩家想把插图关掉，别分不清主次了」。
-     ⇒ 恒 true，并把 localStorage 里残留的 off 就地改回 on（治好一次就永久好）。
-     真正可关的只有外置那套（SPR_EXT_ILLUST）。 */
-  /* ★★★ 2026-11-18 21:4x：作者点了控制条那颗 ✕，只弹一句「插图是常开的」——
-   因为上一版把「关」整个删掉了。可 ✕ 就是关的按钮，点了必须关。
-   ── 口径（把作者原话拆开看）──
-     · 「无论如何都默认打开」= **不许把 off 存进 localStorage**，下次进游戏必定是开；
-     · 「开关只用来把关掉的打开」= 面板那颗只负责开，不当关闭用。
-   ⇒ 所以「关」只存在于**本次会话**（内存变量，刷新即复位）。
-      ✕ 关得掉、面板能打开、下次进游戏自己回来 —— 三件事同时成立。 */
-var _illustClosedSession = false;
-function illustEnabled() {
+  /* ══ 2026-12-26：已下架游戏版「兼容智绘姬」外置插图抓取与显示 ══════════════
+     游戏版不再扫描、抓取或渲染任何外置插图（想看外置插图请切文字版）。
+     保留 extToast / illustEnabled / __sprIllust / __sprImmersive / __sprGalRepaint。 */
+  var _illustClosedSession = false;
+  function illustEnabled() {
     try {
       if (HOST.localStorage.getItem('SPR_ILLUST_ON') === 'off') {
         HOST.localStorage.setItem('SPR_ILLUST_ON', 'on');
@@ -1884,17 +1817,7 @@ function illustEnabled() {
     } catch (eFix) {}
     return !_illustClosedSession;
   }
-
   function extDoc() { try { return getDoc(); } catch (e) { return null; } }
-
-  function extVp() {
-    var doc = extDoc();
-    if (!doc) return null;
-    var shell = doc.getElementById('th-gal-shell-root');
-    if (!shell || !shell.querySelector) return null;
-    return shell.querySelector('.th-gal-shell-viewport');
-  }
-
   function extToast(msg) {
     try {
       var doc = extDoc(); if (!doc || !doc.body) return;
@@ -1911,233 +1834,29 @@ function illustEnabled() {
       t.__h = setTimeout(function () { try { t.style.opacity = '0'; } catch (e) {} }, 1800);
     } catch (e) {}
   }
-
-  function extLayer() {
-    var doc = extDoc(), vp = extVp();
-    if (!doc || !vp) return null;
-    var el = doc.getElementById(EXT_ID);
-    if (!el) {
-      el = doc.createElement('div');
-      el.id = EXT_ID;
-      vp.appendChild(el);
-    }
-    /* z-index 70：必须低于 .th-gal-dialogue-stage 的 80。
-       以前这里写的是 2147483636（顶到天），图一出来就把整块对话框连同名字条
-       一起埋了，玩家只能看图不能读字。降到 70 之后，图铺满视口，对话框浮在
-       图上面，靠它自己的半透明背景 + 毛玻璃透出底图，两者同时可见。 */
-    el.setAttribute('style', 'position:absolute;inset:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .25s ease;background:#000 center/contain no-repeat;');
-    return el;
-  }
-
-  function extRender() {
-    var el = extLayer();
-    if (!el) return;
-    var show = !!(extOn && extQueue.length);
-    /* ★ 2026-11-24：插图屏蔽模式 —— 外置（智绘姬）插图同样不显示 */
-    try { if (window.thIllustBlockOn && window.thIllustBlockOn()) show = false; } catch (eBx) {}
-
-    /* 内置 CG 的让位 / 复位。只改 visibility，不碰 display、不动它的队列和推进按钮
-       —— 外置图关掉之后内置那套要能原地接着播，不能被我改成半死不活。 */
-    function yieldCg(hide) {
-      try {
-        var d = extDoc();
-        var ids = ['gal-cg-background', 'gal-cg-figure'];
-        for (var i = 0; i < ids.length; i++) {
-          var n = d.getElementById(ids[i]);
-          if (n) n.style.visibility = hide ? 'hidden' : '';
-        }
-      } catch (eY) {}
-    }
-
-    if (!show) { el.style.opacity = '0'; yieldCg(false); try { immersiveSync(); } catch (eIm0) {} return; }
-    var src = extQueue[extIdx] || '';
-    el.style.backgroundImage = src ? 'url("' + src + '")' : 'none';
-    el.style.opacity = '1';
-    yieldCg(true);
-    /* ★ v171：外置图也算「正在出图」，同样触发沉浸。
-       ⚠ 不能只在内置那条链上触发 —— 玩家开着智绘姬时，内置队列可能是空的，
-         光看内置会判成「没图」，沉浸态会被 paint 立刻撤掉（表现：点了就弹回去）。 */
-    try { immersiveSync(); } catch (eIm1) {}
-  }
-
-  function extAdd(src) {
-    if (!src || extQueue.indexOf(src) >= 0) return false;
-    extQueue.push(src);
-    if (extQueue.length > EXT_MAX) extQueue.shift();
-    extIdx = extQueue.length - 1;
-    return true;
-  }
-
-  function extPick(img) {
-    if (!img || img.tagName !== 'IMG') return '';
-    try {
-      /* 头像 / 表情 / 我们自己的插图块 / 游戏壳里的任何图标，一律不算 */
-      if (img.closest && img.closest('.mes_avatar, .avatar, .mes_avatar_img, .expression-holder, ' +
-        '#th-gal-shell-root, .thillu, #gal-ext-illust')) return '';
-      /* ★ 21:45：按钮、工具栏、菜单里的图**不是插图**。玩家看到的「各种图标」
-         基本都是从这儿漏进去的 —— 别的插件把图标库挂在聊天区里，
-         旧判据只看尺寸，200px 的素材缩略图照样过。 */
-      if (img.closest && img.closest('button, .menu, .toolbar, .drawer, [class*="icon"], [class*="Icon"], ' +
-        '[class*="emoji"], [class*="Emoji"], [class*="avatar"], [class*="Avatar"], [class*="thumb"]')) return '';
-    } catch (e0) {}
-    var src = img.currentSrc || img.getAttribute('src') || '';
-    if (!src || !/^(https?:\/\/|blob:|data:image\/)/i.test(src)) return '';
-    /* 明显是图标/表情的 data URI 直接丢（外置插图不可能是几十字节的 svg 图标） */
-    if (/^data:image\/svg/i.test(src)) return '';
-    var w = img.naturalWidth || 0, h = img.naturalHeight || 0;
-    if (w && h && (w < 240 || h < 240)) return '';    /* 图标 / 表情 / 缩略图 */
-    var lw = img.width || 0, lh = img.height || 0;
-    if (lw && lh && (lw < 160 || lh < 160)) return '';
-    return src;
-  }
-
-  function extScan() {
-    var doc = extDoc();
-    if (!doc) return 0;
-    var added = 0, s, i, j, k;
-    /* ★ 21:45：关掉的时候连扫都不扫 —— 不扫就不会攒脏图，也不会有隐形开销 */
-    if (!extOn) {
-      if (extQueue.length) { extQueue = []; extIdx = 0; extRender(); extPaintBtn(); }
-      return 0;
-    }
-    /* ★ 21:45：只认「最近 3 楼的正文区」。以前扫 #chat 全量，
-       历史楼里别人插的图、插件自己的图都被算进来。 */
-    var mes = doc.querySelectorAll('.mes');
-    var boxes = [], bi;
-    for (bi = Math.max(0, mes.length - 3); bi < mes.length; bi++) {
-      var bx = mes[bi] && mes[bi].querySelector ? mes[bi].querySelector('.mes_text') : null;
-      if (bx) boxes.push(bx);
-    }
-    if (!boxes.length) { var fb = doc.querySelector('.mes_text'); if (fb) boxes.push(fb); }
-    for (bi = 0; bi < boxes.length; bi++) {
-      var il0 = boxes[bi].querySelectorAll('img');
-      for (i = 0; i < il0.length; i++) { s = extPick(il0[i]); if (s && extAdd(s)) added++; }
-    }
-    /* 插件把图装 iframe 的情况 */
-    var fr = doc.querySelectorAll('.mes_text iframe, .mes iframe');
-    for (j = 0; j < fr.length; j++) {
-      try {
-        var inner = fr[j].contentDocument;
-        if (!inner) continue;
-        var il = inner.querySelectorAll('img');
-        for (k = 0; k < il.length; k++) { s = extPick(il[k]); if (s && extAdd(s)) added++; }
-        /* ★ 21:45：不再扫 iframe 里的 background-image。
-           插件界面上到处是背景图做的图标/按钮底纹，那正是"抓到图标"的另一半来源。 */
-      } catch (eF) {}
-    }
-    if (added) { extIdx = extQueue.length - 1; extRender(); }
-    return added;
-  }
-
-  function extBtn() {
-    var doc = extDoc(), vp = extVp();
-    if (!doc || !vp) return null;
-    var b = doc.getElementById(EXT_BTN);
-    if (!b) {
-      b = doc.createElement('button');
-      b.id = EXT_BTN;
-      b.type = 'button';
-      b.textContent = '✕';
-      b.title = '关闭插图（关掉后可在面板「🖼 重新打开插图」找回）';
-      /* ★★ v170：**不再钉在右上角，收进控制条。**
-         作者原话：「关闭按钮要弄在暂停和播放按钮的中间」。
-         旧样式是 position:absolute; top:10px; right:10px —— 浮在图右上角，
-         和控制条那一排按钮完全不在一个视觉体系里，玩家会以为是两个东西。
-         现在 mediator 由 syncExtBtnToCtl() 把它塞进 #gal-cg-ctl 里、
-         排在「下一张」与「暂停」之间（和内置插图的关闭键同一个位置）。
-         样式统一交给 CSS 里的 #gal-cg-ctl > * 规则（position:static），
-         所以这里的 inline 只需要管外观、不再写 top/right。 */
-      b.setAttribute('style', 'display:none;align-items:center;justify-content:center;width:32px;height:30px;padding:0;border-radius:8px;border:1.5px solid rgba(217,187,122,.72);background:linear-gradient(135deg,rgba(24,20,36,.94),rgba(52,28,64,.96));box-shadow:0 6px 18px rgba(0,0,0,.7);color:#ffeccc;font-size:14px;font-weight:700;line-height:1;cursor:pointer;user-select:none;backdrop-filter:blur(8px);transition:transform .18s,border-color .18s,color .18s;');
-      b.addEventListener('click', function (ev) { ev.stopPropagation(); extToggle(); });
-      /* ★ v170：先挂 body 兜底，syncExtBtnToCtl 下一拍会把它搬进控制条。
-         不直接 append 到 vp：那时候控制条可能还没建出来。 */
-      (doc.body || vp).appendChild(b);
-    }
-    try { syncExtBtnToCtl(); } catch (eS) {}
-    return b;
-  }
-
-  /* ★★ v170：把外置插图的 ✕ 搬进控制条，并摆到「暂停」前面（= 下一张与暂停之间）。
-     幂等：位置已经对了就一个字节不动，否则每 1.5 秒的 extScan 都会重排一次、白白抖一下。 */
-  function syncExtBtnToCtl() {
-    var doc = extDoc();
-    if (!doc) return;
-    var b = doc.getElementById(EXT_BTN);
-    var ctl = doc.getElementById(CTL_ID);
-    if (!b || !ctl) return;
-    var autoEl = doc.getElementById(AUTO_BTN_ID);
-    if (b.parentNode !== ctl) {
-      if (autoEl && autoEl.parentNode === ctl) ctl.insertBefore(b, autoEl);
-      else ctl.appendChild(b);
-    } else if (autoEl && autoEl.parentNode === ctl && b.nextSibling !== autoEl) {
-      ctl.insertBefore(b, autoEl);
-    }
-  }
-
-  function extPaintBtn() {
-    var b = extBtn();
-    if (!b) return;
-    /* 只在「开着且有图」时露出关闭键。没图的时候挂着个 ✕ 会让人以为界面坏了。 */
-    var show = !!(extOn && extQueue.length);
-    b.style.display = show ? 'flex' : 'none';
-    b.title = '关闭插图（关掉后可在面板「🖼 重新打开插图」找回）';
-    /* ★ v170：外置图露头时，内置那颗关闭键就藏起来 ——
-       否则同一排会出现两个 ✕（一个关外置、一个关内置），玩家根本分不清。
-       判据单一：谁在显示，就只留谁的关闭键。 */
-    try {
-      var cl = getDoc().getElementById(CLOSE_BTN_ID);
-      if (cl) {
-        if (show) cl.classList.remove('is-shown');
-        else if (illustEnabled() && (state.queue || []).length) cl.classList.add('is-shown');
-      }
-    } catch (eCl) {}
-  }
-
-  function extToggle() {
-    /* ★ 21:45：真正的开关（右上角那颗 ✕ 也能来回切） */
-    extOn = !extOn;
-    try { HOST.localStorage.setItem('SPR_EXT_ILLUST', extOn ? 'on' : 'off'); } catch (e) {}
-    if (extOn) { extScan(); extIdx = Math.max(0, extQueue.length - 1); }
-    else { extQueue = []; extIdx = 0; }
-    extRender();
-    extPaintBtn();
-    extToast(extOn ? '🖼 已切换为外置插图（兼容智绘姬）' : '🖼 已切回我们自己的插图');
-    try { if (HOST.__thSyncExtIllustBtn) HOST.__thSyncExtIllustBtn(); } catch (eS) {}
-  }
-
   function extBoot() {
-    /* ★ 21:45：默认关。只有玩家自己点过「兼容智绘姬」并留下 on，才会开。 */
+    /* 清理任何可能残留的旧外置插图节点与全局接口 */
     try {
-      var _extPref = HOST.localStorage.getItem('SPR_EXT_ILLUST');
-      extOn = (_extPref === 'on');
-    } catch (e) { extOn = false; }
+      var doc = extDoc();
+      if (doc) {
+        ['gal-ext-illust', 'gal-ext-illust-btn'].forEach(function (id) {
+          var el = doc.getElementById(id);
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        });
+      }
+      delete HOST.__sprExtIllust;
+      delete window.__sprExtIllust;
+      delete HOST.__thSyncExtIllustBtn;
+    } catch (eCl) {}
     try {
-      HOST.__sprExtIllust = {
-        toggle: extToggle,
-        scan: extScan,
-        count: function () { return extQueue.length; },
-        list: function () { return extQueue.slice(); },
-        next: function () { if (extQueue.length) { extIdx = (extIdx + 1) % extQueue.length; extRender(); extPaintBtn(); } },
-        set: function (v) {
-          extOn = !!v;
-          try { HOST.localStorage.setItem('SPR_EXT_ILLUST', extOn ? 'on' : 'off'); } catch (eS) {}
-          if (extOn) { extScan(); extIdx = Math.max(0, extQueue.length - 1); }
-          extRender(); extPaintBtn();
-        },
-        get: function () { return extOn; }
-      };
       HOST.__sprIllust = {
-        set: function (on) {
-          /* 面板那颗：只负责「打开」—— 清掉会话关，且永远不写 off。 */
+        set: function () {
           _illustClosedSession = false;
-          /* ★ 2026-11-18：只开不关（传 false 也当开）。插图常开，别分不清主次。 */
           try { HOST.localStorage.setItem('SPR_ILLUST_ON', 'on'); } catch (eS2) {}
           try { paint(); } catch (eP2) {}
           extToast('🖼 内置插图：开（常开）');
         },
         get: function () { return illustEnabled(); },
-        /* ★ 2026-11-19：回忆模式用 —— 拿一段**历史文本**直接建队列并出图，
-           走的是同一套 buildQueue，所以和正常游玩完全一样。 */
         play: function (text) {
           try { _illustClosedSession = false; } catch (eP0) {}
           try { buildQueue(String(text || '')); } catch (eP1) {}
@@ -2145,14 +1864,11 @@ function illustEnabled() {
         }
       };
     } catch (e2) {}
-    /* ★ v170：兜底 —— 上面那个大 try 万一在挂 __sprExtIllust 时抛了，
-       __sprIllust 就永远不存在，面板上「重新打开插图」会摸不到 API。
-       这里补一次，保证内置插图的开关**始终**有出口（判据单一：只有这一份实现）。 */
     if (!HOST.__sprIllust) {
       try {
         HOST.__sprIllust = {
           set: function () {
-            /* ★ 2026-11-18：只开不关（同上，兜底那一份也必须同口径）。 */
+            _illustClosedSession = false;
             try { HOST.localStorage.setItem('SPR_ILLUST_ON', 'on'); } catch (eS2) {}
             try { paint(); } catch (eP2) {}
             try { extToast('🖼 内置插图：开（常开）'); } catch (eT2) {}
@@ -2161,33 +1877,22 @@ function illustEnabled() {
         };
       } catch (e3) {}
     }
-    if (extOn) extScan(); else { extQueue = []; extIdx = 0; extRender(); extPaintBtn(); }
-    /* ★ v171：把沉浸式的口子也挂出去（HOST + window 两处），
-       面板 / 快捷指令想切就切，不用去猜按钮在哪。
-       ⚠ 只挂「查询 / 切换 / 强制进出」四件，不挂内部 apply —— 内部那个不写偏好，
-         外面误调会让玩家的「别再自动进」失效。 */
     try {
       HOST.__sprImmersive = {
         isOn: immIsOn,
         toggle: toggleImmersive,
         enter: function () { immersiveApply(true); },
         exit: function () { immersiveApply(false); },
-        prefOff: immPrefOff           /* true = 玩家明确退出过，不再自动进 */
+        prefOff: immPrefOff
       };
       window.__sprImmersive = HOST.__sprImmersive;
     } catch (eImmApi) {}
-    /* ★ 2026-11-24：插图屏蔽开关切换后，让 gal 立刻重画（内置 CG + 外置插图两条都收） */
     try {
       HOST.__sprGalRepaint = function () {
         try { paint(); } catch (eRp1) {}
-        try { extRender(); } catch (eRp2) {}
       };
       window.__sprGalRepaint = HOST.__sprGalRepaint;
     } catch (eRp) {}
-    /* ★ 21:45：关着的时候不要每 1.5 秒全量扫 DOM（白耗性能、还可能攒脏图） */
-    if (!extTimer) extTimer = setInterval(function () {
-      try { if (extOn) { extScan(); extPaintBtn(); } } catch (e3) {}
-    }, 1500);
   }
 
   function init() {
@@ -2207,7 +1912,7 @@ function illustEnabled() {
       }
       /* ★ v100：观察器全局只留一份 —— 脚本热更不刷页面时不会叠出一堆旧实例 */
       try { if (HOST.__galObserver) HOST.__galObserver.disconnect(); } catch (eOb) {}
-      var ob = new MutationObserver(function () { scheduleParseAndRender(); try { extScan(); } catch (eI) {} });
+      var ob = new MutationObserver(function () { scheduleParseAndRender(); });
       ob.observe(target, { childList: true, subtree: true, characterData: true });
       HOST.__galObserver = ob;
     } catch (e) {}
