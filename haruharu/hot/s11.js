@@ -159,14 +159,15 @@ window.addEventListener("pagehide",function(){if(TOP.__springArt===springArt){de
     '#haru-status-host .th .k-ded-out{border:1px solid var(--line)}',
     '#haru-status-host .s1-m-layout{display:grid;gap:10px}',
     '#haru-status-host .s1-m-top{display:grid;grid-template-columns:158px minmax(0,1fr);gap:12px;align-items:stretch}',
-    '#haru-status-host .s1-ava-lg{position:relative;width:158px;height:158px;border-radius:var(--rm);border:1px solid var(--line-2);background:linear-gradient(165deg,rgba(212,176,106,.11),var(--bg-2) 58%,var(--bg-3));box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center}',
-    '#haru-status-host .s1-ava-ph{width:100%;height:100%;display:block;pointer-events:none;user-select:none}',
+    '#haru-status-host .s1-ava-lg{position:relative;width:158px;height:auto;min-height:158px;align-self:stretch;border-radius:var(--rm);border:1px solid var(--line-2);background:linear-gradient(165deg,rgba(212,176,106,.11),var(--bg-2) 58%,var(--bg-3));box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center}',
+    '#haru-status-host .s1-ava-ph{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}',
     '#haru-status-host .s1-ava-sil{fill:rgba(212,176,106,.16);stroke:var(--line-2);stroke-width:1.5}',
     '#haru-status-host .s1-ava-q{fill:none;stroke:var(--acc-2);stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round}',
     '#haru-status-host .s1-ava-qd{fill:var(--acc-2)}',
     'body.haru-skin-white #haru-status-host .s1-ava-sil{fill:rgba(138,106,47,.18);stroke:var(--line-3)}',
     '#haru-status-host .s1-ava-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}',
-    '#haru-status-host .s1-m-bars{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;min-width:0}',
+    '#haru-status-host .s1-m-bars{display:flex;flex-direction:column;gap:8px;min-width:0}',
+    '#haru-status-host .s1-m-bars>.s1-m-bar{flex:1 1 auto}',
     '#haru-status-host .s1-m-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 13px;border:1px solid var(--line);border-radius:var(--rm);background:var(--bg-2);box-shadow:var(--shadow);min-width:0}',
     '#haru-status-host .s1-m-bar.is-energy{flex-direction:column;align-items:stretch;justify-content:center;gap:6px}',
     '#haru-status-host .s1-m-bar.is-energy .k-bar{height:8px;background:var(--bg-3);box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}',
@@ -193,7 +194,16 @@ window.addEventListener("pagehide",function(){if(TOP.__springArt===springArt){de
     '#haru-status-host .s1-m-grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;min-width:0}',
     '#haru-status-host .s1-m-grid4 .k-cell{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:10px 13px}',
     '#haru-status-host .s1-m-grid4 .k-v{font-size:14.5px;font-weight:600;letter-spacing:.02em;word-break:break-word}',
-    '@container (max-width:520px){#haru-status-host .s1-m-top{grid-template-columns:112px minmax(0,1fr);gap:9px}#haru-status-host .s1-ava-lg{width:112px;height:138px}#haru-status-host .s1-m-bar{padding:6px 9px;gap:6px;flex-wrap:wrap}#haru-status-host .s1-m-bar-r{white-space:normal;text-align:left;font-size:11.5px}#haru-status-host .s1-m-bot{grid-template-columns:1fr}#haru-status-host .s1-bag-box{min-height:120px}}'
+    '#haru-status-host .s1-m-bar.is-name{flex-wrap:wrap;align-items:center;row-gap:6px}',
+    '#haru-status-host .s1-m-bar.is-name .s1-m-bar-l{flex-wrap:wrap;overflow:visible;flex:1 1 auto;row-gap:2px}',
+    '#haru-status-host .s1-m-bar.is-name .s1-m-name{flex:0 1 auto;min-width:0}',
+    '#haru-status-host .s1-m-name{white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word;max-width:100%}',
+    '#haru-status-host .s1-m-bio{display:grid;grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:8px;min-width:0}',
+    '#haru-status-host .s1-m-bio .k-cell{min-width:0;padding:10px 13px;display:flex;flex-direction:column;justify-content:center;gap:5px}',
+    '#haru-status-host .s1-m-bio .s1-bio-look{grid-column:1 / -1}',
+    '#haru-status-host .s1-m-bio .k-v{font-size:14px;font-weight:600;line-height:1.6;letter-spacing:.02em;word-break:break-word;white-space:pre-wrap}',
+    '#haru-status-host .s1-m-bio .s1-bio-age .k-v{white-space:nowrap}',
+    '@container (max-width:520px){#haru-status-host .s1-m-top{grid-template-columns:96px minmax(0,1fr);gap:9px}#haru-status-host .s1-ava-lg{width:96px;height:auto;min-height:96px}#haru-status-host .s1-m-bar{padding:6px 9px;gap:6px}#haru-status-host .s1-m-bar.is-name{row-gap:5px}#haru-status-host .s1-m-name{font-size:16px}#haru-status-host .s1-m-arc{font-size:10.5px;padding:2px 8px}#haru-status-host .s1-m-bar-r{white-space:normal;text-align:left;font-size:11.5px}#haru-status-host .s1-m-bio{grid-template-columns:minmax(0,82px) minmax(0,1fr)}#haru-status-host .s1-m-bio .k-cell{padding:8px 10px}#haru-status-host .s1-m-bio .k-v{font-size:13px}#haru-status-host .s1-m-bot{grid-template-columns:1fr}#haru-status-host .s1-bag-box{min-height:120px}}'
   ].join('\n');
   /* 图鉴在宿主文档的顶层，不能依赖状态栏内的 .th 样式或受 420px 容器裁切。 */
   CSS += [
@@ -692,10 +702,6 @@ function ensureStyle() {
     var page_ = String(p['玩家年龄'] || '').trim();
     var pchar = String(p['玩家性格'] || '').trim();
     var plook = String(p['玩家外貌身材'] || '').trim();
-    var subs = [];
-    if (page_) subs.push(esc(page_) + ' 岁');
-    if (pchar) subs.push(esc(pchar));
-    if (plook) subs.push(esc(plook));
 
     var arcVal = inferArcLabel(g, loc);
     var dayNum = (t['第几天'] != null && t['第几天'] !== '') ? String(t['第几天']) : '1';
@@ -735,10 +741,15 @@ function ensureStyle() {
       + '<div class="s1-m-top">'
       +   '<div class="s1-ava-lg">' + avaInner + '</div>'
       +   '<div class="s1-m-bars">'
-      +     '<div class="s1-m-bar"><div class="s1-m-bar-l"><span class="s1-m-lbl">主角姓名</span><span class="s1-m-name">' + esc(pname) + '</span>' + (subs.length ? '<span class="s1-m-sub">' + subs.join(' · ') + '</span>' : '') + '</div><span class="s1-m-arc">' + ico('flag') + '当前篇章 <b>' + esc(arcVal) + '</b></span></div>'
+      +     '<div class="s1-m-bar is-name"><div class="s1-m-bar-l"><span class="s1-m-lbl">主角姓名</span><span class="s1-m-name">' + esc(pname) + '</span></div><span class="s1-m-arc">' + ico('flag') + '当前篇章 <b>' + esc(arcVal) + '</b></span></div>'
       +     '<div class="s1-m-bar"><div class="s1-m-bar-l"><span class="s1-m-lbl">日期时间</span></div><div class="s1-m-bar-r">' + esc(timeDisplay) + '</div></div>'
       +     '<div class="s1-m-bar is-energy"><div class="k-metric-h" style="margin:0"><span class="s1-m-lbl">当前精力</span><b>' + esc(energyRaw) + ' / 100</b></div><div class="k-bar is-green"><i style="width:' + energyPct + '%"></i></div></div>'
       +   '</div>'
+      + '</div>'
+      + '<div class="s1-m-bio">'
+      +   '<div class="k-cell s1-bio-age"><div class="k-k">年龄</div><div class="k-v">' + esc(page_ ? page_ + ' 岁' : '—') + '</div></div>'
+      +   '<div class="k-cell s1-bio-char"><div class="k-k">性格</div><div class="k-v">' + esc(pchar || '—') + '</div></div>'
+      +   '<div class="k-cell s1-bio-look"><div class="k-k">外貌身材</div><div class="k-v">' + esc(plook || '—') + '</div></div>'
       + '</div>'
       + '<div class="s1-m-bot">'
       +   '<div class="s1-bag-box"><div class="s1-bag-head"><b>背包</b><em>' + bagKeys.length + ' 件</em></div><div class="s1-bag-body">' + bagContent + '</div></div>'
