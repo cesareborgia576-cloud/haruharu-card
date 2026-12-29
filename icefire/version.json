@@ -4,9 +4,9 @@
   "channel": "stable",
   "version": "0.71",
   "compat": "0.60-s1",
-  "seq": 8,
-  "sha256": "5fddd0af365ce39baeb37dd8c5f7c5e00124bc67ae9f0b527adbf6729ddd90df",
+  "seq": 9,
+  "sha256": "7375be0ba1f7a9e016692a48ec77168e2202ceba293a54a5b3362807de1f153c",
   "bookHash": "ba310cf47aac2886f3eeeb3fdded09b7a5c11dd4e06978f108413b9b8f546aa0",
-  "updated": "2026-12-29T23:38:57.690Z",
-  "note": "精简丹妮莉丝「龙母的寝帐」情景开场白，删去末句事后收束"
+  "updated": "2026-12-29T23:43:06.932Z",
+  "note": "重构状态栏「势力」分页宗家/家臣卡片：等高网格、顶对齐双层无断层盾徽、移除残缺「—｜」与非家族组织误拼后缀"
 }
