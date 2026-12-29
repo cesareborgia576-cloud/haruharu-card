@@ -649,6 +649,11 @@ function ensureStyle() {
 
   function resolveUserAvatarUrl() {
     try {
+      var customAv = '';
+      try { if (TOP && TOP.localStorage) customAv = String(TOP.localStorage.getItem('SPR_AVATAR') || ''); } catch (eC1) {}
+      if (!customAv) { try { customAv = String(localStorage.getItem('SPR_AVATAR') || ''); } catch (eC2) {} }
+      if (!customAv) { try { if (TOP && TOP.__TH_CUSTOM_AVATAR__) customAv = String(TOP.__TH_CUSTOM_AVATAR__); } catch (eC3) {} }
+      if (customAv && new RegExp('^data:' + 'image\/', 'i').test(customAv)) return customAv;
       var d = doc();
       if (d) {
         var sel = d.querySelector('#user_avatar_block .avatar.selected img');
@@ -676,6 +681,17 @@ function ensureStyle() {
     if (n >= 6 && n <= 8) return '夏';
     if (n >= 9 && n <= 11) return '秋';
     return '冬';
+  }
+  var APT_UNIT_LBL = { '301室':'白坂结奈家','303室':'桃崎千鹤家','305室':'水野千晴家','203室':'神谷奈绪家','407室':'藤宫紫苑家','201室':'201室（空房）','405室':'405室（空房）' };
+  function fmtPlaceLabel(raw) {
+    var t = String(raw || '').trim();
+    if (!t) return '';
+    var md = /^公寓\d楼走廊-(\d{3})号门$/.exec(t);
+    if (md) return (APT_UNIT_LBL[md[1] + '室'] || (md[1] + '室')) + '·门外';
+    var mr = /^(\d{3}室)-(.+)$/.exec(t);
+    if (mr) return (APT_UNIT_LBL[mr[1]] || mr[1]) + '·' + (mr[2] === '门口' ? '玄关' : mr[2]);
+    if (/^\d{3}室$/.test(t)) return APT_UNIT_LBL[t] || t;
+    return t;
   }
   function inferArcLabel(g, loc) {
     var a = String((g && g['当前篇章']) || '').trim();
@@ -712,7 +728,7 @@ function ensureStyle() {
 
     var seasonVal = String(g['季节'] || '').trim() || inferSeasonFromMonth(t['月份']) || '夏';
     var weatherVal = String(g['天气'] || '').trim() || '晴朗';
-    var locDisplay = loc || '未知地点';
+    var locDisplay = fmtPlaceLabel(loc) || '未知地点';
     var energyRaw = (p['精力值'] == null || p['精力值'] === '') ? 0 : p['精力值'];
     var energyPct = pctOf(energyRaw, 100);
     var moneyRaw = (p['零花钱'] == null || p['零花钱'] === '') ? 0 : p['零花钱'];

@@ -1269,7 +1269,7 @@ if(!kxqRoute.remember(v==='spring'?'spring':'summer')){toast('当前存档已绑
         }
       } catch (e3) {}
       if (!txt) txt = String(coverGet('__TH_WB_EXPECT_VER__') || '');
-      txt = 'v2.44';
+      txt = 'v2.45';
       el.textContent = txt;
     } catch (e4) {}
   }

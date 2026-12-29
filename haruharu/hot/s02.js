@@ -18,7 +18,7 @@
   if(H.__kxqMountModule)H.__kxqMountModule(m)
 })(2,"summer",function(kxqLife){
 const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=252;window.__SPR_CARD_VER="v2.44";window.__SPR_CARD_LABEL__="v2.44（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=253;window.__SPR_CARD_VER="v2.45";window.__SPR_CARD_LABEL__="v2.45（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = false;
  
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -670,7 +670,7 @@ function seasonSceneKeyOf(name) {
 
       if (/(\d{3})\s*室/.test(c)) {
         var room = c.split('-').pop();
-        if (room.indexOf('门口') !== -1) return 'entry';
+        if (room.indexOf('玄关') !== -1 || room.indexOf('门口') !== -1) return 'entry';
         if (room.indexOf('客厅') !== -1) return 'living';
         if (room.indexOf('厨房') !== -1) return 'kitchen';
         if (room.indexOf('浴室') !== -1) return 'bath';
@@ -919,7 +919,7 @@ if(kxqGame)return summerBg(name);
 
     if (/(\d{3})\s*室/.test(canon)) {
       var room = canon.split('-').pop();
-      if (room.indexOf('门口') !== -1) return pickTimeUrl(SCENE_IMG_SETS.entry);
+      if (room.indexOf('玄关') !== -1 || room.indexOf('门口') !== -1) return pickTimeUrl(SCENE_IMG_SETS.entry);
       if (room.indexOf('客厅') !== -1) return pickTimeUrl(SCENE_IMG_SETS.living);
       if (room.indexOf('厨房') !== -1) return pickTimeUrl(SCENE_IMG_SETS.kitchen);
       if (room.indexOf('浴室') !== -1) return pickTimeUrl(SCENE_IMG_SETS.bath);
@@ -1291,135 +1291,13 @@ var MAP_TOPOLOGY = {
 
 
 
-  '203室-客厅': [
-    { label: '前往: 主卧', target: '203室-主卧' },
-    { label: '前往: 浴室', target: '203室-浴室' },
-    
-
-
-
-    { label: '🚪 走到玄关', target: '203室-门口' }
+  '301室-玄关': [
+    { label: '🚪 进屋: 客厅', target: '301室-客厅' },
+    { label: '前往: 出门(白坂结奈家 · 门外)', target: '公寓3楼走廊-301号门' }
   ],
-  '203室-主卧': [{ label: '前往: 客厅', target: '203室-客厅' }],
-  '203室-浴室': [{ label: '前往: 客厅', target: '203室-客厅' }],
-
-  
-
-
-
-
-  '201室-客厅': [
-    { label: '前往: 主卧', target: '201室-主卧' },
-    { label: '前往: 浴室', target: '201室-浴室' },
-    { label: '🚪 走到玄关', target: '201室-门口' }
-  ],
-  '201室-主卧': [{ label: '前往: 客厅', target: '201室-客厅' }],
-  '201室-浴室': [{ label: '前往: 客厅', target: '201室-客厅' }],
-
-  '405室-客厅': [
-    { label: '前往: 主卧', target: '405室-主卧' },
-    { label: '前往: 浴室', target: '405室-浴室' },
-    { label: '🚪 走到玄关', target: '405室-门口' }
-  ],
-  '405室-主卧': [{ label: '前往: 客厅', target: '405室-客厅' }],
-  '405室-浴室': [{ label: '前往: 客厅', target: '405室-客厅' }],
-
-  '303室-客厅': [
-    { label: '前往: 主卧', target: '303室-主卧' },
-    { label: '前往: 厨房', target: '303室-厨房' },
-    { label: '前往: 浴室', target: '303室-浴室' },
-    { label: '🚪 走到玄关', target: '303室-门口' }
-  ],
-  '303室-主卧': [{ label: '前往: 客厅', target: '303室-客厅' }],
-  '303室-厨房': [{ label: '前往: 客厅', target: '303室-客厅' }],
-  '303室-浴室': [{ label: '前往: 客厅', target: '303室-客厅' }],
-
-  '305室-客厅': [
-    { label: '前往: 主卧', target: '305室-主卧' },
-    { label: '前往: 厨房', target: '305室-厨房' },
-    { label: '前往: 浴室', target: '305室-浴室' },
-    { label: '🚪 走到玄关', target: '305室-门口' }
-  ],
-  '305室-主卧': [{ label: '前往: 客厅', target: '305室-客厅' }],
-  '305室-厨房': [{ label: '前往: 客厅', target: '305室-客厅' }],
-  '305室-浴室': [{ label: '前往: 客厅', target: '305室-客厅' }],
-
-  '407室-客厅': [
-    { label: '前往: 主卧', target: '407室-主卧' },
-    { label: '前往: 浴室', target: '407室-浴室' },
-    { label: '前往: 阳台', target: '407室-阳台' },
-    { label: '🚪 走到玄关', target: '407室-门口' }
-  ],
-  '407室-主卧': [{ label: '前往: 客厅', target: '407室-客厅' }],
-  '407室-浴室': [{ label: '前往: 客厅', target: '407室-客厅' }],
-  '407室-阳台': [{ label: '前往: 客厅', target: '407室-客厅' }],
-
-  
-
-
-
-
-
-
-
-
   '301室-门口': [
     { label: '🚪 进屋: 客厅', target: '301室-客厅' },
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    { label: '前往: 出门(301 · 门外)', target: '公寓3楼走廊-301号门' }
-  ],
-  
-
-
-
-
-
-
-  '201室-门口': [
-    { label: '🚪 进屋: 客厅', target: '201室-客厅' },
-    
-
-
-    { label: '前往: 出门(201 · 门外)', target: '公寓2楼走廊-201号门' }
-  ],
-  '203室-门口': [
-    { label: '🚪 进屋: 客厅', target: '203室-客厅' },
-    { label: '前往: 出门(203 · 门外)', target: '公寓2楼走廊-203号门' }
-  ],
-  '303室-门口': [
-    { label: '🚪 进屋: 客厅', target: '303室-客厅' },
-    { label: '前往: 出门(303 · 门外)', target: '公寓3楼走廊-303号门' }
-  ],
-  '305室-门口': [
-    { label: '🚪 进屋: 客厅', target: '305室-客厅' },
-    { label: '前往: 出门(305 · 门外)', target: '公寓3楼走廊-305号门' }
-  ],
-  '405室-门口': [
-    { label: '🚪 进屋: 客厅', target: '405室-客厅' },
-    { label: '前往: 出门(405 · 门外)', target: '公寓4楼走廊-405号门' }
-  ],
-  '407室-门口': [
-    { label: '🚪 进屋: 客厅', target: '407室-客厅' },
-    { label: '前往: 出门(407 · 门外)', target: '公寓4楼走廊-407号门' }
+    { label: '前往: 出门(白坂结奈家 · 门外)', target: '公寓3楼走廊-301号门' }
   ],
   '301室-客厅': [
     { label: '前往: 厨房', target: '301室-厨房' },
@@ -1428,26 +1306,152 @@ var MAP_TOPOLOGY = {
     { label: '前往: 浴室', target: '301室-浴室' },
     { label: '前往: 杂物间', target: '301室-杂物间' },
     { label: '前往: 阳台', target: '301室-阳台' },
-    { label: '🚪 走出门口', target: '301室-门口' }
+    { label: '🚪 走到玄关', target: '301室-玄关' }
   ],
-  '301室-厨房': [
-    { label: '前往: 客厅', target: '301室-客厅' }
+  '301室-厨房': [{ label: '前往: 客厅', target: '301室-客厅' }],
+  '301室-主卧': [{ label: '前往: 客厅', target: '301室-客厅' }],
+  '301室-次卧1': [{ label: '前往: 客厅', target: '301室-客厅' }],
+  '301室-浴室': [{ label: '前往: 客厅', target: '301室-客厅' }],
+  '301室-杂物间': [{ label: '前往: 客厅', target: '301室-客厅' }],
+  '301室-阳台': [{ label: '前往: 客厅', target: '301室-客厅' }],
+  '303室-玄关': [
+    { label: '🚪 进屋: 客厅', target: '303室-客厅' },
+    { label: '前往: 出门(桃崎千鹤家 · 门外)', target: '公寓3楼走廊-303号门' }
   ],
-  '301室-主卧': [
-    { label: '前往: 客厅', target: '301室-客厅' }
+  '303室-门口': [
+    { label: '🚪 进屋: 客厅', target: '303室-客厅' },
+    { label: '前往: 出门(桃崎千鹤家 · 门外)', target: '公寓3楼走廊-303号门' }
   ],
-  '301室-次卧1': [
-    { label: '前往: 客厅', target: '301室-客厅' }
+  '303室-客厅': [
+    { label: '前往: 厨房', target: '303室-厨房' },
+    { label: '前往: 主卧', target: '303室-主卧' },
+    { label: '前往: 次卧1', target: '303室-次卧1' },
+    { label: '前往: 浴室', target: '303室-浴室' },
+    { label: '前往: 杂物间', target: '303室-杂物间' },
+    { label: '前往: 阳台', target: '303室-阳台' },
+    { label: '🚪 走到玄关', target: '303室-玄关' }
   ],
-  '301室-浴室': [
-    { label: '前往: 客厅', target: '301室-客厅' }
+  '303室-厨房': [{ label: '前往: 客厅', target: '303室-客厅' }],
+  '303室-主卧': [{ label: '前往: 客厅', target: '303室-客厅' }],
+  '303室-次卧1': [{ label: '前往: 客厅', target: '303室-客厅' }],
+  '303室-浴室': [{ label: '前往: 客厅', target: '303室-客厅' }],
+  '303室-杂物间': [{ label: '前往: 客厅', target: '303室-客厅' }],
+  '303室-阳台': [{ label: '前往: 客厅', target: '303室-客厅' }],
+  '305室-玄关': [
+    { label: '🚪 进屋: 客厅', target: '305室-客厅' },
+    { label: '前往: 出门(水野千晴家 · 门外)', target: '公寓3楼走廊-305号门' }
   ],
-  '301室-杂物间': [
-    { label: '前往: 客厅', target: '301室-客厅' }
+  '305室-门口': [
+    { label: '🚪 进屋: 客厅', target: '305室-客厅' },
+    { label: '前往: 出门(水野千晴家 · 门外)', target: '公寓3楼走廊-305号门' }
   ],
-  '301室-阳台': [
-    { label: '前往: 客厅', target: '301室-客厅' }
+  '305室-客厅': [
+    { label: '前往: 厨房', target: '305室-厨房' },
+    { label: '前往: 主卧', target: '305室-主卧' },
+    { label: '前往: 次卧1', target: '305室-次卧1' },
+    { label: '前往: 浴室', target: '305室-浴室' },
+    { label: '前往: 杂物间', target: '305室-杂物间' },
+    { label: '前往: 阳台', target: '305室-阳台' },
+    { label: '🚪 走到玄关', target: '305室-玄关' }
   ],
+  '305室-厨房': [{ label: '前往: 客厅', target: '305室-客厅' }],
+  '305室-主卧': [{ label: '前往: 客厅', target: '305室-客厅' }],
+  '305室-次卧1': [{ label: '前往: 客厅', target: '305室-客厅' }],
+  '305室-浴室': [{ label: '前往: 客厅', target: '305室-客厅' }],
+  '305室-杂物间': [{ label: '前往: 客厅', target: '305室-客厅' }],
+  '305室-阳台': [{ label: '前往: 客厅', target: '305室-客厅' }],
+  '203室-玄关': [
+    { label: '🚪 进屋: 客厅', target: '203室-客厅' },
+    { label: '前往: 出门(神谷奈绪家 · 门外)', target: '公寓2楼走廊-203号门' }
+  ],
+  '203室-门口': [
+    { label: '🚪 进屋: 客厅', target: '203室-客厅' },
+    { label: '前往: 出门(神谷奈绪家 · 门外)', target: '公寓2楼走廊-203号门' }
+  ],
+  '203室-客厅': [
+    { label: '前往: 厨房', target: '203室-厨房' },
+    { label: '前往: 主卧', target: '203室-主卧' },
+    { label: '前往: 次卧1', target: '203室-次卧1' },
+    { label: '前往: 浴室', target: '203室-浴室' },
+    { label: '前往: 杂物间', target: '203室-杂物间' },
+    { label: '前往: 阳台', target: '203室-阳台' },
+    { label: '🚪 走到玄关', target: '203室-玄关' }
+  ],
+  '203室-厨房': [{ label: '前往: 客厅', target: '203室-客厅' }],
+  '203室-主卧': [{ label: '前往: 客厅', target: '203室-客厅' }],
+  '203室-次卧1': [{ label: '前往: 客厅', target: '203室-客厅' }],
+  '203室-浴室': [{ label: '前往: 客厅', target: '203室-客厅' }],
+  '203室-杂物间': [{ label: '前往: 客厅', target: '203室-客厅' }],
+  '203室-阳台': [{ label: '前往: 客厅', target: '203室-客厅' }],
+  '407室-玄关': [
+    { label: '🚪 进屋: 客厅', target: '407室-客厅' },
+    { label: '前往: 出门(藤宫紫苑家 · 门外)', target: '公寓4楼走廊-407号门' }
+  ],
+  '407室-门口': [
+    { label: '🚪 进屋: 客厅', target: '407室-客厅' },
+    { label: '前往: 出门(藤宫紫苑家 · 门外)', target: '公寓4楼走廊-407号门' }
+  ],
+  '407室-客厅': [
+    { label: '前往: 厨房', target: '407室-厨房' },
+    { label: '前往: 主卧', target: '407室-主卧' },
+    { label: '前往: 次卧1', target: '407室-次卧1' },
+    { label: '前往: 浴室', target: '407室-浴室' },
+    { label: '前往: 杂物间', target: '407室-杂物间' },
+    { label: '前往: 阳台', target: '407室-阳台' },
+    { label: '🚪 走到玄关', target: '407室-玄关' }
+  ],
+  '407室-厨房': [{ label: '前往: 客厅', target: '407室-客厅' }],
+  '407室-主卧': [{ label: '前往: 客厅', target: '407室-客厅' }],
+  '407室-次卧1': [{ label: '前往: 客厅', target: '407室-客厅' }],
+  '407室-浴室': [{ label: '前往: 客厅', target: '407室-客厅' }],
+  '407室-杂物间': [{ label: '前往: 客厅', target: '407室-客厅' }],
+  '407室-阳台': [{ label: '前往: 客厅', target: '407室-客厅' }],
+  '201室-玄关': [
+    { label: '🚪 进屋: 客厅', target: '201室-客厅' },
+    { label: '前往: 出门(201室（空房） · 门外)', target: '公寓2楼走廊-201号门' }
+  ],
+  '201室-门口': [
+    { label: '🚪 进屋: 客厅', target: '201室-客厅' },
+    { label: '前往: 出门(201室（空房） · 门外)', target: '公寓2楼走廊-201号门' }
+  ],
+  '201室-客厅': [
+    { label: '前往: 厨房', target: '201室-厨房' },
+    { label: '前往: 主卧', target: '201室-主卧' },
+    { label: '前往: 次卧1', target: '201室-次卧1' },
+    { label: '前往: 浴室', target: '201室-浴室' },
+    { label: '前往: 杂物间', target: '201室-杂物间' },
+    { label: '前往: 阳台', target: '201室-阳台' },
+    { label: '🚪 走到玄关', target: '201室-玄关' }
+  ],
+  '201室-厨房': [{ label: '前往: 客厅', target: '201室-客厅' }],
+  '201室-主卧': [{ label: '前往: 客厅', target: '201室-客厅' }],
+  '201室-次卧1': [{ label: '前往: 客厅', target: '201室-客厅' }],
+  '201室-浴室': [{ label: '前往: 客厅', target: '201室-客厅' }],
+  '201室-杂物间': [{ label: '前往: 客厅', target: '201室-客厅' }],
+  '201室-阳台': [{ label: '前往: 客厅', target: '201室-客厅' }],
+  '405室-玄关': [
+    { label: '🚪 进屋: 客厅', target: '405室-客厅' },
+    { label: '前往: 出门(405室（空房） · 门外)', target: '公寓4楼走廊-405号门' }
+  ],
+  '405室-门口': [
+    { label: '🚪 进屋: 客厅', target: '405室-客厅' },
+    { label: '前往: 出门(405室（空房） · 门外)', target: '公寓4楼走廊-405号门' }
+  ],
+  '405室-客厅': [
+    { label: '前往: 厨房', target: '405室-厨房' },
+    { label: '前往: 主卧', target: '405室-主卧' },
+    { label: '前往: 次卧1', target: '405室-次卧1' },
+    { label: '前往: 浴室', target: '405室-浴室' },
+    { label: '前往: 杂物间', target: '405室-杂物间' },
+    { label: '前往: 阳台', target: '405室-阳台' },
+    { label: '🚪 走到玄关', target: '405室-玄关' }
+  ],
+  '405室-厨房': [{ label: '前往: 客厅', target: '405室-客厅' }],
+  '405室-主卧': [{ label: '前往: 客厅', target: '405室-客厅' }],
+  '405室-次卧1': [{ label: '前往: 客厅', target: '405室-客厅' }],
+  '405室-浴室': [{ label: '前往: 客厅', target: '405室-客厅' }],
+  '405室-杂物间': [{ label: '前往: 客厅', target: '405室-客厅' }],
+  '405室-阳台': [{ label: '前往: 客厅', target: '405室-客厅' }],
 
   
 
@@ -2403,14 +2407,13 @@ var TH_MAP_GRID = {};
 
 
 var APARTMENT_ROOM_SET = {
-  '301室-门口': 1, '301室-客厅': 1, '301室-厨房': 1, '301室-主卧': 1,
-  '301室-次卧1': 1, '301室-浴室': 1, '301室-杂物间': 1, '301室-阳台': 1,
-  '303室-门口': 1, '303室-客厅': 1, '303室-主卧': 1, '303室-厨房': 1, '303室-浴室': 1,
-  '305室-门口': 1, '305室-客厅': 1, '305室-主卧': 1, '305室-厨房': 1, '305室-浴室': 1,
-  '201室-门口': 1, '201室-客厅': 1, '201室-主卧': 1, '201室-浴室': 1,
-  '203室-门口': 1, '203室-客厅': 1, '203室-主卧': 1, '203室-浴室': 1,
-  '405室-门口': 1, '405室-客厅': 1, '405室-主卧': 1, '405室-浴室': 1,
-  '407室-门口': 1, '407室-客厅': 1, '407室-主卧': 1, '407室-浴室': 1, '407室-阳台': 1
+  '301室-玄关': 1, '301室-客厅': 1, '301室-厨房': 1, '301室-主卧': 1, '301室-次卧1': 1, '301室-浴室': 1, '301室-杂物间': 1, '301室-阳台': 1,
+  '303室-玄关': 1, '303室-客厅': 1, '303室-厨房': 1, '303室-主卧': 1, '303室-次卧1': 1, '303室-浴室': 1, '303室-杂物间': 1, '303室-阳台': 1,
+  '305室-玄关': 1, '305室-客厅': 1, '305室-厨房': 1, '305室-主卧': 1, '305室-次卧1': 1, '305室-浴室': 1, '305室-杂物间': 1, '305室-阳台': 1,
+  '203室-玄关': 1, '203室-客厅': 1, '203室-厨房': 1, '203室-主卧': 1, '203室-次卧1': 1, '203室-浴室': 1, '203室-杂物间': 1, '203室-阳台': 1,
+  '407室-玄关': 1, '407室-客厅': 1, '407室-厨房': 1, '407室-主卧': 1, '407室-次卧1': 1, '407室-浴室': 1, '407室-杂物间': 1, '407室-阳台': 1,
+  '201室-玄关': 1, '201室-客厅': 1, '201室-厨房': 1, '201室-主卧': 1, '201室-次卧1': 1, '201室-浴室': 1, '201室-杂物间': 1, '201室-阳台': 1,
+  '405室-玄关': 1, '405室-客厅': 1, '405室-厨房': 1, '405室-主卧': 1, '405室-次卧1': 1, '405室-浴室': 1, '405室-杂物间': 1, '405室-阳台': 1
 };
 
 
@@ -2472,7 +2475,7 @@ var APARTMENT_ROOM_SET = {
 
 var TH_MAP_PLAN_POS = {
   '主卧': [50, 2], '厨房': [56, 2], '浴室': [62, 2],
-  '门口': [50, 9], '客厅': [56, 9], '阳台': [62, 9],
+  '玄关': [50, 9], '客厅': [56, 9], '阳台': [62, 9],
   '次卧1': [50, 15], '杂物间': [62, 15]
 };
 /* 有户型的房号名单（只用来遍历；坐标见上面那张表，全户共用 —— 同时只画一户） */
@@ -3342,10 +3345,56 @@ function thMapHere() {
 var TH_PLACE_ALIAS = {};
 
 
+var TH_APT_UNIT_NAMES = {
+  '301室': '白坂结奈家',
+  '303室': '桃崎千鹤家',
+  '305室': '水野千晴家',
+  '203室': '神谷奈绪家',
+  '407室': '藤宫紫苑家',
+  '201室': '201室（空房）',
+  '405室': '405室（空房）'
+};
+var TH_APT_NAME_TO_UNIT = {
+  '白坂结奈家': '301室', '结奈家': '301室',
+  '桃崎千鹤家': '303室', '千鹤家': '303室',
+  '水野千晴家': '305室', '千晴家': '305室',
+  '神谷奈绪家': '203室', '奈绪家': '203室',
+  '藤宫紫苑家': '407室', '紫苑家': '407室'
+};
+var TH_APT_UNIT_FLOOR = {
+  '201室': 2, '203室': 2,
+  '301室': 3, '303室': 3, '305室': 3,
+  '405室': 4, '407室': 4
+};
+var TH_APT_ROOM_ORDER = ['门外', '玄关', '客厅', '厨房', '主卧', '次卧1', '浴室', '杂物间', '阳台'];
+function thAptUnitLabel(u) {
+  var k = String(u || '').trim();
+  if (/^\d{3}$/.test(k)) k = k + '室';
+  return TH_APT_UNIT_NAMES[k] || k;
+}
+function thAptUnitFromKey(k) {
+  var s = String(k || '').trim();
+  var m = /^(\d{3}室)(?:-|$)/.exec(s);
+  if (m) return m[1];
+  var d = /^公寓\d楼走廊-(\d{3})号门$/.exec(s);
+  if (d) return d[1] + '室';
+  return '';
+}
 function thPlaceLabel(name) {
   var t = String(name == null ? '' : name).trim();
   if (!t) return '';
   if (TH_PLACE_ALIAS[t]) return TH_PLACE_ALIAS[t];
+  /* 公寓房门外：公寓3楼走廊-301号门 -> 白坂结奈家·门外 */
+  var md = /^公寓\d楼走廊-(\d{3})号门$/.exec(t);
+  if (md) return thAptUnitLabel(md[1] + '室') + '·门外';
+  /* 公寓室内：301室-门口 / 301室-玄关 -> 白坂结奈家·玄关；301室-客厅 -> 白坂结奈家·客厅 */
+  var mr = /^(\d{3}室)-(.+)$/.exec(t);
+  if (mr) {
+    var rm = mr[2] === '门口' ? '玄关' : mr[2];
+    return thAptUnitLabel(mr[1]) + '·' + rm;
+  }
+  /* 裸房号：301室 -> 白坂结奈家 */
+  if (/^\d{3}室$/.test(t)) return thAptUnitLabel(t);
   return t;
 }
  
@@ -3923,6 +3972,7 @@ if(kxqGame)return summerData.places.slice();
     if (k.indexOf('通往') >= 0) continue;          /* 过渡路段正式下架 */
     if (/^(林间小路|村口大门|乡村小路)$/.test(k)) continue;   /* 纯过渡点：不进移动卡 */
     if (k === '开场白' || k === '自定义开局') continue;
+    if (area === '公寓' && /^\d{3}室$/.test(k)) continue;
     var ka = '夏越村';
     try { ka = thMapAreaOf(k); } catch (e1) { ka = '夏越村'; }
     if (ka !== area) continue;
@@ -3931,8 +3981,6 @@ if(kxqGame)return summerData.places.slice();
   return out;
 }
 function thSceneCardGroupName(area, k) {
-  
-
   if (area === '神社') {
     if (/^神社主卧·/.test(k) || k === '神社主卧外') return '神社主卧';
     if (/^(后山|山中|神山)/.test(k)) return '后山';
@@ -3944,18 +3992,18 @@ function thSceneCardGroupName(area, k) {
   }
   if (area === '公寓') {
     var m = /^(\d+室)-/.exec(k);
-    if (m) return m[1];
-    var c = /^(公寓\d楼走廊)-/.exec(k);
-    return c ? c[1] : k;
+    if (m) return thAptUnitLabel(m[1]);
+    var dm = /^公寓\d楼走廊-(\d{3})号门$/.exec(k);
+    if (dm) return thAptUnitLabel(dm[1] + '室');
+    return k;
   }
   if (/^(后山|山中|神山)/.test(k)) return '后山';
-  /* 原作夏日 / 其它未分区：按 · 或房号归组，别一个房间一张卡 */
   var dot = k.indexOf('·');
   if (dot > 0) return k.slice(0, dot);
   var rm = /^(\d+室)-/.exec(k);
-  if (rm) return rm[1];
-  var cr = /^(公寓\d楼走廊)-/.exec(k);
-  if (cr) return cr[1];
+  if (rm) return thAptUnitLabel(rm[1]);
+  var dm2 = /^公寓\d楼走廊-(\d{3})号门$/.exec(k);
+  if (dm2) return thAptUnitLabel(dm2[1] + '室');
   return k;
 }
 var _thNavIdx = -1;
@@ -3978,7 +4026,7 @@ function thNavHereLabel() {
     if (_shC && _shC.getAttribute('data-scene') === '自定义开局') return '自定义开局';
   } catch (eCu) {}
   var raw = thNavHereRaw();
-  if (raw) return raw;
+  if (raw) return thPlaceLabel(raw);
   try {
     var sh = thEl('th-gal-shell-root');
     if (sh) {
@@ -4034,6 +4082,21 @@ if(kxqGame){var gr=summerData.groups.find(function(g){return g.keys.includes(her
       var pr = PAIRS[pi].filter(function (k) { return !!TH_MAP_GRID[k]; });
       if (pr.length) return pr;
     }
+  }
+  /* 幸福公寓：门外（公寓X楼走廊-XXX号门）与屋内 8 间共 9 个点串在同一组快捷切换列表里 */
+  var _aptU = thAptUnitFromKey(h);
+  if (_aptU) {
+    var _fl = TH_APT_UNIT_FLOOR[_aptU];
+    var _aptOut = [];
+    if (_fl) {
+      var _dk = '公寓' + _fl + '楼走廊-' + _aptU.replace('室', '') + '号门';
+      if (TH_MAP_GRID[_dk]) _aptOut.push(_dk);
+    }
+    for (var _ri = 1; _ri < TH_APT_ROOM_ORDER.length; _ri++) {
+      var _rk = _aptU + '-' + TH_APT_ROOM_ORDER[_ri];
+      if (TH_MAP_GRID[_rk]) _aptOut.push(_rk);
+    }
+    if (_aptOut.length) return _aptOut;
   }
   var v = thNavVenueKey(h);
   var out = [];
@@ -4097,7 +4160,7 @@ function thNavMove(dir) {
     }
   } catch (e1) {}
   try { PixelAudio.playSelect(); } catch (e2) {}
-  try { thMapToast('→ ' + destName); } catch (e3) {}
+  try { thMapToast('→ ' + thPlaceLabel(destName)); } catch (e3) {}
   try { thNavUpdateLabel(); } catch (e4) {}
 }
 function thNavUpdateLabel() { try { var el = _thNavDoc().getElementById("th-nav-loc"); if (!el) return; el.textContent = thNavHereLabel(); try { el.style.setProperty('color', '#f6e3b4', 'important'); el.style.setProperty('text-shadow', '0 1px 2px rgba(0,0,0,.65)', 'important'); } catch (eC) {} } catch (e) {} }
@@ -4262,11 +4325,24 @@ if(kxqGame)return summerData.groups;
     by[g].keys.push(k);
   });
   groups.forEach(function (g) {
-    g.keys.sort(function (a, b) {
-      var pa = /前院/.test(a) ? 0 : (/客厅/.test(a) ? 1 : (/玄关|门口/.test(a) ? 2 : 3));
-      var pb = /前院/.test(b) ? 0 : (/客厅/.test(b) ? 1 : (/玄关|门口/.test(b) ? 2 : 3));
-      return pa - pb || a.length - b.length;
-    });
+    if (area === '公寓') {
+      g.keys.sort(function (a, b) {
+        function aptIdx(k) {
+          if (/号门$/.test(k)) return 0;
+          var rm = String(k).split('-').pop();
+          if (rm === '门口') rm = '玄关';
+          var ix = TH_APT_ROOM_ORDER.indexOf(rm);
+          return ix >= 0 ? ix : 99;
+        }
+        return aptIdx(a) - aptIdx(b);
+      });
+    } else {
+      g.keys.sort(function (a, b) {
+        var pa = /前院/.test(a) ? 0 : (/客厅/.test(a) ? 1 : (/玄关|门口/.test(a) ? 2 : 3));
+        var pb = /前院/.test(b) ? 0 : (/客厅/.test(b) ? 1 : (/玄关|门口/.test(b) ? 2 : 3));
+        return pa - pb || a.length - b.length;
+      });
+    }
   });
   PAIRS.forEach(function (p) {
     var pk = [];
@@ -4274,6 +4350,13 @@ if(kxqGame)return summerData.groups;
     if (TH_MAP_GRID[p.in]) pk.push(p.in);
     if (pk.length) groups.push({ name: p.name, keys: pk, pair: p });
   });
+  if (area === '公寓') {
+    var AO = ['白坂结奈家', '桃崎千鹤家', '水野千晴家', '神谷奈绪家', '藤宫紫苑家', '201室（空房）', '405室（空房）', '公寓楼下', '公寓2楼走廊', '公寓3楼走廊', '公寓4楼走廊', '公寓对面公园', '便利店'];
+    groups.sort(function (x, y) {
+      var ix = AO.indexOf(x.name), iy = AO.indexOf(y.name);
+      return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy);
+    });
+  }
   if (area === '神社') {
      
     var SO = ['鸟居长廊', '神龛佛堂', '樱花巨树下', '神社主卧', '神社客房', '神社温泉', '神社小铺', '后山'];
@@ -4306,7 +4389,12 @@ function thSceneCardPpl(group) {
 }
 function thSceneCardRoomLabel(area, group, k) {
 if(kxqGame&&summerData.areas[k])return summerData.areas[k].label;
-  if (area === '公寓' && group.name === k) return k;
+  if (area === '公寓') {
+    if (/^公寓\d楼走廊-\d{3}号门$/.test(k)) return '门外';
+    var ma = /^\d{3}室-(.+)$/.exec(k);
+    if (ma) return ma[1] === '门口' ? '玄关' : ma[1];
+    return thPlaceLabel(k);
+  }
   if (area === '神社' && group.name === '后山') return k;
    
   if (area === '神社' && group.name === '神社主卧') {
@@ -4321,13 +4409,8 @@ if(kxqGame&&summerData.areas[k])return summerData.areas[k].label;
 }
 /* 卡片副标题：神社篇里只有「神社主卧·X」算房间，主卧外是檐廊，其余都是地点 */
 function thSceneCardSubLabel(area, k) {
-if(kxqGame)return thSceneSummerRooms().includes(k)?'房间':(summerData.groups.find(function(gr){return gr.keys.includes(k)})||{}).name||'地点';
-  if (area === '神社') {
-    if (/^神社主卧·/.test(k)) return '房间';
-    if (k === '神社主卧外') return '檐廊';
-    return '地点';
-  }
-  return k.indexOf('·') > 0 ? '房间' : '地点';
+  if (area === '神社' && k === '神社主卧外') return '檐廊';
+  return '';
 }
 function thSceneCardJump(dest) {
   if (!dest) return false;
@@ -4357,57 +4440,65 @@ function thSceneCardJump(dest) {
     }
   } catch (e1) {}
   try { thMapClose(); } catch (e2) {}
-  try { thMapToast('已前往：' + dest); } catch (e3) {}
+  try { thMapToast('已前往：' + thPlaceLabel(dest)); } catch (e3) {}
   try { PixelAudio.playSelect(); } catch (e4) {}
   return true;
 }
 function thSceneCardThumbPair(k) {
-if(kxqGame){var bg=summerBg(k);return {a:bg,b:bg}}
-  try {
-    if (thSceneIsSummer() && thSceneSummerRooms().indexOf(k) < 0) {
-      return { a: '', b: '' };
-    }
-  } catch (eBlank) {}
-  try {
-    var _ov = '';
-    try { _ov = String(localStorage.getItem('SPR_OPEN_VER') || ''); } catch (e0) {}
-    
-
-    var _springWork2 = false;
-    try { var _wm2 = (window.top && window.top.sprWorkModeNow) || window.sprWorkModeNow; if (typeof _wm2 === 'function' && _wm2() === 'spring') _springWork2 = true; } catch (eW2) {}
-    if (!_springWork2) { try { if (String(localStorage.getItem('SPR_CONTENT_MODE') || '') === 'spring') _springWork2 = true; } catch (eC2) {} }
-    if (!_springWork2) _springWork2 = (_ov === 'spring');
-    if (_springWork2) {
-      var _spf = window.__thSpringSceneThumb;
-      if (typeof _spf !== 'function') { try { _spf = HOST && HOST.__thSpringSceneThumb; } catch (e0h) {} }
-      if (typeof _spf !== 'function') { try { _spf = window.top && window.top.__thSpringSceneThumb; } catch (e1) {} }
-      if (typeof _spf !== 'function') { try { _spf = window.parent && window.parent.__thSpringSceneThumb; } catch (e2) {} }
-      if (typeof _spf === 'function') {
-        var _sp = _spf(k);
-        if (_sp && _sp.a) return _sp;
-      }
-    }
-  } catch (eSThumb) {}
-  
-
   var a = '';
   try { if (typeof getSceneBgUrl === 'function') a = String(getSceneBgUrl(k) || ''); } catch (e0) { a = ''; }
   var b = '';
-  try { if (typeof SCENE_IMGS !== 'undefined' && SCENE_IMGS[k]) b = String(SCENE_IMGS[k] || ''); } catch (e1) {}
+  try {
+    if (typeof SCENE_IMG_SETS !== 'undefined' && SCENE_IMG_SETS) {
+      var ks = String(k || '');
+      if (/号门$/.test(ks) && SCENE_IMG_SETS.apartment_door) b = SCENE_IMG_SETS.apartment_door.day || '';
+      else if (/-(?:玄关|门口)$/.test(ks) && SCENE_IMG_SETS.entry) b = SCENE_IMG_SETS.entry.day || '';
+      else if (/-客厅$/.test(ks) && SCENE_IMG_SETS.living) b = SCENE_IMG_SETS.living.day || '';
+      else if (/-厨房$/.test(ks) && SCENE_IMG_SETS.kitchen) b = SCENE_IMG_SETS.kitchen.day || '';
+      else if (/-主卧$/.test(ks) && SCENE_IMG_SETS.room_main) b = SCENE_IMG_SETS.room_main.day || '';
+      else if (/-次卧/.test(ks) && SCENE_IMG_SETS.room_2nd) b = SCENE_IMG_SETS.room_2nd.day || '';
+      else if (/-浴室$/.test(ks) && SCENE_IMG_SETS.bath) b = SCENE_IMG_SETS.bath.day || '';
+      else if (/-杂物间$/.test(ks) && SCENE_IMG_SETS.storage) b = SCENE_IMG_SETS.storage.day || '';
+      else if (/-阳台$/.test(ks) && SCENE_IMG_SETS.balcony) b = SCENE_IMG_SETS.balcony.day || '';
+    }
+  } catch (eSet) {}
+  if (!b) { try { if (typeof SCENE_IMGS !== 'undefined' && SCENE_IMGS[k]) b = String(SCENE_IMGS[k] || ''); } catch (e1) {} }
   if (!b) { try { if (typeof seasonSceneUrl === 'function') b = String(seasonSceneUrl(k) || ''); } catch (e2) {} }
   if (!a) a = b;
   if (!b) b = a;
   return { a: a, b: b };
 }
+function thSceneEnsureFonts(docRef) {
+  try {
+    var d = docRef || document;
+    var hd = d && (d.head || d.documentElement);
+    if (!hd) return;
+    var list = [
+      ['haru-wf-nf-500', 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.0/500.css'],
+      ['haru-wf-nf-600', 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.0/600.css'],
+      ['haru-wf-ns-400', 'https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.1.0/400.css'],
+      ['haru-wf-ns-500', 'https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.1.0/500.css']
+    ];
+    for (var i = 0; i < list.length; i++) {
+      if (!d.getElementById(list[i][0])) {
+        var lk = d.createElement('link');
+        lk.id = list[i][0];
+        lk.rel = 'stylesheet';
+        lk.href = list[i][1];
+        hd.appendChild(lk);
+      }
+    }
+  } catch (eWf) {}
+}
 function thSceneCardsRender() {
   var m = thEl('th-gal-mapmodal');
   if (!m) return;
+  thSceneEnsureFonts(m.ownerDocument || document);
   m.classList.add('th-scene-mode');
   try { m.classList.toggle('th-scene-single-area', thSceneIsSummer() || thSceneCardArea() === '原作夏日'); } catch (eAC2) {}
   try { var go = m.querySelector('#th-map-btn-go'); if (go) go.style.display = 'none'; } catch (eGo) {}
-  try { var cost = m.querySelector('#th-map-cost'); if (cost) cost.textContent = '点卡片直接前往 · 不经过路段'; } catch (eCost) {}
-try{var ti=m.querySelector('.th-map-title');if(ti)ti.textContent='夏日乡间';}catch(eTi){}
-  try { var su = m.querySelector('.th-map-sub'); if (su) su.textContent = '选择区域或直接前往'; } catch (eSu) {}
+  try { var ti = m.querySelector('.th-map-title'); if (ti) ti.textContent = (thSceneIsSummer() ? '夏日乡间' : '切换场景'); } catch (eTi) {}
+  try { var su = m.querySelector('.th-map-sub'); if (su) su.textContent = ''; } catch (eSu) {}
 
   var area = thSceneCardArea();
   try {
@@ -4417,12 +4508,16 @@ try{var ti=m.querySelector('.th-map-title');if(ti)ti.textContent='夏日乡间';
     }
   } catch (eTabs) {}
 
+  /* 挂进 .th-map-box 内部作为 flex 子项，紧跟顶栏，绝不再滚到顶栏底下被遮挡 */
+  var boxHost = m.querySelector('.th-map-box') || m;
   var host = m.querySelector('#th-scene-cards');
   if (!host) {
     host = (m.ownerDocument || document).createElement('div');
     host.id = 'th-scene-cards';
     host.className = 'th-scene-cards-layer';
-    m.appendChild(host);
+    boxHost.appendChild(host);
+  } else if (host.parentNode !== boxHost) {
+    boxHost.appendChild(host);
   }
   host.classList.add('th-scene-cards-layer');
 
@@ -4430,10 +4525,7 @@ try{var ti=m.querySelector('.th-map-title');if(ti)ti.textContent='夏日乡间';
   var here = '';
   try { here = thMapHere(); } catch (eHere) {}
 
-  var _dispArea = area;
-try { if (thSceneIsSummer()) _dispArea = kxqGame?'夏日乡间':'姑姑家';
-  else if (area === '夏日乡间' || area === '原作夏日') _dispArea = '夏越村'; } catch (eDisp) {}
-var html='';
+  var html = '';
   var openName = String(TH_SCENE_CARD_OPEN || '');
   var openGroup = null;
   if (openName) {
@@ -4441,36 +4533,51 @@ var html='';
     if (!openGroup) { openName = ''; TH_SCENE_CARD_OPEN = ''; }
   }
 
-   
   try {
     var _md = m.ownerDocument || document;
     if (_md && _md.head && !_md.getElementById('th-gal-shell-style') && typeof STYLE === 'string') {
       _md.head.insertAdjacentHTML('beforeend', STYLE);
     }
   } catch (eSty) {}
-  var _cardSty = 'display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;width:100% !important;box-sizing:border-box !important;padding:0 !important;';
-  var _thumbSty = 'display:block !important;position:relative !important;width:100% !important;min-width:100% !important;flex-shrink:0 !important;height:104px;background-color:#1a1510;background-size:cover;background-position:center;background-repeat:no-repeat;border-bottom:1px solid rgba(200,164,92,0.55);overflow:hidden !important;box-sizing:border-box !important;';
-  var _imgSty = 'position:absolute !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:100% !important;height:100% !important;min-width:100% !important;min-height:100% !important;max-width:none !important;max-height:none !important;object-fit:cover !important;object-position:center !important;display:block !important;opacity:1 !important;visibility:visible !important;margin:0 !important;padding:0 !important;border:0 !important;z-index:1 !important;pointer-events:none !important;';
+
   function _thumbHtml(u1, u2) {
     var _s1 = String(u1 || '').trim(), _s2 = String(u2 || '').trim();
     if (!_s1 && _s2) { _s1 = _s2; _s2 = ''; }
-    if (!_s1) return '<span class="thumb noimg" style="' + _thumbSty + '"></span>';
-let frame='';
-if(kxqGame)frame=_s1===summerData.urls.公园||_s1===summerData.urls['公园·黄昏']?'transform-origin:left center!important;object-position:left center!important;transform:scale(1.36)!important;':'transform:scale(1.24)!important;';
-    return '<span class="thumb" style="' + _thumbSty + '"><img class="th-scene-img" data-src="' + thSceneEsc(_s1) + '" data-fb="' + thSceneEsc(_s2) + '" referrerpolicy="no-referrer" decoding="async" alt="" style="' + _imgSty + frame + '"></span>';
+    if (!_s1) return '<span class="thumb noimg"></span>';
+    var frame = '';
+    var hasFixedTf = false;
+    if (kxqGame) {
+      hasFixedTf = true;
+      frame = (_s1 === summerData.urls.公园 || _s1 === summerData.urls['公园·黄昏'])
+        ? 'transform-origin:left center!important;object-position:left center!important;transform:scale(1.36)!important;'
+        : 'transform:scale(1.24)!important;';
+    }
+    return '<span class="thumb is-loading"><img class="th-scene-img" data-src="' + thSceneEsc(_s1) + '" data-fb="' + thSceneEsc(_s2) + '"' + (hasFixedTf ? ' data-th-fixed-tf="1" style="' + frame + '"' : '') + ' referrerpolicy="no-referrer" decoding="async" alt=""></span>';
   }
+
   if (openGroup) {
-    html += '<div class="th-scene-backrow"><button type="button" class="bk" data-th-scene-back="1">← 返回</button><b style="color:#f6e3b4 !important;">' + thSceneEsc(openName) + '</b></div>';
+    html += '<div class="th-scene-backrow">' +
+      '<button type="button" class="bk" data-th-scene-back="1">‹ 返回</button>' +
+      '<span class="bk-sep">/</span>' +
+      '<b>' + thSceneEsc(openName) + '</b>' +
+      '<span class="bk-cnt">' + openGroup.keys.length + ' 处场景</span>' +
+      '</div>';
     html += '<div class="th-scene-grid">';
     for (var ri = 0; ri < openGroup.keys.length; ri++) {
       var rk = openGroup.keys[ri];
       var _rp = thSceneCardThumbPair(rk); var rurl = _rp.a; var rurl2 = _rp.b;
-      var rIsHere = (rk === here);
-      html += '<button type="button" class="th-scene-card' + (rIsHere ? ' is-here' : '') + '" style="' + _cardSty + '" data-th-scene-go="' + thSceneEsc(rk) + '">' +
-        (_thumbHtml(rurl, rurl2).replace('</span>',(kxqGame?summerThumb(rk):'')+'</span>')) +
-        (rIsHere ? '<span class="here">现在位置</span>' : '') +
-        '<span class="nm" style="color:#f6e3b4 !important;">' + thSceneEsc(thSceneCardRoomLabel(area, openGroup, rk)) + '</span>' +
-        '<span class="sub" style="color:#cbb98f !important;">' + thSceneEsc(thSceneCardSubLabel(area, rk)) + '</span>' +
+      var rIsHere = (rk === here) || (here && here.replace(/-门口$/, '-玄关') === rk);
+      var rPpl = thSceneCardPpl({ keys: [rk] });
+      var rSub = thSceneCardSubLabel(area, rk);
+      html += '<button type="button" class="th-scene-card' + (rIsHere ? ' is-here' : '') + '" data-th-scene-go="' + thSceneEsc(rk) + '">' +
+        (_thumbHtml(rurl, rurl2).replace('</span>', (kxqGame ? summerThumb(rk) : '') + '</span>')) +
+        '<span class="th-scene-scrim"></span>' +
+        (rIsHere ? '<span class="here">当前位置</span>' : '') +
+        (rPpl ? '<span class="ppl">' + rPpl + ' 人</span>' : '') +
+        '<span class="th-scene-meta">' +
+          '<span class="nm">' + thSceneEsc(thSceneCardRoomLabel(area, openGroup, rk)) + '</span>' +
+          '<span class="sub">' + thSceneEsc(rSub) + '</span>' +
+        '</span>' +
         '</button>';
     }
     html += '</div>';
@@ -4480,31 +4587,31 @@ if(kxqGame)frame=_s1===summerData.urls.公园||_s1===summerData.urls['公园·�
       var g = groups[gi];
       var _thumbKey = g.pair ? g.pair.out : g.keys[0];
       var _gp = thSceneCardThumbPair(_thumbKey); var url = _gp.a; var url2 = _gp.b;
-      var pairInside = false, pairDest = '', pairAct = '';
+      var pairInside = false, pairDest = '';
       if (g.pair) {
         pairInside = (here === g.pair.in || here.indexOf(g.pair.in) === 0);
         pairDest = pairInside ? g.pair.out : g.pair.in;
-        pairAct = pairInside ? '出来' : '进去';
       }
       var isHere = g.pair ? (here === g.pair.in || here === g.pair.out) : thSceneCardIsHere(g, here);
       var ppl = thSceneCardPpl(g);
-      var sub = g.pair ? (pairAct + (pairInside ? ' · 到门外' : ' · 进里面')) : (g.keys.length > 1 ? (g.keys.length + ' 个地点') : '');
-      if (ppl) sub += (sub ? ' · ' : '') + ppl + ' 人';
-      if (!sub) sub = '可前往';
+      var sub = g.pair ? (pairInside ? '到门外' : '进里面') : (g.keys.length > 1 ? (g.keys.length + ' 个地点') : '');
       var attr = g.pair ? (' data-th-scene-go="' + thSceneEsc(pairDest) + '"') : (g.keys.length > 1 ? ' data-th-scene-group="' + thSceneEsc(g.name) + '"' : ' data-th-scene-go="' + thSceneEsc(g.keys[0]) + '"');
-      html += '<button type="button" class="th-scene-card' + (isHere ? ' is-here' : '') + '" style="' + _cardSty + '"' + attr + '>' +
-        (_thumbHtml(url, url2).replace('</span>',(kxqGame&&g.name==='公园'?summerThumb('公园'):'')+'</span>')) +
-        (isHere ? '<span class="here">现在位置</span>' : '') +
+      html += '<button type="button" class="th-scene-card' + (isHere ? ' is-here' : '') + '"' + attr + '>' +
+        (_thumbHtml(url, url2).replace('</span>', (kxqGame && g.name === '公园' ? summerThumb('公园') : '') + '</span>')) +
+        '<span class="th-scene-scrim"></span>' +
+        (isHere ? '<span class="here">当前位置</span>' : '') +
         (ppl ? '<span class="ppl">' + ppl + ' 人</span>' : '') +
-        '<span class="nm" style="color:#f6e3b4 !important;">' + thSceneEsc(g.name) + '</span>' +
-        '<span class="sub" style="color:#cbb98f !important;">' + thSceneEsc(sub) + '</span>' +
+        '<span class="th-scene-meta">' +
+          '<span class="nm">' + thSceneEsc(g.name) + '</span>' +
+          '<span class="sub">' + thSceneEsc(sub) + '</span>' +
+        '</span>' +
         '</button>';
     }
     html += '</div>';
   }
-  if (!groups.length) html += '<div class="th-scene-empty">这个区域没有可去的地点</div>';
+  if (!groups.length) html += '<div class="th-scene-empty">这个区域暂无可前往的场景</div>';
   host.innerHTML = html;
-if(kxqGame&&host.dataset.kxqGroup!==openName){host.dataset.kxqGroup=openName;host.scrollTop=0;}
+  if (kxqGame && host.dataset.kxqGroup !== openName) { host.dataset.kxqGroup = openName; host.scrollTop = 0; }
   try {
     host.querySelectorAll('img.th-scene-img').forEach(function (im) {
       try {
@@ -4514,7 +4621,7 @@ if(kxqGame&&host.dataset.kxqGroup!==openName){host.dataset.kxqGroup=openName;hos
       var src = String(im.getAttribute('data-src') || im.getAttribute('src') || '').trim();
       var fb = String(im.getAttribute('data-fb') || '').trim();
       var thumb = im.parentNode;
-      function _applyBg(el) {
+      function _markReady(el) {
         try {
           var u = (el && (el.currentSrc || el.src)) || '';
           if (thumb && u) {
@@ -4523,39 +4630,47 @@ if(kxqGame&&host.dataset.kxqGroup!==openName){host.dataset.kxqGroup=openName;hos
             thumb.style.setProperty('background-position', 'center', 'important');
             thumb.style.setProperty('background-repeat', 'no-repeat', 'important');
           }
+          if (thumb && thumb.classList) { thumb.classList.remove('is-loading'); thumb.classList.remove('noimg'); }
+          if (im && im.classList) im.classList.add('is-ready');
         } catch (eBg) {}
       }
+      function _markFail() {
+        try {
+          if (im) im.style.display = 'none';
+          if (thumb && thumb.classList) { thumb.classList.remove('is-loading'); thumb.classList.add('noimg'); }
+        } catch (eFl) {}
+      }
       if (!src && fb) { src = fb; fb = ''; }
-      if (!src) {
-        try { if (thumb && thumb.classList) thumb.classList.add('noimg'); im.style.display = 'none'; } catch (eNo) {}
-        return;
+      if (!src) { _markFail(); return; }
+      /* 场景缩略图直连规范 URL：充分利用浏览器 HTTP 缓存与并发池，绝不被 5 秒 stall 强掐断导致半截图或误切 403 镜像；仅在真实 onerror 时顺序重试（同源重试一次 → raw.githubusercontent.com → 白天图兜底） */
+      var candidates = [src];
+      if (!/^data:/i.test(src)) {
+        var _rawU = src.replace(/^https:\/\/[^\/]+\/gh\/([^\/]+)\/([^\/@]+)@([^\/]+)\//, 'https://raw.githubusercontent.com/$1/$2/$3/');
+        if (_rawU && _rawU !== src && candidates.indexOf(_rawU) < 0) candidates.push(_rawU);
       }
-      if (/^data:/i.test(src)) {
-        im.setAttribute('src', src);
-        return;
-      }
-      
-
-      if (typeof thImgBind === 'function') {
-        thImgBind(im, src, {
-          silent: true,
-          cache: false,
-          onReady: _applyBg,
-          onFail: function () {
-            if (fb && fb !== src && !/^data:/i.test(fb)) {
-              thImgBind(im, fb, { silent: true, cache: false, onReady: _applyBg });
-            } else if (fb && /^data:/i.test(fb)) {
-              im.setAttribute('src', fb);
+      if (fb && fb !== src && candidates.indexOf(fb) < 0) candidates.push(fb);
+      var cIdx = 0;
+      var retriedPrimary = false;
+      im.onload = function () { _markReady(im); };
+      im.onerror = function () {
+        if (cIdx === 0 && !retriedPrimary && !/^data:/i.test(src)) {
+          retriedPrimary = true;
+          setTimeout(function () {
+            if (im.isConnected && !im.classList.contains('is-ready')) {
+              im.setAttribute('src', src + (src.indexOf('?') >= 0 ? '&' : '?') + '_sr=1');
             }
-          }
-        });
-      } else {
-        im.onload = function () { _applyBg(im); };
-        im.onerror = function () {
-          if (fb && im.getAttribute('src') !== fb) { im.setAttribute('src', fb); fb = ''; }
-        };
-        im.setAttribute('src', src);
-      }
+          }, 350);
+          return;
+        }
+        cIdx++;
+        if (cIdx < candidates.length) {
+          im.setAttribute('src', candidates[cIdx]);
+        } else {
+          _markFail();
+        }
+      };
+      im.setAttribute('src', candidates[0]);
+      if (im.complete && im.naturalWidth > 0) _markReady(im);
     });
   } catch (eImg) {}
 
@@ -4982,8 +5097,25 @@ if(kxqGame)TH_SCENE_CARD_OPEN='';
     var _m2 = thEl('th-gal-mapmodal');
     if (_m2) {
       _m2.classList.add('th-scene-mode');
-      var _c2 = _m2.querySelector('#th-map-cost'); if (_c2) { _c2.textContent = '点卡片直接前往 · 不经过路段'; _c2.style.setProperty('color', '#e6d7b4', 'important'); _c2.style.setProperty('font-weight', '700', 'important'); }
       var _g2 = _m2.querySelector('#th-map-btn-go'); if (_g2) _g2.style.display = 'none';
+      var _inStatus = !!(_m2.closest && _m2.closest('#haru-status-host'));
+      var _md2 = _m2.ownerDocument || document;
+      if (!_inStatus && _md2 && _md2.body) {
+        _md2.body.classList.add('th-scene-modal-open');
+        if (!_md2.__thSceneEscBound) {
+          _md2.__thSceneEscBound = true;
+          _md2.addEventListener('keydown', function (evK) {
+            try {
+              if (evK && evK.key === 'Escape' && TH_MAP_STATE.open) {
+                var _curM = thEl('th-gal-mapmodal');
+                if (_curM && !(_curM.closest && _curM.closest('#haru-status-host'))) {
+                  thMapClose();
+                }
+              }
+            } catch (eEsc) {}
+          });
+        }
+      }
     }
   } catch (eSM) {}
 }
@@ -5028,9 +5160,12 @@ function thMapFitArea(areaKey, focusKey) {
 }
 function thMapClose() {
   var m = thEl('th-gal-mapmodal');   /* ★ v155 */
-  
-
-  if (m) { try { m.setAttribute('hidden', ''); m.style.setProperty('display', 'none', 'important'); } catch (eC) {} }
+  if (m) {
+    try { m.setAttribute('hidden', ''); m.style.setProperty('display', 'none', 'important'); } catch (eC) {}
+    try { var _cd = m.ownerDocument || document; if (_cd && _cd.body) _cd.body.classList.remove('th-scene-modal-open'); } catch (eC2) {}
+  } else {
+    try { if (document && document.body) document.body.classList.remove('th-scene-modal-open'); } catch (eC3) {}
+  }
   TH_MAP_STATE.open = false;
 }
 function thMapZoom(delta) {
@@ -6253,8 +6388,8 @@ var STYLE = `<style id="th-gal-shell-style">
   /* ★ v38：房里超过两个人时右上角出「多」，点开是小框，能直接换左右立绘 */
   .th-gal-multi-wrap {
     position: absolute !important;
-    top: 8px !important;
-    right: 8px !important;
+    top: 62px !important;
+    right: 12px !important;
     z-index: 62 !important;
     display: none;
     flex-direction: column !important;
@@ -10400,6 +10535,516 @@ var STYLE = `<style id="th-gal-shell-style">
   body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-scene-headline b { color: #f6e3b4 !important; }
   #haru-status-host #th-gal-mapmodal .th-scene-headline span,
   body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-scene-headline span { color: #cbb98f !important; }
+
+  /* ══════════ 2026-12-29：切换场景弹层 · 暗金画廊精修版 ══════════ */
+  @keyframes thSceneShimmer {
+    0% { background-position: 180% 0; }
+    100% { background-position: -60% 0; }
+  }
+  body.th-scene-modal-open #th_stage_portal-trigger,
+  body.th-scene-modal-open #spr-sw-ball,
+  body.th-scene-modal-open #spr-sw-wrap {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity .16s ease !important;
+  }
+  .th-gal-mapmodal.th-scene-mode {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background:
+      radial-gradient(ellipse 86% 44% at 50% 0%, rgba(214, 176, 102, 0.14) 0%, rgba(214, 176, 102, 0) 62%),
+      linear-gradient(180deg, #16120c 0%, #0d0b08 100%) !important;
+    color: #f3e4c2 !important;
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-map-box {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  /* 彻底隐藏老地图残留的底部浮栏（刺眼白框「取消」与第三遍重复提示） */
+  .th-gal-mapmodal.th-scene-mode .th-map-foot,
+  .th-gal-mapmodal.th-scene-mode .th-map-sub,
+  .th-gal-mapmodal.th-scene-mode #th-map-cost,
+  .th-gal-mapmodal.th-scene-mode .th-map-btn-cancel,
+  .th-gal-mapmodal.th-scene-mode .th-map-btn-go {
+    display: none !important;
+  }
+  /* 顶栏改为正常 flex 流中的精致磨砂顶条，不再遮挡下方卡片 */
+  .th-gal-mapmodal.th-scene-mode .th-map-head {
+    position: relative !important;
+    top: auto !important; left: auto !important; right: auto !important;
+    flex: 0 0 auto !important;
+    z-index: 30 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 13px 24px !important;
+    min-height: 54px !important;
+    box-sizing: border-box !important;
+    background: linear-gradient(180deg, rgba(22, 17, 11, 0.96) 0%, rgba(15, 12, 8, 0.92) 100%) !important;
+    border-bottom: 1px solid rgba(212, 176, 106, 0.18) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    backdrop-filter: blur(12px) !important;
+    pointer-events: auto !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-map-title {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    color: #f4e4c1 !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45) !important;
+    margin: 0 !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-map-title::before {
+    content: "✦" !important;
+    font-size: 11px !important;
+    color: #d8b26a !important;
+    opacity: 0.9 !important;
+    letter-spacing: 0 !important;
+  }
+  /* 片区切换：内凹暗黑分段胶囊托盘 */
+  .th-gal-mapmodal.th-scene-mode .th-map-tabs {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    margin-left: 4px !important;
+    padding: 3px !important;
+    border-radius: 999px !important;
+    background: rgba(7, 6, 4, 0.65) !important;
+    border: 1px solid rgba(212, 176, 106, 0.22) !important;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55) !important;
+  }
+  .th-gal-mapmodal.th-scene-mode.th-scene-single-area .th-map-tabs {
+    display: none !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-map-tab {
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #b7a582 !important;
+    border-radius: 999px !important;
+    padding: 5px 15px !important;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Noto Sans SC", serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.1em !important;
+    line-height: 1.35 !important;
+    box-shadow: none !important;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-map-tab:hover {
+    background: rgba(212, 176, 106, 0.12) !important;
+    color: #f4e4c1 !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-map-tab.is-on {
+    background: linear-gradient(135deg, #e7c67d 0%, #c69c4c 100%) !important;
+    border-color: rgba(255, 240, 200, 0.45) !important;
+    color: #171108 !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 12px rgba(212, 176, 106, 0.30), inset 0 1px 0 rgba(255, 248, 224, 0.42) !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-map-head-acts {
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-map-tbtn[data-th-mapact="close"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 245, 220, 0.04) !important;
+    border: 1px solid rgba(212, 176, 106, 0.28) !important;
+    color: #d8c69f !important;
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em !important;
+    line-height: 1.2 !important;
+    box-shadow: none !important;
+    transition: background .18s ease, border-color .18s ease, color .18s ease !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-map-tbtn[data-th-mapact="close"]::before {
+    content: "✕" !important;
+    font-size: 11px !important;
+    opacity: 0.8 !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-map-tbtn[data-th-mapact="close"]:hover {
+    background: rgba(212, 176, 106, 0.16) !important;
+    border-color: rgba(232, 198, 128, 0.65) !important;
+    color: #fff4d8 !important;
+  }
+  /* 滚动内容区：紧接顶栏下方，零遮挡 */
+  .th-gal-mapmodal.th-scene-mode .th-scene-cards-layer {
+    position: relative !important;
+    inset: auto !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: transparent !important;
+    padding: 20px 24px 30px !important;
+    box-sizing: border-box !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(212, 176, 106, 0.30) transparent !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-cards-layer::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-cards-layer::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-cards-layer::-webkit-scrollbar-thumb {
+    background: rgba(212, 176, 106, 0.28) !important;
+    border-radius: 999px !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-cards-layer::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 176, 106, 0.50) !important;
+  }
+  /* 二级返回面包屑条 */
+  .th-gal-mapmodal.th-scene-mode .th-scene-backrow {
+    max-width: 1120px !important;
+    margin: 0 auto 16px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 1px solid rgba(212, 176, 106, 0.14) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-backrow .bk {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 5px 13px !important;
+    border-radius: 999px !important;
+    background: rgba(212, 176, 106, 0.08) !important;
+    border: 1px solid rgba(212, 176, 106, 0.30) !important;
+    color: #ecd7a8 !important;
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.06em !important;
+    line-height: 1.2 !important;
+    cursor: pointer !important;
+    transition: background .16s ease, border-color .16s ease, color .16s ease !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-backrow .bk:hover {
+    background: rgba(212, 176, 106, 0.18) !important;
+    border-color: rgba(232, 198, 128, 0.65) !important;
+    color: #fff6de !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-backrow .bk-sep {
+    color: rgba(212, 176, 106, 0.35) !important;
+    font-size: 13px !important;
+    user-select: none !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-backrow b {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    color: #f6e7c6 !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-backrow .bk-cnt {
+    margin-left: auto !important;
+    font-size: 12px !important;
+    color: #9e8e6e !important;
+    letter-spacing: 0.08em !important;
+  }
+  /* 画廊网格与满画幅 16:10 场景卡片 */
+  .th-gal-mapmodal.th-scene-mode .th-scene-grid {
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(194px, 1fr)) !important;
+    gap: 13px !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 10 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    background: #17130e !important;
+    border: 1px solid rgba(212, 176, 106, 0.24) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 244, 214, 0.05) !important;
+    transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, box-shadow .22s ease !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card:hover {
+    transform: translateY(-3px) !important;
+    border-color: rgba(232, 198, 128, 0.72) !important;
+    background: #1c1710 !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.60), 0 0 20px rgba(212, 176, 106, 0.16) !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card:active {
+    transform: translateY(-1px) scale(0.992) !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .thumb {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    flex: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #19140e !important;
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    overflow: hidden !important;
+    z-index: 1 !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .thumb.is-loading {
+    background: linear-gradient(110deg, #17130d 24%, #251e15 46%, #17130d 68%) !important;
+    background-size: 220% 100% !important;
+    animation: thSceneShimmer 1.5s ease-in-out infinite !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .thumb.noimg {
+    background: radial-gradient(ellipse at 50% 35%, #2b2318 0%, #15110c 72%) !important;
+    animation: none !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .thumb img,
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .thumb img.th-scene-img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    opacity: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    transition: opacity .30s ease, transform .44s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .thumb img.th-scene-img.is-ready {
+    opacity: 1 !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card:hover .thumb img.th-scene-img.is-ready:not([data-th-fixed-tf="1"]) {
+    transform: scale(1.045) !important;
+  }
+  /* 底部暗色渐隐压底，确保亮/暗场景图上的金色衬线字都一眼清晰 */
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .th-scene-scrim {
+    position: absolute !important;
+    left: 0 !important; right: 0 !important; bottom: 0 !important;
+    height: 60% !important;
+    background: linear-gradient(180deg, rgba(10, 8, 5, 0) 0%, rgba(10, 8, 5, 0.48) 46%, rgba(10, 8, 5, 0.92) 100%) !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .th-scene-meta {
+    position: absolute !important;
+    left: 0 !important; right: 0 !important; bottom: 0 !important;
+    z-index: 3 !important;
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 10px 12px 10px !important;
+    box-sizing: border-box !important;
+    pointer-events: none !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .nm {
+    display: inline-block !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    line-height: 1.3 !important;
+    color: #f7ebd0 !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.85) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .sub {
+    display: inline-block !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.04em !important;
+    color: rgba(232, 211, 168, 0.82) !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
+    white-space: nowrap !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .sub:empty {
+    display: none !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card.is-here {
+    border-color: rgba(226, 128, 96, 0.82) !important;
+    box-shadow: 0 0 0 1px rgba(226, 128, 96, 0.34), 0 10px 26px rgba(0, 0, 0, 0.54) !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .here {
+    position: absolute !important;
+    top: 10px !important; left: 10px !important;
+    z-index: 4 !important;
+    padding: 3px 9px !important;
+    border-radius: 999px !important;
+    background: rgba(164, 54, 40, 0.88) !important;
+    border: 1px solid rgba(244, 206, 142, 0.56) !important;
+    color: #fff6e5 !important;
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.06em !important;
+    line-height: 1.25 !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(6px) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-card .ppl {
+    position: absolute !important;
+    top: 10px !important; right: 10px !important;
+    z-index: 4 !important;
+    padding: 3px 9px !important;
+    border-radius: 999px !important;
+    background: rgba(16, 13, 9, 0.78) !important;
+    border: 1px solid rgba(212, 176, 106, 0.46) !important;
+    color: #f4e3bc !important;
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.25 !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(6px) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42) !important;
+  }
+  .th-gal-mapmodal.th-scene-mode .th-scene-empty {
+    max-width: 1120px !important;
+    margin: 36px auto !important;
+    padding: 32px 20px !important;
+    border: 1px solid rgba(212, 176, 106, 0.22) !important;
+    border-radius: 12px !important;
+    background: rgba(255, 245, 220, 0.02) !important;
+    color: #a89878 !important;
+    font-family: "Noto Serif SC", serif !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    letter-spacing: 0.1em !important;
+  }
+  /* 状态栏内嵌适配（暗金 & 白纸双皮肤均优雅清晰） */
+  #haru-status-host #th-gal-mapmodal.th-scene-mode .th-map-head {
+    padding: 10px 14px !important;
+    min-height: 46px !important;
+    background: rgba(18, 14, 9, 0.75) !important;
+    box-shadow: none !important;
+  }
+  #haru-status-host #th-gal-mapmodal.th-scene-mode .th-scene-cards-layer {
+    padding: 14px 14px 18px !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode {
+    background: transparent !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-map-head {
+    background: #f6efe2 !important;
+    border-bottom: 1px solid rgba(176, 138, 69, 0.28) !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-map-title {
+    color: #3a2f20 !important;
+    text-shadow: none !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-map-tabs {
+    background: #ede3cf !important;
+    border-color: rgba(176, 138, 69, 0.34) !important;
+    box-shadow: none !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-map-tab {
+    color: #6b5a42 !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-map-tab.is-on {
+    background: linear-gradient(135deg, #c9a154 0%, #a98138 100%) !important;
+    color: #fffaf0 !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-scene-backrow {
+    border-bottom-color: rgba(176, 138, 69, 0.25) !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-scene-backrow .bk {
+    background: #f6efe2 !important;
+    border-color: #c9b48a !important;
+    color: #3a2f20 !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-scene-backrow b {
+    color: #2b2418 !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-scene-backrow .bk-cnt {
+    color: #7a6a55 !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-scene-card {
+    border-color: rgba(160, 128, 72, 0.45) !important;
+    box-shadow: 0 4px 14px rgba(58, 47, 32, 0.14) !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-scene-card .nm {
+    color: #f7ebd0 !important;
+  }
+  body.haru-skin-white #haru-status-host #th-gal-mapmodal.th-scene-mode .th-scene-card .sub {
+    color: rgba(232, 211, 168, 0.88) !important;
+  }
+  @media (max-width: 600px) {
+    .th-gal-mapmodal.th-scene-mode .th-map-head {
+      padding: 10px 12px !important;
+      gap: 8px !important;
+      flex-wrap: wrap !important;
+    }
+    .th-gal-mapmodal.th-scene-mode .th-map-title {
+      font-size: 14px !important;
+      letter-spacing: 0.12em !important;
+    }
+    .th-gal-mapmodal.th-scene-mode .th-map-tab {
+      padding: 4px 11px !important;
+      font-size: 12px !important;
+    }
+    .th-gal-mapmodal.th-scene-mode .th-scene-cards-layer {
+      padding: 14px 12px 22px !important;
+    }
+    .th-gal-mapmodal.th-scene-mode .th-scene-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+    .th-gal-mapmodal.th-scene-mode .th-scene-card {
+      border-radius: 10px !important;
+    }
+    .th-gal-mapmodal.th-scene-mode .th-scene-card .th-scene-meta {
+      padding: 8px 10px 9px !important;
+    }
+    .th-gal-mapmodal.th-scene-mode .th-scene-card .nm {
+      font-size: 13.5px !important;
+    }
+  }
+
   /* 2026-12-07：标题菜单按钮统一圆角 + 提亮（旧版 6px/22px 斜角像被裁掉一半） */
   #th-gal-title-menu-box .th-gal-title-btn {
     border-radius: 12px !important;
@@ -11783,7 +12428,7 @@ var STYLE = `<style id="th-gal-shell-style">
 #th-gal-shell-root.th-gal-cg-on .kxq-area-layer,#th-gal-shell-root .kxq-area-layer:empty{display:none!important}
 #th-gal-shell-root .th-gal-shell-viewport img[data-kxq-frame="wide"]{transform:scale(1.24)!important}
 #th-gal-shell-root .th-gal-shell-viewport img[data-kxq-frame="park"]{transform-origin:left center!important;object-position:left center!important;transform:scale(1.36)!important}
-#th-gal-shell-root .th-gal-multi-wrap {top:66px!important;right:12px!important}
+#th-gal-shell-root .th-gal-multi-wrap {top:62px!important;right:12px!important;left:auto!important;align-items:flex-end!important}
 #th-gal-shell-root .th-gal-hud-panel:not(.is-open){visibility:hidden!important}
 #th-gal-shell-root #th-scene-nav-bar {right:124px!important}
 #th-gal-shell-root .th-gal-shell-viewport .th-gal-dialogue-stage{max-height:43%!important}
@@ -11791,13 +12436,29 @@ var STYLE = `<style id="th-gal-shell-style">
  #th-gal-shell-root .th-gal-status-card{zoom:.78;max-width:calc(100% - 150px)!important}
  #th-gal-shell-root .th-gal-shell-viewport #th-scene-switch.th-scene-switch-btn{top:8px!important;right:8px!important;font-size:13px!important;height:36px!important;min-width:86px!important;padding:0 10px!important}
  #th-gal-shell-root #th-scene-nav-bar{top:54px!important;right:8px!important;height:32px!important}
- #th-gal-shell-root .th-gal-multi-wrap{top:56px!important;right:auto!important;left:8px!important;align-items:flex-start!important}
+ #th-gal-shell-root .th-gal-multi-wrap{top:50px!important;right:8px!important;left:auto!important;align-items:flex-end!important}
 }
 @container summerfield (max-width:365px) {
  #th-gal-shell-root .th-gal-status-card{zoom:.68}
 }
 @media (orientation: portrait) {
  #th_stage_portal-overlay.active .th-gal-shell-root .th-gal-shell-single-room-layer .th-gal-standing-stage.is-solo .th-gal-standing-img{max-height:60%!important;max-width:82%!important}
+}
+
+
+/* ★ 2026-12-29：修复头像被 background:!important 覆盖 & 在场胶囊与切换场景按钮防重叠 */
+.th-gal-status-card .ts-avatar { position: relative !important; overflow: hidden !important; }
+.th-gal-status-card .ts-avatar .ts-avatar-img {
+  position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+  object-fit: cover !important; object-position: center !important;
+  border-radius: 50% !important; display: block !important; pointer-events: none !important; z-index: 2 !important;
+}
+.th-gal-status-card .ts-avatar .ts-avatar-img[hidden] { display: none !important; }
+.th-gal-status-card .ts-avatar.has-avatar .ts-avatar-q { display: none !important; }
+#th-gal-shell-root .th-gal-multi-wrap { top: 62px !important; right: 12px !important; left: auto !important; align-items: flex-end !important; }
+@media (max-width: 560px) {
+  #th-gal-shell-root .th-gal-shell-viewport #th-scene-switch.th-scene-switch-btn { top: 8px !important; right: 8px !important; font-size: 13px !important; height: 36px !important; min-width: 86px !important; padding: 0 10px !important; }
+  #th-gal-shell-root .th-gal-multi-wrap { top: 50px !important; right: 8px !important; left: auto !important; align-items: flex-end !important; }
 }
 
 </style>`;
@@ -14937,7 +15598,7 @@ function buildShellDOM() {
 
 
       '<div class="th-gal-status-card" id="th-gal-status-card">' +
-        '<div class="ts-avatar"><span class="ts-avatar-q">?</span></div>' +
+        '<div class="ts-avatar"><span class="ts-avatar-q">?</span><img class="ts-avatar-img" alt="" hidden></div>' +
         '<div class="ts-body">' +
           '<div class="ts-line0" style="display:none!important"></div>' +
           '<div class="ts-line1">' +
@@ -15199,10 +15860,10 @@ var TH_IMG_HEAL_STATE = {};              /* url → { tries, ok, timer, lastErr 
 
 
 var TH_IMG_DEAD = {};
-var TH_IMG_DEAD_LIMIT = 3;
+var TH_IMG_DEAD_LIMIT = 5;
 function thImgIsDead(url) {
   var c = thImgClean(url);
-  return !!(c && TH_IMG_DEAD[c]);
+  return !!(c && (TH_IMG_DEAD[c] || 0) >= TH_IMG_DEAD_LIMIT);
 }
 function thImgMarkDead(url) {
   var c = thImgClean(url);
@@ -15357,7 +16018,7 @@ function thImgBind(img, url, opts) {
       img.__thImgStalls = (img.__thImgStalls || 0) + 1;
       if (img.__thImgStalls > TH_IMG_STALL_MAX) return;  /* 不再发新请求，手上这次可能自己回来 */
       st.lastErr = 'stall';
-      try { thImgHostBad(img.src); } catch (eHB) {}   /* ★ v161：卡住的这家降权 */
+      /* 大图下载较慢时绝不全局降权主图床，免得把正常 cdn.jsdelivr.net 切去 403 镜像 */
       img.src = thImgBust(clean, bustNo());
       armWatch();
     }, TH_IMG_STALL_MS);
@@ -15368,6 +16029,7 @@ function thImgBind(img, url, opts) {
     try { thImgHostOk(img.src); } catch (eHO) {}     /* ★ v161：这家能用 */
     img.classList.remove('th-img-loading');
     img.classList.remove('th-img-failed');
+    try { TH_IMG_DEAD[clean] = 0; } catch (eClrD) {}
     st.ok = true; st.tries = 0; st.lastErr = '';
     if (st.timer) { clearTimeout(st.timer); st.timer = null; }
     
@@ -15407,7 +16069,7 @@ function thImgBind(img, url, opts) {
       if (opts.onFail) { try { opts.onFail(img, img.__thImgTries); } catch (e2) {} }
       return;
     }
-    var wait = TH_IMG_HEAL_BASE * Math.pow(2, img.__thImgTries - 1);
+    var wait = img.__thImgTries <= 1 ? 180 : Math.min(2000, TH_IMG_HEAL_BASE * Math.pow(1.6, img.__thImgTries - 2));
     if (st.timer) clearTimeout(st.timer);
     st.timer = setTimeout(function () {
       st.timer = null;
@@ -18549,19 +19211,384 @@ var RE_THINK_BLOCK = /<\s*(think|thinking|thought|Interleaving|reasoning|cot|scr
 
 
 
-var RE_NON_PROSE = /<\s*(后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点)(?=[\s>-])[^>]*>[\s\S]*?<\s*\/\s*\1[^>]*>/gi;
-var RE_NON_PROSE_OPEN = /<\s*(后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点)(?=[\s>-])[^>]*>[\s\S]*$/i;
+/* 本卡自有系统契约标签（不含任何第三方预设名） */
+var RE_NON_PROSE = /<\s*(后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点|插图|SystemDicePool|系统骰池)(?=[\s>:/\-：]|$)[^>]*>[\s\S]*?<\s*\/\s*\1[^>]*>/gi;
+var RE_NON_PROSE_OPEN = /<\s*(?:后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点|插图|SystemDicePool|系统骰池)(?=[\s>:/\-：]|$)[^>]*>[\s\S]*?(?=<\s*(?:content|game|gametext|maintext|正文|正文内容|text|对话框显示|UpdateVariable|JSONPatch|后台推演|StatusPlaceHolderImpl)(?=[\s>/])|$)/gi;
 var RE_ANY_TAG = /<[^>]+>/g;
+
+/* 机制常量：标准 HTML 排版标签（固定 HTML 规范集合）& 本卡自有正文/系统契约 */
+var TH_STD_HTML_TAG = /^(?:div|p|span|br|hr|strong|b|em|i|u|s|del|ins|small|sub|sup|blockquote|ul|ol|li|h[1-6]|img|a|q|ruby|rt|rp|mark|abbr|cite|wbr|font|center)$/i;
+var TH_NON_PROSE_HTML_TAG = /^(?:script|style|details|summary|iframe|frame|object|embed|svg|canvas|form|button|input|select|textarea|option|nav|aside|header|footer|menu|table|thead|tbody|tfoot|tr|td|th|fieldset|dialog|pre|template|noscript|meter|progress|audio|video|source|link|meta)$/i;
+var TH_CARD_BODY_TAG = /^(?:content|game|gametext|maintext|正文|正文内容|text|对话框显示|galgame|game_text|narrative|story|对话)$/i;
+var TH_CARD_SYS_TAG = /^(?:重要记忆|后台推演|updatevariable|jsonpatch|analysis|在场人物|剧情连携移动|连携转移|连携移动|开门|地点|插图|systemdicepool|系统骰池|statusplaceholderimpl|人物立绘)$/i;
+
+/* 纯机制扫描顶层自定义 XML 块：配平所有非标准 HTML 标签，返回 AST 节点流（text / xml） */
+function thParseTopCustomXml(str) {
+  var s = String(str || '');
+  var nodes = [];
+  var pos = 0;
+  var OPEN_RE = /<\s*([a-zA-Z_][a-zA-Z0-9_-]{1,42}|[\u4e00-\u9fa5]{2,16})(?=[\s>:/\-：])([^>]*)>/g;
+  while (pos < s.length) {
+    OPEN_RE.lastIndex = pos;
+    var m = OPEN_RE.exec(s);
+    if (!m) {
+      if (pos < s.length) nodes.push({ type: 'text', raw: s.slice(pos) });
+      break;
+    }
+    var rawTag = m[1], lowTag = rawTag.toLowerCase(), attrs = String(m[2] || '');
+    var isSelfClose = /\/\s*$/.test(attrs);
+    /* 标准 HTML 标签或原生非正文 HTML 标签跳过，交由 HTML 机制处理 */
+    if (isSelfClose || TH_STD_HTML_TAG.test(lowTag) || TH_NON_PROSE_HTML_TAG.test(lowTag)) {
+      var nextPos = m.index + m[0].length;
+      nodes.push({ type: 'text', raw: s.slice(pos, nextPos) });
+      pos = nextPos;
+      continue;
+    }
+    /* 配平同名闭标签 */
+    var afterOpen = m.index + m[0].length;
+    var escTag = rawTag.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&');
+    var tokRe = new RegExp('<\\s*(\\/?)\\s*' + escTag + '(?=[\\s>:/\\-：])[^>]*>', 'gi');
+    tokRe.lastIndex = afterOpen;
+    var depth = 1, innerEnd = -1, closeEnd = -1, tm;
+    while ((tm = tokRe.exec(s)) !== null) {
+      if (tm[1] === '/') {
+        depth--;
+        if (depth === 0) { innerEnd = tm.index; closeEnd = tm.index + tm[0].length; break; }
+      } else if (!/\/\s*>$/.test(tm[0])) {
+        depth++;
+      }
+    }
+    if (closeEnd < 0) {
+      /* 孤立开标签（无闭合）：不误吞后面的正文，只把它当壳跳过 */
+      if (m.index > pos) nodes.push({ type: 'text', raw: s.slice(pos, m.index) });
+      nodes.push({ type: 'orphan', tag: lowTag, raw: m[0] });
+      pos = afterOpen;
+      continue;
+    }
+    if (m.index > pos) nodes.push({ type: 'text', raw: s.slice(pos, m.index) });
+    nodes.push({ type: 'xml', tag: lowTag, raw: s.slice(m.index, closeEnd), inner: s.slice(afterOpen, innerEnd) });
+    pos = closeEnd;
+  }
+  return nodes;
+}
+
+/* 纯机制评估一个自定义 XML 块更像「自然小说正文」还是「结构化数据/选项/元数据」 */
+function thScoreXmlBlockAsProse(inner) {
+  var raw = String(inner || '').trim();
+  if (!raw) return -1000;
+  /* 若直接包含本卡正文契约标签，优先当作总壳拆开 */
+  if (/<\s*(?:content|正文|对话框显示)(?=[\s>])/i.test(raw)) return 10000;
+  /* 检查内部是否几乎全由嵌套自定义 XML 子标签构成（典型如结构化审查/补丁/配置树） */
+  var subNodes = thParseTopCustomXml(raw);
+  var subXmlCount = 0, subXmlChars = 0, directTextChars = 0;
+  for (var i = 0; i < subNodes.length; i++) {
+    var sn = subNodes[i];
+    if (sn.type === 'xml') {
+      subXmlCount++;
+      subXmlChars += sn.inner.replace(/<[^>]+>/g, '').replace(/\s+/g, '').length;
+    } else if (sn.type === 'text') {
+      directTextChars += sn.raw.replace(/<[^>]+>/g, '').replace(/\s+/g, '').length;
+    }
+  }
+  var totalChars = directTextChars + subXmlChars;
+  if (totalChars === 0) return -1000;
+  /* 纯嵌套子自定义标签树（直接裸文本几乎为空 < 12 字）：典型的结构化附属数据块 */
+  if (subXmlCount >= 2 && directTextChars < 12) return -900;
+
+  var plain = raw.replace(/<[^>]+>/g, ' ').replace(/[ \t]+/g, ' ').trim();
+  var nonWsLen = plain.replace(/\s+/g, '').length;
+  /* 管道符分隔列表（如 A|B|C|D 选项串）：有 >= 2 个 | 且缺乏自然句号 */
+  var pipeCnt = (plain.match(/\|/g) || []).length;
+  var sentCnt = (plain.match(/[。！？!?]/g) || []).length;
+  if (pipeCnt >= 2 && sentCnt <= 1) return -800;
+  /* 键值 / 补丁 / 命令行结构（多行 KEY: VALUE 或 FIND:/REPLACE:） */
+  var lines = plain.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
+  var kvLines = 0;
+  for (var li = 0; li < lines.length; li++) {
+    if (/^[A-Za-z_]{2,20}\s*[:：]/.test(lines[li]) || /^[^。，！？：:\n]{1,12}[:：]\s*\S/.test(lines[li])) kvLines++;
+  }
+  if (lines.length >= 2 && kvLines / lines.length >= 0.6 && sentCnt <= lines.length) return -700;
+
+  /* 自然小说特征分：句末标点 + 对话引号 + 自然叙述字数 */
+  var quoteCnt = (plain.match(/[「」『』“”]/g) || []).length;
+  return nonWsLen + sentCnt * 28 + quoteCnt * 14;
+}
+
+/* 纯机制剥离非正文自定义 XML 块，并可选收集被剥除块的纯文本（供 DOMPurify 剥壳兜底交叉清除） */
+function thStripCustomXmlTree(str, droppedCollector, depth) {
+  var d = depth || 0;
+  if (d > 6) return String(str || '');
+  var nodes = thParseTopCustomXml(str);
+  var xmlNodes = [];
+  var plainChars = 0;
+
+  for (var i = 0; i < nodes.length; i++) {
+    var n = nodes[i];
+    if (n.type === 'text') {
+      /* 扣除孤立闭标签（如尾部孤立 </xxx>）和 HTML 注释后的真实正文字符 */
+      var cleanedT = n.raw
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/<\s*\/?\s*[a-zA-Z_][a-zA-Z0-9_-]{1,42}\s*\/?\s*>/g, '')
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s+/g, '');
+      plainChars += cleanedT.length;
+    } else if (n.type === 'xml') {
+      if (TH_CARD_BODY_TAG.test(n.tag)) {
+        plainChars += n.inner.replace(/<[^>]+>/g, '').replace(/\s+/g, '').length;
+      } else if (!TH_CARD_SYS_TAG.test(n.tag)) {
+        xmlNodes.push(n);
+      }
+    }
+  }
+
+  /* 判定哪些自定义 XML 节点保留（拆壳递归），哪些整块连内容剥离 */
+  var keepSet = new Set();
+  if (xmlNodes.length > 0) {
+    if (plainChars >= 20) {
+      /* ★ 核心机制 1：同级已存在朴素正文（或本卡正文标签）>= 20 字 →
+         所有其它同级非标准自定义 XML 标签一律是附属功能/美化块，无论字数多少全部整块剥离！ */
+    } else if (xmlNodes.length === 1) {
+      /* ★ 核心机制 2：顶层唯一包裹壳（同级无其它正文）→ 若内部含子 XML 或自然文本（非纯管道列表/纯键值），则拆壳递归检查其内部子结构 */
+      var only = xmlNodes[0];
+      var onlySub = thParseTopCustomXml(only.inner);
+      var onlyHasSubXml = onlySub.some(function (x) { return x.type === 'xml'; });
+      var onlyScore = thScoreXmlBlockAsProse(only.inner);
+      if (onlyScore > 0 || (d === 0 && onlyHasSubXml)) keepSet.add(only);
+    } else {
+      /* ★ 核心机制 3：同级多个自定义 XML 块且无裸正文 → 纯自然语言结构打分选出唯一主正文块，其余全部整块剥离 */
+      var bestNode = null, bestScore = 0;
+      for (var k = 0; k < xmlNodes.length; k++) {
+        var sc = thScoreXmlBlockAsProse(xmlNodes[k].inner);
+        if (sc > bestScore) { bestScore = sc; bestNode = xmlNodes[k]; }
+      }
+      if (bestNode) keepSet.add(bestNode);
+    }
+  }
+
+  var out = [];
+  for (var j = 0; j < nodes.length; j++) {
+    var nd = nodes[j];
+    if (nd.type === 'text') {
+      out.push(nd.raw);
+    } else if (nd.type === 'orphan') {
+      /* 孤立开标签：不留标签壳 */
+      out.push('\n');
+    } else if (nd.type === 'xml') {
+      if (TH_CARD_SYS_TAG.test(nd.tag)) {
+        if (droppedCollector) droppedCollector.push(nd.inner);
+        out.push('\n');
+      } else if (TH_CARD_BODY_TAG.test(nd.tag) || keepSet.has(nd)) {
+        /* 正文容器/总壳：拆壳并对内部递归应用同一纯机制 */
+        out.push('\n' + thStripCustomXmlTree(nd.inner, droppedCollector, d + 1) + '\n');
+      } else {
+        /* 附属自定义 XML 块：连标签带内部全部内容整块剥离 */
+        if (droppedCollector) droppedCollector.push(nd.inner);
+        out.push('\n');
+      }
+    }
+  }
+  return out.join('');
+}
+
+/* 剥离 Markdown 代码围栏与自定义 XML 块 */
+function thStripCodeFencesAndCustomTags(text, droppedCollector) {
+  var s = String(text || '');
+  if (!s) return '';
+  try {
+    s = s.replace(/^\s*\x60{3,}[a-zA-Z0-9_-]*[^\n]*\n([\s\S]*?)\n\s*\x60{3,}\s*$/gm, function (_, body) {
+      if (droppedCollector && body) droppedCollector.push(body);
+      return '\n';
+    });
+    s = s.replace(/\x60{3,}[a-zA-Z0-9_-]+\s*\n([\s\S]*?)\x60{3,}/g, function (_, body) {
+      if (droppedCollector && body) droppedCollector.push(body);
+      return '\n';
+    });
+    s = s.replace(/\x60{3,}(?:html|htm|xml|svg|css|js|javascript|json)\b[\s\S]*$/i, '\n');
+  } catch (eFence) {}
+  if (s.indexOf('<') >= 0) {
+    try { s = thStripCustomXmlTree(s, droppedCollector, 0); } catch (eTree) {}
+    /* 清理孤立的自定义闭标签（如末尾孤立 </xxx>），不触碰标准 HTML 标签 */
+    try {
+      s = s.replace(/<\s*\/\s*([a-zA-Z_][a-zA-Z0-9_-]{1,42})\s*>/g, function (full, nm) {
+        var low = String(nm || '').toLowerCase();
+        if (TH_STD_HTML_TAG.test(low) || TH_NON_PROSE_HTML_TAG.test(low)) return full;
+        return '\n';
+      });
+    } catch (eOrp) {}
+  }
+  return s;
+}
+
+/* ★ 2026-12-29：纯机制剥离 HTML 美化装饰块（原生非正文标签 + 带 class/id/盒子样式的容器块），零第三方穷举 */
+function thStripHtmlDecorBlocks(text, droppedCollector) {
+  var s = String(text || '');
+  if (!s) return s;
+  s = thStripCodeFencesAndCustomTags(s, droppedCollector);
+  if (s.indexOf('<') < 0) return s;
+  try {
+    /* 1. 强非正文原生 HTML 元素（pre 代码块、details、style、script、iframe、button、table 等）：整块连内容清除 */
+    s = s.replace(/<\s*(script|style|details|summary|iframe|frame|object|embed|svg|canvas|form|button|select|textarea|nav|aside|header|footer|menu|table|fieldset|dialog|pre|template|noscript)(?=[\s>])[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '\n');
+    s = s.replace(/<\s*(script|style|details|iframe|svg|form|table|pre)(?=[\s>])[^>]*>[\s\S]*$/i, '\n');
+  } catch (e0) {}
+  /* 2. 配平扫描带 class / id / style / role 的 HTML 容器块（div/section/article/blockquote/ul/ol/figure） */
+  try {
+    var totalPlain = s.replace(/<[^>]+>/g, '').replace(/\s+/g, '').length;
+    var OPEN_RE = /<\s*(div|section|article|blockquote|ul|ol|figure)\b([^>]*)>/gi;
+    var PROSE_CLS_RAW = /\b(?:mes_text|haru-scroll|thdl-wrap)\b/i;
+    var guard = 0;
+    while (guard++ < 40) {
+      OPEN_RE.lastIndex = 0;
+      var removed = false, m;
+      while ((m = OPEN_RE.exec(s)) !== null) {
+        var tag = m[1].toLowerCase();
+        var attrs = String(m[2] || '');
+        var hasDecoAttr = /\b(?:class|id|style|role)\s*=\s*['"][^'"]+['"]/i.test(attrs);
+        if (!hasDecoAttr) continue;
+        if (PROSE_CLS_RAW.test(attrs)) continue;
+        var start = m.index;
+        var afterOpen = start + m[0].length;
+        var tokRe = new RegExp('<\\s*(\\/?)\\s*' + tag + '(?=[\\s>/])[^>]*>', 'gi');
+        tokRe.lastIndex = afterOpen;
+        var depth = 1, endPos = -1, innerEnd = -1, tm;
+        while ((tm = tokRe.exec(s)) !== null) {
+          if (tm[1] === '/') {
+            depth--;
+            if (depth === 0) { innerEnd = tm.index; endPos = tm.index + tm[0].length; break; }
+          } else if (!/\/\s*>$/.test(tm[0])) {
+            depth++;
+          }
+        }
+        if (endPos < 0) continue;
+        var inner = s.slice(afterOpen, innerEnd);
+        var innerLen = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, '').length;
+        var hasProseP = /<p(?:\s[^>]*)?>[\s\S]{24,}?<\/p>/i.test(inner);
+        /* 只有占全文 >= 68% 且内含朴素长 <p> 正文段落的全局外壳才拆壳保留内部；其余带美化属性的块一律连内容整块剥离 */
+        var isWholeWrapper = totalPlain > 0 && innerLen >= totalPlain * 0.68 && hasProseP;
+        if (isWholeWrapper) {
+          s = s.slice(0, start) + '\n' + inner + '\n' + s.slice(endPos);
+          removed = true;
+          break;
+        }
+        if (droppedCollector) droppedCollector.push(inner);
+        s = s.slice(0, start) + '\n' + s.slice(endPos);
+        removed = true;
+        break;
+      }
+      if (!removed) break;
+    }
+  } catch (e1) {}
+  return s;
+}
+
+/* 本卡自有 <重要记忆> 剥壳兜底（防 DOMPurify 剥掉 <重要记忆> 外壳后裸露本卡世界书固定格式行） */
+function thStripBareMemoryLines(text) {
+  var s = String(text || '');
+  if (!s) return '';
+  try {
+    var lines = s.replace(/\r/g, '').split('\n');
+    var kept = [];
+    var skipMemBlock = false;
+    for (var i = 0; i < lines.length; i++) {
+      var rawL = lines[i];
+      var t = rawL.trim();
+      if (!t) {
+        skipMemBlock = false;
+        kept.push(rawL);
+        continue;
+      }
+      if (/^(?:[【\[\*\s]*重要记忆[】\]\*\s]*[:：]?)$/.test(t) || /^[【\[]\s*重要记忆\s*[】\]]/.test(t)) {
+        skipMemBlock = true;
+        continue;
+      }
+      var hasMeet = /刚刚和(?:user|\{\{user\}\}|玩家|你)见面的人和态度\s*[:：]/i.test(t);
+      var hasDateWho = /现在日期和时刻\s*[:：]/.test(t) && /(?:和谁在一起|说了什么|有没有约定)\s*[:：]/.test(t);
+      var hasMemFields = /(?:刚刚和[^：:]{1,12}见面的人和态度|现在日期和时刻|和谁在一起|ta或者ta们说了什么|有没有约定)\s*[:：]/i.test(t);
+      if (hasMeet || hasDateWho) continue;
+      if (skipMemBlock && hasMemFields) continue;
+      skipMemBlock = false;
+      kept.push(rawL);
+    }
+    s = kept.join('\n');
+  } catch (eM) {}
+  return s;
+}
+
+/* 纯机制交叉净化（集合差：line ∈ droppedBlocks ∧ line ∉ keptRawProse）：
+   从 rawText 同步分离出「保留正文 keptFlat」与「被纯机制剥除的自定义 XML 块 dropped」；
+   若未开美化正则导致 DOMPurify 洗掉未知标签外壳让内容裸露进 .mes_text，则仅切除「属于 dropped 且不属于 kept」的行，绝不误伤正文（即使 patch 里引用了正文原句！） */
+function thCollectDroppedAndKeptRaw(rawText) {
+  var dropped = [];
+  var keptFlat = '';
+  try {
+    var decoded = decodeEntities(String(rawText || ''));
+    if (!decoded) return { dropped: dropped, keptFlat: '' };
+    var noThink = thDialogueStripThink(decoded);
+    noThink = noThink.replace(/＜\s*(\/?)\s*(重要记忆|后台推演|UpdateVariable|JSONPatch|Analysis|在场人物|剧情连携移动|连携转移|连携移动|开门|地点|插图)([^＞]{0,80})＞/gi, '<$1$2$3>');
+    noThink = noThink.replace(RE_NON_PROSE, function (m) { dropped.push(m); return '\n'; });
+    var kept = thStripCodeFencesAndCustomTags(noThink, dropped);
+    keptFlat = kept.replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+  } catch (e) {}
+  return { dropped: dropped, keptFlat: keptFlat };
+}
+
+function thSubtractDroppedFromDomText(domText, rawText) {
+  var s = String(domText || '');
+  if (!s || !rawText) return s;
+  try {
+    var info = thCollectDroppedAndKeptRaw(rawText);
+    var dropped = info.dropped;
+    var keptFlat = info.keptFlat;
+    if (!dropped.length) return s;
+    var dropSig = Object.create(null);
+    var dropWhole = [];
+    for (var i = 0; i < dropped.length; i++) {
+      var plain = String(dropped[i] || '').replace(/<[^>]+>/g, '\n').replace(/\r/g, '');
+      var flat = plain.replace(/\s+/g, '');
+      if (flat.length >= 6) dropWhole.push(flat);
+      var ls = plain.split('\n');
+      for (var j = 0; j < ls.length; j++) {
+        var f = ls[j].replace(/\s+/g, '');
+        if (f.length >= 4) dropSig[f] = 1;
+      }
+    }
+    var outLines = [];
+    var domLines = s.replace(/\r/g, '').split('\n');
+    for (var k = 0; k < domLines.length; k++) {
+      var dl = domLines[k];
+      var df = dl.replace(/\s+/g, '');
+      if (!df) { outLines.push(dl); continue; }
+      /* 集合差保护：只要这一行本身就在保留正文里（keptFlat），哪怕被 patch/自检引用过，绝不误删！ */
+      if (keptFlat && df.length >= 4 && keptFlat.indexOf(df) >= 0) {
+        outLines.push(dl);
+        continue;
+      }
+      if (dropSig[df]) continue;
+      var hitConcat = false;
+      if (df.length >= 8) {
+        for (var w = 0; w < dropWhole.length; w++) {
+          if (dropWhole[w].indexOf(df) >= 0) { hitConcat = true; break; }
+        }
+      }
+      if (hitConcat) continue;
+      outLines.push(dl);
+    }
+    var cleaned = outLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    return cleaned || s;
+  } catch (e) { return s; }
+}
 
 function stripNonProse(text) {
   var out = String(text || '');
-  
-
-
-
+  if (!out) return '';
+  /* 全角尖括号本卡系统标签归一化（如 ＜重要记忆＞...＜/重要记忆＞） */
+  out = out.replace(/＜\s*(\/?)\s*(重要记忆|后台推演|UpdateVariable|JSONPatch|Analysis|在场人物|剧情连携移动|连携转移|连携移动|开门|地点|插图)([^＞]{0,80})＞/gi, '<$1$2$3>');
+  /* 剥离反引号直接包裹的本卡系统标签 */
+  out = out.replace(/\x60+\s*(<\s*(?:重要记忆|后台推演|UpdateVariable|JSONPatch|Analysis|在场人物|剧情连携移动|连携转移|连携移动|开门|地点|插图|SystemDicePool|系统骰池)[\s\S]*?<\s*\/\s*(?:重要记忆|后台推演|UpdateVariable|JSONPatch|Analysis|在场人物|剧情连携移动|连携转移|连携移动|开门|地点|插图|SystemDicePool|系统骰池)[^>]*>)\s*\x60+/gi, '$1');
   out = out.replace(/<\s*开门\s*>([^<>]{1,80})<\s*开门\s*>/gi, '<开门>$1</开门>');
-  out = out.replace(RE_NON_PROSE, '');          /* 完整的一对标签，连里面的一起剥 */
-  out = out.replace(RE_NON_PROSE_OPEN, '');     /* 只有开标签（流式中 / 模型忘了收尾）：从这里砍到结尾 */
+  out = out.replace(RE_NON_PROSE, '');          /* 本卡完整系统标签，连内容剥 */
+  out = out.replace(RE_NON_PROSE_OPEN, '');     /* 本卡未闭合系统标签，砍到下一边界或结尾 */
+  out = thStripCodeFencesAndCustomTags(out);    /* 纯机制：代码围栏 + 第三方非正文自定义 XML 块 */
+  out = thStripBareMemoryLines(out);            /* 本卡 <重要记忆> 剥壳后裸字段兜底 */
   return out;
 }
 
@@ -18735,14 +19762,14 @@ function v160WholeMessageProse(rawText) {
   if (!decoded || !decoded.trim()) return '';
   var noThink = thDialogueStripThink(decoded);
   var out = stripNonProse(noThink);
+  /* 纯机制：在剥标签壳前，先整块清除所有代码围栏、自定义非正文 XML 块、原生非正文 HTML 及美化装饰容器 */
+  out = thStripHtmlDecorBlocks(out);
+  out = stripNonProse(out);
   try {
-    out = out.replace(/<\s*(?:插图|SystemDicePool|系统骰池)[^>]*>[\s\S]*?<\s*\/\s*(?:插图|SystemDicePool|系统骰池)\s*>/gi, ' ');
-    out = out.replace(/<\s*(?:插图|SystemDicePool|系统骰池)[^>]*>[\s\S]*$/i, ' ');
-  } catch (eBlk) {}
-  try {
-    out = out.replace(/<\s*\/?\s*(?:StatusPlaceHolderImpl|人物立绘|UpdateVariable|JSONPatch|Analysis|在场人物|重要记忆|后台推演|地点)\s*\/?\s*>/gi, ' ');
+    out = out.replace(/<\s*\/?\s*(?:StatusPlaceHolderImpl|人物立绘|UpdateVariable|JSONPatch|Analysis|在场人物|重要记忆|后台推演|地点|插图|SystemDicePool|系统骰池)\s*\/?\s*>/gi, ' ');
   } catch (eTag) {}
   try { out = out.replace(/<[^>]{1,200}>/g, ' '); } catch (eAny) {}
+  out = thStripBareMemoryLines(out);
   return compactProse(out);
 }
 
@@ -21441,12 +22468,8 @@ function splitPagesForGalInner(text, bodyEl) {
 
 
   var raw = String(text || '').replace(/\r/g, '');
-  /* 兵底：把变量块 / 标签块先剔掉，免得它们被当成正文排进页里 */
-  raw = raw.replace(/<地点>[\s\S]*?<\/地点>/g, '')
-           .replace(/<重要记忆>[\s\S]*?<\/重要记忆>/g, '')
-           .replace(/<UpdateVariable>[\s\S]*?<\/UpdateVariable>/g, '')
-           .replace(/<JSONPatch>[\s\S]*?<\/JSONPatch>/g, '')
-           .replace(/<后台推演>[\s\S]*?<\/后台推演>/g, '');
+  /* 兜底：统一走纯机制 stripNonProse */
+  raw = stripNonProse(raw);
   if (!raw.trim()) return { pages: [], speakers: [] };
 
   
@@ -22076,50 +23099,9 @@ var OUTDOOR_PLACES = ['乡村小路', '小卖铺前', '小卖铺里', '林间小
 
 
 var APARTMENT_PLACES = [
-  '公寓楼下', '公寓对面公园', '便利店前', '便利店里',
-  '公寓2楼走廊', '公寓3楼走廊', '公寓4楼走廊',
-  '公寓2楼走廊-201号门', '公寓2楼走廊-203号门',
-  
-
-
-
-
-
-
-
-
-
-  '公寓3楼走廊-301号门',
-  '公寓3楼走廊-303号门', '公寓3楼走廊-305号门',
-  '公寓4楼走廊-405号门', '公寓4楼走廊-407号门',
-  '301室-门口', '301室-客厅', '301室-厨房', '301室-主卧',
-  '301室-次卧1', '301室-浴室', '301室-杂物间', '301室-阳台',
-  
-
-
-
-
-
-
-
-  '201室-门口', '203室-门口', '303室-门口',
-  '305室-门口', '405室-门口', '407室-门口',
-  
-
-  '201室-客厅', '201室-主卧', '201室-浴室',
-  '203室-客厅', '203室-主卧', '203室-浴室',
-  '303室-客厅', '303室-主卧', '303室-厨房', '303室-浴室',
-  '305室-客厅', '305室-主卧', '305室-厨房', '305室-浴室',
-  
-
-
-
-
-  '405室-客厅', '405室-主卧', '405室-浴室',
-  '407室-客厅', '407室-主卧', '407室-浴室',
-  '407室-阳台'
+  '公寓楼下', '公寓对面公园', '便利店前', '便利店里', '公寓2楼走廊', '公寓3楼走廊', '公寓4楼走廊', '公寓2楼走廊-201号门', '公寓2楼走廊-203号门', '公寓3楼走廊-301号门', '公寓3楼走廊-303号门', '公寓3楼走廊-305号门', '公寓4楼走廊-405号门', '公寓4楼走廊-407号门', '301室-玄关', '301室-客厅', '301室-厨房', '301室-主卧', '301室-次卧1', '301室-浴室', '301室-杂物间', '301室-阳台', '303室-玄关', '303室-客厅', '303室-厨房', '303室-主卧', '303室-次卧1', '303室-浴室', '303室-杂物间', '303室-阳台', '305室-玄关', '305室-客厅', '305室-厨房', '305室-主卧', '305室-次卧1', '305室-浴室', '305室-杂物间', '305室-阳台', '203室-玄关', '203室-客厅', '203室-厨房', '203室-主卧', '203室-次卧1', '203室-浴室', '203室-杂物间', '203室-阳台', '407室-玄关', '407室-客厅', '407室-厨房', '407室-主卧', '407室-次卧1', '407室-浴室', '407室-杂物间', '407室-阳台', '201室-玄关', '201室-客厅', '201室-厨房', '201室-主卧', '201室-次卧1', '201室-浴室', '201室-杂物间', '201室-阳台', '405室-玄关', '405室-客厅', '405室-厨房', '405室-主卧', '405室-次卧1', '405室-浴室', '405室-杂物间', '405室-阳台'
 ];
-var APARTMENT_301_ROOMS = ['门口', '客厅', '厨房', '主卧', '次卧1', '浴室', '杂物间', '阳台'];
+var APARTMENT_301_ROOMS = ['玄关', '客厅', '厨房', '主卧', '次卧1', '浴室', '杂物间', '阳台'];
 
 function isApartmentScene(name) {
 if(kxqGame)return false;
@@ -22129,7 +23111,8 @@ if(kxqGame)return false;
 
 
   return t.indexOf('公寓') !== -1 || t.indexOf('便利店') !== -1 ||
-         /\d{3}\s*(室|号门|号房)/.test(t);
+         /\d{3}\s*(室|号门|号房)/.test(t) ||
+         /(?:白坂结奈|桃崎千鹤|水野千晴|神谷奈绪|藤宫紫苑)家/.test(t);
 }
 
 
@@ -22153,7 +23136,18 @@ if(kxqGame)return '';
     .replace(/厕所|卫生间|洗手间|盥洗室|沐浴间/g, '浴室')
     .replace(/卧室|寝室|卧房|主人房|主卧室/g, '主卧')
     .replace(/储藏室|仓库|杂物房|储物间/g, '杂物间')
-    .replace(/玄关|门厅|入户门|正门|大门|门口外/g, '门口');
+    .replace(/白坂结奈家|结奈家/g, '301室')
+    .replace(/桃崎千鹤家|千鹤家/g, '303室')
+    .replace(/水野千晴家|千晴家/g, '305室')
+    .replace(/神谷奈绪家|奈绪家/g, '203室')
+    .replace(/藤宫紫苑家|紫苑家/g, '407室')
+    .replace(/门口|门厅|入户门|正门|大门/g, '玄关');
+  /* 支持「白坂结奈家·门外」「301室-门外」映射到对应走廊号门 */
+  var _outM = /(\d{3})\s*室-?(?:门外|外面|门前)$/.exec(syn);
+  if (_outM) {
+    var _ofl = TH_APT_UNIT_FLOOR[_outM[1] + '室'];
+    if (_ofl) return '公寓' + _ofl + '楼走廊-' + _outM[1] + '号门';
+  }
   if (APARTMENT_PLACES.indexOf(syn) !== -1) return syn;
 
   
@@ -22182,7 +23176,7 @@ if(kxqGame)return '';
 
 
 
-    if (APARTMENT_PLACES.indexOf(_rmNo + '室-门口') !== -1) return _rmNo + '室-门口';
+    if (APARTMENT_PLACES.indexOf(_rmNo + '室-玄关') !== -1) return _rmNo + '室-玄关';
     
 
     if (APARTMENT_PLACES.indexOf(_rmNo + '室-客厅') !== -1) return _rmNo + '室-客厅';
@@ -23747,13 +24741,12 @@ function trimRawToProseAnchor(text) {
 function sanitizeRawProse(raw) {
   var s = String(raw || '');
   if (!s) return '';
-  
-
   s = thStripThinkChains(s);
-  s = applyHideRegex(s);              /* 用户自己写的正则（默认没有） */
-  
-
+  s = stripNonProse(s);
+  s = thStripHtmlDecorBlocks(s);
+  s = applyHideRegex(s);
   s = trimRawToProseAnchor(s);
+  s = thStripBareMemoryLines(s);
   return s;
 }
 /* ── 现场快照：把我们到底读到了什么、结构长什么样，全部写出来 ── */
@@ -24481,6 +25474,172 @@ function thNativeVisRaw(node) {
   } catch (e) { return ''; }
 }
 
+var TH_NATIVE_PROSE_HOST_CLS = /\b(?:mes_text|haru-scroll|thdl-wrap)\b/i;
+var TH_NATIVE_UI_ROLE = /^(?:group|region|toolbar|tablist|tab|tabpanel|menu|menubar|menuitem|listbox|option|dialog|alertdialog|alert|status|navigation|complementary|banner|contentinfo|search|form|button|switch|checkbox|radio|progressbar|slider|tooltip|tree)$/i;
+
+/* 估算有效可见正文长度：跳过原生非正文 HTML 标签（pre/details/style/iframe/table/button 等）和已知基础设施块，防 25KB 美化源码撑爆比例 */
+function thNativeProseTotalLen(node) {
+  try {
+    var buf = [];
+    (function walk(x) {
+      if (!x) return;
+      if (x.nodeType === 3) { buf.push(String(x.nodeValue || '')); return; }
+      if (x.nodeType !== 1) return;
+      var t = String(x.tagName || '').toLowerCase();
+      if (TH_NON_PROSE_HTML_TAG.test(t) || TH_CARD_SYS_TAG.test(t)) return;
+      var cls = String((x.getAttribute && x.getAttribute('class')) || '');
+      if (/\b(?:TH-render|th-render|kq-varblock|custom-kq-varblock|km-status-slot|custom-km-status-slot|thpl-slot|custom-thpl-slot|haru-status-host|mes_reasoning)\b/i.test(cls)) return;
+      var c = x.firstChild;
+      while (c) { walk(c); c = c.nextSibling; }
+    })(node);
+    return buf.join('').replace(/\s+/g, '').length;
+  } catch (e) { return thNativeVisLen(node); }
+}
+
+/* 纯机制盒子样式检测：背景色/渐变/边框/阴影/圆角/内边距/flex/grid 组合得分 >= 1.5 即为美化盒子 */
+function thNativeHasBoxDeco(el) {
+  try {
+    if (!el || el.nodeType !== 1) return false;
+    var score = 0;
+    var stAttr = String(el.getAttribute && el.getAttribute('style') || '');
+    if (stAttr) {
+      if (/(?:^|;)\s*background(?:-color|-image)?\s*:/i.test(stAttr) && !/background(?:-color)?\s*:\s*(?:transparent|none|inherit)/i.test(stAttr)) score += 1;
+      if (/(?:^|;)\s*border(?:-(?:top|right|bottom|left))?\s*:/i.test(stAttr) && !/border\s*:\s*(?:0|none)/i.test(stAttr)) score += 1;
+      if (/(?:^|;)\s*(?:box-shadow|border-radius|backdrop-filter)\s*:/i.test(stAttr)) score += 1;
+      if (/(?:^|;)\s*padding(?:-(?:top|right|bottom|left))?\s*:/i.test(stAttr)) score += 0.5;
+      if (/(?:^|;)\s*display\s*:\s*(?:flex|inline-flex|grid|inline-grid)/i.test(stAttr)) score += 0.75;
+      if (score >= 1.5) return true;
+    }
+    var w = (el.ownerDocument && el.ownerDocument.defaultView) || window;
+    var cs = w && w.getComputedStyle ? w.getComputedStyle(el) : null;
+    if (cs) {
+      var bgc = String(cs.backgroundColor || '').trim().toLowerCase();
+      var bgi = String(cs.backgroundImage || '').trim().toLowerCase();
+      if ((bgc && bgc !== 'transparent' && bgc !== 'rgba(0, 0, 0, 0)') || (bgi && bgi !== 'none')) score += 1;
+      var bw = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0) + (parseFloat(cs.borderLeftWidth) || 0);
+      if (bw > 0) score += 1;
+      var bs = String(cs.boxShadow || '').trim().toLowerCase();
+      var br = parseFloat(cs.borderRadius) || 0;
+      if ((bs && bs !== 'none') || br >= 3) score += 1;
+      var pd = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingLeft) || 0);
+      if (pd >= 6) score += 0.5;
+      var dsp = String(cs.display || '').toLowerCase();
+      if (dsp === 'flex' || dsp === 'inline-flex' || dsp === 'grid' || dsp === 'inline-grid') score += 0.75;
+    }
+    return score >= 1.5;
+  } catch (e) { return false; }
+}
+
+function thNativeHasInteractiveOrCode(el) {
+  try {
+    if (!el || !el.querySelectorAll) return false;
+    if (el.querySelector('style, iframe, form, details, pre, table')) return true;
+    var btns = el.querySelectorAll('button, [role="button"], [onclick], input, select, textarea');
+    if (btns && btns.length >= 1) return true;
+  } catch (e) {}
+  return false;
+}
+
+function thNativeLooksLikeHtmlCodeText(txt) {
+  var t = String(txt || '').trim();
+  if (t.length < 30) return false;
+  return /<!doctype\s+html|<\s*(?:html|head|body|style|script)\b[^>]*>|function\s*\([^)]*\)\s*\{|document\.querySelector|var\(--SmartTheme/i.test(t);
+}
+
+/* 检查同一父级下是否已经存在朴素正文（用于纯机制区分「正文总外壳」vs「同级附属自定义标签」） */
+function thNativeSiblingPlainChars(el) {
+  try {
+    var p = el && el.parentNode;
+    if (!p || !p.childNodes) return 0;
+    var sum = 0;
+    for (var i = 0; i < p.childNodes.length; i++) {
+      var s = p.childNodes[i];
+      if (!s || s === el) continue;
+      if (s.nodeType === 3) {
+        sum += String(s.nodeValue || '').replace(/\s+/g, '').length;
+      } else if (s.nodeType === 1) {
+        var st = String(s.tagName || '').toLowerCase();
+        var sc = String((s.getAttribute && s.getAttribute('class')) || '');
+        if (TH_CARD_BODY_TAG.test(st) || /\bthdl-wrap\b/.test(sc)) {
+          sum += thNativeVisLen(s);
+        } else if (TH_STD_HTML_TAG.test(st) && !sc && !s.id && !thNativeHasBoxDeco(s)) {
+          sum += thNativeVisLen(s);
+        }
+      }
+    }
+    return sum;
+  } catch (e) { return 0; }
+}
+
+function thNativeIsDecorNode(judge, tag, totalTextLen) {
+  try {
+    if (!judge || judge.nodeType !== 1) return false;
+    if (TH_CARD_BODY_TAG.test(tag)) return false;
+    var cls = String(judge.getAttribute('class') || '').trim();
+    var id = String(judge.getAttribute('id') || '').trim();
+    var role = String(judge.getAttribute('role') || '').trim();
+    if (TH_NATIVE_PROSE_HOST_CLS.test(cls) || TH_NATIVE_PROSE_HOST_CLS.test(id)) return false;
+    if (tag === 'q' && (!cls || /^q$/i.test(cls)) && !thNativeHasBoxDeco(judge)) return false;
+
+    var visTxt = thNativeVisText(judge).trim();
+    var ownLen = visTxt.replace(/\s+/g, '').length;
+    var ratio = totalTextLen > 0 ? (ownLen / totalTextLen) : 0;
+
+    /* 机制 M4：非标准自定义 XML 元素（非标准 HTML、非本卡正文标签） */
+    if (!TH_STD_HTML_TAG.test(tag)) {
+      if (TH_CARD_SYS_TAG.test(tag)) return true;
+      var hasBodyInside = false;
+      try { hasBodyInside = !!(judge.querySelector && judge.querySelector('content, 正文, 对话框显示')); } catch (eBi) {}
+      if (hasBodyInside) return false;
+      /* 同级已有朴素正文 >= 16 字 → 一律是附属功能/美化数据块，直接整块剥离 */
+      if (thNativeSiblingPlainChars(judge) >= 16) return true;
+      /* 同级无朴素正文 → 用自然小说结构打分：像唯一正文总壳（>= 60% 且结构分 > 0）才拆壳递归，否则整块剥离 */
+      var xmlScore = thScoreXmlBlockAsProse(judge.innerHTML || '');
+      if (ratio >= 0.60 && ownLen >= 40 && xmlScore > 0) return false;
+      return true;
+    }
+
+    /* 机制 M3：带样式 / 类名 / id / UI role / 交互子元素的 HTML 容器 */
+    var isInlinePlain = /^(?:p|span|em|i|strong|b|u|s|del|ins|br|hr|q|ruby|rt|rp|small|sub|sup)$/.test(tag);
+    var hasBox = thNativeHasBoxDeco(judge);
+    var hasUiRole = !!(role && TH_NATIVE_UI_ROLE.test(role));
+    var hasClsOrId = !!(id || (cls && !/^q$/i.test(cls)));
+    var hasInter = (!isInlinePlain) && thNativeHasInteractiveOrCode(judge);
+    var hasChoiceGrp = (!isInlinePlain || hasBox || hasClsOrId) && (function () {
+      try {
+        var ps = judge.querySelectorAll ? judge.querySelectorAll('p') : [];
+        for (var pi = 0; pi < ps.length && pi < 24; pi++) {
+          var pt = String(ps[pi].textContent || '').replace(/\s+/g, '');
+          if (pt.length >= 26 && !thNativeChoiceLike(ps[pi])) return false;
+        }
+        return thNativeHoldsChoice(judge);
+      } catch (eCg) { return false; }
+    })();
+
+    if (!hasBox && !hasUiRole && !hasClsOrId && !hasInter && !hasChoiceGrp) return false;
+
+    /* 整篇正文全局主题皮肤外壳保护：占全文 >= 68%、非选项组、非 UI role，且内部包含长朴素正文 <p>（>= 26 字）→
+       不整块删，剥掉外层美化属性后递归进去剥掉内部所有美化子块 */
+    if (!hasChoiceGrp && !hasUiRole && ratio >= 0.68) {
+      var longProseP = false;
+      try {
+        var ps2 = judge.querySelectorAll ? judge.querySelectorAll('p') : [];
+        for (var j = 0; j < ps2.length && j < 30; j++) {
+          var pc = String(ps2[j].getAttribute('class') || '');
+          if (pc && !/^q$/i.test(pc)) continue;
+          if (thNativeHasBoxDeco(ps2[j])) continue;
+          if (String(ps2[j].textContent || '').replace(/\s+/g, '').length >= 26) { longProseP = true; break; }
+        }
+      } catch (eP2) {}
+      if (longProseP) return false;
+    }
+
+    if (hasChoiceGrp || hasUiRole || hasInter) return true;
+    if ((hasClsOrId || hasBox) && (!isInlinePlain || hasBox)) return true;
+    return false;
+  } catch (e) { return false; }
+}
+
 function thNativeProjection(box, mode) {
   var out = { text: '', html: '' };
   try {
@@ -24488,33 +25647,59 @@ function thNativeProjection(box, mode) {
     var clone = box.cloneNode(true);
     var rootVisible = false;
     try { rootVisible = !!(box.getClientRects && box.getClientRects().length); } catch (e0) {}
+
+    /* 识别游戏壳自身藏原生楼层的 CSS（.mes display:none + visibility:hidden 继承 & .th-pinned-game-floor 1px 隐藏） */
+    var boxVisInherited = false;
+    var boxInPinnedFloor = false;
+    try {
+      var _bw = (box.ownerDocument && box.ownerDocument.defaultView) || window;
+      var _bcs = _bw && _bw.getComputedStyle ? _bw.getComputedStyle(box) : null;
+      if (_bcs && (_bcs.visibility === 'hidden' || _bcs.visibility === 'collapse')) boxVisInherited = true;
+      var _bmes = box.closest ? box.closest('.mes') : null;
+      if (_bmes) {
+        if (_bmes.classList && _bmes.classList.contains('th-pinned-game-floor')) boxInPinnedFloor = true;
+        var _mcs = _bw && _bw.getComputedStyle ? _bw.getComputedStyle(_bmes) : null;
+        if (_mcs && (_mcs.visibility === 'hidden' || _mcs.visibility === 'collapse')) boxVisInherited = true;
+      }
+    } catch (eBv) {}
+    function thProjIsHidden(el) {
+      try {
+        var w = (el.ownerDocument && el.ownerDocument.defaultView) || window;
+        var n = el, guard = 0;
+        while (n && n.nodeType === 1 && guard++ < 24) {
+          if (n === box) break;
+          if (n.hasAttribute && (n.hasAttribute('hidden') || String(n.getAttribute('aria-hidden') || '').toLowerCase() === 'true')) return true;
+          var cs = w && w.getComputedStyle ? w.getComputedStyle(n) : null;
+          var stInline = String((n.getAttribute && n.getAttribute('style')) || '');
+          var isPinnedDirect = boxInPinnedFloor && n.parentNode === box;
+          if (cs) {
+            if (cs.display === 'none') return true;
+            if (!boxVisInherited && (cs.visibility === 'hidden' || cs.visibility === 'collapse')) return true;
+            if (boxVisInherited && /visibility\s*:\s*(?:hidden|collapse)/i.test(stInline)) return true;
+            if (!isPinnedDirect) {
+              var op = parseFloat(cs.opacity);
+              if (!isNaN(op) && op <= 0.005) return true;
+              var h = parseFloat(cs.height), mh = parseFloat(cs.maxHeight);
+              var clipped = (cs.overflow === 'hidden' || cs.overflowY === 'hidden');
+              if (clipped && ((!isNaN(h) && h <= 1) || (!isNaN(mh) && mh <= 1))) return true;
+            }
+            var fsz = parseFloat(cs.fontSize);
+            if (!isNaN(fsz) && fsz <= 0) return true;
+            var tf = String(cs.transform || '');
+            if (/scale\(\s*0(?:\.0+)?\s*[,)]/.test(tf)) return true;
+          }
+          n = n.parentNode;
+        }
+        if (rootVisible && !boxInPinnedFloor && el.getClientRects && !el.getClientRects().length) return true;
+      } catch (eH) {}
+      return false;
+    }
+
     var live = box.querySelectorAll ? box.querySelectorAll('*') : [];
     var copy = clone.querySelectorAll ? clone.querySelectorAll('*') : [];
     var len = Math.min(live.length, copy.length);
-    
-
-
-
-
-
-
-
     var totalTextLen = 0;
-    try { totalTextLen = thNativeVisLen(box); } catch (eTT) { totalTextLen = 0; }
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
+    try { totalTextLen = thNativeProseTotalLen(box); } catch (eTT) { totalTextLen = 0; }
 
     try {
       var _m = Math.min(live.length, copy.length);
@@ -24523,42 +25708,32 @@ function thNativeProjection(box, mode) {
       }
     } catch (eMap) {}
 
-    /* 在改动 clone 前按位置同步复制计算样式；只复制安全白名单。 */
     if (mode === 'beautify') {
-      
-
-
-
-
       for (var si = 0; si < len; si++) {
         try { copy[si].removeAttribute('style'); } catch (eS0) {}
         thNativeCopyStyle(live[si], copy[si]);
       }
     }
-    
 
-
+    /* 机制 M1 & M2：代码块（pre）、iframe、details/summary、交互控件、表格、非正文结构标签，全部整块连内容剔除 */
     var forbidden = { script:1, style:1, iframe:1, frame:1, object:1, embed:1, form:1,
-      canvas:1, svg:1, audio:1, video:1, source:1, link:1, meta:1 };
-    var unwrap = { button:1, input:1, select:1, textarea:1, option:1 };
+      canvas:1, svg:1, audio:1, video:1, source:1, link:1, meta:1, template:1, noscript:1,
+      pre:1, details:1, summary:1, button:1, input:1, select:1, textarea:1, option:1, fieldset:1,
+      dialog:1, nav:1, header:1, footer:1, aside:1, menu:1, meter:1, progress:1, table:1 };
     var allowed = { div:1, p:1, span:1, br:1, hr:1, strong:1, b:1, em:1, i:1, u:1, s:1, del:1, ins:1,
-      small:1, sub:1, sup:1, blockquote:1, pre:1, code:1, ul:1, ol:1, li:1, h1:1, h2:1, h3:1, h4:1,
-      h5:1, h6:1, table:1, thead:1, tbody:1, tfoot:1, tr:1, td:1, th:1, img:1, a:1, details:1, summary:1 };
+      small:1, sub:1, sup:1, blockquote:1, ul:1, ol:1, li:1, h1:1, h2:1, h3:1, h4:1,
+      h5:1, h6:1, img:1, a:1, q:1, ruby:1, rt:1, rp:1 };
+
     function clean(parent) {
       var kids = Array.prototype.slice.call(parent.childNodes || []);
       for (var i = 0; i < kids.length; i++) {
         var el = kids[i];
         if (!el || el.nodeType !== 1) continue;
         var tag = String(el.tagName || '').toLowerCase();
-        
 
-
-
+        /* 本卡对白气泡 .thdl-wrap → 还原成 {名}「话」纯文本 */
         try {
           if (el.matches && el.matches('.thdl-wrap')) {
-            
-
-
             var _tx;
             if (el.classList.contains('is-narr') || !el.querySelector('.thdl-bubble')) {
               var _nt = el.querySelector('.thdl-narr-text');
@@ -24573,38 +25748,23 @@ function thNativeProjection(box, mode) {
           }
           if (el.closest && el.closest('.thdl-wrap')) continue;
         } catch (eDlgKeep) {}
-        
-
 
         var liveEl = null;
         try {
           var liIdx = el.getAttribute && el.getAttribute('data-th-li');
           if (liIdx != null) liveEl = live[Number(liIdx)] || null;
         } catch (eLi) { liveEl = null; }
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         var drop = !!forbidden[tag];
-        
 
+        /* <code> 若呈代码块形态（含 language- 或 hljs class 或 HTML/CSS/JS 代码特征），整块删除 */
+        if (!drop && tag === 'code') {
+          var _cCls = String((liveEl || el).getAttribute && (liveEl || el).getAttribute('class') || '');
+          var _cTxt = String((liveEl || el).textContent || '');
+          if (/\b(?:language-|hljs|custom-language-)/i.test(_cCls) || thNativeLooksLikeHtmlCodeText(_cTxt) || thNativeLooksLikeCssText(_cTxt)) drop = true;
+        }
 
-
-
-
+        /* 思维链自定义标签（若里面意外包了本卡正文锚点，先把正文锚点提出来） */
         try {
           if (thIsThinkTagName(liveEl || el)) {
             var _promoted = false;
@@ -24613,8 +25773,7 @@ function thNativeProjection(box, mode) {
               var _kn = _tk[_ti];
               if (!_kn || _kn.nodeType !== 1) continue;
               var _kt = String(_kn.tagName || '').toLowerCase();
-              /* 正文锚点 = 卡的正文契约（TH_BODY_ANCHOR 同源），不是穷举美化名 */
-              if (/^(?:content|game|gametext|maintext|正文|正文内容|text|对话框显示|galgame|game_text|narrative|story|scene|对话)$/i.test(_kt)) {
+              if (TH_CARD_BODY_TAG.test(_kt)) {
                 try { if (el.parentNode) { el.parentNode.insertBefore(_kn, el); _promoted = true; } } catch (ePro) {}
               }
             }
@@ -24622,164 +25781,57 @@ function thNativeProjection(box, mode) {
             drop = true;
           }
         } catch (eThinkTag) {}
-        if (mode !== 'beautify') {
-          
 
-
-
-
-
-          var _visJudge = liveEl || el;
-          try {
-            drop = drop || !thNativeVisible(_visJudge, rootVisible) || thNativeHiddenDeep(_visJudge, box);
-          } catch (eVis0) { /* 判不出就退回只靠其它判据，绝不因此崩 */ }
-          if (!drop) {
-            try {
-              /* ★ 判定一律用活元素（liveEl）：clone 上读不到 CSS */
-              var _judge = liveEl || el;
-              
-
-              
-
-
-              if (thNativeLooksLikeCssText(thNativeVisText(_judge))) drop = true;
-              
-
-              if (drop) {
-                try {
-                  var _cssKept = thNativeStripCssLines(thNativeVisRaw(_judge));
-                  if (_cssKept) {
-                    var _sp0 = el.ownerDocument.createElement('span');
-                    _sp0.textContent = _cssKept;
-                    if (el.parentNode) { el.parentNode.replaceChild(_sp0, el); }
-                    drop = false;   /* 已就地换成纯正文，不再整块剔 */
-                  }
-                } catch (eSp0) {}
-              }
-              var _ownText = String(el.textContent || '').replace(/\s+/g, '');
-               
-              var _ownLen = thNativeVisLen(_judge);
-              var _isProseHost = totalTextLen > 0 && _ownLen >= totalTextLen * 0.25;
-              
-
-              if (drop) {
-                /* 上面已判 CSS 文本；若是选项仍救回来（极少数情况下选项里带样式串） */
-                if (thNativeChoiceLike(_judge) || thNativeHoldsChoice(_judge)) drop = false;
-              }
-              if (!drop && (thNativeChoiceLike(_judge) || thNativeHoldsChoice(_judge))) {
-                /* 行动选项（自身是选项，或外层装着选项）—— 无条件保留 */
-                drop = false;
-              } else if (!drop && thNativeCotLike(_judge)) {
-                /* 思维链/推演/思考过程 —— 无条件剔，不受正文容器保护 */
-                drop = true;
-              } else if (!drop && (_judge.getAttribute('class') || _judge.getAttribute('id')) && !_isProseHost) {
-                /* 带 class/id 但不是正文容器 ⇒ 美化装饰块 ⇒ 剔 */
-                drop = true;
-              }
-            } catch (eCls) {}
-          }
-        } else {
-          
-
-
-
-
-          if (!drop) {
-            try {
-              
-
-
-              var _judge2 = liveEl || el;
-              
-
-
-
-
-
-
-
-
-              var _rawTxt = thNativeVisText(_judge2);
-              if (thNativeLooksLikeCssText(_rawTxt)) drop = true;
-              /* 同 strip 分支：整块剔会连混排的正文一起丢 ⇒ 先试行级剥离 */
-              if (drop) {
-                try {
-                  var _cssKept2 = thNativeStripCssLines(thNativeVisRaw(_judge2));
-                  if (_cssKept2) {
-                    var _sp2 = el.ownerDocument.createElement('span');
-                    _sp2.textContent = _cssKept2;
-                    if (el.parentNode) { el.parentNode.replaceChild(_sp2, el); }
-                    drop = false;
-                  }
-                } catch (eSp2) {}
-              }
-              if (!drop && thNativeHardHidden(_judge2)) drop = true;
-              /* ★★ 顺序同 strip 分支：**选项 > 思维链**。选项是玩法本体。 */
-              if (drop) {
-                /* 已被判为隐藏，但若是行动选项（自身或外层装着选项）仍要救回来 */
-                if (thNativeChoiceLike(_judge2) || thNativeHoldsChoice(_judge2)) drop = false;
-              }
-              
-
-
-
-
-
-
-
-              if (!drop && thNativeCotLike(_judge2)) drop = true;
-            } catch (eBh) {}
-          }
-        }
-        if (!drop && unwrap[tag]) {
-          /* 拆壳留字：按钮/输入框的可见文字原样带走 */
-          try {
-            var _t = String(el.textContent || el.value || '').trim();
-            var _sp = el.ownerDocument.createElement('span');
-            if (_t) _sp.textContent = _t;
-            if (el.parentNode) el.parentNode.replaceChild(_sp, el);
-          } catch (eUw) {}
-          continue;
-        }
+        /* 本卡注入物 & 酒馆基础设施块（.TH-render / 变量块 / 状态栏 / 立绘 / 插图 / 酒馆思维链） */
         if (!drop) {
           try {
-            if (el.matches && el.matches('.th-gal-shell-root, .th-gal-dialogue-stage, .th-gal-char-menu, .th-gal-sheet, [data-th-owned], [data-th-injected]')) drop = true;
-            if (el.id && /^th-(?:gal|map|hud|stage|dlg|avatar|native)/i.test(el.id)) drop = true;
+            if (el.matches && el.matches('.th-gal-shell-root, .th-gal-dialogue-stage, .th-gal-char-menu, .th-gal-sheet, [data-th-owned], [data-th-injected], .TH-render, .th-render, [data-th-render], .kq-varblock, .custom-kq-varblock, .km-status-slot, .custom-km-status-slot, .thpl-slot, .custom-thpl-slot, .thpl-box, .thpl-wrap, .thillu-box, .thillu-wrap, #haru-status-host, .haru-status-host, .mes_reasoning, .mes_reasoning_details')) drop = true;
+            if (el.id && /^th-(?:gal|map|hud|stage|dlg|avatar|native|deduce)/i.test(el.id)) drop = true;
           } catch (eM) {}
         }
-        
 
-
+        if (!drop && mode !== 'beautify') {
+          var _judge = liveEl || el;
+          /* 1. 隐藏节点剔除（识别游戏壳自身的继承隐藏，不误杀整楼正文） */
+          try { drop = thProjIsHidden(_judge); } catch (eVis0) {}
+          /* 2. 源码/CSS 块：整块删除，绝不用 StripCssLines 把美化代码块里的文字救回对话框 */
+          if (!drop) {
+            try {
+              var _jTxt = thNativeVisText(_judge);
+              if (thNativeLooksLikeHtmlCodeText(_jTxt) || thNativeLooksLikeCssText(_jTxt)) {
+                drop = true;
+              }
+            } catch (eCss0) {}
+          }
+          /* 3. 纯机制 M3 & M4（思维链 + 美化容器 + 非正文自定义 XML 元素），连内容整块剥离 */
+          if (!drop) {
+            try {
+              if (thNativeCotLike(_judge) || thNativeIsDecorNode(_judge, tag, totalTextLen)) drop = true;
+            } catch (eDec) {}
+          }
+        }
 
         if (drop) { try { el.remove(); } catch (eR) { if (el.parentNode) el.parentNode.removeChild(el); } continue; }
-        
 
-
-        if (tag === 'details' && mode !== 'beautify') {
-          try { el.remove(); } catch (eD) { if (el.parentNode) el.parentNode.removeChild(el); }
-          continue;
-        }
         if (!allowed[tag]) {
-          /* 未知自定义节点改成无行为的 div，保住文本/子节点。 */
           var repl = el.ownerDocument.createElement('div');
           if (mode === 'beautify' && el.getAttribute('style')) repl.setAttribute('style', el.getAttribute('style'));
           while (el.firstChild) repl.appendChild(el.firstChild);
           if (el.parentNode) el.parentNode.replaceChild(repl, el);
           el = repl; tag = 'div';
         }
-         
+
         var attrs = Array.prototype.slice.call(el.attributes || []);
         for (var ai = 0; ai < attrs.length; ai++) {
           var an = String(attrs[ai].name || '').toLowerCase();
           if (an === 'style') { if (mode !== 'beautify') el.removeAttribute(an); continue; }
           if (tag === 'img' && (an === 'src' || an === 'alt' || an === 'title')) continue;
-          if ((tag === 'td' || tag === 'th') && (an === 'colspan' || an === 'rowspan')) continue;
-          if (an === 'open' && tag === 'details') continue;
           el.removeAttribute(an);
         }
         if (tag === 'img') {
           var src = String(el.getAttribute('src') || '').trim();
-          if (!/^(https?:\/\/|blob:|data:image\/(?:png|jpe?g|gif|webp|avif);base64,)/i.test(src)) {
+          var _dataImgRe = new RegExp('^(https?:\\/\\/|blob:|data:' + 'image\\/(?:png|jpe?g|gif|webp|avif);base64,)', 'i');
+          if (!_dataImgRe.test(src)) {
             if (el.parentNode) el.parentNode.removeChild(el);
             continue;
           }
@@ -24795,6 +25847,7 @@ function thNativeProjection(box, mode) {
       }
     }
     clean(clone);
+
     function textOf(n) {
       if (!n) return '';
       if (n.nodeType === 3) return String(n.nodeValue || '');
@@ -24808,13 +25861,10 @@ function thNativeProjection(box, mode) {
       if (isBlock && x && !/\n$/.test(x)) x += '\n';
       return x;
     }
-    
 
     try { thStripOrphanThinkFromClone(clone); } catch (eOrphanProj) {}
     var _rawText = textOf(clone).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-    
-
-    out.text = mode === 'beautify' ? _rawText : thDialogueStripThink(_rawText);
+    out.text = mode === 'beautify' ? _rawText : thDialogueStripThink(stripNonProse(_rawText));
     out.html = String(clone.innerHTML || '');
   } catch (e) { out.text = ''; out.html = ''; }
   return out;
@@ -24829,7 +25879,7 @@ function listTextFromMes(mes) {
     if (TH_NATIVE_PROJECTION) {
       var np = thNativeProjection(box, thNativeProjectionMode());
       TH_LAST_NATIVE_HTML = (thNativeProjectionMode() === 'beautify') ? np.html : '';
-      if (np.text && np.text.length >= 12) {
+      if (np.text && np.text.length >= 2) {
         try { window.__thProseFail = ''; } catch (eNF) {}
         return np.text;
       }
@@ -24897,7 +25947,7 @@ function listTextFromMes(mes) {
 
     var html = '';
     try { html = String(clone.innerHTML || clone.textContent || ''); } catch (eH) { html = ''; }
-    try { html = html.replace(RE_NON_PROSE, '').replace(RE_NON_PROSE_OPEN, ''); } catch (e3) {}
+    try { html = thStripHtmlDecorBlocks(stripNonProse(html)); } catch (e3) {}
     /* 用户自己写进面板的正则（默认没有）——纯机制不靠这个 */
     try { html = applyHideRegex(html); } catch (eHr) {}
     var text = html
@@ -25254,13 +26304,20 @@ var DialogueReader = {
       this.lastSource = '';
     }
      
-    if (!isGenerating && !(TH_NATIVE_PROJECTION && thNativeProjectionMode() === 'beautify') && rawText === this.lastRaw && this.lastSource) {
+    var _curDomSig = '';
+    try {
+      var _lmSig = latestAiMesEl(getDoc());
+      var _mtSig = _lmSig && _lmSig.querySelector ? _lmSig.querySelector('.mes_text') : null;
+      if (_mtSig) _curDomSig = String((_mtSig.innerHTML || '').length) + ':' + String(_mtSig.childElementCount || 0) + ':' + String((_mtSig.textContent || '').length);
+    } catch (eDSig) {}
+    if (!isGenerating && !(TH_NATIVE_PROJECTION && thNativeProjectionMode() === 'beautify') && rawText === this.lastRaw && _curDomSig === this.lastDomSig && this.lastSource) {
       var bodyCheck = this.stage ? this.stage.querySelector('.th-gal-dialogue-body') : null;
       var currentGeom = bodyCheck ? dialogueGeomKey(bodyCheck) : '';
       if (currentGeom && currentGeom === this.lastGeom) {
         return;
       }
     }
+    this.lastDomSig = _curDomSig;
     
 
 
@@ -25341,22 +26398,10 @@ var DialogueReader = {
 
 
       if (TH_NATIVE_PROJECTION) {
-        
-
-
-        var _floorHidden = false;
-        try {
-          var _lm = latestAiMesEl(getDoc());
-          if (_lm) { var _dv = _lm.ownerDocument && _lm.ownerDocument.defaultView; if (_dv && _dv.getComputedStyle) _floorHidden = _dv.getComputedStyle(_lm).display === 'none'; }
-        } catch (eFH) {}
-        if (_floorHidden && detect.text) {
-          content = detect.text;
-          this.lastSource = 'parse-hidden-floor';
-        } else {
-          content = fromDom;
-          this.lastSource = 'dom';
-        }
-        try { window.__thDomAccepted = { dom: String(fromDom).length, parsed: String(detect.text || '').length, floorHidden: !!_floorHidden }; } catch (eAcc) {}
+        /* ★ 2026-12-29：映射原生酒馆 .mes_text 渲染结果（纯机制剥离美化及内容），并与原文自定义非正文块边界交叉净化（防未开正则时 DOMPurify 剥壳裸露） */
+        content = thSubtractDroppedFromDomText(fromDom, rawText);
+        this.lastSource = 'dom';
+        try { window.__thDomAccepted = { dom: String(content).length, parsed: String(detect.text || '').length, mode: 'native-dom-strip' }; } catch (eAcc) {}
       } else {
       
 
@@ -25466,10 +26511,11 @@ var DialogueReader = {
 
       if (!_fbText) {
         try {
-          var _fbBare = String(rawText || '')
-            .replace(/<think(?:ing)?[\s\S]*?<\/think(?:ing)?>/gi, '')
-            .replace(/<[^>]{1,80}>/g, '')
-            .trim();
+          var _fbBare = thStripBareMemoryLines(
+            stripNonProse(thStripHtmlDecorBlocks(thDialogueStripThink(String(rawText || ''))))
+              .replace(/<[^>]{1,80}>/g, '')
+              .trim()
+          );
           _fbText = compactProse(_fbBare);
         } catch (eFbBare) {}
       }
@@ -26279,6 +27325,9 @@ function thHudIdleTick(shell) {
     if (blocking) { thHudTouch(); return false; }
   } catch (eB) {}
 
+  /* 打开系统文件选择器上传头像期间不自动折叠 */
+  if (shell.__thAvatarPickUntil && Date.now() < shell.__thAvatarPickUntil) { thHudTouch(); return false; }
+
   /* 鼠标在面板上 = 在用 */
   if (panel.__thHover) { thHudTouch(); return false; }
 
@@ -26348,26 +27397,90 @@ function thBindCardFold() {
   } catch (e) {}
 }
 
-function thApplyAvatar() {
+function thAvatarIsValidUrl(u) {
+  if (!u) return false;
+  var s = String(u).trim();
+  if (!s) return false;
+  return new RegExp('^data:' + 'image\\/', 'i').test(s) || /^https?:\/\//i.test(s) || /^blob:/i.test(s) || /^\//.test(s);
+}
+function thReadAvatarUrl() {
+  var url = '';
+  try { if (HOST && HOST.localStorage) url = String(HOST.localStorage.getItem('SPR_AVATAR') || ''); } catch (e1) {}
+  if (!url) { try { url = String(localStorage.getItem('SPR_AVATAR') || ''); } catch (e2) {} }
+  if (!url) { try { if (HOST && HOST.__TH_CUSTOM_AVATAR__) url = String(HOST.__TH_CUSTOM_AVATAR__); } catch (e3) {} }
+  if (!url) { try { if (window.__TH_CUSTOM_AVATAR__) url = String(window.__TH_CUSTOM_AVATAR__); } catch (e4) {} }
+  return thAvatarIsValidUrl(url) ? url : '';
+}
+function thSaveAvatarUrl(url) {
+  var saved = false;
+  try { if (HOST && HOST.localStorage) { HOST.localStorage.setItem('SPR_AVATAR', url); saved = true; } } catch (e1) {}
+  try { localStorage.setItem('SPR_AVATAR', url); saved = true; } catch (e2) {}
+  try { if (HOST) HOST.__TH_CUSTOM_AVATAR__ = url; } catch (e3) {}
+  try { window.__TH_CUSTOM_AVATAR__ = url; } catch (e4) {}
   try {
-    var card = getDoc().getElementById('th-gal-status-card');
-    if (!card) return;
-    var av = card.querySelector('.ts-avatar');
-    if (!av) return;
-    var url = '';
-    try { url = String(HOST.localStorage.getItem('SPR_AVATAR') || ''); } catch (e1) {}
-    if (!url) url = String(localStorage.getItem('SPR_AVATAR') || '');
-    if (url) {
-      av.style.backgroundImage = 'url("' + url + '")';
-      av.style.backgroundSize = 'cover';
-      av.style.backgroundPosition = 'center';
-      var q = av.querySelector('.ts-avatar-q');
-      if (q) q.style.display = 'none';
-    } else {
-      av.style.backgroundImage = '';
-      var q2 = av.querySelector('.ts-avatar-q');
-      if (q2) q2.style.display = '';
+    var d = getDoc();
+    if (d && d.defaultView) d.defaultView.dispatchEvent(new (d.defaultView.CustomEvent || CustomEvent)('th-avatar-updated', { detail: { has: true } }));
+  } catch (e5) {}
+  return saved;
+}
+function thClearAvatarUrl() {
+  try { if (HOST && HOST.localStorage) HOST.localStorage.removeItem('SPR_AVATAR'); } catch (e1) {}
+  try { localStorage.removeItem('SPR_AVATAR'); } catch (e2) {}
+  try { if (HOST) delete HOST.__TH_CUSTOM_AVATAR__; } catch (e3) {}
+  try { delete window.__TH_CUSTOM_AVATAR__; } catch (e4) {}
+  try {
+    var d = getDoc();
+    if (d && d.defaultView) d.defaultView.dispatchEvent(new (d.defaultView.CustomEvent || CustomEvent)('th-avatar-updated', { detail: { has: false } }));
+  } catch (e5) {}
+}
+function thPaintAvatarSlot(slot, imgSel, qSel, url) {
+  if (!slot) return;
+  var img = slot.querySelector(imgSel);
+  if (!img && url) {
+    try {
+      img = (slot.ownerDocument || getDoc()).createElement('img');
+      img.className = imgSel.replace(/^\./, '');
+      img.alt = '';
+      slot.appendChild(img);
+    } catch (eCr) {}
+  }
+  var q = slot.querySelector(qSel);
+  if (url) {
+    slot.classList.add('has-avatar');
+    if (img) {
+      if (img.getAttribute('src') !== url) img.setAttribute('src', url);
+      img.removeAttribute('hidden');
+      img.style.setProperty('display', 'block', 'important');
     }
+    if (q) q.style.setProperty('display', 'none', 'important');
+  } else {
+    slot.classList.remove('has-avatar');
+    if (img) {
+      img.removeAttribute('src');
+      img.setAttribute('hidden', '');
+      img.style.setProperty('display', 'none', 'important');
+    }
+    if (q) q.style.removeProperty('display');
+  }
+}
+function thApplyAvatar(shell) {
+  try {
+    var doc = getDoc();
+    var rootEl = shell || doc.getElementById('th-gal-shell-root') || doc;
+    var url = thReadAvatarUrl();
+    var cards = rootEl.querySelectorAll ? rootEl.querySelectorAll('.th-gal-status-card') : [];
+    if (!cards.length) {
+      var c0 = doc.getElementById('th-gal-status-card');
+      if (c0) cards = [c0];
+    }
+    for (var i = 0; i < cards.length; i++) {
+      var av = cards[i].querySelector('.ts-avatar');
+      if (av) thPaintAvatarSlot(av, '.ts-avatar-img', '.ts-avatar-q', url);
+    }
+    var pv = (rootEl.querySelector && rootEl.querySelector('#th-avatar-preview')) || doc.getElementById('th-avatar-preview');
+    if (pv) thPaintAvatarSlot(pv, '.th-ava-img', '.th-ava-q', url);
+    var cl = (rootEl.querySelector && rootEl.querySelector('#th-avatar-clear')) || doc.getElementById('th-avatar-clear');
+    if (cl) cl.style.opacity = url ? '1' : '.55';
   } catch (e) {}
 }
 
@@ -26646,55 +27759,159 @@ function thBindDlgLookButtons(shell) {
   } catch (e) {}
 }
 
+function thEncodeAvatarImage(doc, img, size, quality) {
+  var side = Math.min(img.naturalWidth || img.width || 0, img.naturalHeight || img.height || 0);
+  if (!(side > 0)) return '';
+  var sx = ((img.naturalWidth || img.width) - side) / 2;
+  var sy = ((img.naturalHeight || img.height) - side) / 2;
+  var cv = doc.createElement('canvas');
+  cv.width = size;
+  cv.height = size;
+  var g2 = cv.getContext('2d');
+  if (!g2) return '';
+  g2.fillStyle = '#181410';
+  g2.fillRect(0, 0, size, size);
+  g2.imageSmoothingEnabled = true;
+  try { g2.imageSmoothingQuality = 'high'; } catch (eQ) {}
+  g2.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+  try {
+    var u = cv.toDataURL('image/jpeg', quality);
+    if (thAvatarIsValidUrl(u)) return u;
+  } catch (eJ) {}
+  try {
+    var u2 = cv.toDataURL('image/png');
+    if (thAvatarIsValidUrl(u2)) return u2;
+  } catch (eP) {}
+  return '';
+}
+
 function thBindAvatarButtons(shell) {
   try {
     var doc = getDoc();
-    var up = doc.getElementById('th-avatar-file');
-    var cl = doc.getElementById('th-avatar-clear');
+    var scope = shell || doc.getElementById('th-gal-shell-root') || doc;
+    var pick = (scope.querySelector && scope.querySelector('#th-avatar-pick')) || doc.getElementById('th-avatar-pick');
+    var up = (scope.querySelector && scope.querySelector('#th-avatar-file')) || doc.getElementById('th-avatar-file');
+    var cl = (scope.querySelector && scope.querySelector('#th-avatar-clear')) || doc.getElementById('th-avatar-clear');
+
+    function releasePickLock(ms) {
+      try { if (shell) shell.__thAvatarPickUntil = Date.now() + (ms || 1500); } catch (eLk) {}
+      try { thHudTouch(); } catch (eT) {}
+    }
+
     if (cl && !cl.__b) {
       cl.__b = 1;
-      cl.onclick = function () {
-        try { HOST.localStorage.removeItem('SPR_AVATAR'); localStorage.removeItem('SPR_AVATAR'); } catch (e) {}
-        thApplyAvatar();
+      cl.addEventListener('click', function (e) {
+        try { e.preventDefault(); e.stopPropagation(); } catch (e0) {}
+        thHudTouch();
+        thClearAvatarUrl();
+        thApplyAvatar(shell);
         try { popToast('🖼 头像已删除'); } catch (e2) {}
-      };
+      });
     }
-    if (!up || up.__b) { thApplyAvatar(); return; }
+
+    if (pick && !pick.__b) {
+      pick.__b = 1;
+      pick.addEventListener('click', function (e) {
+        try { e.preventDefault(); e.stopPropagation(); } catch (e0) {}
+        try { if (shell) shell.__thAvatarPickUntil = Date.now() + 60000; } catch (eLk) {}
+        try { thHudTouch(); } catch (eT) {}
+        var fileInput = (scope.querySelector && scope.querySelector('#th-avatar-file')) || doc.getElementById('th-avatar-file');
+        if (!fileInput) { try { popToast('找不到头像上传控件'); } catch (eNo) {} return; }
+        try { fileInput.value = ''; } catch (eVal) {}
+        try {
+          var win = (doc && doc.defaultView) || window;
+          var onFocusBack = function () {
+            try { win.removeEventListener('focus', onFocusBack); } catch (eRm) {}
+            releasePickLock(1800);
+          };
+          win.addEventListener('focus', onFocusBack, { once: true });
+        } catch (eFb) {}
+        try { fileInput.click(); } catch (eCk) { try { popToast('无法打开文件选择框'); } catch (eCk2) {} }
+      });
+    }
+
+    if (!up || up.__b) { thApplyAvatar(shell); return; }
     up.__b = 1;
-    up.onchange = function () {
+    up.addEventListener('click', function (e) { try { e.stopPropagation(); } catch (eS) {} });
+    up.addEventListener('change', function () {
+      releasePickLock(2200);
       var f = up.files && up.files[0];
       if (!f) return;
-      var fr = new (HOST.FileReader || FileReader)();
-      {
-        fr.onload = function () {
-          var img = new (HOST.Image || Image)();
-          img.onload = function () {
-            try {
-              /* 中心方形裁切 + 缩到 256 */
-              var S = 256;
-              var side = Math.min(img.width, img.height);
-              var sx = (img.width - side) / 2, sy = (img.height - side) / 2;
-              var cv = doc.createElement('canvas');
-              cv.width = S; cv.height = S;
-              var g2 = cv.getContext('2d');
-              g2.drawImage(img, sx, sy, side, side, 0, 0, S, S);
-              var url = cv.toDataURL('image/jpeg', 0.86);
-              try { HOST.localStorage.setItem('SPR_AVATAR', url); } catch (eS1) {}
-              try { localStorage.setItem('SPR_AVATAR', url); } catch (eS2) {}
-              thApplyAvatar();
-              try { popToast('🖼 头像已更新'); } catch (eT) {}
-            } catch (eCv) {
-              try { popToast('头像处理失败：' + ((eCv && eCv.message) || '未知')); } catch (eT2) {}
-            }
-          };
-          img.onerror = function () { try { popToast('这张图读不了，换一张试试'); } catch (eT3) {} };
-          img.src = String(fr.result || '');
-        };
-        fr.readAsDataURL(f);
+      var mime = String(f.type || '').toLowerCase();
+      var fname = String(f.name || '').toLowerCase();
+      if (mime && mime.indexOf('image/') !== 0 && !/\.(?:png|jpe?g|webp|gif|bmp|avif)$/i.test(fname)) {
+        try { popToast('请选择图片文件（PNG / JPG / WebP）'); } catch (eFmt) {}
+        try { up.value = ''; } catch (eC0) {}
+        return;
       }
-      try { up.value = ''; } catch (eClr) {}
-    };
-    thApplyAvatar();
+      if (f.size && f.size > 20 * 1024 * 1024) {
+        try { popToast('图片超过 20MB，换小一点的图试试'); } catch (eSz) {}
+        try { up.value = ''; } catch (eC1) {}
+        return;
+      }
+
+      var resetInput = function () { try { up.value = ''; } catch (eClr) {} };
+      var processLoadedImage = function (img, cleanup) {
+        try {
+          var tries = [[256, 0.86], [192, 0.80], [128, 0.72]];
+          var okSaved = false, finalUrl = '';
+          for (var ti = 0; ti < tries.length; ti++) {
+            var encoded = thEncodeAvatarImage(doc, img, tries[ti][0], tries[ti][1]);
+            if (!encoded) continue;
+            finalUrl = encoded;
+            if (thSaveAvatarUrl(encoded) && thReadAvatarUrl()) { okSaved = true; break; }
+          }
+          if (!finalUrl) {
+            try { popToast('头像处理失败：图片尺寸无效'); } catch (eBad) {}
+          } else {
+            thApplyAvatar(shell);
+            try { popToast(okSaved ? '🖼 头像已更新' : '🖼 头像已临时应用（浏览器本地存储空间不足）'); } catch (eOk) {}
+          }
+        } catch (eCv) {
+          try { popToast('头像处理失败：' + ((eCv && eCv.message) || '未知错误')); } catch (eT2) {}
+        } finally {
+          if (cleanup) { try { cleanup(); } catch (eCu) {} }
+          resetInput();
+        }
+      };
+
+      var loadViaFileReader = function () {
+        try {
+          var FR = (doc.defaultView && doc.defaultView.FileReader) || (HOST && HOST.FileReader) || FileReader;
+          var fr = new FR();
+          fr.onload = function () {
+            var ImgCtor = (doc.defaultView && doc.defaultView.Image) || (HOST && HOST.Image) || Image;
+            var img = new ImgCtor();
+            img.onload = function () { processLoadedImage(img, null); };
+            img.onerror = function () { resetInput(); try { popToast('这张图读不了，换一张 PNG/JPG 试试'); } catch (eT3) {} };
+            img.src = String(fr.result || '');
+          };
+          fr.onerror = function () { resetInput(); try { popToast('读取图片文件失败'); } catch (eT4) {} };
+          fr.readAsDataURL(f);
+        } catch (eFr) {
+          resetInput();
+          try { popToast('当前环境不支持读取本地图片'); } catch (eT5) {}
+        }
+      };
+
+      try {
+        var URLObj = (doc.defaultView && doc.defaultView.URL) || (HOST && HOST.URL) || window.URL;
+        if (URLObj && typeof URLObj.createObjectURL === 'function') {
+          var objUrl = URLObj.createObjectURL(f);
+          var ImgCtor = (doc.defaultView && doc.defaultView.Image) || (HOST && HOST.Image) || Image;
+          var img = new ImgCtor();
+          img.onload = function () { processLoadedImage(img, function () { URLObj.revokeObjectURL(objUrl); }); };
+          img.onerror = function () {
+            try { URLObj.revokeObjectURL(objUrl); } catch (eRv) {}
+            loadViaFileReader();
+          };
+          img.src = objUrl;
+          return;
+        }
+      } catch (eObj) {}
+      loadViaFileReader();
+    });
+    thApplyAvatar(shell);
   } catch (e) {}
 }
 
@@ -26759,11 +27976,13 @@ function thBuildHudPanel(shell) {
      
     + '<button type="button" id="th-roster-diag" class="th-gal-shell-act-btn" style="font-size:12px;">🩺 在场诊断</button>'
     + '</div>'
-    + '<div style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;">'
-    + '<label id="th-avatar-pick" class="th-gal-shell-act-btn" style="font-size:12px;cursor:pointer;display:inline-flex;align-items:center;">'
-    + '🖼 上传玩家头像'
-    + '<input type="file" id="th-avatar-file" accept="image/*" style="display:none;">'
-    + '</label>'
+    + '<div class="th-avatar-row" style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
+    + '<span id="th-avatar-preview" style="width:28px;height:28px;border-radius:50%;overflow:hidden;border:1px solid rgba(226,184,87,.55);background:rgba(24,20,16,.92);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;position:relative;">'
+    + '<span class="th-ava-q" style="font-size:12px;font-weight:800;color:rgba(226,184,87,.85);line-height:1;">?</span>'
+    + '<img class="th-ava-img" alt="" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:none;">'
+    + '</span>'
+    + '<button type="button" id="th-avatar-pick" class="th-gal-shell-act-btn" style="font-size:12px;cursor:pointer;">🖼 上传玩家头像</button>'
+    + '<input type="file" id="th-avatar-file" accept="image/*" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">'
     + '<button type="button" id="th-avatar-clear" class="th-gal-shell-act-btn" style="font-size:12px;opacity:.75;">删除头像</button>'
     + '</div>'
     + '<div style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
@@ -27698,7 +28917,9 @@ function syncStatusCard(shell) {
 
     var locEl = card.querySelector('[data-ts-loc]');
     if (locEl) {
-      var locTxt = String(pi.地点 || '').trim();
+      var locTxt = '';
+      try { if (typeof currentPlaceLabel === 'function') locTxt = String(currentPlaceLabel() || '').trim(); } catch (eLocC) {}
+      if (!locTxt || locTxt === '未知地点' || locTxt === '开场白') locTxt = String(pi.地点 || '').trim();
       if (!locTxt) { try { locTxt = String(shell.getAttribute('data-scene') || '').trim(); } catch (eLoc0) {} }
       locEl.textContent = '📍 ' + (locTxt ? thPlaceLabel(locTxt) : '—');
       locEl.title = locTxt || '当前场景未记录';
@@ -27777,12 +28998,22 @@ function setupHudFold(shell) {
     /* 拉手：点一下 → 展开并开面板 */
     if (grip) {
       grip.addEventListener('mouseenter', function () {
-        if (shell.classList.contains('is-hud-fold')) thHudOpen(shell);
+        if (shell.classList.contains('is-hud-fold')) {
+          shell.__thHudHoverOpenedAt = Date.now();
+          thHudOpen(shell);
+        }
       });
       grip.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
-        if (panel && panel.classList.contains('is-open')) thHudClose(shell, true);
-        else thHudOpen(shell);
+        if (panel && panel.classList.contains('is-open')) {
+          if (shell.__thHudHoverOpenedAt && (Date.now() - shell.__thHudHoverOpenedAt) < 480) {
+            thHudTouch();
+            return;
+          }
+          thHudClose(shell, true);
+        } else {
+          thHudOpen(shell);
+        }
       });
     }
 
@@ -28602,7 +29833,7 @@ if(kxqGame&&!isKnownPlace(locName))return false;
       var _guard = options?.restoring ? locName : thDoorGuard(locName);
       if (_guard && _guard !== locName) {
         try {
-          popToast('🚪 ' + thDoorUnitOf(locName) + ' 的门是关着的，先站在门外');
+          popToast('🚪 ' + thAptUnitLabel(thDoorUnitOf(locName) + '室') + ' 的门是关着的，先站在门外');
         } catch (eG0) {}
         locName = _guard;
       }
@@ -28653,6 +29884,8 @@ summerLayers(shell,locName);
 
 
       if(!options?.restoring)try { thSyncArcToPlace(locName); } catch (eArcSync) {}
+      try { syncStatusCard(shell); } catch (eScNow) {}
+      try { thNavUpdateLabel(); } catch (eNvNow) {}
       
 
 
