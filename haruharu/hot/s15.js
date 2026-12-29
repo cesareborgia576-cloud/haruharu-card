@@ -18,7 +18,7 @@
   if(H.__kxqMountModule)H.__kxqMountModule(m)
 })(15,"spring",function(kxqLife){
 const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=253;window.__SPR_CARD_VER="v2.45";window.__SPR_CARD_LABEL__="v2.45（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=254;window.__SPR_CARD_VER="v2.46";window.__SPR_CARD_LABEL__="v2.46（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = true;
  
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -247,8 +247,8 @@ var kxqGame=_sprGM!=='text', kxqKind='spring';if(!kxqGame)return;if(kxqGame){_sp
 var P = 'th-gal-shell';
 
 /* ══ 现代公寓篇专属高清场景底图（独立现代都市/走廊/便利店，绝不串村庄） ══ */
-var APARTMENT_EXTERIOR_IMG = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/image-hosting@main/blog/1791189431361.jpg';
-var APARTMENT_CORRIDOR_IMG = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/image-hosting@main/blog/1791189431363.jpg';
+var APARTMENT_EXTERIOR_IMG = 'https://cesareborgia576-cloud.github.io/image-hosting/blog/1791189431361.jpg';
+var APARTMENT_CORRIDOR_IMG = 'https://cesareborgia576-cloud.github.io/image-hosting/blog/1791189431363.jpg';
 
 
 
@@ -269,7 +269,7 @@ var APARTMENT_CORRIDOR_IMG = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/
 
 
 
-var CONV_CDN = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-convenience@main/convenience/';
+var CONV_CDN = 'https://cesareborgia576-cloud.github.io/haruharu-convenience/convenience/';
 var CONVENIENCE_IMG_OVERRIDE_FRONT = '';   /* ← 贴门店实景图 URL，留空＝用下面这套 */
 var CONVENIENCE_IMG_OVERRIDE_INNER = '';   /* ← 贴店内实景图 URL，留空＝用下面这套 */
 
@@ -348,28 +348,28 @@ var SCENE_IMGS = {
 
 
 
-  '乡村小路': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022588.jpg',
-  '小卖铺前': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022608.jpg',
-  '小卖铺里': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790796501811.jpg',
-  '林间小路': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022616.jpg',
-  '林间庙宇前': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022620.jpg',
-  '林间庙宇里': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790784000698.jpg',
-  '乡村公园里': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022592.jpg',
-  '林间小溪': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790799319746.jpg',
-  '废弃大坝': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790799319738.jpg',
-  '伐木场': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790799319728.jpg',
-  '村口大门': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790799402677.jpg',
-  '西村太郎家·前院': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022611.jpg',
-  '山上左寻家·前院': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022599.jpg',
-  '吉川大田家·前院': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022595.jpg',
-  '春日大平家·前院': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022603.jpg',
-  kitchen: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790733076140.jpg',
-  living: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998254.jpg',
-  bath: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998266.jpg',
-  room_tl: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790733158857.jpg',
-  room_tr: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998245.jpg',
-  room_bl: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998245.jpg',
-  room_br: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998245.jpg',
+  '乡村小路': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022588.jpg',
+  '小卖铺前': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022608.jpg',
+  '小卖铺里': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790796501811.jpg',
+  '林间小路': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022616.jpg',
+  '林间庙宇前': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022620.jpg',
+  '林间庙宇里': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790784000698.jpg',
+  '乡村公园里': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022592.jpg',
+  '林间小溪': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790799319746.jpg',
+  '废弃大坝': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790799319738.jpg',
+  '伐木场': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790799319728.jpg',
+  '村口大门': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790799402677.jpg',
+  '西村太郎家·前院': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022611.jpg',
+  '山上左寻家·前院': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022599.jpg',
+  '吉川大田家·前院': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022595.jpg',
+  '春日大平家·前院': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022603.jpg',
+  kitchen: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790733076140.jpg',
+  living: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790732998254.jpg',
+  bath: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790732998266.jpg',
+  room_tl: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790733158857.jpg',
+  room_tr: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790732998245.jpg',
+  room_bl: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790732998245.jpg',
+  room_br: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790732998245.jpg',
   /* ══ 公寓篇场景图映射（301 单独一套，跟乡村老图分开）══ */
   '公寓楼下': APARTMENT_EXTERIOR_IMG,
   
@@ -385,14 +385,14 @@ var SCENE_IMGS = {
   '公寓2楼走廊': APARTMENT_CORRIDOR_IMG,
   '公寓3楼走廊': APARTMENT_CORRIDOR_IMG,
   '公寓4楼走廊': APARTMENT_CORRIDOR_IMG,
-  '301室-门口': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1791193825499.jpg',
-  '301室-客厅': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1791189431423.jpg',
-  '301室-厨房': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1791189431371.jpg',
-  '301室-浴室': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1791189431418.jpg',
-  '301室-主卧': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1791189431414.jpg',
-  '301室-次卧1': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1791189431374.jpg',
-  '301室-杂物间': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1791189431377.jpg',
-  '301室-阳台': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1791189431383.jpg',
+  '301室-门口': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1791193825499.jpg',
+  '301室-客厅': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1791189431423.jpg',
+  '301室-厨房': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1791189431371.jpg',
+  '301室-浴室': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1791189431418.jpg',
+  '301室-主卧': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1791189431414.jpg',
+  '301室-次卧1': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1791189431374.jpg',
+  '301室-杂物间': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1791189431377.jpg',
+  '301室-阳台': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1791189431383.jpg',
 
   
 
@@ -408,7 +408,7 @@ var SCENE_IMGS = {
   '神社小铺里': ''
 };
 
-var ROAD_IMG = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022588.jpg';
+var ROAD_IMG = 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022588.jpg';
 
 
 
@@ -432,13 +432,13 @@ function timeBucket() {
 
 
 var VILLAGE_ROOM_IMGS = {
-  living:  'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998254.jpg',
-  kitchen: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790733076140.jpg',
-  bath:    'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998266.jpg',
-  room_tl: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790733158857.jpg',
-  room_tr: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998245.jpg',
-  room_bl: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998245.jpg',
-  room_br: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790732998245.jpg'
+  living:  'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790732998254.jpg',
+  kitchen: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790733076140.jpg',
+  bath:    'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790732998266.jpg',
+  room_tl: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790733158857.jpg',
+  room_tr: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790732998245.jpg',
+  room_bl: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790732998245.jpg',
+  room_br: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790732998245.jpg'
 };
 
 
@@ -447,7 +447,7 @@ var VILLAGE_ROOM_IMGS = {
 
 
 
-var IMG_CDN = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/image-hosting@main/blog/';
+var IMG_CDN = 'https://cesareborgia576-cloud.github.io/image-hosting/blog/';
 var SCENE_IMG_SETS = {
   apartment_door: { name: '房间的门外', day: IMG_CDN + '1791193825499.jpg', night: IMG_CDN + '1791193825509.jpg' },
   apartment_gate: { name: '公寓楼下',   day: IMG_CDN + '1791189431361.jpg', dusk: IMG_CDN + '1791189431433.jpg', night: IMG_CDN + '1791189431357.jpg' },
@@ -465,10 +465,10 @@ var SCENE_IMG_SETS = {
 
 
 
-  shop_front:     { name: '小卖铺前',   day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022608.jpg' },
-  shop_in:        { name: '小卖铺里',   day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790796501811.jpg' },
+  shop_front:     { name: '小卖铺前',   day: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022608.jpg' },
+  shop_in:        { name: '小卖铺里',   day: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790796501811.jpg' },
   /* 夏越村的公园：沿用旧图 */
-  park:           { name: '乡村公园里', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022592.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625268.jpg' },
+  park:           { name: '乡村公园里', day: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022592.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625268.jpg' },
   /* 公寓对面那个公园：跟你新给的图床拆开，各用各的 */
   park_apartment: { name: '公寓对面公园', day: IMG_CDN + '1791189431452.jpg', dusk: IMG_CDN + '1791189431349.jpg', night: IMG_CDN + '1791189431353.jpg' }
 };
@@ -488,30 +488,30 @@ var SHRINE_IMG_SETS = {
 
 
 
-  tunnel:        { name: '鸟居长廊', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/torii_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/torii_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/torii_night.jpg' },
-  yard:          { name: '神龛佛堂外', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_night.jpg' },
-  hall_in:       { name: '神龛佛堂里', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/hall_in_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/hall_in_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/hall_in_night.jpg' },
-  cherry:        { name: '樱花巨树下', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/cherry_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/cherry_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/cherry_night.jpg' },
-  guest:         { name: '神社客房', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/guest_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/guest_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/guest_night.jpg' },
-  onsen:         { name: '神社温泉', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/onsen_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/onsen_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/onsen_night.jpg' },
-  main_room:     { name: '神社主卧', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_night.jpg' },
-  main_room_out: { name: '神社主卧外', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_out_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_out_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/main_room_out_night.jpg' },
-  shop_out:      { name: '神社小铺外', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_out_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_out_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_out_night.jpg' },
+  tunnel:        { name: '鸟居长廊', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/torii_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/torii_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/torii_night.jpg' },
+  yard:          { name: '神龛佛堂外', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/yard_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/yard_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/yard_night.jpg' },
+  hall_in:       { name: '神龛佛堂里', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/hall_in_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/hall_in_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/hall_in_night.jpg' },
+  cherry:        { name: '樱花巨树下', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/cherry_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/cherry_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/cherry_night.jpg' },
+  guest:         { name: '神社客房', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/guest_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/guest_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/guest_night.jpg' },
+  onsen:         { name: '神社温泉', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/onsen_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/onsen_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/onsen_night.jpg' },
+  main_room:     { name: '神社主卧', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/main_room_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/main_room_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/main_room_night.jpg' },
+  main_room_out: { name: '神社主卧外', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/main_room_out_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/main_room_out_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/main_room_out_night.jpg' },
+  shop_out:      { name: '神社小铺外', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/shop_out_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/shop_out_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/shop_out_night.jpg' },
   /* 小铺里只有一张图：填在白天，其余两档自动降级用这张 */
-  shop_in:       { name: '神社小铺里', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/shop_in_day.jpg', dusk: '', night: '' },
+  shop_in:       { name: '神社小铺里', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/shop_in_day.jpg', dusk: '', night: '' },
   
 
 
 
 
-  back_01: { name: '后山入口·夏樱', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb01_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb01_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb01_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb01_night.jpg' } } },
-  back_03: { name: '后山·苔庭与石组', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb03_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb03_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb03_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb03_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb03_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb03_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb03_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb03_night.jpg' } } },
-  back_06: { name: '后山林道·苔石与老杉', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb06_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb06_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb06_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb06_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb06_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb06_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb06_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb06_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb06_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb06_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb06_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb06_night.jpg' } } },
-  back_19: { name: '神山·山巅遥拜所', day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_night.jpg',
-    seasons: { 春: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/spring/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_night.jpg' }, 秋: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/autumn/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-summer@main/shrine_summer/sb19_night.jpg' }, 冬: { day: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb19_day.jpg', dusk: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb19_dusk.jpg', night: 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-seasons@main/shrine_seasons/winter/sb19_night.jpg' } } }
+  back_01: { name: '后山入口·夏樱', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb01_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb01_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb01_night.jpg',
+    seasons: { 春: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/spring/sb01_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/spring/sb01_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb01_night.jpg' }, 秋: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/autumn/sb01_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/autumn/sb01_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb01_night.jpg' }, 冬: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb01_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb01_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb01_night.jpg' } } },
+  back_03: { name: '后山·苔庭与石组', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb03_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb03_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb03_night.jpg',
+    seasons: { 春: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/spring/sb03_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/spring/sb03_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb03_night.jpg' }, 秋: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/autumn/sb03_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/autumn/sb03_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb03_night.jpg' }, 冬: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb03_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb03_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb03_night.jpg' } } },
+  back_06: { name: '后山林道·苔石与老杉', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb06_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb06_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb06_night.jpg',
+    seasons: { 春: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/spring/sb06_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/spring/sb06_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb06_night.jpg' }, 秋: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/autumn/sb06_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/autumn/sb06_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb06_night.jpg' }, 冬: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb06_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb06_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb06_night.jpg' } } },
+  back_19: { name: '神山·山巅遥拜所', day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb19_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb19_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb19_night.jpg',
+    seasons: { 春: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/spring/sb19_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/spring/sb19_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb19_night.jpg' }, 秋: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/autumn/sb19_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/autumn/sb19_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-summer/shrine_summer/sb19_night.jpg' }, 冬: { day: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb19_day.jpg', dusk: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb19_dusk.jpg', night: 'https://cesareborgia576-cloud.github.io/haruharu-shrine-seasons/shrine_seasons/winter/sb19_night.jpg' } } }
 };
 
 
@@ -698,21 +698,21 @@ function pickTimeUrl(set) {
   return set.day || set.dusk || set.night || '';
 }
 var NIGHT_IMGS = {
-  '山上左寻家·前院': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625231.jpg',
-  '吉川大田家·前院': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625226.jpg',
-  '春日大平家·前院': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625235.jpg',
-  '西村太郎家·前院': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625239.jpg',
-  '林间小路': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625244.jpg',
-  '林间庙宇前': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625249.jpg',
-  '小卖铺前': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625255.jpg',
-  '林间小溪': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625259.jpg',
-  '伐木场': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625262.jpg',
-  '村口大门': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625265.jpg',
-  '乡村公园里': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625268.jpg',
-  '乡村公园': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625268.jpg',
-  '废弃大坝': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625271.jpg',
-  '林间庙宇里': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625274.jpg',
-  '乡村小路': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790946625277.jpg'
+  '山上左寻家·前院': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625231.jpg',
+  '吉川大田家·前院': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625226.jpg',
+  '春日大平家·前院': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625235.jpg',
+  '西村太郎家·前院': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625239.jpg',
+  '林间小路': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625244.jpg',
+  '林间庙宇前': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625249.jpg',
+  '小卖铺前': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625255.jpg',
+  '林间小溪': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625259.jpg',
+  '伐木场': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625262.jpg',
+  '村口大门': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625265.jpg',
+  '乡村公园里': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625268.jpg',
+  '乡村公园': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625268.jpg',
+  '废弃大坝': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625271.jpg',
+  '林间庙宇里': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625274.jpg',
+  '乡村小路': 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790946625277.jpg'
 };
 
 
@@ -750,7 +750,7 @@ var TH_PX_SCENE = {};;
 function getSceneBgUrl(sceneName) {
   var name = String(sceneName || '').trim();
   if (!name) return '';
-  if (name === '自定义开局') return 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/8bf74eca18f7bc74c02f9666.webp';
+  if (name === '自定义开局') return 'https://cesareborgia576-cloud.github.io/character-images/haru-v3/8bf74eca18f7bc74c02f9666.webp';
   /* 2026-12-06：代码绘制的像素场景已全部删除，只走玩家自己的场景图。 */
   /* ★ v135：四季 / 天气图池优先；没填的键自动回退到下面的原图逻辑 */
   var seasonUrl = seasonSceneUrl(name);
@@ -1450,7 +1450,7 @@ var LCS_ACT_POOL = {
     '手交': ['https://a.imgckr.com/2026/10/13/XGSrM.png'],
   },
   '月读澪': {
-    '做爱': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mio@main/mio__做爱_01.png'],   /* 2026-12-07：作者只给了这一张；手交 / 乳交没有图 */
+    '做爱': ['https://cesareborgia576-cloud.github.io/haruharu-mio/mio__做爱_01.png'],   /* 2026-12-07：作者只给了这一张；手交 / 乳交没有图 */
   },
   '神代凛音': {
     '乳交': ['https://a.imgckr.com/2026/10/13/XVvyq.png'],
@@ -1505,7 +1505,7 @@ function lcsActImageUrl(charName, actState) {
 
 
 
-var YUNA_STANDING_DATA = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-portraits@87390239cc99b70a193ec1256d180e92ec3f44fa/assets/ea081566c04d437dd3c9be56.webp';
+var YUNA_STANDING_DATA = 'https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/ea081566c04d437dd3c9be56.webp';
 
 var CHAR_STANDINGS = {
   
@@ -1527,9 +1527,9 @@ var CHAR_STANDINGS = {
 
 
   /* ★ 公寓篇：神谷奈绪（透明背景立绘） */
-  '神谷奈绪': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E7%A5%9E%E8%B0%B7%E5%A5%88%E7%BB%AA.webp',
+  '神谷奈绪': 'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E7%A5%9E%E8%B0%B7%E5%A5%88%E7%BB%AA.webp',
   /* ★ v98：公寓篇新增角色 —— 桃崎千鹤 */
-  '桃崎千鹤': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E6%A1%83%E5%B4%8E%E5%8D%83%E9%B9%A4.webp',
+  '桃崎千鹤': 'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E6%A1%83%E5%B4%8E%E5%8D%83%E9%B9%A4.webp',
   
 
   
@@ -1546,12 +1546,12 @@ var CHAR_STANDINGS = {
 
 
 
-  '吉川美穗': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/mihou/mihou__%E7%AB%8B%E7%BB%98_01.png',
+  '吉川美穗': 'https://cesareborgia576-cloud.github.io/haruharu-village/mihou/mihou__%E7%AB%8B%E7%BB%98_01.png',
   
 
-  '春日静奈': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E6%98%A5%E6%97%A5%E9%9D%99%E5%A5%88.webp',
+  '春日静奈': 'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E6%98%A5%E6%97%A5%E9%9D%99%E5%A5%88.webp',
   /* ★ v98：香本千玲（小卖铺看店人）—— 本次新增立绘 */
-  '香本千玲': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E9%A6%99%E6%9C%AC%E5%8D%83%E7%8E%B2.webp',
+  '香本千玲': 'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E9%A6%99%E6%9C%AC%E5%8D%83%E7%8E%B2.webp',
   
 
 
@@ -1559,8 +1559,8 @@ var CHAR_STANDINGS = {
   
 
 
-  '月读澪': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@d048a4345a421865adf620be5573d92611b44b1e/haru-v3/19973850c73192d1123b27ba.webp',
-  '斋宫若叶': 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/avatar/%E6%96%8B%E5%AE%AB%E8%8B%A5%E5%8F%B6.webp',
+  '月读澪': 'https://cesareborgia576-cloud.github.io/character-images/haru-v3/19973850c73192d1123b27ba.webp',
+  '斋宫若叶': 'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E6%96%8B%E5%AE%AB%E8%8B%A5%E5%8F%B6.webp',
   
 
 
@@ -4479,8 +4479,16 @@ function thSceneCardsRender() {
       /* 场景缩略图直连规范 URL：充分利用浏览器 HTTP 缓存与并发池，绝不被 5 秒 stall 强掐断导致半截图或误切 403 镜像；仅在真实 onerror 时顺序重试（同源重试一次 → raw.githubusercontent.com → 白天图兜底） */
       var candidates = [src];
       if (!/^data:/i.test(src)) {
-        var _rawU = src.replace(/^https:\/\/[^\/]+\/gh\/([^\/]+)\/([^\/@]+)@([^\/]+)\//, 'https://raw.githubusercontent.com/$1/$2/$3/');
-        if (_rawU && _rawU !== src && candidates.indexOf(_rawU) < 0) candidates.push(_rawU);
+        var _mP = /^https:\/\/([^\/]+)\.github\.io\/([^\/]+)\/(.+)$/.exec(src);
+        if (_mP) {
+          var _gpU = 'https://gh-proxy.com/https://raw.githubusercontent.com/' + _mP[1] + '/' + _mP[2] + '/main/' + _mP[3];
+          var _rwU = 'https://raw.githubusercontent.com/' + _mP[1] + '/' + _mP[2] + '/main/' + _mP[3];
+          if (candidates.indexOf(_gpU) < 0) candidates.push(_gpU);
+          if (candidates.indexOf(_rwU) < 0) candidates.push(_rwU);
+        } else {
+          var _rawU = src.replace(/^https:\/\/[^\/]+\/gh\/([^\/]+)\/([^\/@]+)@([^\/]+)\//, 'https://raw.githubusercontent.com/$1/$2/$3/');
+          if (_rawU && _rawU !== src && candidates.indexOf(_rawU) < 0) candidates.push(_rawU);
+        }
       }
       if (fb && fb !== src && candidates.indexOf(fb) < 0) candidates.push(fb);
       var cIdx = 0;
@@ -15046,7 +15054,7 @@ function buildShellDOM() {
 
         
 
-        '<img class="th-gal-title-bg-img" src="https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg" referrerpolicy="no-referrer" alt="神社篇·神龛佛堂外" data-title-bg="shrine" />' +
+        '<img class="th-gal-title-bg-img" src="https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/yard_day.jpg" referrerpolicy="no-referrer" alt="神社篇·神龛佛堂外" data-title-bg="shrine" />' +
         '<div class="th-gal-title-mask"></div>' +
         '<div class="th-gal-title-inner">' +
           '<div class="th-gal-title-logo-wrap">' +
@@ -15554,7 +15562,7 @@ function thImgClean(url) {
 
 
 
-var TH_IMG_HOSTS = ['cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'gcore.jsdelivr.net', 'testingcf.jsdelivr.net', 'raw.githubusercontent.com'];
+var TH_IMG_HOSTS = ['cesareborgia576-cloud.github.io', 'gh-proxy.com', 'raw.githubusercontent.com', 'cdn.statically.io'];
 
 
 var TH_IMG_PREFER = 0;
@@ -15580,26 +15588,31 @@ function thImgHostBad(u) {
 
 function thImgMirror(url, n) {
   var clean = thImgClean(url);
-  var m = clean.match(/^https:\/\/(?:cdn|fastly|gcore|testingcf)\.jsdelivr\.net\/gh\/([^\/]+)\/([^\/@]+)@([^\/]+)\/(.+)$/);
-  var m2 = clean.match(/^https:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/);
-  var m3 = clean.match(/^https:\/\/gh-proxy\.com\/https:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/);
-  if (!m && !m2 && !m3) return clean;
+  var mPg = clean.match(/^https:\/\/([^\/]+)\.github\.io\/([^\/]+)\/(.+)$/);
+  var mJs = clean.match(/^https:\/\/(?:cdn|fastly|gcore|testingcf)\.jsdelivr\.net\/gh\/([^\/]+)\/([^\/@]+)(?:@([^\/]+))?\/(.+)$/);
+  var mSt = clean.match(/^https:\/\/cdn\.statically\.io\/gh\/([^\/]+)\/([^\/@]+)@([^\/]+)\/(.+)$/);
+  var mRaw = clean.match(/^https:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/);
+  var mGh = clean.match(/^https:\/\/gh-proxy\.com\/https:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/);
   var user, repo, ref, rest;
+  if (mPg) { user = mPg[1]; repo = mPg[2]; ref = 'main'; rest = mPg[3]; }
+  else if (mJs) { user = mJs[1]; repo = mJs[2]; ref = mJs[3] || 'main'; rest = mJs[4]; }
+  else if (mSt) { user = mSt[1]; repo = mSt[2]; ref = mSt[3]; rest = mSt[4]; }
+  else if (mRaw) { user = mRaw[1]; repo = mRaw[2]; ref = mRaw[3]; rest = mRaw[4]; }
+  else if (mGh) { user = mGh[1]; repo = mGh[2]; ref = mGh[3]; rest = mGh[4]; }
+  else return clean;
   var step = (n | 0);
-  if (m) { user = m[1]; repo = m[2]; ref = m[3]; rest = m[4]; }
-  else if (m2) { user = m2[1]; repo = m2[2]; ref = m2[3]; rest = m2[4]; }
-  else {
-     
-    if (!step && TH_IMG_PREFER === 0 && (TH_IMG_HOST_FAILS['gh-proxy.com'] || 0) < 2) return clean;
-    user = m3[1]; repo = m3[2]; ref = m3[3]; rest = m3[4];
-    if (step > 0) step = step - 1;
-  }
   var idx = (TH_IMG_PREFER + step) % TH_IMG_HOSTS.length;
   var host = TH_IMG_HOSTS[idx];
+  if (host === 'gh-proxy.com') {
+    return 'https://gh-proxy.com/https://raw.githubusercontent.com/' + user + '/' + repo + '/' + ref + '/' + rest;
+  }
   if (host === 'raw.githubusercontent.com') {
     return 'https://raw.githubusercontent.com/' + user + '/' + repo + '/' + ref + '/' + rest;
   }
-  return 'https://' + host + '/gh/' + user + '/' + repo + '@' + ref + '/' + rest;
+  if (host === 'cdn.statically.io') {
+    return 'https://cdn.statically.io/gh/' + user + '/' + repo + '@' + ref + '/' + rest;
+  }
+  return 'https://' + user + '.github.io/' + repo + '/' + rest;
 }
 function thImgBust(url, n) {
   var clean = thImgClean(url);
@@ -16351,7 +16364,7 @@ function thImgUrlsEverything(opts) {
   try { push(ROAD_IMG); } catch (e11) {}
 
   /* 标题屏那张神社底图（固定写死的那张） */
-  try { push('https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg'); } catch (e12) {}
+  try { push('https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/yard_day.jpg'); } catch (e12) {}
 
   /* ── ② 立绘 ── */
   try { pushDeep(CHAR_STANDINGS_MULTI); } catch (e20) {}
@@ -16996,10 +17009,10 @@ function thImgReloadAll(silent) {
       var tu = '';
       try {
         tu = tbg.getAttribute('data-title-bg') === 'village'
-          ? 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022588.jpg'
+          ? 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022588.jpg'
           : (tbg.getAttribute('data-title-bg') === 'shrine'
-            ? 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg'
-            : (seasonSceneUrl('开场白') || 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg'));
+            ? 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/yard_day.jpg'
+            : (seasonSceneUrl('开场白') || 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/yard_day.jpg'));
       } catch (eT) {}
       if (tu) { tbg.__thImgUrl = ''; thImgBind(tbg, tu, { silent: true, fresh: true }); }
     }
@@ -17652,10 +17665,10 @@ function thUpdateSeasonHud() {
     var tbg = doc.querySelector('.th-gal-title-bg-img');
     if (tbg) {
       var want = tbg.getAttribute('data-title-bg') === 'village'
-        ? 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-village@main/scenes/1790783022588.jpg'
+        ? 'https://cesareborgia576-cloud.github.io/haruharu-village/scenes/1790783022588.jpg'
         : (tbg.getAttribute('data-title-bg') === 'shrine'
-          ? 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg'
-          : (seasonSceneUrl('开场白') || 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg'));
+          ? 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/yard_day.jpg'
+          : (seasonSceneUrl('开场白') || 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/yard_day.jpg'));
       if (tbg.getAttribute('src') !== want) tbg.setAttribute('src', want);
     }
   } catch (e) {}
@@ -20908,37 +20921,37 @@ var CHAR_STANDINGS_MULTI = {
     
 
 
-    '西村诚': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '山上和也': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '吉川宏': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '春日大平': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '智本大和': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '冈坂日川': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '冈坂太郎': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '神谷健太': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '早川慎二': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '白石恭介': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '田中大辉': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '中村拓真': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/34de3642710048b4208fa77f.webp'],
-    '香本悠': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
-    '西村太郎': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
-    '山上左寻': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
-    '吉川大田': ['https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/character-images@21a37bf4241f3f5743236399d337f556ae2a6f25/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
+    '西村诚': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '山上和也': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '吉川宏': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '春日大平': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '智本大和': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '冈坂日川': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '冈坂太郎': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '神谷健太': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '早川慎二': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '白石恭介': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '田中大辉': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '中村拓真': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '香本悠': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
+    '西村太郎': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
+    '山上左寻': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
+    '吉川大田': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
     '春日久美子': [
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kumiko@main/kumiko__立绘_01.png'
+      'https://cesareborgia576-cloud.github.io/haruharu-kumiko/kumiko__立绘_01.png'
     ],
     '山上椿芽': [
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__立绘_01.png',
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-tsubaki@main/tsubaki__立绘_02.png'
+      'https://cesareborgia576-cloud.github.io/haruharu-tsubaki/tsubaki__立绘_01.png',
+      'https://cesareborgia576-cloud.github.io/haruharu-tsubaki/tsubaki__立绘_02.png'
     ],
     '朝仓茜野': [
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-akane@main/akane__立绘_01.png'
+      'https://cesareborgia576-cloud.github.io/haruharu-akane/akane__立绘_01.png'
     ],
     '御神木之灵': [
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-kodama@main/kodama__立绘_01.png'
+      'https://cesareborgia576-cloud.github.io/haruharu-kodama/kodama__立绘_01.png'
     ],
     '水野千晴': [
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-mizudori@main/mizudori__立绘_01.png'
+      'https://cesareborgia576-cloud.github.io/haruharu-mizudori/mizudori__立绘_01.png'
     ],
     
 
@@ -20948,24 +20961,24 @@ var CHAR_STANDINGS_MULTI = {
       YUNA_STANDING_DATA
     ],
     '白蔵主': [
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-byakuro@main/byakuro__立绘_01.png'
+      'https://cesareborgia576-cloud.github.io/haruharu-byakuro/byakuro__立绘_01.png'
     ],
     '神代凛音': [
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__立绘_01.png',
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__立绘_02.png',
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-rinne@main/rinne__立绘_03.png'
+      'https://cesareborgia576-cloud.github.io/haruharu-rinne/rinne__立绘_01.png',
+      'https://cesareborgia576-cloud.github.io/haruharu-rinne/rinne__立绘_02.png',
+      'https://cesareborgia576-cloud.github.io/haruharu-rinne/rinne__立绘_03.png'
     ],
     '春日葵': [
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__立绘_01.png',
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-aoi@main/aoi__立绘_02.png'
+      'https://cesareborgia576-cloud.github.io/haruharu-aoi/aoi__立绘_01.png',
+      'https://cesareborgia576-cloud.github.io/haruharu-aoi/aoi__立绘_02.png'
     ],
     '西村百花': [
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-momoka@main/momoka__立绘_01.png'
+      'https://cesareborgia576-cloud.github.io/haruharu-momoka/momoka__立绘_01.png'
     ],
     '藤宫紫苑': [
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__立绘_01.png',
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__立绘_02.png',
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shion@main/shion__立绘_03.png'
+      'https://cesareborgia576-cloud.github.io/haruharu-shion/shion__立绘_01.png',
+      'https://cesareborgia576-cloud.github.io/haruharu-shion/shion__立绘_02.png',
+      'https://cesareborgia576-cloud.github.io/haruharu-shion/shion__立绘_03.png'
     ],
 };
 
@@ -27953,10 +27966,10 @@ function thBuildHudPanel(shell) {
     var chgUrls = [
       thHotUrl('/changelog.json') + _chgQ,
       'https://raw.githubusercontent.com/cesareborgia576-cloud/haruharu-card/main/haruharu/changelog.json',
-      'https://gcore.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/changelog.json',
-      'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/changelog.json',
-      'https://testingcf.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/changelog.json',
-      'https://fastly.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/changelog.json'
+      'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/changelog.json',
+      'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/changelog.json',
+      'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/changelog.json',
+      'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/changelog.json'
     ];
      
     function renderChgList(data) {
@@ -36191,7 +36204,7 @@ function __thViewportBox() {
 
 
 
-var TH_HOT_BASE_DEFAULT = 'https://fastly.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu';
+var TH_HOT_BASE_DEFAULT = 'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu';
 
 
 
@@ -36203,7 +36216,9 @@ function thHotDirOf(u) {
   /* COS：…/chunri 或 …/chunri-dev */
   if (/\/chunri(?:-dev)?$/i.test(dir)) return dir;
    
-  if (/jsdelivr\.net\/gh\/[^/]+\/[^/]+@[^/]+\/haruharu$/i.test(dir)) return dir;
+  if (/github\.io\/[^/]+\/haruharu$/i.test(dir)) return dir;
+  if (/statically\.io\/gh\/[^/]+\/[^/]+@[^/]+\/haruharu$/i.test(dir)) return dir;
+  if (/gh-proxy\.com\/https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\/haruharu$/i.test(dir)) return dir;
   if (/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\/haruharu$/i.test(dir)) return dir;
   return '';
 }
@@ -36261,8 +36276,9 @@ function thHotBranchRef() {
 function thHotLiveUrl(path) {
   var p = String(path || '');
   if (p.charAt(0) !== '/') p = '/' + p;
-  return 'https://fastly.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@'
-    + thHotBranchRef() + '/haruharu' + p;
+  var _refL = thHotBranchRef();
+  if (_refL === 'main') return 'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu' + p;
+  return 'https://cdn.statically.io/gh/cesareborgia576-cloud/haruharu-card@' + _refL + '/haruharu' + p;
 }
 function __thSeqFromScript() {
   var q = 0;
@@ -37408,7 +37424,7 @@ function thLocalTagProbe() {
         try { __thVlogRedraw(); } catch (eF0) {}
         return;
       }
-      fetch('https://fastly.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@' + best
+      fetch('https://cdn.statically.io/gh/cesareborgia576-cloud/haruharu-card@' + best
         + '/haruharu/ver.js?lprobe=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (t) {
@@ -37425,7 +37441,7 @@ function thLocalTagProbe() {
     setTimeout(fin, 2500);
     for (i = 0; i < cands.length; i++) (function (tag) {
       try {
-        fetch('https://fastly.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@' + tag
+        fetch('https://cdn.statically.io/gh/cesareborgia576-cloud/haruharu-card@' + tag
           + '/haruharu/ver.js?lprobe=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { if (r.ok) pick(tag); })
           .catch(function () {})
@@ -37976,7 +37992,12 @@ function __thVerReady(targetSeq, cb) {
     if (st.seq && st.seq >= targetSeq) { cb(true); return; }
     if (st.at && now - st.at < 30000) { cb(false); return; }   /* 30 秒冷却 */
     st.at = now;
-    var nodes = ['cdn', 'testingcf', 'gcore'];
+    var nodes = [
+      'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/version.json',
+      'https://cdn.statically.io/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/version.json',
+      'https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/haruharu-card/main/haruharu/version.json',
+      'https://raw.githubusercontent.com/cesareborgia576-cloud/haruharu-card/main/haruharu/version.json'
+    ];
     var left = nodes.length, best = 0, fired = false;
     function done() {
       if (fired) return;
@@ -37989,7 +38010,7 @@ function __thVerReady(targetSeq, cb) {
     for (var i = 0; i < nodes.length; i++) {
       (function (n) {
         try {
-          var u = 'https://' + n + '.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@main/haruharu/version.json?t=' + now + '&n=' + i;
+          var u = n + '?t=' + now + '&n=' + i;
           fetch(u, { cache: 'no-store' })
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (j) { var s = Number((j && j.seq) || 0); if (s > best) best = s; })
@@ -38113,7 +38134,13 @@ function __thLiveVerTick(force) {
 
 
 
-    var LIVE_NODES = ['testingcf', 'cdn', 'gcore', 'fastly'];
+    var _brRef = thHotBranchRef();
+    var LIVE_NODES = [
+      'https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/ver.js',
+      'https://cdn.statically.io/gh/cesareborgia576-cloud/haruharu-card@' + _brRef + '/haruharu/ver.js',
+      'https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/haruharu-card/' + _brRef + '/haruharu/ver.js',
+      'https://raw.githubusercontent.com/cesareborgia576-cloud/haruharu-card/' + _brRef + '/haruharu/ver.js'
+    ];
     var _best = { ver: '', seq: 0, label: '', fix: 0 };
     var _pending = LIVE_NODES.length;
     var _closed = false;
@@ -38154,8 +38181,7 @@ function __thLiveVerTick(force) {
       }
       try {
         el = document.createElement('script');
-        el.src = 'https://' + h + '.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-card@'
-          + thHotBranchRef() + '/haruharu/ver.js?t=' + _t;
+        el.src = h + '?t=' + _t;
         el.async = true;
         el.onload = one;
         el.onerror = one;

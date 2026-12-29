@@ -133,7 +133,7 @@
      图组库：键 = 「人物名|动作键」，值是【有序】图片数组。
      顺序就是你给的顺序，推进永远按这个顺序，绝不乱跳。
      ══════════════════════════════════════════════════════════ */
-  var CDN = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/image-hosting/blog/';
+  var CDN = 'https://cesareborgia576-cloud.github.io/image-hosting/blog/';
   var F = 'TW_%E5%8D%95LoRA_%E8%A7%92%E8%89%B2%E5%8F%82%E8%80%83_';   /* TW_单LoRA_角色参考_ */
 
   // s11 提供春日的版本和路线。夏日游戏版只读自己的图库。
@@ -1389,13 +1389,24 @@
         };
         /* ★ 2026-11-24（作者：玩家报「插图全炸」）：jsDelivr 国内整站抽风时所有图一起挂。
            每个 URL 生成镜像链，逐级重试：cdn → fastly → raw.githubusercontent */
-        var _cands = [url];
+        var _cands = [];
         try {
-          if (/cdn\.jsdelivr\.net\/gh\//.test(url)) {
-            _cands.push(url.replace('cdn.jsdelivr.net', 'fastly.jsdelivr.net'));
-            _cands.push(url.replace('https://cdn.jsdelivr.net/gh/', 'https://raw.githubusercontent.com/').replace(/@([^\/]+)\//, '/$1/'));
+          var _u0 = String(url || '');
+          var _mj = /^https:\/\/(?:cdn|fastly|gcore|testingcf)\.jsdelivr\.net\/gh\/([^\/]+)\/([^\/@]+)(?:@([^\/]+))?\/(.+)$/.exec(_u0);
+          var _mp = /^https:\/\/([^\/]+)\.github\.io\/([^\/]+)\/(.+)$/.exec(_u0);
+          if (_mj) {
+            var _r1 = _mj[3] || 'main';
+            _cands.push('https://' + _mj[1] + '.github.io/' + _mj[2] + '/' + _mj[4]);
+            _cands.push('https://gh-proxy.com/https://raw.githubusercontent.com/' + _mj[1] + '/' + _mj[2] + '/' + _r1 + '/' + _mj[4]);
+            _cands.push('https://raw.githubusercontent.com/' + _mj[1] + '/' + _mj[2] + '/' + _r1 + '/' + _mj[4]);
+          } else if (_mp) {
+            _cands.push(_u0);
+            _cands.push('https://gh-proxy.com/https://raw.githubusercontent.com/' + _mp[1] + '/' + _mp[2] + '/main/' + _mp[3]);
+            _cands.push('https://raw.githubusercontent.com/' + _mp[1] + '/' + _mp[2] + '/main/' + _mp[3]);
+          } else {
+            _cands.push(_u0);
           }
-        } catch (eMc) {}
+        } catch (eMc) { _cands = [url]; }
         var _ci = 0;
         var tryLoad = function () {
           if (settled) return;

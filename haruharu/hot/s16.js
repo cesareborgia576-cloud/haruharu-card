@@ -142,7 +142,7 @@ var kxqAsk=function ask(H,title,notice){
 
   var STYLE_ID = 'kxq-game-select-style';
   var OVERLAY_CLASS = 'kxq-game-select';
-  var BG_URL = 'https://cdn.jsdelivr.net/gh/cesareborgia576-cloud/haruharu-shrine-v3@main/shrine_v3/yard_day.jpg';
+  var BG_URL = 'https://cesareborgia576-cloud.github.io/haruharu-shrine-v3/shrine_v3/yard_day.jpg';
 
   function ensureStyle(d) {
     if (d.getElementById(STYLE_ID)) return;

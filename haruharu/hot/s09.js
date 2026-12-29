@@ -770,13 +770,29 @@ if(!(isBlankZero&&!startDone)){
     /* ★ 2026-11-24（作者：玩家报「插图全炸」）：jsDelivr 国内整站抽风时所有图一起挂。
        每个图 URL 生成镜像链，逐级重试：cdn → fastly → raw.githubusercontent */
     function mirrorList(u) {
-      var out = [u];
+      var out = [];
       try {
-        if (/cdn\.jsdelivr\.net\/gh\//.test(u)) {
-          out.push(u.replace('cdn.jsdelivr.net', 'fastly.jsdelivr.net'));
-          out.push(u.replace('https://cdn.jsdelivr.net/gh/', 'https://raw.githubusercontent.com/').replace(/@([^\/]+)\//, '/$1/'));
+        var s = String(u || '');
+        var mj = /^https:\/\/(?:cdn|fastly|gcore|testingcf)\.jsdelivr\.net\/gh\/([^\/]+)\/([^\/@]+)(?:@([^\/]+))?\/(.+)$/.exec(s);
+        var mp = /^https:\/\/([^\/]+)\.github\.io\/([^\/]+)\/(.+)$/.exec(s);
+        var mr = /^https:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/.exec(s);
+        if (mj) {
+          var rf = mj[3] || 'main';
+          out.push('https://' + mj[1] + '.github.io/' + mj[2] + '/' + mj[4]);
+          out.push('https://gh-proxy.com/https://raw.githubusercontent.com/' + mj[1] + '/' + mj[2] + '/' + rf + '/' + mj[4]);
+          out.push('https://raw.githubusercontent.com/' + mj[1] + '/' + mj[2] + '/' + rf + '/' + mj[4]);
+        } else if (mp) {
+          out.push(s);
+          out.push('https://gh-proxy.com/https://raw.githubusercontent.com/' + mp[1] + '/' + mp[2] + '/main/' + mp[3]);
+          out.push('https://raw.githubusercontent.com/' + mp[1] + '/' + mp[2] + '/main/' + mp[3]);
+        } else if (mr) {
+          out.push('https://' + mr[1] + '.github.io/' + mr[2] + '/' + mr[4]);
+          out.push('https://gh-proxy.com/https://raw.githubusercontent.com/' + mr[1] + '/' + mr[2] + '/' + mr[3] + '/' + mr[4]);
+          out.push(s);
+        } else {
+          out.push(s);
         }
-      } catch (eM) {}
+      } catch (eM) { out = [u]; }
       return out;
     }
     var curCands = [], curCi = 0;
