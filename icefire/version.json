@@ -2,11 +2,11 @@
   "project": "icefire",
   "format": 1,
   "channel": "stable",
-  "version": "0.60",
+  "version": "0.71",
   "compat": "0.60-s1",
-  "seq": 2,
-  "sha256": "1fafb9b9c05cfd4fbe2755b962ffe99b5c3ad326f99adcd80fc269e4d01267c5",
+  "seq": 3,
+  "sha256": "21b7822b8000d67a76e592f5fbfc7027f587207589798ddfcf27c122c23caec0",
   "bookHash": "ba310cf47aac2886f3eeeb3fdded09b7a5c11dd4e06978f108413b9b8f546aa0",
-  "updated": "2026-12-29T15:28:33.817Z",
-  "note": "新增天元录风格版本分页与可滚动更新记录弹层"
+  "updated": "2026-12-29T15:45:57.936Z",
+  "note": "v0.71 正式版推送：天元录风格版本分页、0.89 MB 轻卡热更与自定义立绘全线实装"
 }
