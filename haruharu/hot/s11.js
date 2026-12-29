@@ -579,11 +579,25 @@ function ensureStyle() {
   function readSD() {
     try {
       var Mvu = pickMvu();
-      if (!Mvu) return {};
       var d = null;
-      try { d = Mvu.getMvuData({ type: 'message', message_id: 'latest' }); } catch (e1) {}
-      if (!d) { try { d = Mvu.getMvuData({ type: 'chat' }); } catch (e2) {} }
-      return (d && (d.stat_data || d.sata_data)) || {};
+      if (Mvu) {
+        try { d = Mvu.getMvuData({ type: 'message', message_id: 'latest' }); } catch (e1) {}
+        if (!d || !(d.stat_data || d.sata_data)) { try { d = Mvu.getMvuData({ type: 'chat' }); } catch (e2) {} }
+      }
+      var sd = (d && (d.stat_data || d.sata_data)) || null;
+      if (sd && Object.keys(sd).length) return sd;
+      var st = (TOP && TOP.SillyTavern) || window.SillyTavern;
+      var ctx = st && typeof st.getContext === 'function' ? st.getContext() : null;
+      var chat = ctx && Array.isArray(ctx.chat) ? ctx.chat : null;
+      if (chat) {
+        for (var i = chat.length - 1; i >= 0; i--) {
+          var m = chat[i];
+          if (!m || !Array.isArray(m.variables)) continue;
+          var v = m.variables[m.swipe_id || 0] || m.variables[0];
+          if (v && (v.stat_data || v.sata_data)) return v.stat_data || v.sata_data;
+        }
+      }
+      return sd || {};
     } catch (e) { return {}; }
   }
   function pickFn(name) {
@@ -682,7 +696,7 @@ function ensureStyle() {
     if (n >= 9 && n <= 11) return '秋';
     return '冬';
   }
-  var APT_UNIT_LBL = { '301室':'白坂结奈家','303室':'桃崎千鹤家','305室':'水野千晴家','203室':'神谷奈绪家','407室':'藤宫紫苑家','201室':'201室（空房）','405室':'405室（空房）' };
+  var APT_UNIT_LBL = { '301室':'白坂结奈家','303室':'桃崎千鹤家','305室':'水野千晴家','203室':'神谷奈绪家','407室':'藤宫紫苑家','201室':'201室（空房）','405室':'朝仓茜野家' };
   function fmtPlaceLabel(raw) {
     var t = String(raw || '').trim();
     if (!t) return '';
@@ -990,6 +1004,8 @@ function ensureStyle() {
         var _sdM = readSD(); var _hereM = String((_sdM['主角信息'] || {})['地点'] || '');
         var _getD = pickFn('__thMapGetData'); var _D = _getD ? _getD() : null;
         var _pM = _D && _D.grid && _D.grid[_hereM];
+if(/^(游乐场|银座|餐厅|大超市|游泳馆|商业街|女装店)(?:[-·]|$)/.test(_hereM)||!_pM&&/公寓/.test(String(_sdM?.全局?.当前篇章||'')))_mapArea='公寓';
+
         if (_pM) {
           for (var _ai = 0; _ai < _D.areas.length; _ai++) {
             var _ar = _D.areas[_ai];
@@ -1428,7 +1444,19 @@ function ensureStyle() {
     if (!row) row = (readSD().主要角色列表 || {})[n];
     if (!row || s11WorkMode() !== 'spring') return null;
     if (/^(即将睡觉|准备睡觉|已睡觉|已睡眠)$/.test(row.角色状态 || '')) return sets.睡衣;
-    return /^(泳装|内衣)$/.test(springOutfit(row)) ? sets.泳装 : null;
+    var rawSuit = String(row.服装 || '').trim();
+    if (/^(睡衣|睡裙|居家睡衣)$/.test(rawSuit)) return sets.睡衣;
+    if (String(row.正在做 || '').trim() === '睡觉' && row.服装状态 !== '全裸' && !/^(泳装|内衣|裸体)$/.test(springOutfit(row))) return sets.睡衣;
+    var suit = springOutfit(row);
+    if (/^(泳装|内衣)$/.test(suit)) return sets.泳装;
+    if (suit !== '裸体' && row.服装状态 !== '全裸') {
+      var wear = String(row.穿着 || '').trim();
+      if (/(?:睡衣|睡裙|吊带睡|缎面睡|丝质睡|真丝睡|棉质睡|寝衣|睡袍)/.test(wear) &&
+          !/(?:脱下|脱掉|换下|褪下|脱了)(?:了)?[^，。；;]*(?:睡衣|睡裙|寝衣|睡袍)/.test(wear)) {
+        return sets.睡衣;
+      }
+    }
+    return null;
   }
   TOP.__SPR_CLOTHES_LIST = springClothesList;
   window.addEventListener('pagehide', function () {

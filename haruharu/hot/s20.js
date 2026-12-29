@@ -127,7 +127,7 @@ if(!(isBlankZero&&!startDone)){
     if (_sprGM === 'text') return;
   } catch (eGG0) {}
 
-  var REL_VER = 'v2-3d-20261116';
+  var REL_VER = 'v4-3d-20261230';
 
   /* ══ ★ 2026-11-16 22:29：关系网必须在 **UI 真正所在的 document** 里建 ════
      ⛔ 这是「点击没反应」的最后一个真凶，也是本项目最容易反复栽的坑：
@@ -219,11 +219,11 @@ if(!(isBlankZero&&!startDone)){
        layout() 的 copies 规则会把她画两份（白坂结奈 + 白坂结奈#公寓）。
        现在只归**公寓**一篇：她是公寓篇亲姐 / 301 同住，是主要角色；
        村篇她只是白坂家的一员，不单列节点。角色设定没删，只是关系网不重复画。 */
-    { id: '白坂结奈', name: '白坂结奈', arc: '公寓', fam: '白坂家', role: '上班族',
-      toUser: '亲姐姐／在公寓篇与你同住 301', story: '从小把你带大，说话直、爱逗你。夏越村篇她是白坂家的人；幸福公寓篇她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家，不是串门子。她男朋友是智本大和，但他没有搬进这栋楼。',
-      roleNiu: '上班族 · 智本大和的女朋友',
+    { id: '白坂结奈', name: '白坂结奈', arc: '公寓', fam: '白坂家', role: '产品设计师（办公室白领 · 优秀女性）',
+      toUser: '亲姐姐／在公寓篇与你同住 301', story: '在办公室做产品设计师、收入不错，是同龄人里的佼佼者；从小把你带大，说话直、爱逗你。幸福公寓篇她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家，不是串门子。她男朋友是智本大和，但他没有搬进这栋楼。',
+      roleNiu: '产品设计师 · 智本大和的女朋友',
       toUserNiu: '亲姐姐／在公寓篇与你同住 301 · 苦主智本大和的女朋友',
-      storyNiu: '从小把你带大，说话直、爱逗你。她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家。男朋友智本大和**没有搬进这栋楼**，201 一直空置，他随剧情过来找她。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+      storyNiu: '在办公室做产品设计师、收入不错，是同龄人里的佼佼者；从小把你带大，说话直、爱逗你。她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家。男朋友智本大和**没有搬进这栋楼**，201 一直空置，他随剧情过来找她。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
     /* ⚠ 智本大和 = 结奈的男朋友。纯爱模式结奈没有恋人（「她不是没人要，是懒得将就」）
        ⇒ 他不在场 ⇒ niuOnly。 */
     { id: '智本大和', name: '智本大和', arc: '村', fam: '白坂家', role: '结奈的男朋友',
@@ -233,29 +233,34 @@ if(!(isBlankZero&&!startDone)){
     /* ── 幸福公寓 ── */
     { id: '管理员小姐', name: '管理员小姐', arc: '公寓', fam: '公寓', role: '管理员 · 四十来岁',
       toUser: '收租的房东管理员', story: '收租、修东西都是她的事，不爱闲聊。你租住在 301，跟她只是公事上的来往。' },
-    { id: '神谷奈绪', name: '神谷奈绪', arc: '公寓', fam: '公寓', role: '203 住户',
+    { id: '神谷奈绪', name: '神谷奈绪', arc: '公寓', fam: '公寓', role: '203 住户 · 28岁',
       toUser: '隔壁住户', story: '一个人住，三无、面无表情、话极少。她嘴里的「丈夫」是她认错人时演出来的，不是设定——别当成真有老公。',
-      roleNiu: '203 住户 · 神谷健太之妻',
+      roleNiu: '203 住户 · 28岁 · 神谷健太之妻',
       toUserNiu: '隔壁住户 · 苦主神谷健太的妻子',
       storyNiu: '一个人住 203，三无、面无表情、话极少。丈夫神谷健太是 IT 工程师，每天早出晚归、把工资卡交给她就算尽到了爱。她清冷外表下是快要烧干了的、对肉体的极度渴求，而他完全不知道。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
-    { id: '桃崎千鹤', name: '桃崎千鹤', arc: '公寓', fam: '公寓', role: '303 住户',
+    { id: '桃崎千鹤', name: '桃崎千鹤', arc: '公寓', fam: '公寓', role: '303 住户 · 25岁幼师',
       toUser: '隔壁邻居', story: '住你隔壁，温柔大姐姐，说话慢、尾音软，会主动搭话，也会调侃你两句。',
-      roleNiu: '303 住户 · 早川慎二之妻',
-      toUserNiu: '隔壁邻居 · 苦主早川慎二的妻子',
-      storyNiu: '住你隔壁 303，温柔大姐姐，说话慢、尾音软，会主动搭话也会调侃你两句。丈夫早川慎二是商社营业课长，常年出差，回家就把行程表往桌上一放、等着她熨衬衫收行李——把「被照顾」当成了家的定义。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+      roleNiu: '303 住户 · 25岁幼师 · 早川慎二的女友',
+      toUserNiu: '隔壁邻居 · 苦主早川慎二的女友',
+      storyNiu: '住你隔壁 303 的 25 岁幼师，温柔大姐姐，说话慢、尾音软，会主动搭话也会调侃你两句。同居男友早川慎二（26 岁）在商社跑营业、常年出差，回家就把行程表往桌上一放、习惯等着她熨衬衫收行李——把「被照顾」当成了同居常态。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
     /* ★★ 2026-11-18：作者「我牛头模式，水野千晴还显示一个人住的温柔阿姨，没做区分」。
        纯爱模式她单身独居；牛头模式她有丈夫冈坂日川 + 儿子冈坂太郎（也是苦主），
        305 是一家三口。详情面板按当前模式取下面 *Niu 字段，不写死纯爱那套。 */
-    { id: '水野千晴', name: '水野千晴', arc: '公寓', fam: '公寓', role: '305 住户 · 单身',
-      toUser: '同楼邻居', story: '三十后半、一个人住的温柔阿姨，白天在家，声音轻、手很稳，习惯性多煮一份饭。楼里的小孩都叫她千晴阿姨。',
-      roleNiu: '305 住户 · 冈坂日川之妻 / 太郎之母',
+    { id: '水野千晴', name: '水野千晴', arc: '公寓', fam: '公寓', role: '305 住户 · 花店老板娘',
+      toUser: '同楼邻居', story: '三十后半、经营街角花店的温柔老板娘，声音轻、手很稳，身上总带着淡淡花香，习惯性多煮一份饭。楼里的小孩都叫她千晴阿姨。',
+      roleNiu: '305 住户 · 花店老板娘 · 冈坂日川之妻 / 太郎之母',
       toUserNiu: '同楼邻居 · 苦主冈坂日川的妻子',
-      storyNiu: '三十后半，幸福公寓 305 住户，和丈夫冈坂日川、儿子冈坂太郎（幼儿园生）一家三口同住。丈夫是温和懦弱的老好人职员，常加班；她持家、体贴到像在演戏，越被夸「完美妻子」越觉得那句夸的是摆设。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
-    { id: '藤宫紫苑', name: '藤宫紫苑', arc: '公寓', fam: '公寓', role: '407 住户 · 调香师',
-      toUser: '同楼邻居', story: '在家调香，寡言、眼睛厉害，看人像在试香。她对你的观察比别人更细。',
-      roleNiu: '407 住户 · 调香师 · 白石恭介之妻',
+      storyNiu: '三十后半，在附近开着一家花店的温柔老板娘，住幸福公寓 305，和丈夫冈坂日川、儿子冈坂太郎（幼儿园生）一家三口同住。丈夫是温和懦弱的老好人职员，常加班；她持家、体贴到像在演戏，越被夸「完美妻子」越觉得那句夸的是摆设。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+    { id: '藤宫紫苑', name: '藤宫紫苑', arc: '公寓', fam: '公寓', role: '407 住户 · 28岁画家（艺术份子）',
+      toUser: '同楼邻居', story: '自由画家、艺术份子，平日也偏爱收藏与品鉴香水，寡言、眼睛厉害，看人像在打量画作与试香。她对你的观察比别人更细。',
+      roleNiu: '407 住户 · 28岁画家（艺术份子） · 白石恭介之妻',
       toUserNiu: '同楼邻居 · 苦主白石恭介的妻子',
-      storyNiu: '在家调香，寡言、眼睛厉害，看人像在试香。丈夫白石恭介替几家香水品牌跑原料，能一口报出任何一批新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出一点别人的味道——他坚信自己最懂她，这份自信正是他最看不见东西的地方。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+      storyNiu: '自由画家、艺术份子，平日也偏爱收藏与品鉴香水，寡言、眼睛厉害，看人像在打量画作与试香。丈夫白石恭介替几家香水品牌跑原料，能一口报出任何一批新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出一点别人的味道——他坚信自己最懂她，这份自信正是他最看不见东西的地方。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+    { id: '朝仓茜野', name: '朝仓茜野', arc: '公寓', fam: '朝仓家', role: '405 住户 · 18岁高三辣妹',
+      toUser: '405 邻居', story: '18岁高中生（高三），独居幸福公寓 405 室的浅金发大波浪冷艳辣妹。平时话短尾音下沉，爱单手撑下巴靠墙站着，冷脸慵懒却极具老练诱惑；妹妹朝仓日和偶来借住。',
+      roleNiu: '405 住户 · 18岁高三辣妹 · 中村拓真的女友',
+      toUserNiu: '405 邻居 · 苦主中村拓真的女友',
+      storyNiu: '18岁高中生（高三），独居幸福公寓 405 室的浅金发大波浪冷艳辣妹。男友中村拓真（18岁高中生）未搬入，常来 405 找她。她平时话短尾音下沉、慵懒老练，反差极大。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
 
     /* ══ ★★ 2026-11-18 16:05：补上公寓五位苦主节点（作者「关系网有没有分两套显示」）══
        《苦主阶段》里写着公寓 6 位苦主，但关系网原来只有「智本大和」一个 ——
@@ -266,22 +271,26 @@ if(!(isBlankZero&&!startDone)){
       niuOnly: true,
       toUser: '203 的丈夫 · 苦主',
       story: '神谷奈绪的丈夫，32 岁，IT 工程师。戴黑框眼镜，长期熬夜显得疲态，头发乱糟糟。老实、工作狂、生活技能几乎为零，习惯用逻辑和代码理解世界，情感感知极低。他很爱妻子，表达方式就是把工资卡交给她，以为妻子和他一样是不需要情感滋润也能运转的「程序」——完全不知道她清冷外表下快烧干了。' },
-    { id: '早川慎二', name: '早川慎二', arc: '公寓', fam: '公寓', role: '303 住户 · 商社营业课长',
+    { id: '早川慎二', name: '早川慎二', arc: '公寓', fam: '公寓', role: '303 住户 · 26岁商社营业员',
       niuOnly: true,
       toUser: '303 的丈夫 · 苦主',
-      story: '桃崎千鹤的丈夫，38 岁，商社营业课长。待人客气、做事按流程，把家里的事也当成「安排好了就没问题」。常年出差，回家把行程表往桌上一放，等着千鹤熨衬衫收行李。他不擅长察觉别人的情绪，尤其察觉不到妻子话尾那半句没说完的——最后一个才明白那句「又是这个点？」并不是对他说的。' },
+      story: '桃崎千鹤的同居男友，26 岁，商社营业员。待人客气、做事按流程，把两人的同居生活也当成「安排好了就没问题」。常年出差，回家把行程表往桌上一放，等着千鹤熨衬衫收行李。他不擅长察觉别人的情绪，尤其察觉不到女友话尾那半句没说完的——最后一个才明白那句「又是这个点？」并不是对他说的。' },
     { id: '白石恭介', name: '白石恭介', arc: '公寓', fam: '公寓', role: '407 住户 · 香料贸易业务',
       niuOnly: true,
       toUser: '407 的丈夫 · 苦主',
-      story: '藤宫紫苑的丈夫，36 岁，香料贸易公司业务。精明，谈生意时鼻子很灵，报价里每一分让利都闻得出来；回到家就把这套本事关掉，对妻子的话只听字面。紫苑最初是他的客户，后来成了妻子。他能一口报出新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出别人的味道——在他看来「家里的味道」本来就该是固定的。' },
+      story: '藤宫紫苑的丈夫，36 岁，香料贸易公司业务。精明，谈生意时鼻子很灵，报价里每一分让利都闻得出来；回到家就把这套本事关掉，对妻子的话只听字面。紫苑是爱用香水的自由画家，最初买香成了他的熟客，后来嫁给了他。他能一口报出新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出别人的味道——在他看来「家里的味道」本来就该是固定的。' },
     { id: '冈坂日川', name: '冈坂日川', arc: '公寓', fam: '冈坂家', role: '305 住户 · 小职员',
       niuOnly: true,
       toUser: '305 的丈夫 · 苦主',
-      story: '水野千晴的丈夫、冈坂太郎的父亲，29 岁。穿万年不变的廉价西装，领带总是歪的，头发疏于打理，但总努力维持表面体面，眼下有加班留下的黑眼圈。标准「老好人」，温和甚至有些懦弱；他的迟钝是一种自我保护机制，下意识拒绝接收任何可能破坏「幸福家庭」幻想的负面信息。他把娶到千晴当成这辈子最大的成就，像炫耀战利品一样向所有人夸耀她，完全没察觉她内心的空虚。' },
+      story: '水野千晴的丈夫、冈坂太郎的父亲，29 岁。乌黑偏分短发梳得板正，常穿卷袖白衬衫配灰蓝领带与银色腕表，脸上总挂着温和的老好人笑容，努力维持体面上班族的模样。标准「老好人」，温和甚至有些懦弱；他的迟钝是一种自我保护机制，下意识拒绝接收任何可能破坏「幸福家庭」幻想的负面信息。他把娶到千晴当成这辈子最大的成就，像炫耀战利品一样向所有人夸耀她，完全没察觉她内心的空虚。' },
     { id: '冈坂太郎', name: '冈坂太郎', arc: '公寓', fam: '冈坂家', role: '幼儿园学生',
       niuOnly: true,
       toUser: '305 的孩子 · 小孩苦主',
       story: '水野千晴与冈坂日川的儿子，幼儿园学生，住 305。儿童身材的矮小，短发，纯真可爱。**小孩也算苦主**：与大人一样按《苦主阶段》四阶段推进，有心理阶段与苦主心声，也能进「孩子就在隔壁」的遮掩线；只是他的心声更懵、更慢、猜不到全貌，别写成大人式摊牌。绝不写任何涉及他的性化 / 暧昧内容。' },
+    { id: '中村拓真', name: '中村拓真', arc: '公寓', fam: '朝仓家', role: '18岁高中生 · 朝仓茜野的男友',
+      niuOnly: true,
+      toUser: '405 的男友 · 苦主',
+      story: '朝仓茜野的男友，18岁高中生，未搬入幸福公寓，常来 405 室帮她跑腿送笔记。浅棕色蓬松短发、戴黑框眼镜，常穿带校徽的白色短袖校服衬衫配深蓝灰校裤，性格自卑敏感、缺乏安全感，对女友近乎讨好。' },
 
     /* ── 神社 ── */
     { id: '神代凛音', name: '神代凛音', arc: '神社', fam: '神社', role: '巫女长',
@@ -306,13 +315,15 @@ if(!(isBlankZero&&!startDone)){
     ['user', '香本千玲', '同村姐姐'], ['user', '香本悠', '同村弟弟'],
     ['user', '神谷奈绪', '203 邻居'], ['user', '桃崎千鹤', '303 隔壁'],
     ['user', '水野千晴', '305 邻居'], ['user', '藤宫紫苑', '407 邻居'],
+    ['user', '朝仓茜野', '405 邻居'],
     ['user', '管理员小姐', '租客'],
     /* ★ 2026-11-18 16:05：公寓五位苦主对 {{user}} 是什么人（只在牛头模式显示） */
     ['user', '神谷健太', '203 的丈夫'],
-    ['user', '早川慎二', '303 的丈夫'],
+    ['user', '早川慎二', '303 的男友'],
     ['user', '白石恭介', '407 的丈夫'],
     ['user', '冈坂日川', '305 的丈夫'],
     ['user', '冈坂太郎', '305 的孩子'],
+    ['user', '中村拓真', '405 的男友'],
     ['user', '神代凛音', '外来者'],
     ['user', '月读澪', '外来者'], ['user', '斋宫若叶', '外来者'],
     ['user', '白蔵主', '被它观察'], ['user', '御神木之灵', '被它察觉'],
@@ -331,8 +342,9 @@ if(!(isBlankZero&&!startDone)){
        ⚠ 边不需要 niuOnly 标记 —— 端点节点在纯爱模式下不渲染，
          buildHTML 的「p/q 取不到就 skip」自然把它一起吃掉，不会留悬空线。 */
     ['神谷健太', '神谷奈绪', '夫妻'],
-    ['早川慎二', '桃崎千鹤', '夫妻'],
+    ['早川慎二', '桃崎千鹤', '恋人'],
     ['白石恭介', '藤宫紫苑', '夫妻'],
+    ['中村拓真', '朝仓茜野', '恋人'],
     ['冈坂日川', '水野千晴', '夫妻'],
     ['冈坂日川', '冈坂太郎', '父子'],
     ['水野千晴', '冈坂太郎', '母子'],
@@ -422,14 +434,14 @@ if(!(isBlankZero&&!startDone)){
        力导向不收敛就抖，而且它保证不了「绝不重叠」——
        作者骂的就是重叠。确定性布局才能一次画对。
      ⚠ 横竖比：屏幕是横的，所以横向不压、纵向压到 0.86，看起来更匀。 */
-  var STAGE_W = 980, STAGE_H = 640;
-  /* 极坐标中心 */
-  /* ★ CY 从 330 挪到 322：纵轴被 SY 压过之后，最下面那一圈离画布底只剩 44px，
-     而一个球（半径 27）加名字行（约 25）要 52px —— 实测「吉川宏」的名字被切掉半行。
-     上方同距离只占 27px，所以整张网往下挪 8px 比缩半径更划算（缩半径会把球挤到一起）。 */
-  var CX = 490, CY = 322;
+  var STAGE_W = 1280, STAGE_H = 920;
+  /* 极坐标中心（1280×920 宽敞星图坐标，球心最小距 106px，彻底零重叠） */
+  var CX = 640, CY = 460;
   /* 内圈半径 / 圈间距 / 纵向压扁 / 最小球心距 */
-  var R0 = 210, RSTEP = 100, SY = 0.86, MIN_D = 78;
+  var R0 = 235, RSTEP = 148, SY = 0.90, MIN_D = 106;
+  /* 当前筛选篇章：''=全部三篇，或 '村' / '公寓' / '神社' */
+  var ARC_FILTER = '';
+  function activeArcs() { return ARC_FILTER ? [ARC_FILTER] : ARC_ORDER.slice(); }
   /* 三段圆周：从正上方（-90°）起顺时针分给 神社 → 公寓 → 村。
      角度用「0 = 正右、90 = 正下」（跟屏幕坐标一致）。
      跨度按**人数比例**分：村 19/30、公寓 6/30、神社 5/30 —— 人多的篇章占的弧就长，
@@ -458,13 +470,14 @@ if(!(isBlankZero&&!startDone)){
   function arcSectors() {
     var cnt = {}, total = 0;
     var vis = visNodes();
-    ARC_ORDER.forEach(function (a) {
+    var arcs = activeArcs();
+    arcs.forEach(function (a) {
       cnt[a] = vis.filter(function (n) { return n.id !== 'user' && inArc(n, a); }).length;
       total += cnt[a];
     });
     var out = {}, cursor = ARC_START;
-    ARC_ORDER.forEach(function (a) {
-      var span = total ? (cnt[a] / total) * 360 : 360 / ARC_ORDER.length;
+    arcs.forEach(function (a) {
+      var span = total ? (cnt[a] / total) * 360 : 360 / arcs.length;
       out[a] = { from: cursor, span: span, count: cnt[a] };
       cursor += span;
     });
@@ -483,15 +496,22 @@ if(!(isBlankZero&&!startDone)){
          现在规则是死的：**裸 id 永远给 arc 字段里的第一篇**（split(',')[0]），
          其余篇章一律 'id#篇章'。 */
     var byArc = {};
-    ARC_ORDER.forEach(function (a) { byArc[a] = {}; });
-    ARC_ORDER.forEach(function (arc) {
+    var arcs = activeArcs();
+    arcs.forEach(function (a) { byArc[a] = {}; });
+    arcs.forEach(function (arc) {
       var sec = SECT[arc];
       if (!sec || !sec.count) return;
-      /* 该弧段在每一圈上分到几个位置：整圈容量 × 弧段占比。
-         ⚠ 至少 1 —— 否则小弧段在 0.55 环上算成 0，人就永远排不上。 */
+      /* 单篇章筛选时只围一圈/宽松双圈，视觉更大更好点 */
+      var isSingle = arcs.length === 1;
+      var rBase = isSingle ? (sec.count <= 10 ? 250 : 225) : R0;
+      var rGap = isSingle ? 155 : RSTEP;
       var frac = sec.span / 360;
-      var cap0 = Math.max(1, Math.floor(ringCap(R0) * frac));
-      var cap1 = Math.max(1, Math.floor(ringCap(R0 + RSTEP) * frac));
+      var cap0 = isSingle
+        ? Math.min(sec.count, Math.max(1, ringCap(rBase)))
+        : Math.max(1, Math.floor(ringCap(rBase) * frac));
+      var cap1 = isSingle
+        ? Math.max(1, ringCap(rBase + rGap))
+        : Math.max(1, Math.floor(ringCap(rBase + rGap) * frac));
       /* 名单按家族排序：同一家人角度相邻，但每人占自己的位置（不再逐行挤压）
          ⚠ 用 visNodes() 而不是 NODES：纯爱模式要把苦主整段剔掉，
            否则那段圆周白白空出一块（arcSectors 的 count 也是按可见节点算的）。 */
@@ -518,16 +538,16 @@ if(!(isBlankZero&&!startDone)){
            相邻弧段在边界上因此错开半格，不会撞在同一点。 */
         t = slotTotal <= 1 ? 0.5 : (slot + 0.5) / slotTotal;
         deg = sec.from + sec.span * t;
-        byArc[arc][node.id] = polarToXY(deg, R0 + ring * RSTEP);
+        byArc[arc][node.id] = polarToXY(deg, rBase + ring * rGap);
       }
     });
 
     /* ★ 落盘规则：裸 id 给「arc 字段里的第一篇」，其余篇章一律带 '#篇章' */
     NODES.forEach(function (node) {
       if (node.id === 'user') return;
-      var primary = String(node.arc || '').split(',')[0];
+      var primary = ARC_FILTER || String(node.arc || '').split(',')[0];
       var copies = [];
-      ARC_ORDER.forEach(function (a) {
+      arcs.forEach(function (a) {
         if (byArc[a] && byArc[a][node.id]) copies.push({ arc: a, at: byArc[a][node.id] });
       });
       if (!copies.length) return;
@@ -559,20 +579,24 @@ if(!(isBlankZero&&!startDone)){
       '.th-relnet-mask{position:absolute;inset:0;z-index:2147483200;background:rgba(7,6,10,.88);display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box;overflow:hidden;}',
       '.th-relnet-mask.is-fixed{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;}',
       /* 宽高一律 100%：跟着 mask 走，mask 跟着壳走 ⇒ 三层同一个基准，不可能越界。 */
-      '.th-relnet-box{width:100%;max-width:1180px;height:100%;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(160deg,#191620,#100e15);border:1px solid rgba(217,187,122,.45);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.6);color:#e8dfd1;font-family:inherit;overflow:hidden;box-sizing:border-box;}',
-      '.th-relnet-head{display:flex;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid rgba(217,187,122,.22);}',
-      '.th-relnet-head b{color:#e6c884;font-size:15px;letter-spacing:.5px;}',
-      '.th-relnet-head span{color:#8f867a;font-size:11px;flex:1;}',
-      '.th-relnet-x{border:1px solid rgba(217,187,122,.35);background:transparent;color:#e8dfd1;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:15px;}',
+      '.th-relnet-box{container-type:inline-size;width:100%;max-width:1360px;height:100%;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(160deg,#191620,#100e15);border:1px solid rgba(217,187,122,.45);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.6);color:#e8dfd1;font-family:inherit;overflow:hidden;box-sizing:border-box;}',
+      '.th-relnet-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:9px 13px;border-bottom:1px solid rgba(217,187,122,.22);}',
+      '.th-relnet-head b{color:#e6c884;font-size:14.5px;letter-spacing:.5px;white-space:nowrap;}',
+      '.th-relnet-head .rn-sub{color:#8f867a;font-size:11px;flex:1 1 160px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+      '.rn-tabs{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;}',
+      '.rn-tab{border:1px solid rgba(217,187,122,.32);background:rgba(255,255,255,.03);color:#cfc3ae;border-radius:999px;font-size:11px;padding:3px 10px;cursor:pointer;font-family:inherit;line-height:1.25;transition:all .16s ease;}',
+      '.rn-tab:hover{border-color:rgba(236,202,126,.72);color:#f6e6c2;}',
+      '.rn-tab.is-on{background:linear-gradient(160deg,rgba(218,176,94,.28),rgba(130,96,38,.36));border-color:#e8c474;color:#fff2cc;font-weight:600;box-shadow:0 0 10px rgba(214,176,102,.22);}',
+      '.th-relnet-x{border:1px solid rgba(217,187,122,.35);background:transparent;color:#e8dfd1;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:15px;flex:0 0 auto;}',
       '.th-relnet-body{display:flex;min-height:0;flex:1 1 auto;}',
-      /* ── 3D 舞台：perspective 造景深，内部 layer 做整体倾斜 ── */
+      /* ── 3D 舞台：固定 1280×920 真实设计像素层，按视口自动等比 scale，彻底告别挤成一团 ── */
       '.th-relnet-canvas{flex:1 1 auto;overflow:hidden;min-width:0;position:relative;',
-      '  background:radial-gradient(ellipse at 50% 12%,rgba(90,70,40,.30),rgba(10,8,14,0) 62%),#0d0b11;}',
-      '.rn-stage{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 46%;overflow:hidden;',
+      '  background:radial-gradient(ellipse at 50% 18%,rgba(90,70,40,.28),rgba(10,8,14,0) 64%),#0d0b11;}',
+      '.rn-stage{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 48%;overflow:hidden;',
       '  cursor:grab;touch-action:none;}',
       '.rn-stage.is-drag{cursor:grabbing;}',
-      '.rn-layer{position:absolute;left:0;top:0;width:100%;height:100%;transform-style:preserve-3d;',
-      '  transform:rotateX(16deg) rotateZ(0deg) scale(1);transition:transform .18s ease-out;}',
+      '.rn-layer{position:absolute;left:50%;top:50%;width:' + STAGE_W + 'px;height:' + STAGE_H + 'px;transform-origin:center center;transform-style:preserve-3d;',
+      '  transform:translate(-50%,-50%) scale(1) rotateX(10deg);transition:transform .16s ease-out;}',
       '.rn-stage.is-drag .rn-layer{transition:none;}',
       /* ── 连线（SVG 铺满舞台，位于球体之下）── */
       '.rn-wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;}',
@@ -597,7 +621,7 @@ if(!(isBlankZero&&!startDone)){
       '.rn-orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;',
       '  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.34),rgba(255,255,255,0) 44%),',
       '  radial-gradient(circle at 70% 82%,rgba(0,0,0,.5),rgba(0,0,0,0) 52%);}',
-      '.rn-orb img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;}',
+      '.rn-orb img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block;}',
       '.rn-orb .rn-ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;',
       '  font-size:20px;font-weight:700;color:#e6c884;letter-spacing:1px;}',
       '.rn-cap{margin-top:4px;font-size:10.5px;color:#cfc3ae;text-shadow:0 1px 3px #000;',
@@ -638,6 +662,15 @@ if(!(isBlankZero&&!startDone)){
       /* 窄屏：侧栏折到下方，头部与底栏都收紧，画布吃掉剩下的全部高度。
          ⚠ 手机竖屏只有 360~430px 宽，原来 284px 固定侧栏 + 97vw 的盒子
            必然把画布挤成一条缝、侧栏顶出屏幕 —— 现在侧栏改成「可滚动的一小段」。 */
+      '@container (max-width:760px){' +
+      '.th-relnet-head{padding:7px 10px;gap:6px;}' +
+      '.th-relnet-head .rn-sub{display:none;}' +
+      '.th-relnet-body{flex-direction:column;}' +
+      '.th-relnet-canvas{flex:1 1 auto;min-height:0;}' +
+      '.th-relnet-side{width:auto;flex:0 0 auto;max-height:40%;border-left:0;border-top:1px solid rgba(217,187,122,.22);padding:8px 11px;}' +
+      '.th-relnet-side.is-idle{display:none;}' +
+      '.th-relnet-hint{padding:5px 9px;font-size:10px;}' +
+      '}',
       '@media (max-width:820px){' +
       '.th-relnet-mask{padding:4px;}' +
       '.th-relnet-box{border-radius:9px;}' +
@@ -711,7 +744,7 @@ if(!(isBlankZero&&!startDone)){
      ⇒ 记住生成时是哪个模式，模式一变就整份重算。 */
   var DRAG_POS_MODE = null;
   function basePos() {
-    var _nowMode = relNiu() ? 'niu' : 'jun';
+    var _nowMode = (relNiu() ? 'niu' : 'jun') + '|' + (ARC_FILTER || 'all');
     if (DRAG_POS && DRAG_POS_MODE !== _nowMode) { DRAG_POS = null; }
     if (!DRAG_POS) {
       DRAG_POS_MODE = _nowMode;
@@ -753,17 +786,88 @@ if(!(isBlankZero&&!startDone)){
      ⚠ 必须有三级兜底：thStandingUrl 不存在（单独切片跑测试时就是这样）/ 抛异常 /
        返回空串时，退回 CHAR_STANDINGS，再退回 NEW_ART_STANDINGS。
        少了兜底 ⇒ 整个关系网一个头像都没有（就是「退回首字」那种退化）。 */
+  var RELNET_FALLBACK_AVATARS = {"春日大平":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/haruhi_daihei.webp","春日久美子":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/3ceaa9d4f69663cb5e77566e.webp","春日静奈":"https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E6%98%A5%E6%97%A5%E9%9D%99%E5%A5%88.webp","春日葵":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/0f97800d3f01a803d68d9ec6.webp","山上和也":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yamagami_kazuya.webp","山上椿芽":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/a45466f646e696c033ba02fc.webp","山上左寻":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yamagami_sahiro.webp","西村诚":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/nishimura_makoto.webp","西村百花":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/611be257a065126045202b42.webp","西村太郎":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/nishimura_taro.webp","吉川宏":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yoshikawa_hiroshi.webp","吉川美穗":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/108baf2f2f4517679dc9d133.webp","吉川大田":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yoshikawa_daita.webp","香本千玲":"https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E9%A6%99%E6%9C%AC%E5%8D%83%E7%8E%B2.webp","香本悠":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/komoto_yu.webp","白坂结奈":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/4283367ebb88087ce5c0b87e.webp","智本大和":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/tomomoto_yamato.webp","神谷奈绪":"https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E7%A5%9E%E8%B0%B7%E5%A5%88%E7%BB%AA.webp","桃崎千鹤":"https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E6%A1%83%E5%B4%8E%E5%8D%83%E9%B9%A4.webp","水野千晴":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/fdce7aa0f48eee730102c82e.webp","藤宫紫苑":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/d12107fe21323d7cf9842578.webp","神谷健太":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/kamiya_kenta.webp","早川慎二":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/hayakawa_shinji.webp","白石恭介":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/shiraishi_kyosuke.webp","冈坂日川":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/okasaka_nikawa.webp","冈坂太郎":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp","神代凛音":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/b896176504116a8e5aab9243.webp","月读澪":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/19973850c73192d1123b27ba.webp","斋宫若叶":"https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E6%96%8B%E5%AE%AB%E8%8B%A5%E5%8F%B6.webp","白蔵主":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/6c127bcb9ae79ca8c921d1b4.webp","御神木之灵":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/2ec9218a812431c6772facec.webp","朝仓茜野":"https://cesareborgia576-cloud.github.io/haruharu-akane/akane__%E7%AB%8B%E7%BB%98_01.png","中村拓真":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/nakamura_takuma.webp"};
+
+  function normalizeRelnetUrl(u) {
+    var s = String(u || '').trim();
+    if (!s) return '';
+    s = s.replace(
+      /^https?:\/\/(?:cdn|fastly|gcore|testingcf)\.jsdelivr\.net\/gh\/cesareborgia576-cloud\/([^/@]+)(?:@[^/]+)?\/(.+)$/i,
+      'https://cesareborgia576-cloud.github.io/$1/$2'
+    );
+    s = s.replace(
+      /^https?:\/\/raw\.githubusercontent\.com\/cesareborgia576-cloud\/([^/]+)\/[^/]+\/(.+)$/i,
+      'https://cesareborgia576-cloud.github.io/$1/$2'
+    );
+    return s;
+  }
+
+  function relnetScopes() {
+    var scopes = [];
+    try { if (typeof HOST !== 'undefined' && HOST) scopes.push(HOST); } catch (e0) {}
+    try { scopes.push(window); } catch (e1) {}
+    try { if (window.parent && window.parent !== window) scopes.push(window.parent); } catch (e2) {}
+    try { if (window.top && window.top !== window) scopes.push(window.top); } catch (e3) {}
+    try {
+      var d = (typeof RDOC === 'function') ? RDOC() : ((typeof getDoc === 'function') ? getDoc() : document);
+      var ifr = d ? d.querySelectorAll('iframe') : [];
+      for (var j = 0; j < ifr.length; j++) {
+        try {
+          var w = ifr[j].contentWindow;
+          if (w && scopes.indexOf(w) < 0) scopes.push(w);
+        } catch (e4) {}
+      }
+    } catch (e5) {}
+    return scopes;
+  }
+
+  function standingResolver() {
+    var scopes = relnetScopes();
+    for (var i = 0; i < scopes.length; i++) {
+      try {
+        if (scopes[i] && typeof scopes[i].__thStandingUrl === 'function') return scopes[i].__thStandingUrl;
+      } catch (e4) {}
+    }
+    try { if (typeof thStandingUrl === 'function') return thStandingUrl; } catch (e7) {}
+    return null;
+  }
+
+  function clothesResolver() {
+    var scopes = relnetScopes();
+    for (var i = 0; i < scopes.length; i++) {
+      try {
+        if (scopes[i] && typeof scopes[i].__SPR_CLOTHES_LIST === 'function') return scopes[i].__SPR_CLOTHES_LIST;
+      } catch (e4) {}
+    }
+    return null;
+  }
+
   function avatarOf(id, name) {
     if (id === 'user') return '';
-    var u = '';
-    try { if (typeof thStandingUrl === 'function') u = String(thStandingUrl(name) || ''); } catch (e0) { u = ''; }
-    if (u) return u;
-    try { if (typeof CHAR_STANDINGS === 'object' && CHAR_STANDINGS && CHAR_STANDINGS[name]) return String(CHAR_STANDINGS[name]); } catch (e1) {}
-    try { if (typeof NEW_ART_STANDINGS === 'object' && NEW_ART_STANDINGS && NEW_ART_STANDINGS[name]) return String(NEW_ART_STANDINGS[name]); } catch (e2) {}
+    var fn = standingResolver();
+    if (fn) {
+      try {
+        var u = normalizeRelnetUrl(fn(name));
+        if (u) return u;
+      } catch (e0) {}
+    }
+    var cfn = clothesResolver();
+    if (cfn) {
+      try {
+        var arr = cfn(name);
+        if (arr && arr.length) {
+          var uC = normalizeRelnetUrl(arr[0]);
+          if (uC) return uC;
+        }
+      } catch (eC) {}
+    }
+    try { if (typeof CHAR_STANDINGS === 'object' && CHAR_STANDINGS && CHAR_STANDINGS[name]) return normalizeRelnetUrl(CHAR_STANDINGS[name]); } catch (e1) {}
+    try { if (typeof NEW_ART_STANDINGS === 'object' && NEW_ART_STANDINGS && NEW_ART_STANDINGS[name]) return normalizeRelnetUrl(NEW_ART_STANDINGS[name]); } catch (e2) {}
     try {
       var pool = (typeof CHAR_STANDINGS_MULTI === 'object' && CHAR_STANDINGS_MULTI) ? CHAR_STANDINGS_MULTI[name] : null;
-      if (pool && pool.length) return String(pool[0]);
+      if (pool && pool.length) return normalizeRelnetUrl(pool[0]);
     } catch (e3) {}
+    if (RELNET_FALLBACK_AVATARS[name]) return RELNET_FALLBACK_AVATARS[name];
     return '';
   }
 
@@ -776,16 +880,20 @@ if(!(isBlankZero&&!startDone)){
     /* 篇章铭牌：放在各自弧段的**中段外侧**，别压在球上。
        半径比最外圈再远一点；铭牌跟着弧段走，所以「哪一片是谁」一眼就看得出。 */
     var _SECT = arcSectors();
-    ARC_ORDER.forEach(function (arc) {
+    var _arcs = activeArcs();
+    _arcs.forEach(function (arc) {
       var sec = _SECT[arc];
       if (!sec || !sec.count) return;
+      var isSingle = _arcs.length === 1;
+      var rBase = isSingle ? (sec.count <= 10 ? 250 : 225) : R0;
+      var rGap = isSingle ? 155 : RSTEP;
       var midDeg = sec.from + sec.span / 2;
       var frac = sec.span / 360;
-      var cap0 = Math.max(1, Math.floor(ringCap(R0) * frac));
-      var cap1 = Math.max(1, Math.floor(ringCap(R0 + RSTEP) * frac));
+      var cap0 = isSingle ? Math.min(sec.count, Math.max(1, ringCap(rBase))) : Math.max(1, Math.floor(ringCap(rBase) * frac));
+      var cap1 = isSingle ? Math.max(1, ringCap(rBase + rGap)) : Math.max(1, Math.floor(ringCap(rBase + rGap) * frac));
       var need = Math.max(0, sec.count - cap0);
       var rings = 1 + (need > 0 ? Math.ceil(need / cap1) : 0);
-      var zAt = polarToXY(midDeg, R0 + (rings - 1) * RSTEP + 62);
+      var zAt = isSingle ? { x: CX, y: 44 } : polarToXY(midDeg, rBase + (rings - 1) * rGap + 68);
       h.push('<div class="rn-zone" style="left:' + pxX(zAt.x) + '%;top:' + pxY(zAt.y) + '%">'
         + esc(arcCN(arc)) + '</div>');
     });
@@ -845,10 +953,14 @@ if(!(isBlankZero&&!startDone)){
         + ' style="left:' + pxX(pos[key].x) + '%;top:' + pxY(pos[key].y) + '%">');
       h.push('<div class="rn-orb">');
       if (url) {
-        h.push('<img src="' + esc(url) + '" alt="' + esc(n.name) + '" draggable="false"'
-          + ' onerror="(function(t){t.style.display=\'none\';var p=t.parentNode;'
-          /* ★ 用 p.ownerDocument 而不是裸 document：这段字符串最终插进 RDOC()（顶层）里，
-             但写在源码里的裸 document 谁读都得猜一次是哪个窗口 —— 明确写出来。 */
+        h.push('<img src="' + esc(url) + '" alt="' + esc(n.name) + '" draggable="false" referrerpolicy="no-referrer"'
+          + ' onerror="(function(t){try{var st=parseInt(t.getAttribute(\'data-rn-try\')||\'0\',10);'
+          + 'var u0=t.getAttribute(\'data-rn-u0\')||t.getAttribute(\'src\')||\'\';if(!t.getAttribute(\'data-rn-u0\'))t.setAttribute(\'data-rn-u0\',u0);'
+          + 'var m=u0.match(/^https:\/\/cesareborgia576-cloud\.github\.io\/([^\/]+)\/(.+)$/i);'
+          + 'if(m&&st===0){t.setAttribute(\'data-rn-try\',\'1\');t.src=\'https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/\'+m[1]+\'/main/\'+m[2];return;}'
+          + 'if(m&&st===1){t.setAttribute(\'data-rn-try\',\'2\');t.src=\'https://raw.githubusercontent.com/cesareborgia576-cloud/\'+m[1]+\'/main/\'+m[2];return;}'
+          + '}catch(eR){}'
+          + 't.style.display=\'none\';var p=t.parentNode;'
           + 'var d=p.querySelector(\'.rn-ini\');if(!d){d=p.ownerDocument.createElement(\'div\');d.className=\'rn-ini\';'
           + 'd.textContent=\'' + esc(id === 'user' ? '你' : String(n.name).slice(0, 1)).replace(/'/g, "\\'") + '\';p.appendChild(d);}})(this)">');
       } else {
@@ -918,13 +1030,15 @@ if(!(isBlankZero&&!startDone)){
         var sx = ev.clientX, sy = ev.clientY, ox = cur.x, oy = cur.y, moved = false;
         try { el.setPointerCapture(ev.pointerId); } catch (eC) {}
         function onMove(e2) {
-          var dx = (e2.clientX - sx) / r.width * STAGE_W;
-          var dy = (e2.clientY - sy) / r.height * STAGE_H;
-          if (!moved && Math.abs(dx) + Math.abs(dy) < 3) return;   /* 手抖不算拖 */
+          var zNow = Math.max(0.25, zoom);
+          var kTilt = 1 / Math.max(0.45, Math.cos(tilt * Math.PI / 180));
+          var dx = (e2.clientX - sx) / zNow;
+          var dy = (e2.clientY - sy) * kTilt / zNow;
+          if (!moved && Math.abs(e2.clientX - sx) + Math.abs(e2.clientY - sy) < 4) return;   /* 手抖不算拖 */
           moved = true;
           pos[key] = {
-            x: Math.max(16, Math.min(STAGE_W - 16, ox + dx)),
-            y: Math.max(16, Math.min(STAGE_H - 16, oy + dy))
+            x: Math.max(36, Math.min(STAGE_W - 36, ox + dx)),
+            y: Math.max(36, Math.min(STAGE_H - 36, oy + dy))
           };
           el.style.left = pxX(pos[key].x) + '%';
           el.style.top = pxY(pos[key].y) + '%';
@@ -943,25 +1057,64 @@ if(!(isBlankZero&&!startDone)){
       });
     });
 
-    /* 舞台级：空白处拖动 = 平移；滚轮 = 缩放。两者都只改 .rn-layer 的 transform。 */
-    var panX = 0, panY = 0, zoom = 1, tilt = 16;
+    /* 计算适配容器的最佳缩放：让 1280×920 宽敞星图完整落进画布，球径/间距严格等比缩放绝不重叠！ */
+    function computeFit() {
+      try {
+        var sr = stage.getBoundingClientRect();
+        if (!sr || sr.width < 40 || sr.height < 40) return 0.72;
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, cnt = 0;
+        Object.keys(pos).forEach(function (k) {
+          var id0 = k.split('#')[0];
+          var nd0 = findNode(id0);
+          if (!nd0 || !nodeVisible(nd0)) return;
+          if (sel && id0 !== sel && id0 !== 'user') return;
+          var pt = pos[k];
+          if (!pt) return;
+          if (pt.x < minX) minX = pt.x;
+          if (pt.x > maxX) maxX = pt.x;
+          if (pt.y < minY) minY = pt.y;
+          if (pt.y > maxY) maxY = pt.y;
+          cnt++;
+        });
+        var spanW = STAGE_W, spanH = STAGE_H;
+        if (cnt > 0 && isFinite(minX)) {
+          /* 节点实际半径 + 名字行 + 篇章铭牌安全余量 */
+          var padX = sel ? 180 : (ARC_FILTER ? 150 : 190);
+          var padY = sel ? 160 : (ARC_FILTER ? 150 : 175);
+          spanW = Math.max(420, (maxX - minX) + padX);
+          spanH = Math.max(320, (maxY - minY) + padY);
+        }
+        var f = Math.min(sr.width / spanW, sr.height / spanH) * 0.94;
+        return Math.max(0.22, Math.min(1.45, Math.round(f * 1000) / 1000));
+      } catch (eF) { return 0.72; }
+    }
+
+    var panX = 0, panY = 0, baseFit = computeFit(), zoom = baseFit, tilt = 10;
     function applyTf() {
-      layer.style.transform = 'rotateX(' + tilt + 'deg) translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
+      layer.style.transform =
+        'translate(-50%,-50%) translate(' + Math.round(panX) + 'px,' + Math.round(panY) + 'px) scale(' + zoom + ') rotateX(' + tilt + 'deg)';
     }
     applyTf();
+    try {
+      setTimeout(function () {
+        var f2 = computeFit();
+        if (Math.abs(f2 - baseFit) > 0.02 && panX === 0 && panY === 0 && Math.abs(zoom - baseFit) < 0.02) {
+          baseFit = f2; zoom = f2; applyTf();
+        }
+      }, 60);
+    } catch (eT0) {}
+
     var dragging = false, dsx = 0, dsy = 0, dpx = 0, dpy = 0;
     stage.addEventListener('pointerdown', function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest('[data-rn]')) return;  /* 球自己处理 */
+      if (ev.target && ev.target.closest && ev.target.closest('[data-rn]')) return;
       dragging = true; dsx = ev.clientX; dsy = ev.clientY; dpx = panX; dpy = panY;
       stage.classList.add('is-drag');
       try { stage.setPointerCapture(ev.pointerId); } catch (eC) {}
     });
     stage.addEventListener('pointermove', function (ev) {
       if (!dragging) return;
-      /* 倾斜状态下竖直拖动会被 cos 压缩，用 1/cos 补回来，手感才跟手 */
-      var k = 1 / Math.max(0.35, Math.cos(tilt * Math.PI / 180));
       panX = dpx + (ev.clientX - dsx);
-      panY = dpy + (ev.clientY - dsy) * k;
+      panY = dpy + (ev.clientY - dsy);
       applyTf();
     });
     function endPan(ev) {
@@ -974,12 +1127,27 @@ if(!(isBlankZero&&!startDone)){
     stage.addEventListener('pointercancel', endPan);
     stage.addEventListener('wheel', function (ev) {
       ev.preventDefault();
-      var step = (ev.deltaY > 0 ? -1 : 1) * 0.09;
-      zoom = Math.max(0.55, Math.min(2.1, zoom + step));
+      var mul = ev.deltaY > 0 ? 0.88 : 1.14;
+      zoom = Math.max(0.28, Math.min(2.6, Math.round(zoom * mul * 1000) / 1000));
       applyTf();
     }, { passive: false });
 
-    return { sync: sync, applyTf: applyTf };
+    return {
+      sync: sync,
+      applyTf: applyTf,
+      zoomBy: function (mul) {
+        zoom = Math.max(0.28, Math.min(2.6, Math.round(zoom * mul * 1000) / 1000));
+        applyTf();
+      },
+      resetView: function () {
+        panX = 0; panY = 0; baseFit = computeFit(); zoom = baseFit; applyTf();
+      },
+      toggleTilt: function () {
+        tilt = tilt === 0 ? 10 : 0;
+        applyTf();
+        return tilt === 0;
+      }
+    };
   }
 
 
@@ -1069,16 +1237,27 @@ if(!(isBlankZero&&!startDone)){
     var mask = _rd.createElement('div');
     mask.id = 'th-relnet-mask';
     mask.className = 'th-relnet-mask';
+    ARC_FILTER = '';
     mask.innerHTML = '<div class="th-relnet-box" role="dialog" aria-label="人物关系网">' +
       '<div class="th-relnet-head"><b>🕸 人物关系网</b>' +
-      '<span>三篇章连通 · 点头像球只看他一个 · 再点一下退回总图 · 可拖 · 滚轮缩放</span>' +
+      '<div class="rn-tabs" role="tablist">' +
+        '<button type="button" class="rn-tab is-on" data-rnarc="">全部</button>' +
+        '<button type="button" class="rn-tab" data-rnarc="村">夏越村</button>' +
+        '<button type="button" class="rn-tab" data-rnarc="公寓">幸福公寓</button>' +
+        '<button type="button" class="rn-tab" data-rnarc="神社">神社</button>' +
+      '</div>' +
+      '<span class="rn-sub">点头像球看详情 · 再点退回 · 滚轮/按钮缩放 · 切换篇章可放大聚焦</span>' +
       '<button type="button" class="th-relnet-x" title="关闭">✕</button></div>' +
       '<div class="th-relnet-body"><div class="th-relnet-canvas" id="th-relnet-canvas">' +
       '<div class="rn-stage" id="th-relnet-stage"></div></div>' +
-      '<div class="th-relnet-side" id="th-relnet-side"></div></div>' +
-      '<div class="th-relnet-hint"><b>拖头像球可移动</b>·<b>拖空白处平移</b>·<b>滚轮缩放</b>' +
-      '<span class="rn-acts"><button type="button" class="rn-act" data-rnact="reset">复位</button>' +
-      '<button type="button" class="rn-act" data-rnact="flat">摆平</button></span></div></div>';
+      '<div class="th-relnet-side is-idle" id="th-relnet-side"></div></div>' +
+      '<div class="th-relnet-hint"><b>拖球移动</b>·<b>拖空白平移</b>·<b>滚轮缩放</b>' +
+      '<span class="rn-acts">' +
+        '<button type="button" class="rn-act" data-rnact="zout" title="缩小">－</button>' +
+        '<button type="button" class="rn-act" data-rnact="zin" title="放大">＋</button>' +
+        '<button type="button" class="rn-act" data-rnact="reset">复位</button>' +
+        '<button type="button" class="rn-act" data-rnact="flat">摆平</button>' +
+      '</span></div></div>';
     /* ⛔ 挂载点 = **游戏壳**，不是 body。
        作者的硬要求：「只在游戏界面内显示」。挂 body 时它铺的是浏览器视口，
        手机端比壳宽一圈 ⇒ 球和侧栏超出屏幕；全屏弹窗时还会被容器压住。
@@ -1121,31 +1300,37 @@ if(!(isBlankZero&&!startDone)){
     function paint(id) {
       cur = id;
       side.innerHTML = sideFor(id);
-      /* 换选中的人：只重建场景（结构变了），但保留已拖动过的位置 */
+      try { side.classList.toggle('is-idle', !id); } catch (eId) {}
       scene = mountScene(stage, id, pick);
     }
-    /* ★★ 点球 = 选中；再点同一个人 = 退回总图。
-       作者原话：「选择了某人之后其他人会消失……然后再点击一下这个人就退出到总图」。
-       这个判断放在**外面**：mountScene 只负责把 id 传回来，
-       它不该知道「同一个 id 算不算取消」这种业务规则。 */
     function pick(id) {
       paint(id && id === cur ? '' : id);
     }
+    /* 顶部篇章筛选胶囊：全部 / 夏越村 / 幸福公寓 / 神社 */
+    Array.prototype.forEach.call(mask.querySelectorAll('[data-rnarc]'), function (tb) {
+      tb.onclick = function (e) {
+        e.stopPropagation();
+        ARC_FILTER = tb.getAttribute('data-rnarc') || '';
+        Array.prototype.forEach.call(mask.querySelectorAll('[data-rnarc]'), function (x) {
+          x.classList.toggle('is-on', x === tb);
+        });
+        paint('');
+      };
+    });
     paint(focus);
-    /* 底栏按钮：复位 = 位置回默认；摆平 = 切 3D 倾角（0° 与 16° 之间） */
+    /* 底栏按钮：缩放＋/－、复位、摆平 */
     Array.prototype.forEach.call(mask.querySelectorAll('[data-rnact]'), function (b) {
       b.onclick = function (e) {
         e.stopPropagation();
         var act = b.getAttribute('data-rnact');
-        if (act === 'reset') { resetPos(); paint(cur); }
+        if (act === 'zin') { if (scene && scene.zoomBy) scene.zoomBy(1.22); }
+        else if (act === 'zout') { if (scene && scene.zoomBy) scene.zoomBy(0.82); }
+        else if (act === 'reset') { resetPos(); paint(cur); }
         else if (act === 'flat') {
           try {
-            var layer = stage.querySelector('.rn-layer');
-            if (layer) {
-              var tf = String(layer.style.transform || '');
-              var isFlat = /rotateX\(0deg\)/.test(tf);
-              layer.style.transform = isFlat ? 'rotateX(16deg)' : 'rotateX(0deg)';
-              b.textContent = isFlat ? '摆平' : '斜看';
+            if (scene && scene.toggleTilt) {
+              var flatNow = scene.toggleTilt();
+              b.textContent = flatNow ? '斜看' : '摆平';
             }
           } catch (eF) {}
         }

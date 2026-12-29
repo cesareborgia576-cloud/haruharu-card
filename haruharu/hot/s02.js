@@ -18,7 +18,7 @@
   if(H.__kxqMountModule)H.__kxqMountModule(m)
 })(2,"summer",function(kxqLife){
 const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=254;window.__SPR_CARD_VER="v2.46";window.__SPR_CARD_LABEL__="v2.46（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=255;window.__SPR_CARD_VER="v2.50";window.__SPR_CARD_LABEL__="v2.50（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = false;
  
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -381,6 +381,17 @@ function summerThumb(k){
 
 
 
+const aptOutings={"游乐场":["游乐场-入口广场","游乐场-旋转木马","游乐场-过山车","游乐场-摩天轮","游乐场-鬼屋","游乐场-小吃街","游乐场-湖畔长椅","游乐场-公共厕所"],"银座":["银座-四丁目路口","银座-百货橱窗","银座-屋顶花园","银座-夜景步道"],"餐厅":["餐厅-店门口","餐厅-用餐大厅","餐厅-窗边卡座","餐厅-独立包间"],"大超市":["大超市-入口","大超市-生鲜区","大超市-零食货架","大超市-收银区"],"游泳馆":["游泳馆-接待大厅","游泳馆-室内泳池","游泳馆-观众看台","游泳馆-更衣室"],"商业街":["商业街-街口","商业街-拱廊","商业街-书店","商业街-游戏厅"],"女装店":["女装店-店内","女装店-更衣间"]};
+const aptImages={"游乐场-入口广场":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/9f7f8710e05784d09734fe93.webp","游乐场-旋转木马":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/e419b74c38a19d92d7ca670b.webp","游乐场-过山车":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/16e036972d629516117ed280.webp","游乐场-摩天轮":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/2e9571245da70202b33355c1.webp","游乐场-鬼屋":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/2e55eccd8bc8bea6154ecdcf.webp","游乐场-小吃街":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/fb8d6a1302b028ea63428c24.webp","游乐场-湖畔长椅":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/c20b90c1d4865d95da534422.webp","游乐场-公共厕所":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/a054374b90fb73463cf9e402.webp","银座-四丁目路口":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/c14ff6d1ed9062f84b48cc97.webp","银座-百货橱窗":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/3698726bd7df839da500cc10.webp","银座-屋顶花园":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/b5a5968e1f27a15cb1d743b2.webp","银座-夜景步道":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/befa0f10896920362ab11d55.webp","餐厅-店门口":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/9bfd889fa7ffc1c4ac1eb662.webp","餐厅-用餐大厅":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/08978f7f5f39fe07cb3ee529.webp","餐厅-窗边卡座":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/145813fcc1c6e432cb334450.webp","餐厅-独立包间":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/0b7c232963376667c1c95f90.webp","大超市-入口":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/b3c0ada669f7f649900d2b92.webp","大超市-生鲜区":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/4576fc7b40715d3a792900da.webp","大超市-零食货架":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/35476fe94bae543f97ebbded.webp","大超市-收银区":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/9ccabd29de3a3eb688e5559f.webp","游泳馆-接待大厅":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/34b09ae4d8d5c68121e39601.webp","游泳馆-室内泳池":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/1ea26292592937f1ff6c1433.webp","游泳馆-观众看台":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/7a142b72b79a286ce5f17637.webp","游泳馆-更衣室":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/b2669906d8f97c68a6a4aaac.webp","商业街-街口":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/51f45cc4ca971e85bb8c1d11.webp","商业街-拱廊":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/dfddee4b5f1e79f0747b73dc.webp","商业街-书店":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/ed00c8a8fce8488e15382917.webp","商业街-游戏厅":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/51365f0ab45c735becbdeaaf.webp","女装店-店内":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/2a7d06e55848dada62e9c8af.webp","女装店-更衣间":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/apartment-outings/ec796883700063eb8c734131.webp"};
+function aptOutingKey(v){
+ if(!aptImages)return '';
+ let s=String(v??'').trim().replace(/[\s　]/g,'').replace(/[·・－—]/g,'-');
+ if(/^女装店(?:的|-)?(?:试衣间|试衣室|更衣间|更衣室)$/.test(s))return '女装店-更衣间';
+ if(/^女装店(?:的|-)?(?:卖场|店内|店里)$/.test(s))return '女装店-店内';
+ if(Object.hasOwn(aptImages,s))return s;
+ if(Object.hasOwn(aptOutings,s))return aptOutings[s][0];
+ return '';
+}
 var SCENE_IMGS = {
   
 
@@ -861,6 +872,8 @@ if(kxqGame)return summerBg(name);
 }
 try { window.__KXQ_SCENE_URL_OF = kxqSceneUrl; } catch (eSceneUrlExp) {}
 function getSceneBgUrl(sceneName) {
+  const go=aptOutingKey(sceneName);if(go && !kxqGame && !thSceneIsSummer())return aptImages[go];
+
   var name = String(sceneName || '').trim();
   if (!name) return '';
   if (name === '自定义开局') return 'https://cesareborgia576-cloud.github.io/character-images/haru-v3/8bf74eca18f7bc74c02f9666.webp';
@@ -1431,11 +1444,11 @@ var MAP_TOPOLOGY = {
   '201室-阳台': [{ label: '前往: 客厅', target: '201室-客厅' }],
   '405室-玄关': [
     { label: '🚪 进屋: 客厅', target: '405室-客厅' },
-    { label: '前往: 出门(405室（空房） · 门外)', target: '公寓4楼走廊-405号门' }
+    { label: '前往: 出门(朝仓茜野家 · 门外)', target: '公寓4楼走廊-405号门' }
   ],
   '405室-门口': [
     { label: '🚪 进屋: 客厅', target: '405室-客厅' },
-    { label: '前往: 出门(405室（空房） · 门外)', target: '公寓4楼走廊-405号门' }
+    { label: '前往: 出门(朝仓茜野家 · 门外)', target: '公寓4楼走廊-405号门' }
   ],
   '405室-客厅': [
     { label: '前往: 厨房', target: '405室-厨房' },
@@ -2688,6 +2701,8 @@ function thMapEmoji(name) {
 }
 
 function thMapAreaOf(name) {
+  if(aptOutingKey(name)&&!kxqGame && !thSceneIsSummer())return '公寓';
+
   var p = thMapXY(name);
   if (!p) return '夏日乡间';
   for (var i = 0; i < TH_MAP_AREAS.length; i++) {
@@ -3310,7 +3325,7 @@ function thMapHere() {
   /* ★ 22:10：人在「303室-客厅」时，地图上要落到「303室」那一格 */
   var _u0 = thMapUnitOf(lab);
   if (_u0 && TH_MAP_GRID[_u0]) return _u0;
-  if (lab && TH_MAP_GRID[lab]) return lab;
+  if (lab && (TH_MAP_GRID[lab]||aptOutingKey(lab))) return lab;
   try {
     var sh = thEl('th-gal-shell-root');   /* ★ v155：跨 document 找 */
     if (sh) sc = sh.getAttribute('data-scene') || '';
@@ -3352,7 +3367,7 @@ var TH_APT_UNIT_NAMES = {
   '203室': '神谷奈绪家',
   '407室': '藤宫紫苑家',
   '201室': '201室（空房）',
-  '405室': '405室（空房）'
+  '405室': '朝仓茜野家'
 };
 var TH_APT_NAME_TO_UNIT = {
   '白坂结奈家': '301室', '结奈家': '301室',
@@ -4065,6 +4080,8 @@ if(kxqGame){var gr=summerData.groups.find(function(g){return g.keys.includes(her
   return h;
 }
 function thNavVenueList(here) {
+  const dest=aptOutingKey(here);if(dest&&!kxqGame && !thSceneIsSummer())return aptOutings[dest.split('-')[0]].slice();
+
 if(kxqGame){var gr=summerData.groups.find(function(g){return g.keys.includes(here)});return gr&&gr.keys.length>1?gr.keys:summerData.groups.map(function(g){return g.keys[0]});}
   var h = String(here || '');
   
@@ -4351,7 +4368,7 @@ if(kxqGame)return summerData.groups;
     if (pk.length) groups.push({ name: p.name, keys: pk, pair: p });
   });
   if (area === '公寓') {
-    var AO = ['白坂结奈家', '桃崎千鹤家', '水野千晴家', '神谷奈绪家', '藤宫紫苑家', '201室（空房）', '405室（空房）', '公寓楼下', '公寓2楼走廊', '公寓3楼走廊', '公寓4楼走廊', '公寓对面公园', '便利店'];
+    var AO = ['白坂结奈家', '桃崎千鹤家', '水野千晴家', '神谷奈绪家', '藤宫紫苑家', '201室（空房）', '朝仓茜野家', '公寓楼下', '公寓2楼走廊', '公寓3楼走廊', '公寓4楼走廊', '公寓对面公园', '便利店'];
     groups.sort(function (x, y) {
       var ix = AO.indexOf(x.name), iy = AO.indexOf(y.name);
       return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy);
@@ -4365,6 +4382,7 @@ if(kxqGame)return summerData.groups;
       return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy);
     });
   }
+  if(area==='公寓' && !kxqGame && !thSceneIsSummer())for(const [name,keys] of Object.entries(aptOutings))groups.push({name,keys:keys.slice()});
   return groups;
 }
 function thSceneCardIsHere(group, here) {
@@ -4388,6 +4406,8 @@ function thSceneCardPpl(group) {
   return n;
 }
 function thSceneCardRoomLabel(area, group, k) {
+  if(area==='公寓'&&aptOutingKey(k))return k.split('-')[1];
+
 if(kxqGame&&summerData.areas[k])return summerData.areas[k].label;
   if (area === '公寓') {
     if (/^公寓\d楼走廊-\d{3}号门$/.test(k)) return '门外';
@@ -4409,6 +4429,8 @@ if(kxqGame&&summerData.areas[k])return summerData.areas[k].label;
 }
 /* 卡片副标题：神社篇里只有「神社主卧·X」算房间，主卧外是檐廊，其余都是地点 */
 function thSceneCardSubLabel(area, k) {
+  if(area==='公寓'&&aptOutingKey(k))return k.split('-')[0];
+
   if (area === '神社' && k === '神社主卧外') return '檐廊';
   return '';
 }
@@ -5492,7 +5514,7 @@ summerEdges.forEach(function(e){
 try { HOST.__thMapOpen = thMapOpen; HOST.__thMapSync = thMapSyncMinimap; HOST.__thMapDoJump = thMapDoJump; HOST.__thMapFitArea = thMapFitArea; } catch (eHost) {}
 /* ★ 2026-12-04：把地图数据导出给状态栏的「地图分页」内嵌渲染（只读副本）。 */
 try {
-  HOST.__thMapSetArea = function (k) { try { TH_MAP_STATE.area = String(k || ''); } catch (e) {} };
+  HOST.__thMapSetArea = function(k){if(kxqGame)return; const next=String(k||'');if(next!==TH_MAP_STATE.area){TH_MAP_STATE.area=next;TH_SCENE_CARD_OPEN='';if(thEl('th-scene-cards'))thSceneCardsRender();}};
   HOST.__thMapEdgesDebug = function () { try { return thMapEdges().map(function (e) { return [e[0], e[1], TH_MAP_GRID[e[0]], TH_MAP_GRID[e[1]]]; }); } catch (e) { return []; } };
   window.__thMapEdgesDebug = HOST.__thMapEdgesDebug;
   window.__thMapSetArea = HOST.__thMapSetArea;
@@ -6393,7 +6415,7 @@ var STYLE = `<style id="th-gal-shell-style">
      ⚠ 别再把这套样式加回来 —— 只要 class 在，任何旧代码路径都能把它渲染出来。 */
 
 
-  /* ★ v38：房里超过两个人时右上角出「多」，点开是小框，能直接换左右立绘 */
+  /* ★ 2026-12-30 暗金主题重构：在场胶囊与多人切换面板 */
   .th-gal-multi-wrap {
     position: absolute !important;
     top: 62px !important;
@@ -6402,116 +6424,144 @@ var STYLE = `<style id="th-gal-shell-style">
     display: none;
     flex-direction: column !important;
     align-items: flex-end !important;
-    gap: 4px !important;
+    gap: 5px !important;
     pointer-events: none !important;
   }
   .th-gal-multi-btn {
     pointer-events: auto !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 3px !important;
-    padding: 2px 8px !important;
+    gap: 5px !important;
+    padding: clamp(2.5px, 0.35cqi, 5px) clamp(10px, 1.3cqi, 16px) !important;
     border-radius: 999px !important;
-    border: 1px solid rgba(255, 255, 255, 0.24) !important;
-    background: rgba(11, 12, 16, 0.66) !important;
-    color: #f0f3f6 !important;
-    font-size: calc(10px * var(--ui-scale, 1)) !important;
-    font-weight: 800 !important;
-    line-height: 1.6 !important;
-    letter-spacing: 0.04em !important;
+    border: 1px solid rgba(214, 176, 102, 0.46) !important;
+    background: linear-gradient(155deg, rgba(28, 22, 13, 0.90), rgba(14, 11, 7, 0.94)) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 238, 196, 0.14) !important;
+    color: #f4e5c6 !important;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Noto Sans SC", serif !important;
+    font-size: clamp(10.5px, 1.3cqi, 15px) !important;
+    font-weight: 600 !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0.06em !important;
     cursor: pointer !important;
-    backdrop-filter: blur(6px) !important;
-    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    transition: border-color .18s ease, background .18s ease, box-shadow .18s ease !important;
   }
-  .th-gal-multi-btn:hover { background: rgba(56, 189, 248, 0.34) !important; }
-  /* ★ v66：只报数（1 到 2 个人）时不给点，免得手快点了没反应 */
+  .th-gal-multi-btn:hover {
+    border-color: rgba(238, 202, 126, 0.82) !important;
+    background: linear-gradient(155deg, rgba(48, 37, 20, 0.94), rgba(22, 17, 10, 0.96)) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.54), 0 0 12px rgba(214, 176, 102, 0.24) !important;
+  }
   .th-gal-multi-wrap.is-count .th-gal-multi-btn { cursor: default !important; }
-  .th-gal-multi-wrap.is-count .th-gal-multi-btn:hover { background: rgba(11, 12, 16, 0.66) !important; }
+  .th-gal-multi-wrap.is-count .th-gal-multi-btn:hover {
+    border-color: rgba(214, 176, 102, 0.56) !important;
+    background: linear-gradient(155deg, rgba(28, 22, 13, 0.90), rgba(14, 11, 7, 0.94)) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 238, 196, 0.14) !important;
+  }
   .th-gal-multi-count {
-    font-size: calc(8.5px * var(--ui-scale, 1)) !important;
-    font-weight: 800 !important;
-    color: #7dd3fc !important;
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif !important;
+    font-size: clamp(10.5px, 1.3cqi, 15px) !important;
+    font-weight: 700 !important;
+    color: #f0cf88 !important;
+    font-variant-numeric: tabular-nums !important;
+    text-shadow: 0 0 8px rgba(226, 184, 87, 0.28) !important;
   }
   .th-gal-multi-panel {
     pointer-events: auto !important;
-    width: 152px !important;
-    max-height: 216px !important;
+    width: 160px !important;
+    max-height: 224px !important;
     overflow-y: auto !important;
-    padding: 6px !important;
-    border-radius: 9px !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    background: rgba(11, 12, 16, 0.88) !important;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5) !important;
-    backdrop-filter: blur(9px) !important;
-    -webkit-backdrop-filter: blur(9px) !important;
+    padding: 7px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(214, 176, 102, 0.42) !important;
+    background: linear-gradient(160deg, rgba(25, 20, 13, 0.95), rgba(12, 9, 6, 0.97)) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 236, 192, 0.14) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
   }
   .th-gal-multi-panel[hidden] { display: none !important; }
   .th-gal-multi-head {
-    font-size: calc(8.5px * var(--ui-scale, 1)) !important;
-    font-weight: 700 !important;
-    color: rgba(240, 243, 246, 0.6) !important;
+    font-family: "Noto Serif SC", "Noto Sans SC", serif !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    color: rgba(222, 204, 172, 0.78) !important;
     text-align: right !important;
-    margin-bottom: 4px !important;
+    margin-bottom: 5px !important;
+    letter-spacing: 0.04em !important;
   }
-  .th-gal-multi-head b { color: #7dd3fc !important; }
+  .th-gal-multi-head b { color: #f0cf88 !important; }
   .th-gal-multi-list {
     display: flex !important;
     flex-wrap: wrap !important;
     justify-content: flex-end !important;
-    gap: 3px !important;
+    gap: 4px !important;
   }
   .th-gal-multi-name {
     display: inline-flex !important;
     align-items: center !important;
-    padding: 2px 7px !important;
+    padding: 2px 8px !important;
     border-radius: 999px !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-    color: #e8edf2 !important;
-    font-size: calc(9.5px * var(--ui-scale, 1)) !important;
-    font-weight: 700 !important;
+    border: 1px solid rgba(214, 176, 102, 0.30) !important;
+    background: rgba(214, 176, 102, 0.08) !important;
+    color: #efe3cb !important;
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
     line-height: 1.55 !important;
     cursor: pointer !important;
+    transition: background .16s ease, border-color .16s ease, color .16s ease !important;
   }
-  .th-gal-multi-name:hover { background: rgba(56, 189, 248, 0.3) !important; }
+  .th-gal-multi-name:hover {
+    background: rgba(214, 176, 102, 0.22) !important;
+    border-color: rgba(235, 198, 120, 0.62) !important;
+    color: #fff4d6 !important;
+  }
   .th-gal-multi-name.is-sel {
-    background: rgba(56, 189, 248, 0.44) !important;
-    border-color: #7dd3fc !important;
-    color: #f8fafc !important;
+    background: linear-gradient(135deg, rgba(214, 170, 82, 0.34), rgba(154, 114, 42, 0.26)) !important;
+    border-color: rgba(242, 206, 128, 0.82) !important;
+    color: #fff5d8 !important;
+    box-shadow: 0 0 8px rgba(214, 176, 102, 0.22) !important;
   }
   .th-gal-multi-tag {
     font-style: normal !important;
-    font-size: calc(7.5px * var(--ui-scale, 1)) !important;
-    font-weight: 800 !important;
-    color: #7dd3fc !important;
-    margin-left: 2px !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    color: #f3d284 !important;
+    margin-left: 3px !important;
   }
   .th-gal-multi-hint {
     display: none;
     margin-top: 5px !important;
-    font-size: calc(8.5px * var(--ui-scale, 1)) !important;
-    color: rgba(240, 243, 246, 0.45) !important;
+    font-size: 9.5px !important;
+    color: rgba(214, 196, 164, 0.56) !important;
     text-align: right !important;
   }
   .th-gal-multi-swap {
     display: flex !important;
-    gap: 3px !important;
-    margin-top: 5px !important;
+    gap: 4px !important;
+    margin-top: 6px !important;
   }
   .th-gal-multi-swap[hidden] { display: none !important; }
   .th-gal-multi-swap button {
     flex: 1 1 0 !important;
     padding: 3px 0 !important;
     border-radius: 6px !important;
-    border: 1px solid rgba(125, 211, 252, 0.45) !important;
-    background: rgba(56, 189, 248, 0.22) !important;
-    color: #e0f2fe !important;
-    font-size: calc(9.5px * var(--ui-scale, 1)) !important;
-    font-weight: 800 !important;
+    border: 1px solid rgba(214, 176, 102, 0.44) !important;
+    background: linear-gradient(160deg, rgba(58, 44, 22, 0.85), rgba(32, 24, 12, 0.92)) !important;
+    color: #f6e4bc !important;
+    font-family: "Noto Sans SC", "PingFang SC", sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
     line-height: 1.5 !important;
     cursor: pointer !important;
+    transition: background .16s ease, border-color .16s ease !important;
   }
-  .th-gal-multi-swap button:hover { background: rgba(56, 189, 248, 0.46) !important; }
+  .th-gal-multi-swap button:hover {
+    background: linear-gradient(160deg, rgba(84, 63, 30, 0.94), rgba(46, 34, 16, 0.96)) !important;
+    border-color: rgba(242, 206, 128, 0.78) !important;
+    color: #fff6db !important;
+  }
 
   /* ★ v35：场景图左上角的地点标签，宽度随文字自适应 */
   .th-gal-scene-label {
@@ -7878,7 +7928,10 @@ var STYLE = `<style id="th-gal-shell-style">
   /* （已撤掉：把壳抬到图之上会挡住图组框） */
   .th-gal-shell-root.th-gal-cg-on .th-gal-shell-bg-img { visibility: hidden !important; }
   .th-gal-shell-root.th-gal-cg-on .th-gal-shell-single-room-layer { display: none !important; }
-  .th-gal-shell-root.th-gal-cg-on .th-gal-standing-stage { display: none !important; }
+  /* ★ 2026-12-30：出插图时只隐藏中间现场立绘，严禁误杀/遮蔽左下角对话立绘(.th-gal-dlg-char-layer) */
+  .th-gal-shell-root.th-gal-cg-on .th-gal-shell-single-room-layer .th-gal-standing-stage { display: none !important; }
+  .th-gal-shell-root.th-gal-cg-on .th-gal-dlg-char-layer.is-on { display: block !important; z-index: 85 !important; }
+  .th-gal-shell-root.th-gal-cg-on .th-gal-dlg-char-layer.is-on .th-gal-standing-stage { display: flex !important; }
   /* ★ v99：立绘都收了，那个「几个人 / 换左右立绘」的小按钮也一并收掉 */
   .th-gal-shell-root.th-gal-cg-on .th-gal-multi-wrap { display: none !important; }
   .th-gal-shell-root.th-gal-cg-on .th-gal-shell-viewport { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
@@ -10452,6 +10505,8 @@ var STYLE = `<style id="th-gal-shell-style">
   #haru-status-host #th-gal-mapmodal .th-scene-headline b,
   #haru-status-host #th-gal-mapmodal .th-scene-headline span,
   #haru-status-host #th-gal-mapmodal .th-scene-backrow b { color: #111111 !important; }
+  body:not(.haru-skin-white) #haru-status-host #th-gal-mapmodal.th-scene-mode .th-scene-backrow b {color:#f6e7c6 !important;}
+
   #haru-status-host #th-gal-mapmodal .th-scene-card .sub { color: #555555 !important; }
   /* ══════════ 2026-12-07：场景卡 / 地图 暗金浅金主题 ══════════ */
   .th-gal-mapmodal {
@@ -11877,35 +11932,41 @@ var STYLE = `<style id="th-gal-shell-style">
        现在：16px 宽 / 96px 高 / 金色实心 + 深色箭头，hover 再加宽到 24px。 */
   .th-gal-hud-grip {
     position: absolute !important;
-    top: 50% !important; right: 0 !important;
+    right: 0 !important;
+    top: 50% !important;
     transform: translateY(-50%) !important;
-    width: 16px !important; height: 96px !important;
-    z-index: 92 !important;
+    z-index: 88 !important;
+    width: 16px !important;
+    height: 68px !important;
     border-radius: 8px 0 0 8px !important;
-    background: linear-gradient(180deg, rgba(252, 211, 77, 0.96), rgba(196, 146, 44, 0.92)) !important;
-    border: 1px solid rgba(255, 233, 156, 0.85) !important; border-right: none !important;
+    border: 1px solid rgba(214, 176, 102, 0.48) !important;
+    border-right: 0 !important;
+    background: linear-gradient(180deg, rgba(44, 34, 19, 0.92), rgba(20, 15, 9, 0.96)) !important;
+    box-shadow: -3px 0 12px rgba(0, 0, 0, 0.50), inset 1px 0 0 rgba(255, 236, 192, 0.16) !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
     cursor: pointer !important;
-    display: none !important;
-    align-items: center !important; justify-content: center !important;
-    box-shadow: -3px 0 14px rgba(0, 0, 0, 0.55), inset 1px 0 0 rgba(255, 255, 255, 0.3) !important;
-    transition: width .16s ease, background .16s ease, box-shadow .16s ease !important;
+    pointer-events: auto !important;
+    padding: 0 !important;
+    transition: background .18s ease, border-color .18s ease, width .18s ease !important;
   }
   .th-gal-hud-grip.is-on { display: flex !important; }
   .th-gal-hud-grip:hover {
-    width: 24px !important;
-    background: linear-gradient(180deg, rgba(255, 228, 138, 1), rgba(220, 168, 58, 1)) !important;
-    box-shadow: -3px 0 18px rgba(0, 0, 0, 0.6), 0 0 16px rgba(252, 211, 77, 0.5),
-                inset 1px 0 0 rgba(255, 255, 255, 0.4) !important;
+    width: 19px !important;
+    border-color: rgba(242, 206, 128, 0.85) !important;
+    background: linear-gradient(180deg, rgba(72, 54, 26, 0.96), rgba(34, 25, 12, 0.98)) !important;
+    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.60), 0 0 12px rgba(214, 176, 102, 0.28) !important;
   }
-  /* 箭头：指向画面内（左），玩家一眼知道「按这里展开」 */
   .th-gal-hud-grip::before {
-    content: '‹' !important; width: auto !important; height: auto !important;
-    font-size: 20px !important; line-height: 1 !important; font-weight: 700 !important;
-    color: #2a1e06 !important; background: none !important; border-radius: 0 !important;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-    transition: transform .16s ease !important;
+    content: "‹" !important;
+    color: #f0cf88 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    transition: transform .16s ease, color .16s ease !important;
   }
-  .th-gal-hud-grip:hover::before { transform: translateX(-1px) scale(1.1) !important; }
+  .th-gal-hud-grip:hover::before { transform: translateX(-1px) scale(1.1) !important; color: #fff5d6 !important; }
 
   /* 画面左上角的紧凑状态条：顶栏永久隐藏后，这是玩家唯一的常驻信息条
      ★ v150：以前只在折叠时出现（.is-on 由 thHudApply 加），
@@ -11972,103 +12033,158 @@ var STYLE = `<style id="th-gal-shell-style">
   .th-gal-mini-hud .mh-sep { display: none !important; }
   .th-gal-mini-hud .mh-place { display: none !important; }
 
-  /* 功能面板：快捷栏全部按钮搬进这里 */
+  /* ★ 2026-12-30 暗金高定重构：功能面板（暖黑曜石 + 鎏金细边 + 暖金按钮与输入区） */
   .th-gal-hud-panel {
     position: absolute !important;
     top: 0 !important; right: 0 !important;
     z-index: 94 !important;
     transform: translateX(101%) !important;
     transition: transform .2s cubic-bezier(.22,.7,.3,1) !important;
-    width: min(236px, 62vw) !important;   /* ★ v148b：268→236，少挡画面 */
+    width: min(244px, 64vw) !important;
     max-height: 100% !important;
     display: flex !important; flex-direction: column !important;
-    background: linear-gradient(170deg, rgba(20,22,30,.97), rgba(9,10,16,.985)) !important;
-    border-left: 1px solid rgba(252,211,77,.26) !important;
-    box-shadow: -12px 0 40px rgba(0,0,0,.7) !important;
-    backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important;
+    background: linear-gradient(168deg, rgba(24, 19, 13, 0.97) 0%, rgba(12, 9, 6, 0.985) 100%) !important;
+    border-left: 1px solid rgba(214, 176, 102, 0.42) !important;
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.76), inset 1px 0 0 rgba(255, 236, 192, 0.12) !important;
+    backdrop-filter: blur(12px) saturate(1.12) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(1.12) !important;
+    color: #efe3cb !important;
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif !important;
   }
   .th-gal-hud-panel.is-open { transform: translateX(0) !important; }
   .th-gal-hud-panel-head {
     display: flex !important; align-items: center !important; gap: 8px !important;
-    padding: 8px 10px 7px !important; flex: 0 0 auto !important;
-    border-bottom: 1px solid rgba(252,211,77,.18) !important;
+    padding: 9px 11px 8px !important; flex: 0 0 auto !important;
+    background: linear-gradient(180deg, rgba(214, 176, 102, 0.09), transparent) !important;
+    border-bottom: 1px solid rgba(214, 176, 102, 0.24) !important;
   }
   .th-gal-hud-panel-title {
-    font-size: calc(10px * var(--ui-scale,1)) !important; font-weight: 900 !important;
-    color: #fde68a !important; letter-spacing: .5px !important; flex: 1 1 auto !important;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif !important;
+    font-size: 13px !important; font-weight: 600 !important;
+    color: #f3d796 !important; letter-spacing: 0.1em !important; flex: 1 1 auto !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
   }
   .th-gal-hud-x {
-    width: 21px !important; height: 21px !important; flex: 0 0 auto !important;
-    border-radius: 50% !important; border: 1px solid rgba(255,255,255,.2) !important;
-    background: rgba(255,255,255,.07) !important; color: #cbd5e1 !important;
+    width: 22px !important; height: 22px !important; flex: 0 0 auto !important;
+    border-radius: 50% !important; border: 1px solid rgba(214, 176, 102, 0.36) !important;
+    background: rgba(214, 176, 102, 0.08) !important; color: #e8d5ae !important;
     font-size: 12px !important; line-height: 1 !important; cursor: pointer !important;
     display: flex !important; align-items: center !important; justify-content: center !important;
+    transition: background .16s ease, border-color .16s ease, color .16s ease !important;
   }
-  .th-gal-hud-x:hover { background: rgba(248,113,113,.3) !important; color: #fff !important; }
-  /* ★ v148b：截图验出「界面」组被裁在框外（面板底部那两组看不见）。
-     flex:1 1 auto + min-height:0 + overflow-y:auto 三件套，缺一个都滚不起来：
-       · 少了 min-height:0，flex 子项不会缩到内容以下，overflow 永不触发
-       · 少了 flex:1，主体高度由内容决定，直接把面板撑出屏幕
-     再补 overscroll-behavior，滚到底不会把外层画面一起卷走。 */
+  .th-gal-hud-x:hover {
+    background: rgba(214, 176, 102, 0.24) !important;
+    border-color: rgba(242, 206, 128, 0.78) !important;
+    color: #fff6db !important;
+  }
   .th-gal-hud-panel-body {
     flex: 1 1 auto !important; min-height: 0 !important;
     overflow-y: auto !important; overflow-x: hidden !important;
     overscroll-behavior: contain !important;
     -webkit-overflow-scrolling: touch !important;
-    padding: 8px 9px 12px !important;
-    display: flex !important; flex-direction: column !important; gap: 8px !important;
+    padding: 9px 10px 13px !important;
+    display: flex !important; flex-direction: column !important; gap: 9px !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(214, 176, 102, 0.36) transparent !important;
   }
-  .th-gal-hud-grp { display: flex !important; flex-direction: column !important; gap: 4px !important; }
-  /* ★ v150：面板顶部状态条（顶栏永久隐藏后，这里是唯一能看时间/地点/精力的地方） */
+  .th-gal-hud-panel-body::-webkit-scrollbar { width: 4px !important; }
+  .th-gal-hud-panel-body::-webkit-scrollbar-track { background: transparent !important; }
+  .th-gal-hud-panel-body::-webkit-scrollbar-thumb {
+    background: rgba(214, 176, 102, 0.34) !important;
+    border-radius: 999px !important;
+  }
+  .th-gal-hud-panel-body::-webkit-scrollbar-thumb:hover { background: rgba(235, 198, 120, 0.60) !important; }
+  .th-gal-hud-grp { display: flex !important; flex-direction: column !important; gap: 5px !important; }
   .th-gal-hud-stat {
     display: flex !important; align-items: center !important; gap: 6px !important;
     flex-wrap: wrap !important;
-    padding: 4px 6px !important; margin-bottom: 2px !important;
-    border-radius: 5px !important;
-    background: rgba(56, 189, 248, 0.09) !important;
-    border: 1px solid rgba(56, 189, 248, 0.22) !important;
-    font-size: calc(8.5px * var(--ui-scale, 1)) !important;
-    color: rgba(203, 213, 225, .92) !important;
-    font-weight: 700 !important;
+    padding: 5px 7px !important; margin-bottom: 2px !important;
+    border-radius: 6px !important;
+    background: rgba(214, 176, 102, 0.08) !important;
+    border: 1px solid rgba(214, 176, 102, 0.24) !important;
+    font-size: 10.5px !important;
+    color: rgba(236, 224, 200, 0.92) !important;
+    font-weight: 500 !important;
     line-height: 1.5 !important;
   }
   .th-gal-hud-stat .hs-item { white-space: nowrap !important; }
-  .th-gal-hud-stat .hs-item b { color: #fde68a !important; font-variant-numeric: tabular-nums !important; }
+  .th-gal-hud-stat .hs-item b { color: #f0cf88 !important; font-variant-numeric: tabular-nums !important; }
   .th-gal-hud-grp-t {
-    font-size: calc(8px * var(--ui-scale,1)) !important; font-weight: 800 !important;
-    color: rgba(148,163,184,.85) !important; letter-spacing: 1.4px !important;
-    padding-left: 2px !important;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Noto Sans SC", serif !important;
+    font-size: 10.5px !important; font-weight: 600 !important;
+    color: rgba(226, 192, 124, 0.90) !important; letter-spacing: 0.14em !important;
+    padding-left: 7px !important;
+    border-left: 2px solid rgba(214, 176, 102, 0.62) !important;
+    line-height: 1.2 !important;
   }
-  .th-gal-hud-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 4px !important; }
+  .th-gal-hud-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 5px !important; }
+  .th-gal-hud-panel .th-gal-shell-act-btn {
+    background: linear-gradient(160deg, rgba(38, 30, 19, 0.88), rgba(22, 17, 11, 0.94)) !important;
+    border: 1px solid rgba(214, 176, 102, 0.28) !important;
+    border-radius: 7px !important;
+    color: #efe2c8 !important;
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+    font-weight: 500 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.08), 0 1px 3px rgba(0, 0, 0, 0.36) !important;
+    transition: background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease !important;
+  }
+  .th-gal-hud-panel .th-gal-shell-act-btn:hover {
+    background: linear-gradient(160deg, rgba(64, 49, 26, 0.95), rgba(36, 27, 14, 0.97)) !important;
+    border-color: rgba(236, 198, 120, 0.68) !important;
+    color: #fff5d8 !important;
+    box-shadow: 0 0 10px rgba(214, 176, 102, 0.20), inset 0 1px 0 rgba(255, 242, 206, 0.16) !important;
+  }
+  .th-gal-hud-panel .th-gal-shell-act-btn:active { transform: scale(0.98) !important; }
   .th-gal-hud-grid .th-gal-shell-act-btn {
     width: 100% !important; box-sizing: border-box !important;
-    height: 26px !important; padding: 0 6px !important;
-    font-size: calc(9px * var(--ui-scale,1)) !important;
+    height: 27px !important; padding: 0 6px !important;
+    font-size: 11px !important;
     display: flex !important; align-items: center !important; justify-content: center !important;
     overflow: hidden !important; white-space: nowrap !important; text-overflow: ellipsis !important;
   }
   .th-gal-hud-input-row {
-    display: flex !important; gap: 5px !important; align-items: stretch !important;
-    padding: 7px 9px 9px !important; flex: 0 0 auto !important;
-    border-top: 1px solid rgba(148,163,184,.16) !important;
+    display: flex !important; gap: 6px !important; align-items: stretch !important;
+    padding: 8px 10px 10px !important; flex: 0 0 auto !important;
+    background: rgba(10, 8, 5, 0.56) !important;
+    border-top: 1px solid rgba(214, 176, 102, 0.24) !important;
   }
   .th-gal-hud-input-row .th-gal-shell-textarea {
     flex: 1 1 auto !important; min-height: 46px !important; max-height: 96px !important;
-    font-size: calc(10px * var(--ui-scale,1)) !important;
+    font-size: 11.5px !important;
+    background: rgba(20, 16, 11, 0.92) !important;
+    border: 1px solid rgba(214, 176, 102, 0.30) !important;
+    border-radius: 7px !important;
+    color: #f3e8d2 !important;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45) !important;
   }
-  /* ★ v148b：「发送」两个字在 46px 里被挤成上下两行（截图一眼就看到）。
-     改成不换行 + 52px；再显式锁一次 writing-mode，
-     防某些浏览器在窄容器里把中文按竖排处理。 */
+  .th-gal-hud-input-row .th-gal-shell-textarea::placeholder { color: rgba(196, 178, 146, 0.52) !important; }
+  .th-gal-hud-input-row .th-gal-shell-textarea:focus {
+    outline: none !important;
+    border-color: rgba(235, 198, 120, 0.72) !important;
+    box-shadow: 0 0 0 2px rgba(214, 176, 102, 0.14), inset 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+  }
   .th-gal-hud-input-row .th-gal-shell-submit {
     flex: 0 0 auto !important; width: 52px !important;
-    font-size: calc(10px * var(--ui-scale,1)) !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
     white-space: nowrap !important; word-break: keep-all !important;
     display: flex !important; align-items: center !important; justify-content: center !important;
     padding: 0 !important;
+    border-radius: 7px !important;
+    background: linear-gradient(160deg, #cda24f 0%, #9b742c 100%) !important;
+    border: 1px solid rgba(246, 218, 152, 0.65) !important;
+    color: #191208 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 244, 214, 0.42) !important;
+    transition: filter .16s ease, box-shadow .16s ease !important;
+  }
+  .th-gal-hud-input-row .th-gal-shell-submit:hover {
+    filter: brightness(1.08) !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.50), 0 0 12px rgba(214, 176, 102, 0.28) !important;
   }
   .th-gal-hud-input-row .th-gal-shell-submit span {
     white-space: nowrap !important; writing-mode: horizontal-tb !important;
     display: inline-block !important;
+    color: #191208 !important;
   }
 
   /* 折叠态：舞台撑满，去掉四周留白，真正「很窄很扁的边框」 */
@@ -12090,120 +12206,91 @@ var STYLE = `<style id="th-gal-shell-style">
   .th-gal-shell-root.is-hud-fold .th-gal-dialogue-stage { bottom: 8px !important; }
 
 
-  /* ══════════ ★ v160：左上角玩家状态卡（头像 + 名字 + 地点 + 时间 + 第几天 + 节日 + 金钱 + 精力）══════════ */
+
+
+  /* ══════════ ★ 2026-12-30 暗金高定重构（紧凑版）：左上角玩家状态卡（精致不遮人 + 衬线排版 + 线性图标 + 精力细槽）══════════ */
   .th-gal-status-card {
     position: absolute !important;
-    top: 8px !important; left: 8px !important;
+    top: clamp(6px, 1.05cqi, 18px) !important;
+    left: clamp(6px, 1.05cqi, 18px) !important;
     z-index: 46 !important;
     display: flex !important;
     align-items: center !important;
-    gap: calc(7px * var(--ui-scale, 1)) !important;
-    padding: calc(5px * var(--ui-scale, 1)) calc(10px * var(--ui-scale, 1)) calc(5px * var(--ui-scale, 1)) calc(5px * var(--ui-scale, 1)) !important;
-    max-width: 74% !important;
+    gap: clamp(6px, 1.05cqi, 16px) !important;
+    width: auto !important;
+    max-width: min(38%, clamp(210px, 34cqi, 560px)) !important;
     min-width: 0 !important;
-    border-radius: calc(10px * var(--ui-scale, 1)) !important;
-    background: linear-gradient(135deg, rgba(18, 20, 28, 0.86), rgba(12, 14, 20, 0.78)) !important;
-    border: 1px solid rgba(226, 184, 87, 0.42) !important;
-    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
-    backdrop-filter: blur(8px) saturate(1.1) !important;
-    -webkit-backdrop-filter: blur(8px) saturate(1.1) !important;
-    pointer-events: none !important;
+    padding: clamp(4px, 0.78cqi, 14px) clamp(8px, 1.55cqi, 24px) clamp(4px, 0.78cqi, 14px) clamp(4px, 0.78cqi, 14px) !important;
+    border-radius: clamp(7px, 1.35cqi, 18px) !important;
+    background: linear-gradient(150deg, rgba(25, 20, 13, 0.90) 0%, rgba(14, 11, 7, 0.95) 100%) !important;
+    border: 1px solid rgba(214, 176, 102, 0.38) !important;
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.52),
+      0 1px 4px rgba(0, 0, 0, 0.40),
+      inset 0 1px 0 rgba(255, 236, 192, 0.14),
+      inset 0 0 0 1px rgba(214, 176, 102, 0.08) !important;
+    backdrop-filter: blur(10px) saturate(1.12) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(1.12) !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
     box-sizing: border-box !important;
-    font-size: calc(9px * var(--ui-scale, 1)) !important;
-    color: #eef2f7 !important;
-    line-height: 1.35 !important;
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+    font-size: clamp(8.5px, 1.45cqi, 19px) !important;
+    color: #efe4ce !important;
+    line-height: 1.22 !important;
+    transition: border-color .22s ease, box-shadow .22s ease !important;
+  }
+  .th-gal-status-card:hover {
+    border-color: rgba(228, 191, 118, 0.56) !important;
+    box-shadow:
+      0 8px 22px rgba(0, 0, 0, 0.58),
+      inset 0 1px 0 rgba(255, 240, 200, 0.20),
+      inset 0 0 0 1px rgba(214, 176, 102, 0.14) !important;
   }
   .th-gal-status-card .ts-avatar {
     flex: 0 0 auto !important;
-    width: calc(34px * var(--ui-scale, 1)) !important;
-    height: calc(34px * var(--ui-scale, 1)) !important;
-    border-radius: 50% !important;
-    display: flex !important; align-items: center !important; justify-content: center !important;
-    background: radial-gradient(circle at 34% 26%, rgba(70, 82, 104, 0.95), rgba(18, 22, 30, 0.98)) !important;
-    border: 1px solid rgba(226, 184, 87, 0.5) !important;
-    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.6), 0 0 6px rgba(226, 184, 87, 0.12) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    width: clamp(34px, 5.6cqi, 96px) !important;
+    height: clamp(34px, 5.6cqi, 96px) !important;
+    border-radius: clamp(5px, 1.0cqi, 14px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: radial-gradient(circle at 38% 24%, rgba(56, 44, 28, 0.94), rgba(18, 14, 9, 0.98)) !important;
+    border: 1px solid rgba(226, 189, 114, 0.54) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 194, 0.20),
+      inset 0 0 8px rgba(0, 0, 0, 0.55),
+      0 2px 6px rgba(0, 0, 0, 0.42) !important;
   }
   .th-gal-status-card .ts-avatar-q {
-    font-size: calc(14px * var(--ui-scale, 1)) !important;
-    font-weight: 800 !important;
-    color: rgba(226, 184, 87, 0.85) !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: rgba(226, 190, 120, 0.84) !important;
     line-height: 1 !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7) !important;
   }
-  .th-gal-status-card .ts-body { min-width: 0 !important; flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; gap: calc(1px * var(--ui-scale, 1)) !important; }
-  /* ⛔ 以前这三行都写 overflow:hidden 而**没有 text-overflow**，
-     于是「地点 / 日期 / 金钱」一长就直接被切掉半截（作者：「有的内容无法显示完变成省略号」）。
-     现在：允许这一行自己换行，绝不裁字；只有名字过长时用省略号（名字本来就有全名兜底）。 */
-  .th-gal-status-card .ts-line1, .th-gal-status-card .ts-line2 {
-    display: flex !important; align-items: center !important; gap: calc(5px * var(--ui-scale, 1)) !important;
-    white-space: nowrap !important; overflow: visible !important; flex-wrap: wrap !important;
+  .th-gal-status-card .ts-avatar-sil {
+    width: 82% !important;
+    height: 82% !important;
+    display: block !important;
+  }
+  .th-gal-status-card .ts-body {
     min-width: 0 !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: clamp(2px, 0.42cqi, 7px) !important;
+    padding: 0 !important;
   }
-
-
-  .th-gal-status-card .ts-dot { color: rgba(255, 255, 255, 0.28) !important; font-size: calc(8px * var(--ui-scale, 1)) !important; }
-  /* ★ 2026-11-21：第二行第一格是**节日**（作者：「季节也不显示，显示节日」）。
-     平常「🎏 日常」低调，节日当天（is-fest）变金色小胶囊。 */
-  .th-gal-status-card .ts-fest {
-    font-size: calc(9.5px * var(--ui-scale, 1)) !important;
-    font-weight: 700 !important;
-    line-height: 1.5 !important;
-    white-space: nowrap !important;
-    color: #b9c3d1 !important;
-    padding: 0 calc(5px * var(--ui-scale, 1)) !important;
-    border-radius: 999px !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    background: rgba(255, 255, 255, 0.05) !important;
-  }
-  .th-gal-status-card .ts-fest.is-fest {
-    color: #ffe9a8 !important;
-    border-color: rgba(226, 184, 87, 0.6) !important;
-    background: rgba(226, 184, 87, 0.16) !important;
-    text-shadow: 0 0 8px rgba(226, 184, 87, 0.35) !important;
-  }
-  .th-gal-status-card .ts-day, .th-gal-status-card .ts-time {
-    font-size: calc(10px * var(--ui-scale, 1)) !important;
-    font-weight: 700 !important;
-    color: #cdd6e2 !important;
-    font-variant-numeric: tabular-nums !important;
-  }
-  .th-gal-status-card .ts-time { color: #9fd0ff !important; }
-  .th-gal-status-card .ts-money, .th-gal-status-card .ts-energy {
-    font-size: calc(10px * var(--ui-scale, 1)) !important;
-    font-weight: 800 !important;
-    font-variant-numeric: tabular-nums !important;
-  }
-  .th-gal-status-card .ts-money { color: #ffd76e !important; }
-  .th-gal-status-card .ts-energy { color: #8ee6a0 !important; }
-  .th-gal-status-card .ts-energy.is-low { color: #ff8f8f !important; }
-
-  /* ══ 2026-11-20 状态卡重做：紧凑 / 不裁字 / 可折叠 ══════════════════════
-     作者：「要紧凑，不能有多余的空，也不能挤到别的字变成省略号，UI 搞个按钮可以折叠」。
-     做法：
-       · 卡片宽度按内容（width:auto），不再吃满 74% 留一大块空；
-       · 行内一律 flex-wrap，**任何一行都不许 overflow:hidden**（裁字就是省略号的来源）；
-       · 行距/内距压到最小，三行压成两行半；
-       · 右上角一颗 ‹ / › 折叠键，折叠后只剩头像 + 名字 + 一个状态点。 */
-  .th-gal-status-card {
-    max-width: min(78%, 420px) !important;
-    width: auto !important;
-    padding: calc(3px * var(--ui-scale, 1)) calc(7px * var(--ui-scale, 1)) !important;
-    gap: calc(5px * var(--ui-scale, 1)) !important;
-    border-radius: calc(9px * var(--ui-scale, 1)) !important;
-    line-height: 1.2 !important;
-    /* ★ 作者「就在 UI 面板点」—— 整张卡片都可点，不必去找那颗小箭头 */
-    pointer-events: auto !important;
-    cursor: pointer !important;
-  }
-  .th-gal-status-card .ts-body { gap: 0 !important; }
-  .th-gal-status-card .ts-avatar {
-    width: calc(28px * var(--ui-scale, 1)) !important;
-    height: calc(28px * var(--ui-scale, 1)) !important;
-  }
-  .th-gal-status-card .ts-line1,
-  .th-gal-status-card .ts-line2 {
-    display: flex !important; align-items: baseline !important;
-    gap: calc(4px * var(--ui-scale, 1)) !important;
+  .th-gal-status-card .ts-line0 {
+    display: flex !important;
+    align-items: center !important;
+    gap: clamp(3px, 0.65cqi, 10px) !important;
     flex-wrap: wrap !important;
     white-space: normal !important;
     overflow: visible !important;
@@ -12211,76 +12298,187 @@ var STYLE = `<style id="th-gal-shell-style">
     min-width: 0 !important;
     margin: 0 !important;
   }
-  /* ★ 2026-11-21 作者：「玩家UI还需要显示当前场景」——第一行给地点，单独一行，不跟日期挤。 */
-  /* ★ 单卡版：地点牌彻底下架（作者第八次提出） */ .th-gal-scene-label, [class*=scene-label], .th-gal-status-card .ts-line0, [data-ts-loc] { display: none !important; }
-  .th-gal-status-card .ts-line0 {
-    display: flex !important; align-items: baseline !important;
-    gap: calc(4px * var(--ui-scale, 1)) !important;
-    flex-wrap: wrap !important; white-space: normal !important;
-    overflow: visible !important; text-overflow: clip !important;
-    min-width: 0 !important; margin: 0 !important;
-  }
   .th-gal-status-card .ts-loc {
-    font-size: calc(10px * var(--ui-scale, 1)) !important;
-    font-weight: 800 !important;
-    color: #ffd9a8 !important;
-    letter-spacing: .02em !important;
-    line-height: 1.25 !important;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif !important;
+    font-size: clamp(10px, 1.65cqi, 24px) !important;
+    font-weight: 600 !important;
+    color: #f6e7c8 !important;
+    letter-spacing: 0.03em !important;
+    line-height: 1.2 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55) !important;
   }
-
-  .th-gal-status-card .ts-line1 { gap: calc(5px * var(--ui-scale, 1)) !important; }
-  .th-gal-status-card .ts-line2 { gap: calc(8px * var(--ui-scale, 1)) !important; font-size: calc(9.5px * var(--ui-scale, 1)) !important; line-height: 1.3 !important; }
-  /* ══ ★ 2026-11-21 作者：「收起玩家UI的按钮太丑了，改为像抽屉一样的窄条相接在UI的右边」 ══
-     圆钮整颗删掉，改成贴在卡片**右缘外侧**的一条竖窄条（抽屉拉手）：
-       · 宽 13px、高 62%、只在右侧圆角，左边不留边线 —— 看起来就是卡片长出来的一截；
-       · 与卡片同色系（深金渐变），hover 亮一档；
-       · 字用 › / ‹ 单角，字号压到 10px，窄条里不挤。
-     ⚠ 这段注释在模板字符串里，**不许出现反引号和美元花括号**。 */
+  .th-gal-status-card .ts-line1 {
+    display: flex !important;
+    align-items: center !important;
+    gap: clamp(4px, 0.78cqi, 12px) !important;
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  .th-gal-status-card .ts-day {
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+    font-size: clamp(8.5px, 1.4cqi, 19px) !important;
+    font-weight: 500 !important;
+    color: #d7ccb7 !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: 0.01em !important;
+  }
+  .th-gal-status-card .ts-sep {
+    display: inline-block !important;
+    width: 1px !important;
+    height: clamp(8px, 1.25cqi, 16px) !important;
+    background: rgba(214, 176, 102, 0.32) !important;
+    flex: 0 0 auto !important;
+  }
+  .th-gal-status-card .ts-dot {
+    color: rgba(214, 176, 102, 0.45) !important;
+    font-weight: 600 !important;
+  }
+  .th-gal-status-card .ts-time {
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+    font-size: clamp(9px, 1.5cqi, 20px) !important;
+    font-weight: 600 !important;
+    color: #f0cf88 !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: 0.02em !important;
+  }
+  .th-gal-status-card .ts-fest {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: clamp(1px, 0.16cqi, 3px) clamp(4px, 0.72cqi, 11px) !important;
+    border-radius: clamp(3px, 0.48cqi, 7px) !important;
+    font-size: clamp(7.5px, 1.2cqi, 16px) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+    color: #d8c7a3 !important;
+    background: rgba(214, 176, 102, 0.08) !important;
+    border: 1px solid rgba(214, 176, 102, 0.28) !important;
+    line-height: 1.22 !important;
+  }
+  .th-gal-status-card .ts-fest.is-fest {
+    color: #fde8b2 !important;
+    background: rgba(214, 176, 102, 0.20) !important;
+    border-color: rgba(236, 198, 120, 0.54) !important;
+    box-shadow: 0 0 8px rgba(214, 176, 102, 0.18) !important;
+  }
+  .th-gal-status-card .ts-divider {
+    width: 100% !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, rgba(214, 176, 102, 0.30) 0%, rgba(214, 176, 102, 0.06) 85%, transparent 100%) !important;
+    margin: 0 !important;
+  }
+  .th-gal-status-card .ts-line2 {
+    display: flex !important;
+    align-items: center !important;
+    gap: clamp(6px, 1.25cqi, 18px) !important;
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  .th-gal-status-card .ts-stat {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: clamp(2.5px, 0.45cqi, 7px) !important;
+    line-height: 1.15 !important;
+  }
+  .th-gal-status-card .ts-ico {
+    width: clamp(9px, 1.5cqi, 20px) !important;
+    height: clamp(9px, 1.5cqi, 20px) !important;
+    flex: 0 0 auto !important;
+    display: inline-block !important;
+  }
+  .th-gal-status-card .ts-ico-loc { color: rgba(232, 194, 118, 0.88) !important; }
+  .th-gal-status-card .ts-ico-coin { color: rgba(232, 196, 116, 0.86) !important; }
+  .th-gal-status-card .ts-ico-en { color: rgba(202, 218, 176, 0.88) !important; }
+  .th-gal-status-card .ts-money {
+    font-size: clamp(9px, 1.5cqi, 20px) !important;
+    font-weight: 600 !important;
+    color: #edd08c !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: 0.01em !important;
+  }
+  .th-gal-status-card .ts-energy {
+    font-size: clamp(8.5px, 1.4cqi, 19px) !important;
+    font-weight: 500 !important;
+    color: #dce4cf !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  .th-gal-status-card .ts-energy.is-low { color: #f08b82 !important; }
+  .th-gal-status-card .ts-en-track {
+    display: inline-block !important;
+    width: clamp(24px, 4.4cqi, 80px) !important;
+    height: clamp(2.5px, 0.45cqi, 7px) !important;
+    margin-left: clamp(2px, 0.35cqi, 6px) !important;
+    border-radius: 999px !important;
+    background: rgba(255, 245, 224, 0.12) !important;
+    overflow: hidden !important;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.45) !important;
+  }
+  .th-gal-status-card .ts-en-fill {
+    display: block !important;
+    height: 100% !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, #c29b4d 0%, #ecd28e 100%) !important;
+    transition: width .28s ease !important;
+  }
+  .th-gal-status-card .ts-en-fill.is-low {
+    background: linear-gradient(90deg, #c9574e 0%, #f08b82 100%) !important;
+  }
+  /* 右侧一体化暗金抽屉拉手 */
   .th-gal-status-card .ts-fold {
     position: absolute !important;
-    right: calc(-13px * var(--ui-scale, 1)) !important;
+    right: calc(-1 * clamp(11px, 1.65cqi, 24px)) !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
-    width: calc(13px * var(--ui-scale, 1)) !important;
-    height: 62% !important;
-    min-width: 13px !important; min-height: 0 !important;
-    padding: 0 !important; margin: 0 !important;
+    width: clamp(11px, 1.65cqi, 24px) !important;
+    height: 52% !important;
+    min-width: clamp(11px, 1.65cqi, 24px) !important;
+    min-height: clamp(22px, 3.6cqi, 48px) !important;
+    padding: 0 !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
     -webkit-appearance: none !important;
     appearance: none !important;
-    border: 1px solid rgba(226,184,87,.55) !important;
+    border: 1px solid rgba(214, 176, 102, 0.38) !important;
     border-left: 0 !important;
-    border-radius: 0 calc(7px * var(--ui-scale, 1)) calc(7px * var(--ui-scale, 1)) 0 !important;
-    display: flex !important; align-items: center !important; justify-content: center !important;
-    background-color: #6d5318 !important;
-    background-image: linear-gradient(180deg, rgba(140,108,36,.98), rgba(46,34,9,.98)) !important;
-    color: #fef3c7 !important;
-    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif !important;
-    font-size: calc(10px * var(--ui-scale, 1)) !important;
-    font-weight: 900 !important; line-height: 1 !important;
+    border-radius: 0 clamp(5px, 0.85cqi, 10px) clamp(5px, 0.85cqi, 10px) 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(180deg, rgba(32, 25, 16, 0.94), rgba(16, 12, 8, 0.96)) !important;
+    color: rgba(236, 206, 144, 0.90) !important;
+    font-family: "Noto Sans SC", system-ui, sans-serif !important;
+    font-size: clamp(9px, 1.4cqi, 18px) !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
     cursor: pointer !important;
-    pointer-events: auto !important; z-index: 4 !important;
-    box-shadow: 2px 0 8px rgba(0,0,0,.45) !important;
+    pointer-events: auto !important;
+    z-index: 4 !important;
+    box-shadow: 2px 1px 8px rgba(0, 0, 0, 0.45) !important;
     touch-action: manipulation !important;
     -webkit-tap-highlight-color: transparent !important;
+    transition: background .18s ease, border-color .18s ease, color .18s ease !important;
   }
   .th-gal-status-card .ts-fold:hover {
-    border-color: rgba(252,211,77,.9) !important;
-    background-image: linear-gradient(180deg, rgba(168,130,44,.98), rgba(62,46,12,.98)) !important;
-    box-shadow: 2px 0 10px rgba(0,0,0,.55), 0 0 12px rgba(226,184,87,.35) !important;
+    border-color: rgba(238, 202, 126, 0.72) !important;
+    background: linear-gradient(180deg, rgba(58, 44, 24, 0.96), rgba(28, 21, 11, 0.98)) !important;
+    color: #fff2ce !important;
+    box-shadow: 2px 1px 10px rgba(0, 0, 0, 0.55), 0 0 8px rgba(214, 176, 102, 0.24) !important;
   }
   .th-gal-status-card .ts-fold:active { transform: translateY(-50%) scale(.96) !important; }
-  /* ══ ★ 2026-11-21 作者：「收起玩家UI给我完全收起啊，就留个打开的按钮」 ══════
-     折叠 = 卡片本体整个消失（头像、三行字、底色、描边、投影全不要），
-     只留右缘那条抽屉窄条当「打开」按钮，并且把它挪到左上角原位置，
-     免得收起来之后按钮飘在半空。 */
   .th-gal-status-card.is-folded {
     padding: 0 !important;
     gap: 0 !important;
     width: 0 !important;
     max-width: 0 !important;
     min-width: 0 !important;
-    height: calc(34px * var(--ui-scale, 1)) !important;
+    height: clamp(28px, 4.5cqi, 56px) !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -12291,17 +12489,18 @@ var STYLE = `<style id="th-gal-shell-style">
   }
   .th-gal-status-card.is-folded .ts-avatar,
   .th-gal-status-card.is-folded .ts-body { display: none !important; }
-  /* 折叠后那条窄条：贴在卡片原来的左上角，稍宽一点、好点 */
   .th-gal-status-card.is-folded .ts-fold {
     right: auto !important;
     left: 0 !important;
-    width: calc(16px * var(--ui-scale, 1)) !important;
-    height: calc(34px * var(--ui-scale, 1)) !important;
-    min-width: 16px !important;
-    font-size: calc(11px * var(--ui-scale, 1)) !important;
-    border-radius: 0 calc(8px * var(--ui-scale, 1)) calc(8px * var(--ui-scale, 1)) 0 !important;
+    width: clamp(15px, 2.2cqi, 30px) !important;
+    height: clamp(28px, 4.5cqi, 56px) !important;
+    min-width: clamp(15px, 2.2cqi, 30px) !important;
+    border-left: 1px solid rgba(214, 176, 102, 0.38) !important;
+    font-size: clamp(10px, 1.55cqi, 20px) !important;
+    border-radius: 3px clamp(6px, 0.95cqi, 12px) clamp(6px, 0.95cqi, 12px) 3px !important;
   }
   .th-gal-mini-hud { display: none !important; }
+  /* ★ 单卡版：地点牌保持隐藏 */ .th-gal-scene-label, [class*=scene-label], .th-gal-status-card .ts-line0, [data-ts-loc] { display: none !important; }
 
   /* ══════════ ★ v160：节日「幕」——上半深、下半淡，中间渐变 ══════════ */
   .th-gal-fest-scene {
@@ -12441,13 +12640,13 @@ var STYLE = `<style id="th-gal-shell-style">
 #th-gal-shell-root #th-scene-nav-bar {right:124px!important}
 #th-gal-shell-root .th-gal-shell-viewport .th-gal-dialogue-stage{max-height:43%!important}
 @container summerfield (max-width:630px) {
- #th-gal-shell-root .th-gal-status-card{zoom:.78;max-width:calc(100% - 150px)!important}
+ #th-gal-shell-root .th-gal-status-card{max-width:calc(100% - 120px)!important}
  #th-gal-shell-root .th-gal-shell-viewport #th-scene-switch.th-scene-switch-btn{top:8px!important;right:8px!important;font-size:13px!important;height:36px!important;min-width:86px!important;padding:0 10px!important}
  #th-gal-shell-root #th-scene-nav-bar{top:54px!important;right:8px!important;height:32px!important}
  #th-gal-shell-root .th-gal-multi-wrap{top:50px!important;right:8px!important;left:auto!important;align-items:flex-end!important}
 }
 @container summerfield (max-width:365px) {
- #th-gal-shell-root .th-gal-status-card{zoom:.68}
+ #th-gal-shell-root .th-gal-status-card{max-width:calc(100% - 104px)!important}
 }
 @media (orientation: portrait) {
  #th_stage_portal-overlay.active .th-gal-shell-root .th-gal-shell-single-room-layer .th-gal-standing-stage.is-solo .th-gal-standing-img{max-height:60%!important;max-width:82%!important}
@@ -12459,7 +12658,7 @@ var STYLE = `<style id="th-gal-shell-style">
 .th-gal-status-card .ts-avatar .ts-avatar-img {
   position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
   object-fit: cover !important; object-position: center !important;
-  border-radius: 50% !important; display: block !important; pointer-events: none !important; z-index: 2 !important;
+  border-radius: inherit !important; display: block !important; pointer-events: none !important; z-index: 2 !important;
 }
 .th-gal-status-card .ts-avatar .ts-avatar-img[hidden] { display: none !important; }
 .th-gal-status-card .ts-avatar.has-avatar .ts-avatar-q { display: none !important; }
@@ -13126,7 +13325,7 @@ function thCalToday() {
   } catch (e) {
     r = thCalDateOfFromMD(TH_TIME_DEFAULT.年份, TH_TIME_DEFAULT.月份, TH_TIME_DEFAULT.日期);
   }
-  r.fest = TH_FEST_MAP[r.m + '-' + r.d] || null;
+  r.fest = null; /* 村历系统已下架 */
   return r;
 }
 
@@ -13160,6 +13359,7 @@ function thCalModal() {
   try { return (typeof getDoc === 'function' ? getDoc() : document).getElementById('th-gal-calmodal'); } catch (e) { return null; }
 }
 function thCalOpen() {
+  return; /* 村历系统已下架 */
   var m = thCalModal();
   if (!m) return;
   var t = thCalToday();
@@ -13621,9 +13821,12 @@ var Sheet = {
 
 /* ★ v42：按名字去变量里取这个人的那一行（主要角色 / 苦主 分开找） */
 function charVars(name) {
-  var sd = sdCache() || {};
+  var sd = {};
+  try { sd = (typeof getSD === 'function' ? getSD() : null) || sdCache() || {}; } catch (e0) { sd = sdCache() || {}; }
   var m = (sd.主要角色列表 || {})[name];
   if (m) return { row: m, kind: 'main' };
+  var npc = (sd.NPC列表 || {})[name];
+  if (npc) return { row: npc, kind: 'npc' };
   var k = (sd.苦主列表 || {})[name];
   if (k) return { row: k, kind: 'villain' };
   return { row: {}, kind: 'none' };
@@ -14142,68 +14345,119 @@ var CharMenu = {
     this.talkTo = '';
     this.current = null;
   },
-  /* ★ v42：原来那个「进行交谈」跟自己在输入框打字没区别，改成「观察身材」 */
+  /* ★ 2026-12-30：观察身材补齐全部新增服装与状态变量（服装/服装状态/角色状态 + 穿着/部位描写） */
   observe: function () {
     var c = this.current;
     if (!c) return;
     var got = charVars(c.name);
-    /* ★ v69：这个人不在场（source === 'ded'）就先看推演，变量只兜底 */
+    var r = got.row || {};
     var pickD = function (dedVal, varVal) { return (c.source === 'ded') ? (dedVal || varVal) : (varVal || dedVal); };
     var cells = '';
-    if (got.kind === 'main') {
-      cells = infoCell('穿着', got.row.穿着 || '（还没记录）', true)
-            + infoCell('奶子', got.row.奶子 || '—', true)
-            + infoCell('小穴', got.row.小穴 || '—', true)
-            + infoCell('大腿', got.row.大腿 || '—', true)
-            + infoCell('足部', got.row.足部 || '—', true);
+    if (got.kind === 'main' || got.kind === 'npc') {
+      cells += infoCell('服装', r.服装 || '便服');
+      cells += infoCell('服装状态', r.服装状态 || '不漏');
+      cells += infoCell('角色状态', r.角色状态 || '正常');
+      cells += infoCell('穿着', r.穿着 || '（还没记录）', true);
+      cells += infoCell('奶子', r.奶子 || '—', true);
+      cells += infoCell('小穴', r.小穴 || '—', true);
+      cells += infoCell('大腿', r.大腿 || '—', true);
+      cells += infoCell('足部', r.足部 || '—', true);
     } else {
-      cells = infoCell('心里话', pickD(c.mind, got.row.心里话) || '—', true)
-            + infoCell('具体正在做', pickD(c.detail, got.row.具体正在做) || '—', true);
+      if (r.服装) cells += infoCell('服装', r.服装);
+      if (r.服装状态) cells += infoCell('服装状态', r.服装状态);
+      if (r.穿着) cells += infoCell('穿着', r.穿着, true);
+      cells += infoCell('心里话', pickD(c.mind, r.心里话) || '—', true);
+      cells += infoCell('具体正在做', pickD(c.detail, r.具体正在做) || '—', true);
     }
     Sheet.open('👀 ' + c.name + ' 的身材', '<div class="th-gal-info-grid">' + cells + '</div>', '');
     this.close();
   },
-  /* ★ v42：查看信息改成紧凑格子，数据全部来自变量（不再只有地点/正在做/心里话） */
+  /* ★ 2026-12-30：查看信息同步补齐全部新增变量（剧情线/服装/服装状态/角色状态/在场状态/双轨阶段 + 苦主完整字段 + 未知扩展字段兜底） */
   info: function () {
     var c = this.current;
     if (!c) return;
     var got = charVars(c.name);
     var r = got.row || {};
-    
-
     var pickD = function (dedVal, varVal) { return (c.source === 'ded') ? (dedVal || varVal) : (varVal || dedVal); };
+    var fmtBool = function (v) {
+      if (v === true || v === 'true' || v === '是') return '在场';
+      if (v === false || v === 'false' || v === '否') return '不在场';
+      return '—';
+    };
+    var trackLabel = function (fav, cor) {
+      var f = Number(fav), d = Number(cor);
+      if (!isFinite(f) && !isFinite(d)) return '—';
+      if (!isFinite(f)) f = 0;
+      if (!isFinite(d)) d = 0;
+      if (f < 30 && d < 30) return '日常边界（0–29）';
+      var isFav = f >= d;
+      var val = isFav ? f : d;
+      var tier = val >= 90 ? '档位四（90–100）' : (val >= 60 ? '档位三（60–89）' : '档位二（30–59）');
+      return (isFav ? '好感线 · ' : '恶堕线 · ') + tier;
+    };
+    var appendExtraFields = function (rowObj, skipMap) {
+      var out = '';
+      try {
+        Object.keys(rowObj || {}).forEach(function (k) {
+          if (!k || k.charAt(0) === '$' || k.charAt(0) === '_' || skipMap[k]) return;
+          var val = rowObj[k];
+          if (val == null || val === '') return;
+          if (typeof val === 'object') {
+            try { val = JSON.stringify(val); } catch (eJ) { return; }
+          } else if (typeof val === 'boolean') {
+            val = val ? '是' : '否';
+          }
+          var s = String(val);
+          out += infoCell(k, s, s.length > 14);
+        });
+      } catch (eEx) {}
+      return out;
+    };
     var cells = '';
-    if (got.kind === 'main') {
+    if (got.kind === 'main' || got.kind === 'npc') {
       cells += infoCell('好感度', r.好感度 == null ? '—' : r.好感度);
       cells += infoCell('恶堕值', r.恶堕值 == null ? '—' : r.恶堕值);
       cells += infoCell('警惕值', r.警惕值 == null ? '—' : r.警惕值);
       cells += infoCell('被偷拍照片', r.被偷拍照片 == null ? 0 : r.被偷拍照片);
-      cells += infoCell('好感度档', r.好感度 == null ? '—' : (r.好感度 >= 60 ? '心甘情愿' : (r.好感度 >= 30 ? '开始上心' : '客气')));
-      cells += infoCell('恶堕档', (r.好感度 != null && r.好感度 >= 30) ? '（好感已够，不看这栏）' : (r.恶堕值 == null ? '—' : (r.恶堕值 >= 60 ? '照做但躲你' : (r.恶堕值 >= 30 ? '为难照做' : '无'))));
-      
-
+      cells += infoCell('当前倾向', trackLabel(r.好感度, r.恶堕值), true);
+      cells += infoCell('剧情线', r.剧情线 || '初始日常', true);
+      cells += infoCell('在场状态', fmtBool(r.在场状态));
+      cells += infoCell('角色状态', r.角色状态 || '正常');
+      cells += infoCell('服装', r.服装 || '便服');
+      cells += infoCell('服装状态', r.服装状态 || '不漏');
       cells += infoCell('正在做', pickD(c.doing, r.正在做) || '—');
-      cells += infoCell('心里话', pickD(c.mind, r.心里话) || '—', true);
+      cells += infoCell('地点', pickD(c.loc, r.地点) || '未记录');
       cells += infoCell('具体正在做', pickD(c.detail, r.具体正在做) || '—', true);
-      cells += infoCell('地点', pickD(c.loc, r.地点) || '未记录', true);
-      /* ★ v73：推演与变量不一致时说明一句，方便看出变量没跟上 */
+      cells += infoCell('心里话', pickD(c.mind, r.心里话) || '—', true);
       if (c.source === 'ded' && c.varLoc && c.varLoc !== c.loc) {
         cells += infoCell('变量里写的是', c.varLoc + '（变量没跟上，下一轮正文会按推演改）', true);
       }
+      cells += appendExtraFields(r, {
+        '姓名': 1, '好感度': 1, '恶堕值': 1, '警惕值': 1, '被偷拍照片': 1,
+        '剧情线': 1, '在场状态': 1, '角色状态': 1, '服装': 1, '服装状态': 1,
+        '正在做': 1, '地点': 1, '具体正在做': 1, '心里话': 1,
+        '穿着': 1, '奶子': 1, '小穴': 1, '大腿': 1, '足部': 1
+      });
     } else if (got.kind === 'villain') {
-       
-      cells += infoCell('心理阶段', normPeerStage(r.心理阶段));
+      cells += infoCell('心理阶段', normPeerStage(r.心理阶段), true);
+      cells += infoCell('在场状态', fmtBool(r.在场状态));
       cells += infoCell('正在做', pickD(c.doing, r.正在做) || '—');
       cells += infoCell('地点', pickD(c.loc, r.地点) || '未记录', true);
+      cells += infoCell('具体正在做', pickD(c.detail, r.具体正在做) || '—', true);
+      cells += infoCell('心里话', pickD(c.mind, r.心里话) || '—', true);
       if (c.source === 'ded' && c.varLoc && c.varLoc !== c.loc) {
         cells += infoCell('变量里写的是', c.varLoc + '（变量没跟上）', true);
       }
+      cells += appendExtraFields(r, {
+        '姓名': 1, '心理阶段': 1, '在场状态': 1, '正在做': 1, '地点': 1, '具体正在做': 1, '心里话': 1
+      });
     } else {
       cells += infoCell('地点', c.loc || '未记录', true);
       cells += infoCell('正在做', c.doing || '—', true);
       cells += infoCell('心里话', c.mind || '—', true);
     }
-    Sheet.open((got.kind === 'main' ? '👩 ' : '👤 ') + c.name, '<div class="th-gal-info-grid">' + cells + '</div>', '');
+    var titlePrefix = (got.kind === 'main' || got.kind === 'npc') ? '👩 ' : '👤 ';
+    Sheet.open(titlePrefix + c.name, '<div class="th-gal-info-grid">' + cells + '</div>', '');
     this.close();
   },
   useItem: function () {
@@ -15341,7 +15595,6 @@ function buildShellDOM() {
         '</button>' +
         '<button type="button" class="th-gal-btn-map" data-th-mapopen="1" title="打开世界地图：选格子可快速跳转">🗺️ 地图</button>' +
         /* ★ v142：村历（会被齿轮收起来，齿轮里那一项 .click() 转发它） */
-        '<button type="button" class="th-gal-btn-calendar" data-th-calopen="1" title="村历与年中行事：今天几月几号、有什么节庆">📅 村历</button>' +
         '<button type="button" class="th-gal-btn-bag" title="打开背包">🎒 背包</button>' +
         '<div class="th-gal-energy-indicator">⚡ 精力: <span class="th-gal-energy-val">100</span>/100</div>' +
         '<button type="button" class="th-gal-btn-mvu-heal" title="MVU 变量自愈监控：实时嗅探，点击可查看状态或手动补算">🩺 变量自愈</button>' +
@@ -15606,22 +15859,37 @@ function buildShellDOM() {
 
 
       '<div class="th-gal-status-card" id="th-gal-status-card">' +
-        '<div class="ts-avatar"><span class="ts-avatar-q">?</span><img class="ts-avatar-img" alt="" hidden></div>' +
+        '<div class="ts-avatar">' +
+          '<span class="ts-avatar-q" aria-hidden="true">' +
+            '<svg class="ts-avatar-sil" viewBox="0 0 48 48" fill="none">' +
+              '<path d="M9 45C10 35.5 16.2 31 24 31C31.8 31 38 35.5 39 45" fill="rgba(218,180,108,0.14)" stroke="rgba(226,192,124,0.68)" stroke-width="1.6" stroke-linecap="round"/>' +
+              '<circle cx="24" cy="18.2" r="8.4" fill="rgba(218,180,108,0.14)" stroke="rgba(226,192,124,0.72)" stroke-width="1.6"/>' +
+              '<path d="M21.8 16.1C21.8 14.7 22.8 13.8 24.1 13.8C25.4 13.8 26.3 14.6 26.3 15.8C26.3 16.8 25.6 17.4 24.7 17.9C24.2 18.2 24 18.6 24 19.3" stroke="rgba(246,226,178,0.92)" stroke-width="1.65" stroke-linecap="round"/>' +
+              '<circle cx="24" cy="22.1" r="1.05" fill="rgba(246,226,178,0.92)"/>' +
+            '</svg>' +
+          '</span>' +
+          '<img class="ts-avatar-img" alt="" hidden>' +
+        '</div>' +
         '<div class="ts-body">' +
           '<div class="ts-line0" style="display:none!important"></div>' +
           '<div class="ts-line1">' +
             '<span class="ts-day" data-ts-day>—年—月—日</span>' +
-            '<span class="ts-dot">·</span>' +
+            '<span class="ts-sep" aria-hidden="true"></span>' +
             '<span class="ts-time" data-ts-time>--:--</span>' +
           '</div>' +
+          '<div class="ts-divider" aria-hidden="true"></div>' +
           '<div class="ts-line2">' +
-            '<span class="ts-fest" data-ts-fest>🎏 日常</span>' +
-            '<span class="ts-money" data-ts-money>💰 0</span>' +
-            '<span class="ts-energy" data-ts-energy>⚡ 100 / 100</span>' +
+            '<span class="ts-stat ts-stat-money">' +
+              '<svg class="ts-ico ts-ico-coin" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.25"/><path d="M6.1 5.5L8 7.9L9.9 5.5M8 7.9V11.3M6.2 8.8H9.8M6.2 10.2H9.8" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '<span class="ts-money" data-ts-money>0</span>' +
+            '</span>' +
+            '<span class="ts-stat ts-stat-energy">' +
+              '<svg class="ts-ico ts-ico-en" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 1.8L3.8 9H7.7L7.1 14.2L12.2 7H8.3L8.8 1.8Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>' +
+              '<span class="ts-energy" data-ts-energy>100 / 100</span>' +
+              '<span class="ts-en-track" aria-hidden="true"><span class="ts-en-fill" data-ts-enbar style="width:100%"></span></span>' +
+            '</span>' +
           '</div>' +
         '</div>' +
-        
-
         '<button type="button" class="ts-fold" id="th-card-fold" title="收起 / 展开状态面板">‹</button>' +
       '</div>' +
       /* 2026-12-06：小地图下架，换成「切换场景」按钮（点开场景卡） */
@@ -15718,23 +15986,6 @@ function buildShellDOM() {
       
 
 
-      '<div class="th-gal-fest-scene" id="th-gal-fest-scene" hidden>' +
-        '<div class="th-fest-curtain">' +
-          '<div class="th-fest-seal th-gal-fest-icon"></div>' +
-          '<div class="th-gal-fest-name"></div>' +
-          '<div class="th-gal-fest-date"></div>' +
-          '<div class="th-fest-desc"></div>' +
-          '<button type="button" class="th-fest-ok" data-fest-ok="1">✦ 确 认 ✦</button>' +
-        '</div>' +
-        '<div class="th-fest-story" hidden>' +
-          '<div class="th-gal-fest-body"></div>' +
-          '<div class="th-fest-story-foot">轻点继续 · 读完收起</div>' +
-        '</div>' +
-      '</div>' +
-
-      
-
-
       '<button type="button" class="th-gal-choice-recall" title="选项面板被收起来了，点这里重新打开" hidden>🧭 打开关掉的选项</button>' +
     '</div>' +
 
@@ -15743,30 +15994,11 @@ function buildShellDOM() {
       
 
       '<div class="th-gal-shell-quick-acts">' +
-        '<button type="button" class="th-gal-shell-act-btn th-gal-btn-hero" title="看看自己的状态">🧍 主角信息</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-history" title="查看 / 编辑 / 删除历史楼层">🕘 查看历史楼层</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-cheat" title="修改器：精力值 / 零花钱 / 任何人的好感度与恶堕值">🔧 修改器</button>' +
-        
-
-
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-deduce" hidden style="display:none" title="后台推演外置 AI：点开面板（切场景会自动推演）">🎲 推演</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-reopen-dialogue" title="打开或收起剧情对话框">📜 对话框</button>' +
         '<button type="button" class="th-gal-shell-act-btn th-gal-btn-music-toggle is-playing" title="开关背景音乐">🎵 音乐:开</button>' +
-        /* ★ 18:55：按钮名字写全 —— 「➕行 / ➖行」玩家看不出是在调对话框。 */
-        '<button type="button" class="th-gal-shell-act-btn th-gal-btn-dlg-h" title="把对话框加高一行，字会随框高重新排版">对话框高度+1</button>' +
-        '<button type="button" class="th-gal-shell-act-btn th-gal-btn-dlg-h-dec" title="把对话框降低一行">对话框高度-1</button>' +
-        
-
-        
-
-        '<button type="button" class="th-gal-shell-act-btn th-gal-btn-font-size" title="放大界面字号：连续调节，没有档位">🔤 字号+</button>' +
-        '<button type="button" class="th-gal-shell-act-btn th-gal-btn-font-size-dec" title="缩小界面字号：连续调节，没有档位">🔤 字号-</button>' +
-         
-        
-
-
-
-        '<button type="button" class="th-gal-shell-act-btn th-gal-btn-toggle-options" title="呼出或隐藏当前前往选项">🧭 选项</button>' +
       '</div>' +
       '<div class="th-gal-shell-input-row">' +
         '<textarea class="th-gal-shell-textarea" placeholder="在此输入行动，按发送直接推进剧情……"></textarea>' +
@@ -15793,46 +16025,6 @@ function buildShellDOM() {
 
      
     TH_MAP_MODAL_HTML +
-    /* ★ v142：村历面板（挂壳内，跟世界地图同构；全屏时随壳一起进 portal） */
-    '<div class="th-gal-calmodal" id="th-gal-calmodal" hidden>' +
-      '<div class="th-cal-box">' +
-        '<div class="th-cal-head">' +
-          '<span class="th-cal-title">📅 村历</span>' +
-          '<span class="th-cal-sub" id="th-cal-sub">第 1 天 · 夏 · 今日 7月20日</span>' +
-          '<div class="th-cal-tabs">' +
-            '<button type="button" class="th-cal-tab is-on" data-th-caltab="month">月历</button>' +
-            '<button type="button" class="th-cal-tab" data-th-caltab="year">全年</button>' +
-          '</div>' +
-          '<div class="th-cal-head-acts">' +
-            '<button type="button" class="th-cal-tbtn" data-th-calact="prev" title="上个月">‹</button>' +
-            '<span class="th-cal-ym" id="th-cal-ym">7月</span>' +
-            '<button type="button" class="th-cal-tbtn" data-th-calact="next" title="下个月">›</button>' +
-            '<button type="button" class="th-cal-tbtn" data-th-calact="today" title="回到今天">◎ 今天</button>' +
-            '<button type="button" class="th-cal-tbtn" data-th-calact="close">✕ 关闭</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="th-cal-view" id="th-cal-view-month">' +
-          '<div class="th-cal-week">' +
-            '<span class="is-sun">日</span><span>月</span><span>火</span><span>水</span>' +
-            '<span>木</span><span>金</span><span class="is-sat">土</span>' +
-          '</div>' +
-          '<div class="th-cal-grid" id="th-cal-grid"></div>' +
-          '<div class="th-cal-detail" id="th-cal-detail"></div>' +
-        '</div>' +
-        '<div class="th-cal-view" id="th-cal-view-year" hidden>' +
-          '<div class="th-cal-year" id="th-cal-year"></div>' +
-        '</div>' +
-        '<div class="th-cal-foot">' +
-          '<button type="button" class="th-cal-help-btn" data-th-calact="help">❓ 说明</button>' +
-          '<div class="th-cal-help-box" data-th-cal-helpbox hidden>' +
-            '<div>· 日期存在存档的 <b>时间</b> 变量里（年 / 月 / 日 / 时 / 分），一天就是过一天，跨年会自动进位。</div>' +
-            '<div>· 改季节<b>不会</b>改日期；季节只是拿来看的（决定场景图、天气、节日氛围）。想回到今天按「◎ 今天」。</div>' +
-            '<div>· <b>🏮 大字＝大节</b>（全村级，神轿、花火、盆踊、扫墓都在这几天）；小字＝小节，家里做一下。</div>' +
-            '<div>· 点任意一格看这天怎么过；「全年」页签可以把一整年的节庆一次看完。</div>' +
-            '<div>· 日历只是给<b>你</b>看的方便表，正文里不写「日历」「面板」「按钮」这类界面词——写就写节日本身：灯笼、太鼓、茅之轮、团子。</div>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
     '</div>' +
     '<div class="th-gal-shell-popover"></div>' +
     '</div>';
@@ -15917,6 +16109,7 @@ function thImgHostBad(u) {
 }
 
 function thImgMirror(url, n) {
+
   var clean = thImgClean(url);
   var mPg = clean.match(/^https:\/\/([^\/]+)\.github\.io\/([^\/]+)\/(.+)$/);
   var mJs = clean.match(/^https:\/\/(?:cdn|fastly|gcore|testingcf)\.jsdelivr\.net\/gh\/([^\/]+)\/([^\/@]+)(?:@([^\/]+))?\/(.+)$/);
@@ -18571,6 +18764,8 @@ function purgeOtherArcRoster(targetArc) {
 
 
 function placeAreaOf(loc) {
+  if(aptOutingKey(loc)&&!kxqGame && !thSceneIsSummer())return '公寓';
+
   var t = String(loc || '').trim();
   if (!t) return '';
   
@@ -19225,8 +19420,8 @@ var RE_THINK_BLOCK = /<\s*(think|thinking|thought|Interleaving|reasoning|cot|scr
 
 
 /* 本卡自有系统契约标签（不含任何第三方预设名） */
-var RE_NON_PROSE = /<\s*(后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点|插图|SystemDicePool|系统骰池)(?=[\s>:/\-：]|$)[^>]*>[\s\S]*?<\s*\/\s*\1[^>]*>/gi;
-var RE_NON_PROSE_OPEN = /<\s*(?:后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点|插图|SystemDicePool|系统骰池)(?=[\s>:/\-：]|$)[^>]*>[\s\S]*?(?=<\s*(?:content|game|gametext|maintext|正文|正文内容|text|对话框显示|UpdateVariable|JSONPatch|后台推演|StatusPlaceHolderImpl)(?=[\s>/])|$)/gi;
+var RE_NON_PROSE = /<\s*(后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点|插图|SystemDicePool|系统骰池)(?=[\s>:/\-：]|$)[^>]*>(?:(?!<\s*\/?\s*(?:content|dream_plot|dream_body|正文|对话框显示)(?=[\s>]))[\s\S])*?<\s*\/\s*\1[^>]*>/gi;
+var RE_NON_PROSE_OPEN = /<\s*(?:后台推演|UpdateVariable|Analysis|JSONPatch|在场人物|重要记忆|剧情连携移动|连携转移|连携移动|开门|地点|插图|SystemDicePool|系统骰池)(?=[\s>:/\-：]|$)[^>]*>(?![\s\S]*<\s*\/?\s*(?:content|dream_plot|dream_body|正文|对话框显示)(?=[\s>]))[\s\S]*?(?=<\s*(?:content|dream_plot|dream_body|game|gametext|maintext|正文|正文内容|text|对话框显示|UpdateVariable|JSONPatch|后台推演|StatusPlaceHolderImpl)(?=[\s>/])|$)/gi;
 var RE_ANY_TAG = /<[^>]+>/g;
 
 /* 机制常量：标准 HTML 排版标签（固定 HTML 规范集合）& 本卡自有正文/系统契约 */
@@ -19535,11 +19730,12 @@ function thCollectDroppedAndKeptRaw(rawText) {
   try {
     var decoded = decodeEntities(String(rawText || ''));
     if (!decoded) return { dropped: dropped, keptFlat: '' };
-    var noThink = thDialogueStripThink(decoded);
+    /* ★ 2026-12-30：把被剥离的思维链块也纳入 dropped 集合，防止外部正则剥壳后思考文本裸奔进 .mes_text */
+    var noThink = thDialogueStripThink(decoded, dropped);
     noThink = noThink.replace(/＜\s*(\/?)\s*(重要记忆|后台推演|UpdateVariable|JSONPatch|Analysis|在场人物|剧情连携移动|连携转移|连携移动|开门|地点|插图)([^＞]{0,80})＞/gi, '<$1$2$3>');
     noThink = noThink.replace(RE_NON_PROSE, function (m) { dropped.push(m); return '\n'; });
     var kept = thStripCodeFencesAndCustomTags(noThink, dropped);
-    keptFlat = kept.replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+    keptFlat = kept.replace(/<!--[sS]*?-->/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
   } catch (e) {}
   return { dropped: dropped, keptFlat: keptFlat };
 }
@@ -19554,38 +19750,55 @@ function thSubtractDroppedFromDomText(domText, rawText) {
     if (!dropped.length) return s;
     var dropSig = Object.create(null);
     var dropWhole = [];
-    for (var i = 0; i < dropped.length; i++) {
-      var plain = String(dropped[i] || '').replace(/<[^>]+>/g, '\n').replace(/\r/g, '');
-      var flat = plain.replace(/\s+/g, '');
+    function indexDroppedVariant(txt) {
+      var flat = txt.replace(/\s+/g, '');
       if (flat.length >= 6) dropWhole.push(flat);
-      var ls = plain.split('\n');
+      var ls = txt.split('\n');
       for (var j = 0; j < ls.length; j++) {
         var f = ls[j].replace(/\s+/g, '');
-        if (f.length >= 4) dropSig[f] = 1;
+        if (f.length >= 2) dropSig[f] = 1;
       }
+    }
+    for (var i = 0; i < dropped.length; i++) {
+      var rawDrop = String(dropped[i] || '').replace(/\r/g, '');
+      /* 形态 A：标签换换行（跨块剥壳） */
+      indexDroppedVariant(rawDrop.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '\n'));
+      /* 形态 B：标签与注释直接清为空（行内剥壳，例如 <thinking> 内提到 <content>/<!--草稿-->/<重要记忆> 被 DOMPurify 剥掉外壳） */
+      indexDroppedVariant(rawDrop.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ''));
+      /* 形态 C：Markdown 列表前缀 / 行内反引号被 Markdown 渲染剥除后的形态 */
+      indexDroppedVariant(rawDrop.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '').replace(/^\s*[-*•+]\s+/gm, '').replace(/\x60/g, ''));
     }
     var outLines = [];
     var domLines = s.replace(/\r/g, '').split('\n');
+    var nonEmptyCount = 0;
+    var droppedLineCount = 0;
     for (var k = 0; k < domLines.length; k++) {
       var dl = domLines[k];
       var df = dl.replace(/\s+/g, '');
       if (!df) { outLines.push(dl); continue; }
+      nonEmptyCount++;
       /* 集合差保护：只要这一行本身就在保留正文里（keptFlat），哪怕被 patch/自检引用过，绝不误删！ */
       if (keptFlat && df.length >= 4 && keptFlat.indexOf(df) >= 0) {
         outLines.push(dl);
         continue;
       }
-      if (dropSig[df]) continue;
+      var dfNoBullet = dl.replace(/^\s*[-*•+]\s+/, '').replace(/\x60/g, '').replace(/\s+/g, '');
+      if (dropSig[df] || (dfNoBullet && dropSig[dfNoBullet])) { droppedLineCount++; continue; }
       var hitConcat = false;
-      if (df.length >= 8) {
+      if (df.length >= 4) {
         for (var w = 0; w < dropWhole.length; w++) {
-          if (dropWhole[w].indexOf(df) >= 0) { hitConcat = true; break; }
+          if (dropWhole[w].indexOf(df) >= 0 || (dfNoBullet.length >= 4 && dropWhole[w].indexOf(dfNoBullet) >= 0)) {
+            hitConcat = true;
+            break;
+          }
         }
       }
-      if (hitConcat) continue;
+      if (hitConcat) { droppedLineCount++; continue; }
       outLines.push(dl);
     }
     var cleaned = outLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    /* ★ 2026-12-30：若 DOM 中所有非空行全部属于被剥除块（例如 .mes_text 只剩被剥壳的半截思维链），必须返回 ''，绝不把垃圾 s 原样退回！ */
+    if (!cleaned && nonEmptyCount > 0 && droppedLineCount >= nonEmptyCount) return '';
     return cleaned || s;
   } catch (e) { return s; }
 }
@@ -19704,32 +19917,25 @@ function v147AnyTagBlock(decoded) {
 
 
 
-var TH_THINK_OPEN = /<\s*(think(?:_[A-Za-z0-9]+)*|thinking|thought|reasoning|cot|scratchpad|antmlThinking|analysis|Interleaving|内心独白|思考过程)(?=[\s>])[^>]*>/gi;
-var TH_THINK_CLOSE = /<\s*\/\s*(think(?:_[A-Za-z0-9]+)*|thinking|thought|reasoning|cot|scratchpad|antmlThinking|analysis|Interleaving|内心独白|思考过程)\s*>/gi;
-var TH_BODY_ANCHOR = /<\s*(?:content|game|gametext|maintext|正文|正文内容|text|对话框显示)(?=[\s>])[^>]*>/i;
+var TH_THINK_OPEN = /<\s*(think(?:_[A-Za-z0-9]+)*|thinking|thought|dream_think|simple_thinking|reasoning|cot|scratchpad|antmlThinking|antml_thinking|inner_thought|chain_of_thought|analysis|Interleaving|内心独白|思考过程)(?=[\s>])[^>]*>/gi;
+var TH_THINK_CLOSE = /<\s*\/\s*(think(?:_[A-Za-z0-9]+)*|thinking|thought|dream_think|simple_thinking|reasoning|cot|scratchpad|antmlThinking|antml_thinking|inner_thought|chain_of_thought|analysis|Interleaving|内心独白|思考过程)\s*>/gi;
+var TH_BODY_ANCHOR = /(?:^|\n)[ \t]*<\s*(?:content|dream_plot|dream_body|game|gametext|maintext|正文|正文内容|text|对话框显示)(?=[\s>])[^>]*>/i;
 var TH_THINK_SENTINEL = '\n</think>\n';
 
-function thStripThinkChains(text) {
+function thStripThinkChains(text, droppedCollector) {
   var s = String(text == null ? '' : text);
   if (!s) return s;
-   
   s = s.replace(/<!--[\s\S]*?-->/g, '');
-
-  
-
-
-
-
-
-
-
 
   TH_THINK_OPEN.lastIndex = 0;
   if (!TH_THINK_OPEN.test(s)) {
     TH_THINK_CLOSE.lastIndex = 0;
     var _lastEnd = -1, _mc0;
     while ((_mc0 = TH_THINK_CLOSE.exec(s)) !== null) _lastEnd = _mc0.index + _mc0[0].length;
-    if (_lastEnd > 0) s = TH_THINK_SENTINEL + s.slice(_lastEnd);
+    if (_lastEnd > 0) {
+      if (droppedCollector) droppedCollector.push(s.slice(0, _lastEnd));
+      s = TH_THINK_SENTINEL + s.slice(_lastEnd);
+    }
   }
 
   var guard = 0;
@@ -19750,11 +19956,12 @@ function thStripThinkChains(text) {
       var mc2 = TH_THINK_CLOSE.exec(tailStr);
       if (mc2) end = after + mc2.index + mc2[0].length;
       else {
-        /* ③ 只有开标签（流式 / 忘了收尾）：砍到第一个正文锚点，别把正文一起吃掉 */
+        /* ③ 只有开标签（流式 / 忘了收尾）：只认独立成行的正文块锚点，防思考里行内提到 <content> 误截断 */
         var ma = TH_BODY_ANCHOR.exec(tailStr);
         end = ma ? after + ma.index : s.length;
       }
     }
+    if (droppedCollector) droppedCollector.push(s.slice(after, Math.max(after, end)));
     s = s.slice(0, mo.index) + TH_THINK_SENTINEL + s.slice(end);
   }
   /* 连续哨兵压成一个，避免留下成片空行 */
@@ -19921,6 +20128,8 @@ function mergeExternalDeductions(base) {
 
 
 function thPlaceCanon(label) {
+  const k0=aptOutingKey(label);if(k0&&!kxqGame && !thSceneIsSummer())return k0;
+
   var t = String(label == null ? '' : label).trim();
 if(kxqGame)return isKnownPlace(t)?t:'';
   if (!t) return '';
@@ -21318,10 +21527,10 @@ function applyPageLocationTag(taggedLoc) {
 
 
 var CHAR_STANDINGS_MULTI = {
-  "月读铃": ["https://raw.githubusercontent.com/cesareborgia576-cloud/character-images/cd1b2a7d6552d0b93e88ea443844d1ab3cc11133/haru-v3/e19ac4805ac99e0c83fef87e.webp"],
-  "黑川纱纪": ["https://raw.githubusercontent.com/cesareborgia576-cloud/character-images/90267e17d84055f549ac2ac077c3d0a95251905b/haru-v3/a479c7f7b52ea104ef15a78a.webp"],
-  "花守千夏": ["https://raw.githubusercontent.com/cesareborgia576-cloud/character-images/cd1b2a7d6552d0b93e88ea443844d1ab3cc11133/haru-v3/e65720e16595708def301fe2.webp"],
-  "朝仓日和": ["https://raw.githubusercontent.com/cesareborgia576-cloud/character-images/90267e17d84055f549ac2ac077c3d0a95251905b/haru-v3/57dfd56a637856d63d2237bd.webp"],
+  "月读铃": ["https://cesareborgia576-cloud.github.io/character-images/haru-v3/e19ac4805ac99e0c83fef87e.webp"],
+  "黑川纱纪": ["https://cesareborgia576-cloud.github.io/character-images/haru-v3/a479c7f7b52ea104ef15a78a.webp"],
+  "花守千夏": ["https://cesareborgia576-cloud.github.io/character-images/haru-v3/e65720e16595708def301fe2.webp"],
+  "朝仓日和": ["https://cesareborgia576-cloud.github.io/character-images/haru-v3/57dfd56a637856d63d2237bd.webp"],
   
 
   '结衣': ['https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/kxq-assets/87e38b3dc4ebd447365e0e2be90cb39154d95f06/kxq/tati/yui.webp', 'https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/kxq-assets/87e38b3dc4ebd447365e0e2be90cb39154d95f06/kxq/tati/yui-swim.webp'],
@@ -21331,22 +21540,22 @@ var CHAR_STANDINGS_MULTI = {
     
 
 
-    '西村诚': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '山上和也': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '吉川宏': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '春日大平': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '智本大和': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '冈坂日川': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '冈坂太郎': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '神谷健太': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '早川慎二': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '白石恭介': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
+    '西村诚': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/nishimura_makoto.webp'],
+    '山上和也': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yamagami_kazuya.webp'],
+    '吉川宏': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yoshikawa_hiroshi.webp'],
+    '春日大平': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/haruhi_daihei.webp'],
+    '智本大和': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/tomomoto_yamato.webp'],
+    '冈坂日川': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/okasaka_nikawa.webp'],
+    '冈坂太郎': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
+    '神谷健太': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/kamiya_kenta.webp'],
+    '早川慎二': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/hayakawa_shinji.webp'],
+    '白石恭介': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/shiraishi_kyosuke.webp'],
     '田中大辉': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '中村拓真': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/34de3642710048b4208fa77f.webp'],
-    '香本悠': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
-    '西村太郎': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
-    '山上左寻': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
-    '吉川大田': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp'],
+    '中村拓真': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/nakamura_takuma.webp'],
+    '香本悠': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/komoto_yu.webp'],
+    '西村太郎': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/nishimura_taro.webp'],
+    '山上左寻': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yamagami_sahiro.webp'],
+    '吉川大田': ['https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yoshikawa_daita.webp'],
     '春日久美子': [
       'https://cesareborgia576-cloud.github.io/haruharu-kumiko/kumiko__立绘_01.png'
     ],
@@ -23112,11 +23321,15 @@ var OUTDOOR_PLACES = ['乡村小路', '小卖铺前', '小卖铺里', '林间小
 
 
 var APARTMENT_PLACES = [
+  ...Object.keys(aptImages),
+
   '公寓楼下', '公寓对面公园', '便利店前', '便利店里', '公寓2楼走廊', '公寓3楼走廊', '公寓4楼走廊', '公寓2楼走廊-201号门', '公寓2楼走廊-203号门', '公寓3楼走廊-301号门', '公寓3楼走廊-303号门', '公寓3楼走廊-305号门', '公寓4楼走廊-405号门', '公寓4楼走廊-407号门', '301室-玄关', '301室-客厅', '301室-厨房', '301室-主卧', '301室-次卧1', '301室-浴室', '301室-杂物间', '301室-阳台', '303室-玄关', '303室-客厅', '303室-厨房', '303室-主卧', '303室-次卧1', '303室-浴室', '303室-杂物间', '303室-阳台', '305室-玄关', '305室-客厅', '305室-厨房', '305室-主卧', '305室-次卧1', '305室-浴室', '305室-杂物间', '305室-阳台', '203室-玄关', '203室-客厅', '203室-厨房', '203室-主卧', '203室-次卧1', '203室-浴室', '203室-杂物间', '203室-阳台', '407室-玄关', '407室-客厅', '407室-厨房', '407室-主卧', '407室-次卧1', '407室-浴室', '407室-杂物间', '407室-阳台', '201室-玄关', '201室-客厅', '201室-厨房', '201室-主卧', '201室-次卧1', '201室-浴室', '201室-杂物间', '201室-阳台', '405室-玄关', '405室-客厅', '405室-厨房', '405室-主卧', '405室-次卧1', '405室-浴室', '405室-杂物间', '405室-阳台'
 ];
 var APARTMENT_301_ROOMS = ['玄关', '客厅', '厨房', '主卧', '次卧1', '浴室', '杂物间', '阳台'];
 
 function isApartmentScene(name) {
+  if(aptOutingKey(name)&&!kxqGame && !thSceneIsSummer())return true;
+
 if(kxqGame)return false;
   var t = String(name || '');
   
@@ -23132,6 +23345,8 @@ if(kxqGame)return false;
 
 
 function normalizeApartmentPlace(name) {
+  const go=aptOutingKey(name);if(go&&!kxqGame && !thSceneIsSummer())return go;
+
 if(kxqGame)return '';
   var raw = String(name || '').trim();
   if (!raw) return '';
@@ -23390,6 +23605,8 @@ if(kxqGame)return '';
 }
 
 function isOutdoorPlace(flat) {
+  if(aptOutingKey(flat)&&!kxqGame && !thSceneIsSummer())return true;
+
   if (flat.indexOf('乡村小路') !== -1) return true;
   
 
@@ -23413,6 +23630,8 @@ function isOutdoorPlace(flat) {
 
 
 function thSamePlace(a, b) {
+  const ak=aptOutingKey(a),bk=aptOutingKey(b);if((ak||bk)&&!kxqGame && !thSceneIsSummer())return ak===bk;
+
   var x = String(a == null ? '' : a).trim();
   var y = String(b == null ? '' : b).trim();
   if (!x || !y) return false;
@@ -23429,6 +23648,8 @@ function thSamePlace(a, b) {
 }
 
 function isSameScene(a, b) {
+  const ak=aptOutingKey(a),bk=aptOutingKey(b);if((ak||bk)&&!kxqGame && !thSceneIsSummer())return ak===bk;
+
   var x = String(a || '').trim();
   var y = String(b || '').trim();
   if (!x || !y) return true;
@@ -25182,8 +25403,8 @@ function thIsThinkTagName(el) {
     return /^(?:think(?:_[a-z0-9]+)*|thinking|thought|reasoning|cot|scratchpad|analysis|antmlthinking|interleaving|内心独白|思考过程)$/i.test(tag);
   } catch (e) { return false; }
 }
-function thDialogueStripThink(text) {
-  var s = thStripThinkChains(String(text == null ? '' : text));
+function thDialogueStripThink(text, droppedCollector) {
+  var s = thStripThinkChains(String(text == null ? '' : text), droppedCollector);
    
   s = s.replace(/\s*<\s*\/\s*think\s*>\s*/gi, ' ');
   return s.replace(/[ \t]{2,}/g, ' ').trim();
@@ -26411,10 +26632,26 @@ var DialogueReader = {
 
 
       if (TH_NATIVE_PROJECTION) {
-        /* ★ 2026-12-29：映射原生酒馆 .mes_text 渲染结果（纯机制剥离美化及内容），并与原文自定义非正文块边界交叉净化（防未开正则时 DOMPurify 剥壳裸露） */
-        content = thSubtractDroppedFromDomText(fromDom, rawText);
-        this.lastSource = 'dom';
-        try { window.__thDomAccepted = { dom: String(content).length, parsed: String(detect.text || '').length, mode: 'native-dom-strip' }; } catch (eAcc) {}
+        /* ★ 2026-12-30：映射原生酒馆 .mes_text 渲染结果（纯机制剥离美化及内容），与原文被剥除块（含思维链与自定义非正文块）做集合差净化；
+           若 .mes_text 已被外部/旧卡正则破坏（清洗后为空或正文严重残缺），自动无缝回退到纯净原文正文 detect.text！ */
+        var domCleaned = thSubtractDroppedFromDomText(fromDom, rawText);
+        var domFlat = String(domCleaned || '').replace(/\s+/g, '');
+        var rawFlat = String(content || '').replace(/\s+/g, '');
+        var domHealthy = !!domFlat;
+        if (domHealthy && rawFlat.length >= 40 && domFlat.length < Math.max(16, Math.floor(rawFlat.length * 0.25))) {
+          domHealthy = false;
+        }
+        if (domHealthy) {
+          content = domCleaned;
+          this.lastSource = 'dom';
+          try { window.__thDomAccepted = { dom: String(content).length, parsed: String(detect.text || '').length, mode: 'native-dom-strip' }; } catch (eAcc) {}
+        } else if (content) {
+          this.lastSource = 'parse';
+          try { window.__thDomRejected = { reason: 'dom-damaged-or-dropped-only', dom: domFlat.length, raw: rawFlat.length }; } catch (eRej2) {}
+        } else {
+          content = '';
+          this.lastSource = 'none';
+        }
       } else {
       
 
@@ -27945,20 +28182,9 @@ function thBuildHudPanel(shell) {
 
 
   var GROUPS = [
-    { t: '人物', keys: ['th-gal-btn-hero', 'th-gal-btn-history', 'th-gal-btn-cheat'] },
-    
-
-
-
-
-    
-
-    { t: '剧情', keys: ['th-gal-btn-deduce', 'th-gal-btn-reopen-dialogue', 'th-gal-btn-toggle-options'] },
-    /* ★ 18:55：分页按钮已下架，从分组里摘掉；字号改成 + / - 两颗 */
-    { t: '对话', keys: ['th-gal-btn-dlg-h', 'th-gal-btn-dlg-h-dec', 'th-gal-btn-font-size', 'th-gal-btn-font-size-dec', 'th-gal-btn-illust-block', 'th-gal-btn-music-toggle'] },
-     
-    { t: '世界', keys: ['th-gal-btn-arc', 'th-gal-btn-season', 'th-gal-btn-weather', 'th-gal-btn-art',
-                        'th-gal-btn-map', 'th-gal-btn-calendar', 'th-gal-btn-bag', 'th-gal-btn-home'] },
+    { t: '人物', keys: ['th-gal-btn-history', 'th-gal-btn-cheat'] },
+    { t: '剧情', keys: ['th-gal-btn-deduce', 'th-gal-btn-reopen-dialogue'] },
+    { t: '世界', keys: ['th-gal-btn-arc', 'th-gal-btn-season', 'th-gal-btn-weather', 'th-gal-btn-art', 'th-gal-btn-map', 'th-gal-btn-bag', 'th-gal-btn-home', 'th-gal-btn-music-toggle'] },
     /* ★ v150 新增：原顶栏急救键（重载图片 / 变量自愈） */
     { t: '修复', keys: ['th-gal-btn-reloadimg', 'th-gal-btn-mvu-heal'] }
   ];
@@ -28934,7 +29160,7 @@ function syncStatusCard(shell) {
       try { if (typeof currentPlaceLabel === 'function') locTxt = String(currentPlaceLabel() || '').trim(); } catch (eLocC) {}
       if (!locTxt || locTxt === '未知地点' || locTxt === '开场白') locTxt = String(pi.地点 || '').trim();
       if (!locTxt) { try { locTxt = String(shell.getAttribute('data-scene') || '').trim(); } catch (eLoc0) {} }
-      locEl.textContent = '📍 ' + (locTxt ? thPlaceLabel(locTxt) : '—');
+      locEl.textContent = locTxt ? thPlaceLabel(locTxt) : '—';
       locEl.title = locTxt || '当前场景未记录';
     }
 
@@ -28949,16 +29175,16 @@ function syncStatusCard(shell) {
     
 
 
-    var festTxt = '🎏 日常', isFest = false;
+    var festTxt = '日常', isFest = false;
     try {
       var cal = thCalToday();
-      if (cal && cal.fest) { festTxt = (cal.fest.icon || '🎏') + ' ' + (cal.fest.key || ''); isFest = true; }
+      if (cal && cal.fest) { festTxt = String(cal.fest.key || '节庆').trim() || '节庆'; isFest = true; }
     } catch (eF) {}
     var fEl = card.querySelector('[data-ts-fest]');
     if (fEl) {
       fEl.textContent = festTxt;
       fEl.classList.toggle('is-fest', isFest);
-      fEl.title = isFest ? ('今天是「' + String(festTxt).replace(/^\S+\s*/, '') + '」') : '今天不是节庆日';
+      fEl.title = isFest ? ('今日节庆：' + festTxt) : '今日无节庆';
     }
 
     try { thApplyAvatar(); } catch (eAv2) {}
@@ -28969,14 +29195,20 @@ function syncStatusCard(shell) {
     var money = Number(pi.零花钱);
     if (!isFinite(money)) money = 0;
     var mEl = card.querySelector('[data-ts-money]');
-    if (mEl) mEl.textContent = '💰 ' + Math.round(money);
+    if (mEl) mEl.textContent = String(Math.round(money));
 
     var en = Number(pi.精力值);
     if (!isFinite(en)) en = 100;
     var eEl = card.querySelector('[data-ts-energy]');
     if (eEl) {
-      eEl.textContent = '⚡ ' + Math.round(en) + ' / 100';
+      eEl.textContent = Math.round(en) + ' / 100';
       eEl.classList.toggle('is-low', en <= 20);
+    }
+    var eBar = card.querySelector('[data-ts-enbar]');
+    if (eBar) {
+      var pct = Math.max(0, Math.min(100, Math.round(en)));
+      eBar.style.width = pct + '%';
+      eBar.classList.toggle('is-low', en <= 20);
     }
   } catch (e) {}
 }
@@ -34580,7 +34812,7 @@ if(kxqGame)return summerData.places.slice();
         var lbl = sh.querySelector('.th-gal-scene-label');
         if (lbl) lbl.textContent = '自定义开局';
         var locEl = sh.querySelector('[data-ts-loc]');
-        if (locEl) locEl.textContent = '📍 自定义开局';
+        if (locEl) locEl.textContent = '自定义开局';
         var navLoc = sh.querySelector('#th-nav-loc');
         if (navLoc) navLoc.textContent = '自定义开局';
       } else {
@@ -36164,6 +36396,7 @@ function thFestNow() {
 /* ── 该不该播 ── */
 var TH_FEST_EARLIEST = 7 * 60;   /* 07:00，用户指定的时间闸 */
 function thFestShouldPlay() {
+  return null; /* 村历系统已下架 */
   var now = null;
   try { now = thFestNow(); } catch (e) { return null; }
   if (!now) return null;
@@ -38866,7 +39099,7 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
 
 
 (function () {
-  var REL_VER = 'v2-3d-20261116';
+  var REL_VER = 'v4-3d-20261230';
 
   
 
@@ -38958,11 +39191,11 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
 
 
 
-    { id: '白坂结奈', name: '白坂结奈', arc: '公寓', fam: '白坂家', role: '上班族',
-      toUser: '亲姐姐／在公寓篇与你同住 301', story: '从小把你带大，说话直、爱逗你。夏日乡间篇她是白坂家的人；幸福公寓篇她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家，不是串门子。她男朋友是智本大和，但他没有搬进这栋楼。',
-      roleNiu: '上班族 · 智本大和的女朋友',
+    { id: '白坂结奈', name: '白坂结奈', arc: '公寓', fam: '白坂家', role: '产品设计师（办公室白领 · 优秀女性）',
+      toUser: '亲姐姐／在公寓篇与你同住 301', story: '在办公室做产品设计师、收入不错，是同龄人里的佼佼者；从小把你带大，说话直、爱逗你。幸福公寓篇她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家，不是串门子。她男朋友是智本大和，但他没有搬进这栋楼。',
+      roleNiu: '产品设计师 · 智本大和的女朋友',
       toUserNiu: '亲姐姐／在公寓篇与你同住 301 · 苦主智本大和的女朋友',
-      storyNiu: '从小把你带大，说话直、爱逗你。她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家。男朋友智本大和**没有搬进这栋楼**，201 一直空置，他随剧情过来找她。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+      storyNiu: '在办公室做产品设计师、收入不错，是同龄人里的佼佼者；从小把你带大，说话直、爱逗你。她住 301 主卧，你住次卧 1——「回到家」回的就是你们俩的家。男朋友智本大和**没有搬进这栋楼**，201 一直空置，他随剧情过来找她。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
     
 
     { id: '智本大和', name: '智本大和', arc: '村', fam: '白坂家', role: '结奈的男朋友',
@@ -38972,29 +39205,34 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     /* ── 幸福公寓 ── */
     { id: '管理员小姐', name: '管理员小姐', arc: '公寓', fam: '公寓', role: '管理员 · 四十来岁',
       toUser: '收租的房东管理员', story: '收租、修东西都是她的事，不爱闲聊。你租住在 301，跟她只是公事上的来往。' },
-    { id: '神谷奈绪', name: '神谷奈绪', arc: '公寓', fam: '公寓', role: '203 住户',
+    { id: '神谷奈绪', name: '神谷奈绪', arc: '公寓', fam: '公寓', role: '203 住户 · 28岁',
       toUser: '隔壁住户', story: '一个人住，三无、面无表情、话极少。她嘴里的「丈夫」是她认错人时演出来的，不是设定——别当成真有老公。',
-      roleNiu: '203 住户 · 神谷健太之妻',
+      roleNiu: '203 住户 · 28岁 · 神谷健太之妻',
       toUserNiu: '隔壁住户 · 苦主神谷健太的妻子',
       storyNiu: '一个人住 203，三无、面无表情、话极少。丈夫神谷健太是 IT 工程师，每天早出晚归、把工资卡交给她就算尽到了爱。她清冷外表下是快要烧干了的、对肉体的极度渴求，而他完全不知道。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
-    { id: '桃崎千鹤', name: '桃崎千鹤', arc: '公寓', fam: '公寓', role: '303 住户',
+    { id: '桃崎千鹤', name: '桃崎千鹤', arc: '公寓', fam: '公寓', role: '303 住户 · 25岁幼师',
       toUser: '隔壁邻居', story: '住你隔壁，温柔大姐姐，说话慢、尾音软，会主动搭话，也会调侃你两句。',
-      roleNiu: '303 住户 · 早川慎二之妻',
-      toUserNiu: '隔壁邻居 · 苦主早川慎二的妻子',
-      storyNiu: '住你隔壁 303，温柔大姐姐，说话慢、尾音软，会主动搭话也会调侃你两句。丈夫早川慎二是商社营业课长，常年出差，回家就把行程表往桌上一放、等着她熨衬衫收行李——把「被照顾」当成了家的定义。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+      roleNiu: '303 住户 · 25岁幼师 · 早川慎二的女友',
+      toUserNiu: '隔壁邻居 · 苦主早川慎二的女友',
+      storyNiu: '住你隔壁 303 的 25 岁幼师，温柔大姐姐，说话慢、尾音软，会主动搭话也会调侃你两句。同居男友早川慎二（26 岁）在商社跑营业、常年出差，回家就把行程表往桌上一放、习惯等着她熨衬衫收行李——把「被照顾」当成了同居常态。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
     
 
 
-    { id: '水野千晴', name: '水野千晴', arc: '公寓', fam: '公寓', role: '305 住户 · 单身',
-      toUser: '同楼邻居', story: '三十后半、一个人住的温柔阿姨，白天在家，声音轻、手很稳，习惯性多煮一份饭。楼里的小孩都叫她千晴阿姨。',
-      roleNiu: '305 住户 · 冈坂日川之妻 / 太郎之母',
+    { id: '水野千晴', name: '水野千晴', arc: '公寓', fam: '公寓', role: '305 住户 · 花店老板娘',
+      toUser: '同楼邻居', story: '三十后半、经营街角花店的温柔老板娘，声音轻、手很稳，身上总带着淡淡花香，习惯性多煮一份饭。楼里的小孩都叫她千晴阿姨。',
+      roleNiu: '305 住户 · 花店老板娘 · 冈坂日川之妻 / 太郎之母',
       toUserNiu: '同楼邻居 · 苦主冈坂日川的妻子',
-      storyNiu: '三十后半，幸福公寓 305 住户，和丈夫冈坂日川、儿子冈坂太郎（幼儿园生）一家三口同住。丈夫是温和懦弱的老好人职员，常加班；她持家、体贴到像在演戏，越被夸「完美妻子」越觉得那句夸的是摆设。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
-    { id: '藤宫紫苑', name: '藤宫紫苑', arc: '公寓', fam: '公寓', role: '407 住户 · 调香师',
-      toUser: '同楼邻居', story: '在家调香，寡言、眼睛厉害，看人像在试香。她对你的观察比别人更细。',
-      roleNiu: '407 住户 · 调香师 · 白石恭介之妻',
+      storyNiu: '三十后半，在附近开着一家花店的温柔老板娘，住幸福公寓 305，和丈夫冈坂日川、儿子冈坂太郎（幼儿园生）一家三口同住。丈夫是温和懦弱的老好人职员，常加班；她持家、体贴到像在演戏，越被夸「完美妻子」越觉得那句夸的是摆设。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+    { id: '藤宫紫苑', name: '藤宫紫苑', arc: '公寓', fam: '公寓', role: '407 住户 · 28岁画家（艺术份子）',
+      toUser: '同楼邻居', story: '自由画家、艺术份子，平日也偏爱收藏与品鉴香水，寡言、眼睛厉害，看人像在打量画作与试香。她对你的观察比别人更细。',
+      roleNiu: '407 住户 · 28岁画家（艺术份子） · 白石恭介之妻',
       toUserNiu: '同楼邻居 · 苦主白石恭介的妻子',
-      storyNiu: '在家调香，寡言、眼睛厉害，看人像在试香。丈夫白石恭介替几家香水品牌跑原料，能一口报出任何一批新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出一点别人的味道——他坚信自己最懂她，这份自信正是他最看不见东西的地方。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+      storyNiu: '自由画家、艺术份子，平日也偏爱收藏与品鉴香水，寡言、眼睛厉害，看人像在打量画作与试香。丈夫白石恭介替几家香水品牌跑原料，能一口报出任何一批新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出一点别人的味道——他坚信自己最懂她，这份自信正是他最看不见东西的地方。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
+    { id: '朝仓茜野', name: '朝仓茜野', arc: '公寓', fam: '朝仓家', role: '405 住户 · 18岁高三辣妹',
+      toUser: '405 邻居', story: '18岁高中生（高三），独居幸福公寓 405 室的浅金发大波浪冷艳辣妹。平时话短尾音下沉，爱单手撑下巴靠墙站着，冷脸慵懒却极具老练诱惑；妹妹朝仓日和偶来借住。',
+      roleNiu: '405 住户 · 18岁高三辣妹 · 中村拓真的女友',
+      toUserNiu: '405 邻居 · 苦主中村拓真的女友',
+      storyNiu: '18岁高中生（高三），独居幸福公寓 405 室的浅金发大波浪冷艳辣妹。男友中村拓真（18岁高中生）未搬入，常来 405 找她。她平时话短尾音下沉、慵懒老练，反差极大。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
 
     
 
@@ -39005,22 +39243,26 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       niuOnly: true,
       toUser: '203 的丈夫 · 苦主',
       story: '神谷奈绪的丈夫，32 岁，IT 工程师。戴黑框眼镜，长期熬夜显得疲态，头发乱糟糟。老实、工作狂、生活技能几乎为零，习惯用逻辑和代码理解世界，情感感知极低。他很爱妻子，表达方式就是把工资卡交给她，以为妻子和他一样是不需要情感滋润也能运转的「程序」——完全不知道她清冷外表下快烧干了。' },
-    { id: '早川慎二', name: '早川慎二', arc: '公寓', fam: '公寓', role: '303 住户 · 商社营业课长',
+    { id: '早川慎二', name: '早川慎二', arc: '公寓', fam: '公寓', role: '303 住户 · 26岁商社营业员',
       niuOnly: true,
       toUser: '303 的丈夫 · 苦主',
-      story: '桃崎千鹤的丈夫，38 岁，商社营业课长。待人客气、做事按流程，把家里的事也当成「安排好了就没问题」。常年出差，回家把行程表往桌上一放，等着千鹤熨衬衫收行李。他不擅长察觉别人的情绪，尤其察觉不到妻子话尾那半句没说完的——最后一个才明白那句「又是这个点？」并不是对他说的。' },
+      story: '桃崎千鹤的同居男友，26 岁，商社营业员。待人客气、做事按流程，把两人的同居生活也当成「安排好了就没问题」。常年出差，回家把行程表往桌上一放，等着千鹤熨衬衫收行李。他不擅长察觉别人的情绪，尤其察觉不到女友话尾那半句没说完的——最后一个才明白那句「又是这个点？」并不是对他说的。' },
     { id: '白石恭介', name: '白石恭介', arc: '公寓', fam: '公寓', role: '407 住户 · 香料贸易业务',
       niuOnly: true,
       toUser: '407 的丈夫 · 苦主',
-      story: '藤宫紫苑的丈夫，36 岁，香料贸易公司业务。精明，谈生意时鼻子很灵，报价里每一分让利都闻得出来；回到家就把这套本事关掉，对妻子的话只听字面。紫苑最初是他的客户，后来成了妻子。他能一口报出新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出别人的味道——在他看来「家里的味道」本来就该是固定的。' },
+      story: '藤宫紫苑的丈夫，36 岁，香料贸易公司业务。精明，谈生意时鼻子很灵，报价里每一分让利都闻得出来；回到家就把这套本事关掉，对妻子的话只听字面。紫苑是爱用香水的自由画家，最初买香成了他的熟客，后来嫁给了他。他能一口报出新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出别人的味道——在他看来「家里的味道」本来就该是固定的。' },
     { id: '冈坂日川', name: '冈坂日川', arc: '公寓', fam: '冈坂家', role: '305 住户 · 小职员',
       niuOnly: true,
       toUser: '305 的丈夫 · 苦主',
-      story: '水野千晴的丈夫、冈坂太郎的父亲，29 岁。穿万年不变的廉价西装，领带总是歪的，头发疏于打理，但总努力维持表面体面，眼下有加班留下的黑眼圈。标准「老好人」，温和甚至有些懦弱；他的迟钝是一种自我保护机制，下意识拒绝接收任何可能破坏「幸福家庭」幻想的负面信息。他把娶到千晴当成这辈子最大的成就，像炫耀战利品一样向所有人夸耀她，完全没察觉她内心的空虚。' },
+      story: '水野千晴的丈夫、冈坂太郎的父亲，29 岁。乌黑偏分短发梳得板正，常穿卷袖白衬衫配灰蓝领带与银色腕表，脸上总挂着温和的老好人笑容，努力维持体面上班族的模样。标准「老好人」，温和甚至有些懦弱；他的迟钝是一种自我保护机制，下意识拒绝接收任何可能破坏「幸福家庭」幻想的负面信息。他把娶到千晴当成这辈子最大的成就，像炫耀战利品一样向所有人夸耀她，完全没察觉她内心的空虚。' },
     { id: '冈坂太郎', name: '冈坂太郎', arc: '公寓', fam: '冈坂家', role: '幼儿园学生',
       niuOnly: true,
       toUser: '305 的孩子 · 小孩苦主',
       story: '水野千晴与冈坂日川的儿子，幼儿园学生，住 305。儿童身材的矮小，短发，纯真可爱。**小孩也算苦主**：与大人一样按《苦主阶段》四阶段推进，有心理阶段与苦主心声，也能进「孩子就在隔壁」的遮掩线；只是他的心声更懵、更慢、猜不到全貌，别写成大人式摊牌。绝不写任何涉及他的性化 / 暧昧内容。' },
+    { id: '中村拓真', name: '中村拓真', arc: '公寓', fam: '朝仓家', role: '18岁高中生 · 朝仓茜野的男友',
+      niuOnly: true,
+      toUser: '405 的男友 · 苦主',
+      story: '朝仓茜野的男友，18岁高中生，未搬入幸福公寓，常来 405 室帮她跑腿送笔记。浅棕色蓬松短发、戴黑框眼镜，常穿带校徽的白色短袖校服衬衫配深蓝灰校裤，性格自卑敏感、缺乏安全感，对女友近乎讨好。' },
 
     /* ── 神社 ── */
     { id: '神代凛音', name: '神代凛音', arc: '神社', fam: '神社', role: '巫女长',
@@ -39045,13 +39287,15 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     ['user', '香本千玲', '同村姐姐'], ['user', '香本悠', '同村弟弟'],
     ['user', '神谷奈绪', '203 邻居'], ['user', '桃崎千鹤', '303 隔壁'],
     ['user', '水野千晴', '305 邻居'], ['user', '藤宫紫苑', '407 邻居'],
+    ['user', '朝仓茜野', '405 邻居'],
     ['user', '管理员小姐', '租客'],
      
     ['user', '神谷健太', '203 的丈夫'],
-    ['user', '早川慎二', '303 的丈夫'],
+    ['user', '早川慎二', '303 的男友'],
     ['user', '白石恭介', '407 的丈夫'],
     ['user', '冈坂日川', '305 的丈夫'],
     ['user', '冈坂太郎', '305 的孩子'],
+    ['user', '中村拓真', '405 的男友'],
     ['user', '神代凛音', '外来者'],
     ['user', '月读澪', '外来者'], ['user', '斋宫若叶', '外来者'],
     ['user', '白蔵主', '被它观察'], ['user', '御神木之灵', '被它察觉'],
@@ -39070,8 +39314,9 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
 
 
     ['神谷健太', '神谷奈绪', '夫妻'],
-    ['早川慎二', '桃崎千鹤', '夫妻'],
+    ['早川慎二', '桃崎千鹤', '恋人'],
     ['白石恭介', '藤宫紫苑', '夫妻'],
+    ['中村拓真', '朝仓茜野', '恋人'],
     ['冈坂日川', '水野千晴', '夫妻'],
     ['冈坂日川', '冈坂太郎', '父子'],
     ['水野千晴', '冈坂太郎', '母子'],
@@ -39161,29 +39406,29 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
 
 
 
-  var STAGE_W = 980, STAGE_H = 640;
-  /* 极坐标中心 */
-  
-
-
-  var CX = 490, CY = 322;
+  var STAGE_W = 1280, STAGE_H = 920;
+  /* 极坐标中心（1280×920 宽敞星图坐标，球心最小距 106px，彻底零重叠） */
+  var CX = 640, CY = 460;
   /* 内圈半径 / 圈间距 / 纵向压扁 / 最小球心距 */
-  var R0 = 210, RSTEP = 100, SY = 0.86, MIN_D = 78;
-  
-
-
-
+  var R0 = 235, RSTEP = 148, SY = 0.90, MIN_D = 106;
+  /* 当前筛选篇章：''=全部三篇，或 '村' / '公寓' / '神社' */
+  var ARC_FILTER = '';
+  function activeArcs() { return ARC_FILTER ? [ARC_FILTER] : ARC_ORDER.slice(); }
+  /* 三段圆周：从正上方（-90°）起顺时针分给 神社 → 公寓 → 村。
+     角度用「0 = 正右、90 = 正下」（跟屏幕坐标一致）。
+     跨度按**人数比例**分：村 19/30、公寓 6/30、神社 5/30 —— 人多的篇章占的弧就长，
+     这样每个人的弧长间距才一致，不会出现「人少的那段稀稀拉拉、人多的那段挤爆」。 */
   var ARC_ORDER = ['神社', '公寓', '村'];
   /* 扇区由 nodeCounts 动态算，这里只留「起点」给测试与铭牌用 */
   var ARC_START = -90;
 
-  
-
+  /* 一圈放得下几个：周长（纵向压扁后按较短边算）÷ 最小球心距。
+     这是布局的核心公式 —— 容量与半径绑在一起，改半径自动改容量。 */
   function ringCap(radius) {
     return Math.max(1, Math.floor((2 * Math.PI * SY * radius) / MIN_D));
   }
-  
-
+  /* 极坐标 → 舞台坐标。**唯一**的一处换算，铭牌和节点都走它，
+     免得「两套算法」又一次让铭牌飘到别处。 */
   function polarToXY(deg, r) {
     var rad = deg * Math.PI / 180;
     return {
@@ -39192,18 +39437,19 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     };
   }
 
-  
-
+  /* 算三段圆周的 { from, span }。span 按人数比例，
+     保证「弧长 / 人数」在三段上尽量相同 ⇒ 间距均匀。 */
   function arcSectors() {
     var cnt = {}, total = 0;
     var vis = visNodes();
-    ARC_ORDER.forEach(function (a) {
+    var arcs = activeArcs();
+    arcs.forEach(function (a) {
       cnt[a] = vis.filter(function (n) { return n.id !== 'user' && inArc(n, a); }).length;
       total += cnt[a];
     });
     var out = {}, cursor = ARC_START;
-    ARC_ORDER.forEach(function (a) {
-      var span = total ? (cnt[a] / total) * 360 : 360 / ARC_ORDER.length;
+    arcs.forEach(function (a) {
+      var span = total ? (cnt[a] / total) * 360 : 360 / arcs.length;
       out[a] = { from: cursor, span: span, count: cnt[a] };
       cursor += span;
     });
@@ -39215,25 +39461,32 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     var SECT = arcSectors();
     /* 「你」在环心 */
     pos.user = { x: CX, y: CY };
-    
-
-
-
-
-
+    /* ★ 先按篇章分桶算坐标，最后再统一决定「哪个副本拿裸 id」。
+       ⚠ 为什么要分两步：`白坂结奈` 的 arc 是 '村,公寓'，两篇都要画一份。
+         如果边算边写 pos（先到先得），裸 id 落在哪一篇就取决于 ARC_ORDER 的顺序 ——
+         那就是「同一个量两套算法」：换个遍历顺序，这个人就跑到另一篇的位置上。
+         现在规则是死的：**裸 id 永远给 arc 字段里的第一篇**（split(',')[0]），
+         其余篇章一律 'id#篇章'。 */
     var byArc = {};
-    ARC_ORDER.forEach(function (a) { byArc[a] = {}; });
-    ARC_ORDER.forEach(function (arc) {
+    var arcs = activeArcs();
+    arcs.forEach(function (a) { byArc[a] = {}; });
+    arcs.forEach(function (arc) {
       var sec = SECT[arc];
       if (!sec || !sec.count) return;
-      
-
+      /* 单篇章筛选时只围一圈/宽松双圈，视觉更大更好点 */
+      var isSingle = arcs.length === 1;
+      var rBase = isSingle ? (sec.count <= 10 ? 250 : 225) : R0;
+      var rGap = isSingle ? 155 : RSTEP;
       var frac = sec.span / 360;
-      var cap0 = Math.max(1, Math.floor(ringCap(R0) * frac));
-      var cap1 = Math.max(1, Math.floor(ringCap(R0 + RSTEP) * frac));
-      
-
-
+      var cap0 = isSingle
+        ? Math.min(sec.count, Math.max(1, ringCap(rBase)))
+        : Math.max(1, Math.floor(ringCap(rBase) * frac));
+      var cap1 = isSingle
+        ? Math.max(1, ringCap(rBase + rGap))
+        : Math.max(1, Math.floor(ringCap(rBase + rGap) * frac));
+      /* 名单按家族排序：同一家人角度相邻，但每人占自己的位置（不再逐行挤压）
+         ⚠ 用 visNodes() 而不是 NODES：纯爱模式要把苦主整段剔掉，
+           否则那段圆周白白空出一块（arcSectors 的 count 也是按可见节点算的）。 */
       var vr = visNodes();
       var list = vr.filter(function (nd) { return nd.id !== 'user' && inArc(nd, arc); });
       var famIdx = {}, famN = 0;
@@ -39253,20 +39506,20 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
         if (i < cap0) { ring = 0; slot = i; slotTotal = Math.min(cap0, list.length); }
         else { ring = 1 + Math.floor((i - cap0) / cap1); slot = (i - cap0) % cap1;
           slotTotal = Math.min(cap1, list.length - cap0); }
-        
-
+        /* ★ (slot + 0.5) / slotTotal：两端各留半格，
+           相邻弧段在边界上因此错开半格，不会撞在同一点。 */
         t = slotTotal <= 1 ? 0.5 : (slot + 0.5) / slotTotal;
         deg = sec.from + sec.span * t;
-        byArc[arc][node.id] = polarToXY(deg, R0 + ring * RSTEP);
+        byArc[arc][node.id] = polarToXY(deg, rBase + ring * rGap);
       }
     });
 
     /* ★ 落盘规则：裸 id 给「arc 字段里的第一篇」，其余篇章一律带 '#篇章' */
     NODES.forEach(function (node) {
       if (node.id === 'user') return;
-      var primary = String(node.arc || '').split(',')[0];
+      var primary = ARC_FILTER || String(node.arc || '').split(',')[0];
       var copies = [];
-      ARC_ORDER.forEach(function (a) {
+      arcs.forEach(function (a) {
         if (byArc[a] && byArc[a][node.id]) copies.push({ arc: a, at: byArc[a][node.id] });
       });
       if (!copies.length) return;
@@ -39288,32 +39541,34 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     var st = doc.createElement('style');
     st.id = id;
     st.textContent = [
-      
-
-
-
-
-
-
+      /* ⛔ 关系网**只许在游戏界面内**（作者原话「又违反了我的只在游戏界面内显示」）。
+         以前：position:fixed + inset:0 + 挂在 body 上 ⇒ 它铺的是整个浏览器视口，
+         手机竖屏下宽高都按 vw/vh 算，比游戏壳大一圈 ⇒ 球和侧栏一起跑到屏幕外，
+         全屏弹窗时还会被 1000000 的容器压在下面（看得见、点不到）。
+         现在：absolute + inset:0 ⇒ 相对**壳**铺满，壳多大它就多大；
+         它被 append 进 #th-gal-shell-root，跟着壳进全屏 / 出全屏，永远不出界面。
+         没有壳时才退回 fixed（文字版兜底），这一条不删。 */
       '.th-relnet-mask{position:absolute;inset:0;z-index:2147483200;background:rgba(7,6,10,.88);display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box;overflow:hidden;}',
-      
-
       '.th-relnet-mask.is-fixed{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;}',
-       
-      '.th-relnet-box{width:100%;max-width:1180px;height:100%;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(160deg,#191620,#100e15);border:1px solid rgba(217,187,122,.45);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.6);color:#e8dfd1;font-family:inherit;overflow:hidden;box-sizing:border-box;}',
-      '.th-relnet-head{display:flex;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid rgba(217,187,122,.22);}',
-      '.th-relnet-head b{color:#e6c884;font-size:15px;letter-spacing:.5px;}',
-      '.th-relnet-head span{color:#8f867a;font-size:11px;flex:1;}',
-      '.th-relnet-x{border:1px solid rgba(217,187,122,.35);background:transparent;color:#e8dfd1;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:15px;}',
+      /* 宽高一律 100%：跟着 mask 走，mask 跟着壳走 ⇒ 三层同一个基准，不可能越界。 */
+      '.th-relnet-box{container-type:inline-size;width:100%;max-width:1360px;height:100%;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(160deg,#191620,#100e15);border:1px solid rgba(217,187,122,.45);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.6);color:#e8dfd1;font-family:inherit;overflow:hidden;box-sizing:border-box;}',
+      '.th-relnet-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:9px 13px;border-bottom:1px solid rgba(217,187,122,.22);}',
+      '.th-relnet-head b{color:#e6c884;font-size:14.5px;letter-spacing:.5px;white-space:nowrap;}',
+      '.th-relnet-head .rn-sub{color:#8f867a;font-size:11px;flex:1 1 160px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+      '.rn-tabs{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;}',
+      '.rn-tab{border:1px solid rgba(217,187,122,.32);background:rgba(255,255,255,.03);color:#cfc3ae;border-radius:999px;font-size:11px;padding:3px 10px;cursor:pointer;font-family:inherit;line-height:1.25;transition:all .16s ease;}',
+      '.rn-tab:hover{border-color:rgba(236,202,126,.72);color:#f6e6c2;}',
+      '.rn-tab.is-on{background:linear-gradient(160deg,rgba(218,176,94,.28),rgba(130,96,38,.36));border-color:#e8c474;color:#fff2cc;font-weight:600;box-shadow:0 0 10px rgba(214,176,102,.22);}',
+      '.th-relnet-x{border:1px solid rgba(217,187,122,.35);background:transparent;color:#e8dfd1;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:15px;flex:0 0 auto;}',
       '.th-relnet-body{display:flex;min-height:0;flex:1 1 auto;}',
-      /* ── 3D 舞台：perspective 造景深，内部 layer 做整体倾斜 ── */
+      /* ── 3D 舞台：固定 1280×920 真实设计像素层，按视口自动等比 scale，彻底告别挤成一团 ── */
       '.th-relnet-canvas{flex:1 1 auto;overflow:hidden;min-width:0;position:relative;',
-      '  background:radial-gradient(ellipse at 50% 12%,rgba(90,70,40,.30),rgba(10,8,14,0) 62%),#0d0b11;}',
-      '.rn-stage{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 46%;overflow:hidden;',
+      '  background:radial-gradient(ellipse at 50% 18%,rgba(90,70,40,.28),rgba(10,8,14,0) 64%),#0d0b11;}',
+      '.rn-stage{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 48%;overflow:hidden;',
       '  cursor:grab;touch-action:none;}',
       '.rn-stage.is-drag{cursor:grabbing;}',
-      '.rn-layer{position:absolute;left:0;top:0;width:100%;height:100%;transform-style:preserve-3d;',
-      '  transform:rotateX(16deg) rotateZ(0deg) scale(1);transition:transform .18s ease-out;}',
+      '.rn-layer{position:absolute;left:50%;top:50%;width:' + STAGE_W + 'px;height:' + STAGE_H + 'px;transform-origin:center center;transform-style:preserve-3d;',
+      '  transform:translate(-50%,-50%) scale(1) rotateX(10deg);transition:transform .16s ease-out;}',
       '.rn-stage.is-drag .rn-layer{transition:none;}',
       /* ── 连线（SVG 铺满舞台，位于球体之下）── */
       '.rn-wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;}',
@@ -39338,7 +39593,7 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       '.rn-orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;',
       '  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.34),rgba(255,255,255,0) 44%),',
       '  radial-gradient(circle at 70% 82%,rgba(0,0,0,.5),rgba(0,0,0,0) 52%);}',
-      '.rn-orb img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;}',
+      '.rn-orb img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block;}',
       '.rn-orb .rn-ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;',
       '  font-size:20px;font-weight:700;color:#e6c884;letter-spacing:1px;}',
       '.rn-cap{margin-top:4px;font-size:10.5px;color:#cfc3ae;text-shadow:0 1px 3px #000;',
@@ -39376,9 +39631,18 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       '.rn-act{border:1px solid rgba(217,187,122,.35);background:rgba(255,255,255,.03);color:#cfc3ae;',
       '  border-radius:6px;font-size:11px;padding:3px 9px;cursor:pointer;font-family:inherit;}',
       '.rn-act:hover{border-color:#e6c884;color:#f0d79a;}',
-      
-
-
+      /* 窄屏：侧栏折到下方，头部与底栏都收紧，画布吃掉剩下的全部高度。
+         ⚠ 手机竖屏只有 360~430px 宽，原来 284px 固定侧栏 + 97vw 的盒子
+           必然把画布挤成一条缝、侧栏顶出屏幕 —— 现在侧栏改成「可滚动的一小段」。 */
+      '@container (max-width:760px){' +
+      '.th-relnet-head{padding:7px 10px;gap:6px;}' +
+      '.th-relnet-head .rn-sub{display:none;}' +
+      '.th-relnet-body{flex-direction:column;}' +
+      '.th-relnet-canvas{flex:1 1 auto;min-height:0;}' +
+      '.th-relnet-side{width:auto;flex:0 0 auto;max-height:40%;border-left:0;border-top:1px solid rgba(217,187,122,.22);padding:8px 11px;}' +
+      '.th-relnet-side.is-idle{display:none;}' +
+      '.th-relnet-hint{padding:5px 9px;font-size:10px;}' +
+      '}',
       '@media (max-width:820px){' +
       '.th-relnet-mask{padding:4px;}' +
       '.th-relnet-box{border-radius:9px;}' +
@@ -39403,56 +39667,56 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     if (host && host.appendChild) host.appendChild(st);
   }
 
-  
+  /* ══════════════════════════════════════════════════════════════════════
+     ★★★ 2026-11-16 23:5x：关系网改成 **3D 平面**（作者原话）
+       「我要你做成3d的那种啊，就是两个头像，连在一起，线的上端就写关系啊。
+         任何可以拖拽，移动」「3d平面的」
+     ──────────────────────────────────────────────────────────────────────
+     做法（刻意**不引 three.js**：热更只有 13 个脚本、没有构建管线，
+     为了一个弹层加 600KB 的库并不可取）：
+       · CSS `perspective` + `rotateX` 做出俯视倾斜的「桌面」观感 ⇒ 是 3D 平面，不是假透视；
+       · 节点 = **头像球**（圆形裁切 + 球面高光 + 地面投影），有立绘的用立绘，没有的用首字；
+       · 连线在球体下层（SVG），**关系名贴在连线靠上的一端** —— 这是作者点名的要求；
+       · 整个舞台可拖动平移、滚轮缩放；**单个头像球可拖拽移动**，连线与标签实时跟随。
+     ──────────────────────────────────────────────────────────────────────
+     ⚠ 拖拽必须用 pointer 事件 + setPointerCapture：
+       鼠标、触屏、触控笔一套代码；否则手机上拖不动（touch-action:none 已加）。
+     ⚠ 坐标系统一用「设计坐标」980×640，再由 stage 尺寸缩放换算成像素 ——
+       这样窗口大小变化、缩放、拖拽都不会错位，且与 `_layout()` 的自检坐标一致。
+     ⚠ 绝对不许写裸 document（见上面 RDOC 的注释）。 */
+  /* ══════════════════════════════════════════════════════════════════════
+     ★★★ 2026-11-16 23:5x：关系网改成 **3D 平面**（作者原话）
+       「我要你做成3d的那种啊，就是两个头像，连在一起，线的上端就写关系啊。
+         任何可以拖拽，移动」「3d平面的」
+     ──────────────────────────────────────────────────────────────────────
+     做法（刻意**不引 three.js**：热更只有 13 个脚本、没有构建管线，
+     为了一个弹层加 600KB 的库不可取）：
+       · CSS perspective + rotateX  做出俯视倾斜的「桌面」⇒ 是 3D 平面，不是贴图透视；
+       · 节点 = **头像球**（圆形裁切 + 球面高光 + 投影），有立绘用立绘，没有的用首字；
+       · 连线画在球体下层（SVG，带一点弧度），**关系名贴在连线靠上的一端**；
+       · 整个舞台可拖动平移、滚轮缩放；**单个头像球可拖拽**，连线与标签实时跟随。
+     ──────────────────────────────────────────────────────────────────────
+     ⚠ 拖拽用 pointer 事件 + setPointerCapture：鼠标/触屏/触控笔一套代码。
+     ⚠ 坐标一律用「设计坐标 980×640」，渲染时换算成百分比 ⇒
+       窗口缩放、拖拽、3D 倾斜都不会错位，且与 _layout() 的自检坐标一致。
+     ⚠ 绝对不许写裸 document。
+     ⚠ **渲染只有一份实现**：buildHTML() 产出字符串（测试钩子 _svgFor 直接用它），
+       mountScene() 把它变成 DOM 并挂拖拽。两条路不允许各写一套。 */
+  /* ⚠ STAGE_W / STAGE_H 已在上面（放射布局那一段）声明，这里不许再声明一次 ——
+     同一个量两份声明，谁读到哪份就看声明顺序，迟早出事。 */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-  
-
+  /* 拖拽后的位置：首次打开从 layout() 拷一份，之后只改这里。
+     key = 'id' 或 'id#篇章'（跨篇副本）。 */
   var DRAG_POS = null;
-  
-
-
-
-
-
+  /* ★★ 2026-11-18 16:05：缓存必须带**模式指纹**。
+     ⛔ 这是「切完模式再打开关系网还是旧的那一套」的根因：
+        DRAG_POS 一旦生成就不再重算，纯爱局里开过一次，切到牛头再开，
+        坐标表里还是那 28 个（五个苦主没有位置，balls 渲染时被 nodeVisible 挡掉，
+        等于少画了人却还占着弧段）。反过来牛头→纯爱更糟：苦主位置残留。
+     ⇒ 记住生成时是哪个模式，模式一变就整份重算。 */
   var DRAG_POS_MODE = null;
   function basePos() {
-    var _nowMode = relNiu() ? 'niu' : 'jun';
+    var _nowMode = (relNiu() ? 'niu' : 'jun') + '|' + (ARC_FILTER || 'all');
     if (DRAG_POS && DRAG_POS_MODE !== _nowMode) { DRAG_POS = null; }
     if (!DRAG_POS) {
       DRAG_POS_MODE = _nowMode;
@@ -39464,12 +39728,12 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
   }
   function resetPos() { DRAG_POS = null; DRAG_POS_MODE = null; }
 
-  
-
-
-
-
-
+  /* 关系名标签的位置。
+     ★★ 作者原话：「这个关系不能写在线的中间吗，贴这么近主角的球」
+     —— 原来是 t=0.30（从上端往中点收 30%），视觉上紧贴「你」那颗球。
+     现在放**线正中**。以这一版为准（早先「写在线上端」那版已作废）。
+     ⚠ 线是弯的（二次贝塞尔），不能简单取 p/q 的中点，否则标签飘在线旁边：
+       二次贝塞尔 B(0.5) = 0.25·P0 + 0.5·C + 0.25·P1，C 由 arcCtl 统一给。 */
   function labelAt(p, q) {
     var c = arcCtl(p, q);
     return { x: 0.25 * p.x + 0.5 * c.x + 0.25 * q.x,
@@ -39488,23 +39752,94 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     });
     return near;
   }
-  function arcCN(arc) { return arc === '村' ? '夏日乡间' : arc === '公寓' ? '幸福公寓' : '神社 · 神域'; }
-  
+  function arcCN(arc) { return arc === '村' ? '夏越村' : arc === '公寓' ? '幸福公寓' : '神社 · 神域'; }
+  /* 头像 URL：优先走 10-core 自己的统一入口 thStandingUrl（立绘池 → 覆盖 → 新图 → 旧图）。
+     ⚠ 不读 21-avatar 的 CHAR_IMAGES —— 那是另一个文件的私有表，在 iframe 里才有。
+     ⚠ 必须有三级兜底：thStandingUrl 不存在（单独切片跑测试时就是这样）/ 抛异常 /
+       返回空串时，退回 CHAR_STANDINGS，再退回 NEW_ART_STANDINGS。
+       少了兜底 ⇒ 整个关系网一个头像都没有（就是「退回首字」那种退化）。 */
+  var RELNET_FALLBACK_AVATARS = {"春日大平":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/haruhi_daihei.webp","春日久美子":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/3ceaa9d4f69663cb5e77566e.webp","春日静奈":"https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E6%98%A5%E6%97%A5%E9%9D%99%E5%A5%88.webp","春日葵":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/0f97800d3f01a803d68d9ec6.webp","山上和也":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yamagami_kazuya.webp","山上椿芽":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/a45466f646e696c033ba02fc.webp","山上左寻":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yamagami_sahiro.webp","西村诚":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/nishimura_makoto.webp","西村百花":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/611be257a065126045202b42.webp","西村太郎":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/nishimura_taro.webp","吉川宏":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yoshikawa_hiroshi.webp","吉川美穗":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/108baf2f2f4517679dc9d133.webp","吉川大田":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/yoshikawa_daita.webp","香本千玲":"https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E9%A6%99%E6%9C%AC%E5%8D%83%E7%8E%B2.webp","香本悠":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/komoto_yu.webp","白坂结奈":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/4283367ebb88087ce5c0b87e.webp","智本大和":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/tomomoto_yamato.webp","神谷奈绪":"https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E7%A5%9E%E8%B0%B7%E5%A5%88%E7%BB%AA.webp","桃崎千鹤":"https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E6%A1%83%E5%B4%8E%E5%8D%83%E9%B9%A4.webp","水野千晴":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/fdce7aa0f48eee730102c82e.webp","藤宫紫苑":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/d12107fe21323d7cf9842578.webp","神谷健太":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/kamiya_kenta.webp","早川慎二":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/hayakawa_shinji.webp","白石恭介":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/shiraishi_kyosuke.webp","冈坂日川":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/okasaka_nikawa.webp","冈坂太郎":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/7c8659ec7959d4cb4e8d4f6c.webp","神代凛音":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/b896176504116a8e5aab9243.webp","月读澪":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/19973850c73192d1123b27ba.webp","斋宫若叶":"https://cesareborgia576-cloud.github.io/haruharu-card/haruharu/avatar/%E6%96%8B%E5%AE%AB%E8%8B%A5%E5%8F%B6.webp","白蔵主":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/6c127bcb9ae79ca8c921d1b4.webp","御神木之灵":"https://cesareborgia576-cloud.github.io/haruharu-portraits/assets/2ec9218a812431c6772facec.webp","朝仓茜野":"https://cesareborgia576-cloud.github.io/haruharu-akane/akane__%E7%AB%8B%E7%BB%98_01.png","中村拓真":"https://cesareborgia576-cloud.github.io/character-images/haru-v3/victims/nakamura_takuma.webp"};
 
+  function normalizeRelnetUrl(u) {
+    var s = String(u || '').trim();
+    if (!s) return '';
+    s = s.replace(
+      /^https?:\/\/(?:cdn|fastly|gcore|testingcf)\.jsdelivr\.net\/gh\/cesareborgia576-cloud\/([^/@]+)(?:@[^/]+)?\/(.+)$/i,
+      'https://cesareborgia576-cloud.github.io/$1/$2'
+    );
+    s = s.replace(
+      /^https?:\/\/raw\.githubusercontent\.com\/cesareborgia576-cloud\/([^/]+)\/[^/]+\/(.+)$/i,
+      'https://cesareborgia576-cloud.github.io/$1/$2'
+    );
+    return s;
+  }
 
+  function relnetScopes() {
+    var scopes = [];
+    try { if (typeof HOST !== 'undefined' && HOST) scopes.push(HOST); } catch (e0) {}
+    try { scopes.push(window); } catch (e1) {}
+    try { if (window.parent && window.parent !== window) scopes.push(window.parent); } catch (e2) {}
+    try { if (window.top && window.top !== window) scopes.push(window.top); } catch (e3) {}
+    try {
+      var d = (typeof RDOC === 'function') ? RDOC() : ((typeof getDoc === 'function') ? getDoc() : document);
+      var ifr = d ? d.querySelectorAll('iframe') : [];
+      for (var j = 0; j < ifr.length; j++) {
+        try {
+          var w = ifr[j].contentWindow;
+          if (w && scopes.indexOf(w) < 0) scopes.push(w);
+        } catch (e4) {}
+      }
+    } catch (e5) {}
+    return scopes;
+  }
 
+  function standingResolver() {
+    var scopes = relnetScopes();
+    for (var i = 0; i < scopes.length; i++) {
+      try {
+        if (scopes[i] && typeof scopes[i].__thStandingUrl === 'function') return scopes[i].__thStandingUrl;
+      } catch (e4) {}
+    }
+    try { if (typeof thStandingUrl === 'function') return thStandingUrl; } catch (e7) {}
+    return null;
+  }
+
+  function clothesResolver() {
+    var scopes = relnetScopes();
+    for (var i = 0; i < scopes.length; i++) {
+      try {
+        if (scopes[i] && typeof scopes[i].__SPR_CLOTHES_LIST === 'function') return scopes[i].__SPR_CLOTHES_LIST;
+      } catch (e4) {}
+    }
+    return null;
+  }
 
   function avatarOf(id, name) {
     if (id === 'user') return '';
-    var u = '';
-    try { if (typeof thStandingUrl === 'function') u = String(thStandingUrl(name) || ''); } catch (e0) { u = ''; }
-    if (u) return u;
-    try { if (typeof CHAR_STANDINGS === 'object' && CHAR_STANDINGS && CHAR_STANDINGS[name]) return String(CHAR_STANDINGS[name]); } catch (e1) {}
-    try { if (typeof NEW_ART_STANDINGS === 'object' && NEW_ART_STANDINGS && NEW_ART_STANDINGS[name]) return String(NEW_ART_STANDINGS[name]); } catch (e2) {}
+    var fn = standingResolver();
+    if (fn) {
+      try {
+        var u = normalizeRelnetUrl(fn(name));
+        if (u) return u;
+      } catch (e0) {}
+    }
+    var cfn = clothesResolver();
+    if (cfn) {
+      try {
+        var arr = cfn(name);
+        if (arr && arr.length) {
+          var uC = normalizeRelnetUrl(arr[0]);
+          if (uC) return uC;
+        }
+      } catch (eC) {}
+    }
+    try { if (typeof CHAR_STANDINGS === 'object' && CHAR_STANDINGS && CHAR_STANDINGS[name]) return normalizeRelnetUrl(CHAR_STANDINGS[name]); } catch (e1) {}
+    try { if (typeof NEW_ART_STANDINGS === 'object' && NEW_ART_STANDINGS && NEW_ART_STANDINGS[name]) return normalizeRelnetUrl(NEW_ART_STANDINGS[name]); } catch (e2) {}
     try {
       var pool = (typeof CHAR_STANDINGS_MULTI === 'object' && CHAR_STANDINGS_MULTI) ? CHAR_STANDINGS_MULTI[name] : null;
-      if (pool && pool.length) return String(pool[0]);
+      if (pool && pool.length) return normalizeRelnetUrl(pool[0]);
     } catch (e3) {}
+    if (RELNET_FALLBACK_AVATARS[name]) return RELNET_FALLBACK_AVATARS[name];
     return '';
   }
 
@@ -39514,19 +39849,23 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     var near = nearSet(sel);
     var h = [];
 
-    
-
+    /* 篇章铭牌：放在各自弧段的**中段外侧**，别压在球上。
+       半径比最外圈再远一点；铭牌跟着弧段走，所以「哪一片是谁」一眼就看得出。 */
     var _SECT = arcSectors();
-    ARC_ORDER.forEach(function (arc) {
+    var _arcs = activeArcs();
+    _arcs.forEach(function (arc) {
       var sec = _SECT[arc];
       if (!sec || !sec.count) return;
+      var isSingle = _arcs.length === 1;
+      var rBase = isSingle ? (sec.count <= 10 ? 250 : 225) : R0;
+      var rGap = isSingle ? 155 : RSTEP;
       var midDeg = sec.from + sec.span / 2;
       var frac = sec.span / 360;
-      var cap0 = Math.max(1, Math.floor(ringCap(R0) * frac));
-      var cap1 = Math.max(1, Math.floor(ringCap(R0 + RSTEP) * frac));
+      var cap0 = isSingle ? Math.min(sec.count, Math.max(1, ringCap(rBase))) : Math.max(1, Math.floor(ringCap(rBase) * frac));
+      var cap1 = isSingle ? Math.max(1, ringCap(rBase + rGap)) : Math.max(1, Math.floor(ringCap(rBase + rGap) * frac));
       var need = Math.max(0, sec.count - cap0);
       var rings = 1 + (need > 0 ? Math.ceil(need / cap1) : 0);
-      var zAt = polarToXY(midDeg, R0 + (rings - 1) * RSTEP + 62);
+      var zAt = isSingle ? { x: CX, y: 44 } : polarToXY(midDeg, rBase + (rings - 1) * rGap + 68);
       h.push('<div class="rn-zone" style="left:' + pxX(zAt.x) + '%;top:' + pxY(zAt.y) + '%">'
         + esc(arcCN(arc)) + '</div>');
     });
@@ -39537,10 +39876,10 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       if (!edgeVisible(e)) return;
       var p = pos[e[0]], q = pos[e[1]];
       if (!p || !q) return;
-      
-
-
-
+      /* ★★ 选中某人 ⇒ 只画「他和『你』」这一条线。
+         因为他以外的人**都没渲染**（球没了），连到空处的线毫无意义 ——
+         上一版就是这样：只剩两个球，却有一根线从「她」伸到画布外的空气里。
+         他本人的其他关系不丢，全在右侧栏逐条列着（含关系名和对谁）。 */
       if (sel && !(e[0] === 'user' && e[1] === sel) && !(e[1] === 'user' && e[0] === sel)) return;
       var on = !!sel;
       h.push('<path data-rnwire="' + esc(e[0]) + '|' + esc(e[1]) + '" class="rn-wire'
@@ -39548,10 +39887,10 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     });
     h.push('</svg>');
 
-    
-
-
-
+    /* ★★ 关系名：不选中 ⇒ 一个都不画；选中 ⇒ 只画「他和『你』」这一条。
+       作者原话：「就只要一个关系显示就行了，多余的显示在右边」。
+       以前这里是 EDGES 全量画，三十来个名字糊在中间、层层叠在一起，谁也看不清。
+       同一个人的其余关系（夫妻 / 母子 …）全在右侧栏列出来，一条都不丢。 */
     if (sel) {
       EDGES.forEach(function (e) {
         if (!edgeVisible(e)) return;
@@ -39571,13 +39910,13 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       var id = key.split('#')[0];
       var n = findNode(id);
       if (!n) return;
-      
-
-
+      /* ★ 2026-11-18：模式过滤。纯爱模式下苦主连球都不出 ——
+         pos 由 layout() 按可见节点算，正常不会有它们的 key；
+         这一句是**双保险**（DRAG_POS 缓存里可能残留旧坐标）。 */
       if (!nodeVisible(n)) return;
-      
-
-
+      /* ★★ 选中某人 ⇒ 别人**不渲染**（不是 is-dim 半透明）。
+         作者原话：「选择了某人之后其他人会消失，这样子清晰明朗，不然太多了看不清」。
+         只留被选中的人和「你」——「你」永远在，因为所有关系都是相对你而言的。 */
       if (sel && id !== sel && id !== 'user') return;
       var url = avatarOf(id, n.name);
       var cls = 'rn-sphere' + (id === 'user' ? ' is-user' : '')
@@ -39586,19 +39925,23 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
         + ' style="left:' + pxX(pos[key].x) + '%;top:' + pxY(pos[key].y) + '%">');
       h.push('<div class="rn-orb">');
       if (url) {
-        h.push('<img src="' + esc(url) + '" alt="' + esc(n.name) + '" draggable="false"'
-          + ' onerror="(function(t){t.style.display=\'none\';var p=t.parentNode;'
-          
-
+        h.push('<img src="' + esc(url) + '" alt="' + esc(n.name) + '" draggable="false" referrerpolicy="no-referrer"'
+          + ' onerror="(function(t){try{var st=parseInt(t.getAttribute(\'data-rn-try\')||\'0\',10);'
+          + 'var u0=t.getAttribute(\'data-rn-u0\')||t.getAttribute(\'src\')||\'\';if(!t.getAttribute(\'data-rn-u0\'))t.setAttribute(\'data-rn-u0\',u0);'
+          + 'var m=u0.match(/^https:\/\/cesareborgia576-cloud\.github\.io\/([^\/]+)\/(.+)$/i);'
+          + 'if(m&&st===0){t.setAttribute(\'data-rn-try\',\'1\');t.src=\'https://gh-proxy.com/https://raw.githubusercontent.com/cesareborgia576-cloud/\'+m[1]+\'/main/\'+m[2];return;}'
+          + 'if(m&&st===1){t.setAttribute(\'data-rn-try\',\'2\');t.src=\'https://raw.githubusercontent.com/cesareborgia576-cloud/\'+m[1]+\'/main/\'+m[2];return;}'
+          + '}catch(eR){}'
+          + 't.style.display=\'none\';var p=t.parentNode;'
           + 'var d=p.querySelector(\'.rn-ini\');if(!d){d=p.ownerDocument.createElement(\'div\');d.className=\'rn-ini\';'
           + 'd.textContent=\'' + esc(id === 'user' ? '你' : String(n.name).slice(0, 1)).replace(/'/g, "\\'") + '\';p.appendChild(d);}})(this)">');
       } else {
         h.push('<div class="rn-ini">' + esc(id === 'user' ? '你' : String(n.name).slice(0, 1)) + '</div>');
       }
       h.push('</div>');
-      
-
-
+      /* ★★ 「你」不画名字行：球心里已经写着一个「你」了，下面再挂一行就是同一个字
+         叠两层（作者原话：「球里已经是你了，为什么还要写个你在下面挡着」）。
+         其他人照旧画名字。 */
       if (id !== 'user') h.push('<div class="rn-cap">' + esc(n.name) + '</div>');
       h.push('</div>');
     });
@@ -39607,9 +39950,9 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
   }
 
   /* 带一点弧度的连线：直线太硬，两球之间弯一点更像立体空间里的缆线 */
-  
-
-
+  /* 连线 + 标签的唯一几何来源。
+     弯度控制点只在这里算一次：curveD（画线）和 labelAt（放关系名）都调它。
+     分成两份写 = 同一个量两套算法，改一处必漏一处（标签会飘到线外）。 */
   function arcCtl(p, q) {
     var mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
     var dx = q.x - p.x, dy = q.y - p.y;
@@ -39659,13 +40002,15 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
         var sx = ev.clientX, sy = ev.clientY, ox = cur.x, oy = cur.y, moved = false;
         try { el.setPointerCapture(ev.pointerId); } catch (eC) {}
         function onMove(e2) {
-          var dx = (e2.clientX - sx) / r.width * STAGE_W;
-          var dy = (e2.clientY - sy) / r.height * STAGE_H;
-          if (!moved && Math.abs(dx) + Math.abs(dy) < 3) return;   /* 手抖不算拖 */
+          var zNow = Math.max(0.25, zoom);
+          var kTilt = 1 / Math.max(0.45, Math.cos(tilt * Math.PI / 180));
+          var dx = (e2.clientX - sx) / zNow;
+          var dy = (e2.clientY - sy) * kTilt / zNow;
+          if (!moved && Math.abs(e2.clientX - sx) + Math.abs(e2.clientY - sy) < 4) return;   /* 手抖不算拖 */
           moved = true;
           pos[key] = {
-            x: Math.max(16, Math.min(STAGE_W - 16, ox + dx)),
-            y: Math.max(16, Math.min(STAGE_H - 16, oy + dy))
+            x: Math.max(36, Math.min(STAGE_W - 36, ox + dx)),
+            y: Math.max(36, Math.min(STAGE_H - 36, oy + dy))
           };
           el.style.left = pxX(pos[key].x) + '%';
           el.style.top = pxY(pos[key].y) + '%';
@@ -39684,25 +40029,64 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       });
     });
 
-     
-    var panX = 0, panY = 0, zoom = 1, tilt = 16;
+    /* 计算适配容器的最佳缩放：让 1280×920 宽敞星图完整落进画布，球径/间距严格等比缩放绝不重叠！ */
+    function computeFit() {
+      try {
+        var sr = stage.getBoundingClientRect();
+        if (!sr || sr.width < 40 || sr.height < 40) return 0.72;
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, cnt = 0;
+        Object.keys(pos).forEach(function (k) {
+          var id0 = k.split('#')[0];
+          var nd0 = findNode(id0);
+          if (!nd0 || !nodeVisible(nd0)) return;
+          if (sel && id0 !== sel && id0 !== 'user') return;
+          var pt = pos[k];
+          if (!pt) return;
+          if (pt.x < minX) minX = pt.x;
+          if (pt.x > maxX) maxX = pt.x;
+          if (pt.y < minY) minY = pt.y;
+          if (pt.y > maxY) maxY = pt.y;
+          cnt++;
+        });
+        var spanW = STAGE_W, spanH = STAGE_H;
+        if (cnt > 0 && isFinite(minX)) {
+          /* 节点实际半径 + 名字行 + 篇章铭牌安全余量 */
+          var padX = sel ? 180 : (ARC_FILTER ? 150 : 190);
+          var padY = sel ? 160 : (ARC_FILTER ? 150 : 175);
+          spanW = Math.max(420, (maxX - minX) + padX);
+          spanH = Math.max(320, (maxY - minY) + padY);
+        }
+        var f = Math.min(sr.width / spanW, sr.height / spanH) * 0.94;
+        return Math.max(0.22, Math.min(1.45, Math.round(f * 1000) / 1000));
+      } catch (eF) { return 0.72; }
+    }
+
+    var panX = 0, panY = 0, baseFit = computeFit(), zoom = baseFit, tilt = 10;
     function applyTf() {
-      layer.style.transform = 'rotateX(' + tilt + 'deg) translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
+      layer.style.transform =
+        'translate(-50%,-50%) translate(' + Math.round(panX) + 'px,' + Math.round(panY) + 'px) scale(' + zoom + ') rotateX(' + tilt + 'deg)';
     }
     applyTf();
+    try {
+      setTimeout(function () {
+        var f2 = computeFit();
+        if (Math.abs(f2 - baseFit) > 0.02 && panX === 0 && panY === 0 && Math.abs(zoom - baseFit) < 0.02) {
+          baseFit = f2; zoom = f2; applyTf();
+        }
+      }, 60);
+    } catch (eT0) {}
+
     var dragging = false, dsx = 0, dsy = 0, dpx = 0, dpy = 0;
     stage.addEventListener('pointerdown', function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest('[data-rn]')) return;  /* 球自己处理 */
+      if (ev.target && ev.target.closest && ev.target.closest('[data-rn]')) return;
       dragging = true; dsx = ev.clientX; dsy = ev.clientY; dpx = panX; dpy = panY;
       stage.classList.add('is-drag');
       try { stage.setPointerCapture(ev.pointerId); } catch (eC) {}
     });
     stage.addEventListener('pointermove', function (ev) {
       if (!dragging) return;
-      /* 倾斜状态下竖直拖动会被 cos 压缩，用 1/cos 补回来，手感才跟手 */
-      var k = 1 / Math.max(0.35, Math.cos(tilt * Math.PI / 180));
       panX = dpx + (ev.clientX - dsx);
-      panY = dpy + (ev.clientY - dsy) * k;
+      panY = dpy + (ev.clientY - dsy);
       applyTf();
     });
     function endPan(ev) {
@@ -39715,12 +40099,27 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     stage.addEventListener('pointercancel', endPan);
     stage.addEventListener('wheel', function (ev) {
       ev.preventDefault();
-      var step = (ev.deltaY > 0 ? -1 : 1) * 0.09;
-      zoom = Math.max(0.55, Math.min(2.1, zoom + step));
+      var mul = ev.deltaY > 0 ? 0.88 : 1.14;
+      zoom = Math.max(0.28, Math.min(2.6, Math.round(zoom * mul * 1000) / 1000));
       applyTf();
     }, { passive: false });
 
-    return { sync: sync, applyTf: applyTf };
+    return {
+      sync: sync,
+      applyTf: applyTf,
+      zoomBy: function (mul) {
+        zoom = Math.max(0.28, Math.min(2.6, Math.round(zoom * mul * 1000) / 1000));
+        applyTf();
+      },
+      resetView: function () {
+        panX = 0; panY = 0; baseFit = computeFit(); zoom = baseFit; applyTf();
+      },
+      toggleTilt: function () {
+        tilt = tilt === 0 ? 10 : 0;
+        applyTf();
+        return tilt === 0;
+      }
+    };
   }
 
 
@@ -39736,15 +40135,15 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     }
     var n = findNode(id);
     if (!n) return '<h4>未找到</h4>';
-    
-
+    /* ★ 2026-11-18：当前模式下不存在的节点（纯爱局的苦主）不给详情 ——
+       否则从角色菜单带 focus 打开时，会显示一个「本局根本没有的人」。 */
     if (!nodeVisible(n)) {
       return '<h4>' + esc(n.name) + '</h4><div class="rn-v">这个人在当前模式下不存在。' +
         '（纯爱局没有苦主，切到牛头模式才会出现。）</div>';
     }
-    
-
-
+    /* ★ 这里就是作者说的「多余的显示在右边」：
+       图上只留该人自己的关系名，**其余全部逐条列在这一栏**，一条都不丢。
+       每条写成「关系名：对方」，并且把对方的名字点得出来 —— 侧栏是唯一能看全的地方。 */
     var rows = [];
     EDGES.forEach(function (e) {
       if (!edgeVisible(e)) return;
@@ -39755,17 +40154,17 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       rows.push('<div class="rn-link"><b>' + esc(e[2]) + '</b>'
         + '<span class="rn-link-to">→ ' + esc(label) + '</span></div>');
     });
-    
-
-
-
+    /* ★ 2026-11-18 16:05：详情文案按当前「纯爱 / 牛头」模式取。
+       ⛔ 模式判据走 relNiu()（全模块唯一一份），不再就地重写一遍 ——
+          原来这里自己读了一次 __thGameModeNow，和别处各写一套，
+          正是「同一个量两套算法」的典型；切模式后只改一处，另一处还是旧的。 */
     var _niu = relNiu();
     var _role = (_niu && n.roleNiu) ? n.roleNiu : n.role;
     var _toUser = (_niu && n.toUserNiu) ? n.toUserNiu : n.toUser;
     var _story = (_niu && n.storyNiu) ? n.storyNiu : n.story;
     /* 苦主节点额外标一行，让玩家一眼看出这是「谁的老公 / 谁的儿子」 */
     var _peerTag = n.niuOnly
-      ? '<div class=rn-k>本局身份</div><div class=rn-v style="color:#e0a86a">牛头模式专属 · 苦主</div>'
+      ? '<div class=rn-k>本局身份</div><div class=rn-v style="color:#e0a86a">牛头模式专属 · 苦主（纯爱局里不存在这个人）</div>'
       : '';
     return '<h4>' + esc(n.name) + '</h4>' +
       '<div class="rn-k">篇章 / 家族</div><div class="rn-v">' + esc(arcText(n.arc)) + ' · ' + esc(n.fam) + '</div>' +
@@ -39800,8 +40199,8 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
           }
         }
       }
-      
-
+      /* ★ 2026-11-18：纯爱局里点一个苦主（角色菜单带过来的 focus）⇒ 不定位，
+         退回总图。否则会定位到一个不存在的球，界面空一半。 */
       focus = (hit && nodeVisible(hit)) ? hit.id : '';
     }
     closeRelNet();
@@ -39810,32 +40209,46 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     var mask = _rd.createElement('div');
     mask.id = 'th-relnet-mask';
     mask.className = 'th-relnet-mask';
+    ARC_FILTER = '';
     mask.innerHTML = '<div class="th-relnet-box" role="dialog" aria-label="人物关系网">' +
       '<div class="th-relnet-head"><b>🕸 人物关系网</b>' +
-      '<span>三篇章连通 · 点头像球只看他一个 · 再点一下退回总图 · 可拖 · 滚轮缩放</span>' +
+      '<div class="rn-tabs" role="tablist">' +
+        '<button type="button" class="rn-tab is-on" data-rnarc="">全部</button>' +
+        '<button type="button" class="rn-tab" data-rnarc="村">夏越村</button>' +
+        '<button type="button" class="rn-tab" data-rnarc="公寓">幸福公寓</button>' +
+        '<button type="button" class="rn-tab" data-rnarc="神社">神社</button>' +
+      '</div>' +
+      '<span class="rn-sub">点头像球看详情 · 再点退回 · 滚轮/按钮缩放 · 切换篇章可放大聚焦</span>' +
       '<button type="button" class="th-relnet-x" title="关闭">✕</button></div>' +
       '<div class="th-relnet-body"><div class="th-relnet-canvas" id="th-relnet-canvas">' +
       '<div class="rn-stage" id="th-relnet-stage"></div></div>' +
-      '<div class="th-relnet-side" id="th-relnet-side"></div></div>' +
-      '<div class="th-relnet-hint"><b>拖头像球可移动</b>·<b>拖空白处平移</b>·<b>滚轮缩放</b>' +
-      '<span class="rn-acts"><button type="button" class="rn-act" data-rnact="reset">复位</button>' +
-      '<button type="button" class="rn-act" data-rnact="flat">摆平</button></span></div></div>';
-    
-
-
-
-
+      '<div class="th-relnet-side is-idle" id="th-relnet-side"></div></div>' +
+      '<div class="th-relnet-hint"><b>拖球移动</b>·<b>拖空白平移</b>·<b>滚轮缩放</b>' +
+      '<span class="rn-acts">' +
+        '<button type="button" class="rn-act" data-rnact="zout" title="缩小">－</button>' +
+        '<button type="button" class="rn-act" data-rnact="zin" title="放大">＋</button>' +
+        '<button type="button" class="rn-act" data-rnact="reset">复位</button>' +
+        '<button type="button" class="rn-act" data-rnact="flat">摆平</button>' +
+      '</span></div></div>';
+    /* ⛔ 挂载点 = **游戏壳**，不是 body。
+       作者的硬要求：「只在游戏界面内显示」。挂 body 时它铺的是浏览器视口，
+       手机端比壳宽一圈 ⇒ 球和侧栏超出屏幕；全屏弹窗时还会被容器压住。
+       壳在就挂壳（absolute + inset:0 跟壳同生共死）；壳不在才退回 body（文字版兜底，
+       那时加 is-fixed 让 position:fixed 生效，否则 absolute 会缩成 0 高）。 */
     var _shell0 = null;
     try { _shell0 = _rd.querySelector('#th-gal-shell-root'); } catch (eSh0) { _shell0 = null; }
-     
+    /* ★ 2026-11-25（作者：关系网依旧在屏幕外）：
+       文字版会把游戏壳删掉，但别的 document / 隐藏节点里可能还留着一个壳。
+       旧代码只要 querySelector 抓到壳就 absolute 挂进去 —— 那个壳 0 宽 0 高 / hidden，
+       mask absolute inset:0 就等于铺在屏幕外。判据改成「壳必须真的看得见」。 */
     var _shellOk = false;
     if (_shell0) {
       try {
-        var _csR = HOST.getComputedStyle(_shell0);
-        _shellOk = (_csR && _csR.display !== 'none' && _csR.visibility !== 'hidden'
+        var _cs = HOST.getComputedStyle(_shell0);
+        _shellOk = (_cs && _cs.display !== 'none' && _cs.visibility !== 'hidden'
           && (_shell0.offsetWidth > 0 || _shell0.offsetHeight > 0)
           && !_shell0.hasAttribute('hidden'));
-      } catch (eVisR) { _shellOk = false; }
+      } catch (eVis0) { _shellOk = false; }
     }
     if (_shellOk) {
       try {
@@ -39859,31 +40272,37 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
     function paint(id) {
       cur = id;
       side.innerHTML = sideFor(id);
-      /* 换选中的人：只重建场景（结构变了），但保留已拖动过的位置 */
+      try { side.classList.toggle('is-idle', !id); } catch (eId) {}
       scene = mountScene(stage, id, pick);
     }
-    
-
-
-
     function pick(id) {
       paint(id && id === cur ? '' : id);
     }
+    /* 顶部篇章筛选胶囊：全部 / 夏越村 / 幸福公寓 / 神社 */
+    Array.prototype.forEach.call(mask.querySelectorAll('[data-rnarc]'), function (tb) {
+      tb.onclick = function (e) {
+        e.stopPropagation();
+        ARC_FILTER = tb.getAttribute('data-rnarc') || '';
+        Array.prototype.forEach.call(mask.querySelectorAll('[data-rnarc]'), function (x) {
+          x.classList.toggle('is-on', x === tb);
+        });
+        paint('');
+      };
+    });
     paint(focus);
-    /* 底栏按钮：复位 = 位置回默认；摆平 = 切 3D 倾角（0° 与 16° 之间） */
+    /* 底栏按钮：缩放＋/－、复位、摆平 */
     Array.prototype.forEach.call(mask.querySelectorAll('[data-rnact]'), function (b) {
       b.onclick = function (e) {
         e.stopPropagation();
         var act = b.getAttribute('data-rnact');
-        if (act === 'reset') { resetPos(); paint(cur); }
+        if (act === 'zin') { if (scene && scene.zoomBy) scene.zoomBy(1.22); }
+        else if (act === 'zout') { if (scene && scene.zoomBy) scene.zoomBy(0.82); }
+        else if (act === 'reset') { resetPos(); paint(cur); }
         else if (act === 'flat') {
           try {
-            var layer = stage.querySelector('.rn-layer');
-            if (layer) {
-              var tf = String(layer.style.transform || '');
-              var isFlat = /rotateX\(0deg\)/.test(tf);
-              layer.style.transform = isFlat ? 'rotateX(16deg)' : 'rotateX(0deg)';
-              b.textContent = isFlat ? '摆平' : '斜看';
+            if (scene && scene.toggleTilt) {
+              var flatNow = scene.toggleTilt();
+              b.textContent = flatNow ? '斜看' : '摆平';
             }
           } catch (eF) {}
         }
@@ -41590,6 +42009,22 @@ if(!kxqGame){
           var row2 = (sd2.主要角色列表 || {})[name] || {};
           var v2 = String(row2.角色状态 || '正常');
           if (['正常', '即将睡觉', '准备睡觉', '已睡觉', '已睡眠'].indexOf(v2) < 0) v2 = '正常';
+          if (v2 === '正常') {
+            var rawSuit2 = String(row2.服装 || '').trim();
+            var ds2 = String(row2.服装状态 || '不漏').trim();
+            var wear2 = String(row2.穿着 || '').trim();
+            var doing2 = String(row2.正在做 || '').trim();
+            var det2 = String(row2.具体正在做 || '').trim();
+            if (/^(睡衣|睡裙|居家睡衣)$/.test(rawSuit2)) return '即将睡觉';
+            if (doing2 === '睡觉' && ds2 !== '全裸' && rawSuit2 !== '裸体' && rawSuit2 !== '泳装') {
+              return /(?:熟睡|睡着|沉睡|闭眼睡)/.test(det2) ? '已睡觉' : '即将睡觉';
+            }
+            if (ds2 !== '全裸' && rawSuit2 !== '裸体' && rawSuit2 !== '泳装' &&
+                /(?:睡衣|睡裙|吊带睡|缎面睡|丝质睡|真丝睡|棉质睡|寝衣|睡袍)/.test(wear2) &&
+                !/(?:脱下|脱掉|换下|褪下|脱了)(?:了)?[^，。；;]*(?:睡衣|睡裙|寝衣|睡袍)/.test(wear2)) {
+              return '即将睡觉';
+            }
+          }
           return v2;
         } catch (e) { return '正常'; }
       }
