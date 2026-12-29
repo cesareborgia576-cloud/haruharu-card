@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "ver": "v0.71 · 热更 #4",
+      "tag": "全线去 jsDelivr",
+      "date": "2026-12-30",
+      "title": "全面迁移图床与热更线路（GitHub Pages 主线 + 四路高可用容灾）",
+      "items": [
+        "参考《春日夏日狂想曲》v2.46 方案一，全面移除已被 jsDelivr 封禁的旧线路，全卡 0 处残留 cesareborgia576-cloud jsDelivr 链接。",
+        "丹妮莉丝、瑟曦、亚莲恩、玛格丽、伊莉亚、莱安娜的立绘、全部 136 张插图与两张维斯特洛高清世界舆图全线切换至官方 GitHub Pages 主线，并接入「GitHub Pages → gh-proxy → GitHub Raw → Statically」四路自动切换容灾（旧楼层旧链亦可自动改写恢复）。",
+        "热更加载器与状态栏「版本」分页同步升级为四路并发竞速 + CacheStorage 持久缓存，二次进卡秒开；此前无法直连 raw.githubusercontent.com 的玩家重新导入最新 0.89 MB 热更轻卡即可立刻切入免封禁高速四路通道。"
+      ]
+    },
+    {
       "ver": "v0.71",
       "tag": "正式发版",
       "date": "2026-12-29",
