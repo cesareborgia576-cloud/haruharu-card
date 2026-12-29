@@ -2,11 +2,11 @@
   "project": "icefire",
   "format": 1,
   "channel": "stable",
-  "version": "0.71",
+  "version": "0.75",
   "compat": "0.60-s1",
-  "seq": 10,
-  "sha256": "85e80204648d80457ca5ea050e3a52089418fc0e8d104861ae72af775f24dc89",
+  "seq": 11,
+  "sha256": "2b8a5c44a18fd7422c5d1b3a6d5046123c105f432238cac86417d16263ef8853",
   "bookHash": "ba310cf47aac2886f3eeeb3fdded09b7a5c11dd4e06978f108413b9b8f546aa0",
-  "updated": "2026-12-29T23:45:41.413Z",
-  "note": "「百科 · 人物志」卡片与人物详情弹窗实装 39 位同源立绘头像（含四路容灾与自定义立绘同步）"
+  "updated": "2026-12-29T23:53:41.838Z",
+  "note": "v0.75 正式版：开局剧情左右双框+纯圆感叹号说明默认折叠+26px精致顶栏、势力等高双层盾徽重构、百科立绘头像、全线去jsDelivr四路容灾"
 }
