@@ -4,9 +4,9 @@
   "channel": "stable",
   "version": "0.60",
   "compat": "0.60-s1",
-  "seq": 1,
-  "sha256": "7f175d15205fa733fb5164d1e9fcd4201412792d4c1562ca91efe8e51a7a3a9e",
+  "seq": 2,
+  "sha256": "1fafb9b9c05cfd4fbe2755b962ffe99b5c3ad326f99adcd80fc269e4d01267c5",
   "bookHash": "ba310cf47aac2886f3eeeb3fdded09b7a5c11dd4e06978f108413b9b8f546aa0",
-  "updated": "2026-12-29T14:37:42.551Z",
-  "note": "v0.60 轻卡热更新包（含首毫秒加载遮罩、势力弹层/旗帜修复、状态栏自愈与自定义立绘）"
+  "updated": "2026-12-29T15:28:33.817Z",
+  "note": "新增天元录风格版本分页与可滚动更新记录弹层"
 }
