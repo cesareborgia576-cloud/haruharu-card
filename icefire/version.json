@@ -4,9 +4,9 @@
   "channel": "stable",
   "version": "0.71",
   "compat": "0.60-s1",
-  "seq": 5,
-  "sha256": "8e271d4736dbddf74fc4980b259611a17c474410641dbefae65fed1e3bb73130",
+  "seq": 6,
+  "sha256": "1aff1b70ce69abde21b7e96c1db6e0192597faf7859060c322457fa399afb224",
   "bookHash": "ba310cf47aac2886f3eeeb3fdded09b7a5c11dd4e06978f108413b9b8f546aa0",
-  "updated": "2026-12-29T23:05:46.784Z",
-  "note": "开局剧情选择重构为「左侧剧情框 ｜ 右侧自由沙盒」并排双卡，点击剧情框再弹出剧情列表选择"
+  "updated": "2026-12-29T23:18:05.294Z",
+  "note": "开局向导新增纯圆感叹号「说明」折叠按钮，默认收起全部注释与说明文字，点击展开"
 }
