@@ -1,0 +1,12 @@
+{
+  "project": "icefire",
+  "format": 1,
+  "channel": "dev",
+  "version": "0.60",
+  "compat": "0.60-s1",
+  "seq": 1,
+  "sha256": "7f175d15205fa733fb5164d1e9fcd4201412792d4c1562ca91efe8e51a7a3a9e",
+  "bookHash": "ba310cf47aac2886f3eeeb3fdded09b7a5c11dd4e06978f108413b9b8f546aa0",
+  "updated": "2026-12-29T14:37:42.551Z",
+  "note": "v0.60 轻卡热更新包（含首毫秒加载遮罩、势力弹层/旗帜修复、状态栏自愈与自定义立绘）"
+}
