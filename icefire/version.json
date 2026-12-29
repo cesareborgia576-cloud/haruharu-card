@@ -4,9 +4,9 @@
   "channel": "stable",
   "version": "0.71",
   "compat": "0.60-s1",
-  "seq": 7,
-  "sha256": "654c0fc7299b83d663c376c089b04bce65c326832b9902ff0d00b2d68a4a24f1",
+  "seq": 8,
+  "sha256": "5fddd0af365ce39baeb37dd8c5f7c5e00124bc67ae9f0b527adbf6729ddd90df",
   "bookHash": "ba310cf47aac2886f3eeeb3fdded09b7a5c11dd4e06978f108413b9b8f546aa0",
-  "updated": "2026-12-29T23:32:57.987Z",
-  "note": "修复开局顶栏「说明 / 美化」按钮在大字号酒馆下字号膨胀与白框焦点问题，统一 26px 精致等高样式"
+  "updated": "2026-12-29T23:38:57.690Z",
+  "note": "精简丹妮莉丝「龙母的寝帐」情景开场白，删去末句事后收束"
 }
