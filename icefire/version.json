@@ -4,9 +4,9 @@
   "channel": "stable",
   "version": "0.71",
   "compat": "0.60-s1",
-  "seq": 4,
-  "sha256": "ea6f8bb090c7e87eecbf58c9ed6c647a8636a302efbe2262556495e5353d9542",
+  "seq": 5,
+  "sha256": "8e271d4736dbddf74fc4980b259611a17c474410641dbefae65fed1e3bb73130",
   "bookHash": "ba310cf47aac2886f3eeeb3fdded09b7a5c11dd4e06978f108413b9b8f546aa0",
-  "updated": "2026-12-29T17:38:50.643Z",
-  "note": "全面去 jsDelivr：全卡图床、舆图、热更包与版本分页切至 GitHub Pages 主线 + 四路高可用容灾 + CacheStorage 持久缓存"
+  "updated": "2026-12-29T23:05:46.784Z",
+  "note": "开局剧情选择重构为「左侧剧情框 ｜ 右侧自由沙盒」并排双卡，点击剧情框再弹出剧情列表选择"
 }
