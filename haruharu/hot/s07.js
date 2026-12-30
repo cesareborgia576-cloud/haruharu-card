@@ -494,22 +494,27 @@
       '  display: none;',
       '  align-items: center !important;',
       '  justify-content: center !important;',
-      '  width: 32px !important;',
+      '  gap: 5px !important;',
+      '  width: auto !important;',
       '  height: 30px !important;',
-      '  padding: 0 !important;',
-      '  border-radius: 8px !important;',
-      '  border: 1.5px solid rgba(217, 187, 122, 0.72) !important;',
-      '  background: linear-gradient(135deg, rgba(24, 20, 36, 0.94), rgba(52, 28, 64, 0.96)) !important;',
+      '  padding: 0 12px !important;',
+      '  border-radius: 999px !important;',
+      '  border: 1.5px solid rgba(217, 187, 122, 0.78) !important;',
+      '  background: linear-gradient(135deg, rgba(32, 22, 16, 0.94), rgba(56, 32, 24, 0.96)) !important;',
       '  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7) !important;',
-      '  color: #ffeccc !important;',
-      '  font-size: 14px !important;',
+      '  color: #ffe8c2 !important;',
+      '  font-size: 12px !important;',
       '  font-weight: 700 !important;',
+      '  letter-spacing: 0.4px !important;',
       '  line-height: 1 !important;',
+      '  white-space: nowrap !important;',
       '  cursor: pointer !important;',
       '  user-select: none !important;',
       '  backdrop-filter: blur(8px) !important;',
-      '  transition: transform 0.18s, border-color 0.18s, color 0.18s !important;',
+      '  transition: transform 0.18s, border-color 0.18s, color 0.18s, background 0.18s !important;',
       '}',
+      '#' + CLOSE_BTN_ID + ' .x { font-size: 12px !important; opacity: 0.9 !important; }',
+      '#' + CLOSE_BTN_ID + ' .c-label { font-size: 12px !important; white-space: nowrap !important; }',
       '#' + CLOSE_BTN_ID + '.is-shown { display: flex !important; }',
       '#' + CLOSE_BTN_ID + ':hover { transform: translateY(-2px) !important; border-color: #f87171 !important; color: #fca5a5 !important; }',
       '#' + CLOSE_BTN_ID + ':active { transform: scale(0.94) !important; }',
@@ -611,10 +616,10 @@
       '  letter-spacing: 0 !important;',
       '}',
       '.th-gal-shell-root.th-gal-immersive #' + CLOSE_BTN_ID + ' {',
-      '  width: 28px !important;',
+      '  width: auto !important;',
       '  height: 27px !important;',
-      '  padding: 0 !important;',
-      '  font-size: 13px !important;',
+      '  padding: 0 10px !important;',
+      '  font-size: 11.5px !important;',
       '}',
       '.th-gal-shell-root.th-gal-immersive #' + IMM_BTN_ID + ' {',
       '  padding: 5px 10px !important;',
@@ -806,8 +811,8 @@
     if (!doc.getElementById(CLOSE_BTN_ID)) {
       var cbtn = doc.createElement('div');
       cbtn.id = CLOSE_BTN_ID;
-      cbtn.innerHTML = '<span class="x">✕</span>';
-      cbtn.title = '关闭插图（关掉后可在面板「🖼 重新打开插图」找回）';
+      cbtn.innerHTML = '<span class="x">✕</span><span class="c-label">退出插图</span>';
+      cbtn.title = '退出当前插图（仅收起本轮，下一轮新插图仍会正常显示）';
       cbtn.onclick = function (e) {
         e.stopPropagation();
         onCloseCg();
@@ -830,7 +835,7 @@
     if (!doc.getElementById(IMM_BTN_ID)) {
       var ibtn = doc.createElement('div');
       ibtn.id = IMM_BTN_ID;
-      ibtn.innerHTML = '<span class="imm-ico">🖼</span><span class="imm-label">沉浸观看</span>';
+      ibtn.innerHTML = '<span class="imm-ico">✦</span><span class="imm-label">沉浸观看</span>';
       ibtn.title = '藏起地图与状态卡，把画面让给插图（再点一次退出）';
       ibtn.onclick = function (e) {
         e.stopPropagation();
@@ -875,13 +880,37 @@
      两套都关完还留着图是不可能的 —— 这就是「关得掉」的保证。
 
      ★ 2026-12-26：游戏版已下架外置插图，这颗键只负责关掉当前会话的内置 CG。 */
-  function onCloseCg() {
-    /* ★ 2026-12-26：游戏版已下架外置插图，关闭键只关内置 CG（会话级） */
+  function curCgDismissKey() {
+    var floorTag = '';
     try {
-      _illustClosedSession = true;
+      var ctx = HOST && HOST.SillyTavern && HOST.SillyTavern.getContext && HOST.SillyTavern.getContext();
+      if (ctx && Array.isArray(ctx.chat)) {
+        for (var i = ctx.chat.length - 1; i >= 0; i--) {
+          var m = ctx.chat[i];
+          if (m && !m.is_user) {
+            floorTag = 'f' + i + '_s' + (m.swipe_id || 0);
+            break;
+          }
+        }
+      }
+    } catch (eF) {}
+    if (!floorTag) {
+      try {
+        var doc = getDoc();
+        var ms = doc ? doc.querySelectorAll('#chat .mes[is_user="false"]') : [];
+        floorTag = 'd' + ms.length;
+      } catch (eD) {}
+    }
+    return floorTag + '|' + String((state && state.queueSig) || '');
+  }
+
+  function onCloseCg() {
+    /* ★ 2026-12-30：只退出/收起当前这一轮的插图，绝不屏蔽后续新轮次插图！ */
+    try {
+      _dismissedCgKey = curCgDismissKey();
       try { paint(); } catch (e5) {}
     } catch (e) {}
-    try { extToast('🖼 插图已关闭（下次进游戏会自动打开）'); } catch (eT) {}
+    try { extToast('✦ 已退出当前插图（后续新插图仍会正常显示）'); } catch (eT) {}
     try { if (HOST.__TH_RECALL__ && HOST.__TH_RECALL__.onCgClosed) HOST.__TH_RECALL__.onCgClosed(); } catch (eRC) {}
     return 'cg';
   }
@@ -1461,7 +1490,7 @@
       var cl1 = doc.getElementById(CLOSE_BTN_ID);
       if (cl1) {
         cl1.classList.add('is-shown');
-        cl1.title = '关闭插图（关掉后可在面板「🖼 重新打开插图」找回）';
+        cl1.title = '退出当前插图（仅收起本轮，下一轮新插图仍会正常显示）';
       }
       /* ★ v171：单张也要有沉浸键 —— 玩家最常看到的就是单张，
          不给键等于这个功能对大多数人不存在。 */
@@ -1819,14 +1848,21 @@
   /* ══ 2026-12-26：已下架游戏版「兼容智绘姬」外置插图抓取与显示 ══════════════
      游戏版不再扫描、抓取或渲染任何外置插图（想看外置插图请切文字版）。
      保留 extToast / illustEnabled / __sprIllust / __sprImmersive / __sprGalRepaint。 */
-  var _illustClosedSession = false;
+  var _dismissedCgKey = '';
   function illustEnabled() {
     try {
       if (HOST.localStorage.getItem('SPR_ILLUST_ON') === 'off') {
         HOST.localStorage.setItem('SPR_ILLUST_ON', 'on');
       }
     } catch (eFix) {}
-    return !_illustClosedSession;
+    if (!_dismissedCgKey) return true;
+    var curKey = curCgDismissKey();
+    if (curKey !== _dismissedCgKey) {
+      /* 已进入新楼层或新插图队列：自动解除上一轮的收起态，让新插图正常显示 */
+      _dismissedCgKey = '';
+      return true;
+    }
+    return false;
   }
   function extDoc() { try { return getDoc(); } catch (e) { return null; } }
   function extToast(msg) {
@@ -1862,14 +1898,14 @@
     try {
       HOST.__sprIllust = {
         set: function () {
-          _illustClosedSession = false;
+          _dismissedCgKey = '';
           try { HOST.localStorage.setItem('SPR_ILLUST_ON', 'on'); } catch (eS2) {}
           try { paint(); } catch (eP2) {}
-          extToast('🖼 内置插图：开（常开）');
+          extToast('✦ 已重新展开当前插图');
         },
         get: function () { return illustEnabled(); },
         play: function (text) {
-          try { _illustClosedSession = false; } catch (eP0) {}
+          try { _dismissedCgKey = ''; } catch (eP0) {}
           try { buildQueue(String(text || '')); } catch (eP1) {}
           try { paint(); } catch (eP2) {}
         }
@@ -1879,10 +1915,10 @@
       try {
         HOST.__sprIllust = {
           set: function () {
-            _illustClosedSession = false;
+            _dismissedCgKey = '';
             try { HOST.localStorage.setItem('SPR_ILLUST_ON', 'on'); } catch (eS2) {}
             try { paint(); } catch (eP2) {}
-            try { extToast('🖼 内置插图：开（常开）'); } catch (eT2) {}
+            try { extToast('✦ 已重新展开当前插图'); } catch (eT2) {}
           },
           get: function () { return illustEnabled(); }
         };

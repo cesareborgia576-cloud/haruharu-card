@@ -18,7 +18,7 @@
   if(H.__kxqMountModule)H.__kxqMountModule(m)
 })(2,"summer",function(kxqLife){
 const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=255;window.__SPR_CARD_VER="v2.50";window.__SPR_CARD_LABEL__="v2.50（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=256;window.__SPR_CARD_VER="v2.51";window.__SPR_CARD_LABEL__="v2.51（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = false;
  
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -12142,6 +12142,170 @@ var STYLE = `<style id="th-gal-shell-style">
     display: flex !important; align-items: center !important; justify-content: center !important;
     overflow: hidden !important; white-space: nowrap !important; text-overflow: ellipsis !important;
   }
+  /* ★ 2026-12-30 v2.51 暗金高定设置卡片（头像 / 对话框外观 / 屏蔽拨动开关） */
+  .th-hud-fresh-bar {
+    display: flex !important; align-items: center !important; justify-content: space-between !important;
+    padding: 5px 9px !important; border-radius: 7px !important;
+    background: rgba(214, 176, 102, 0.06) !important;
+    border: 1px solid rgba(214, 176, 102, 0.16) !important;
+  }
+  .th-hud-fresh-bar #th-wb-fresh {
+    font-size: 11px !important; color: rgba(214, 198, 172, 0.82) !important;
+    padding: 0 !important; line-height: 1.35 !important; letter-spacing: 0.02em !important;
+  }
+  .th-hud-card {
+    display: flex !important; flex-direction: column !important; gap: 0 !important;
+    padding: 8px 10px !important; border-radius: 10px !important;
+    background: linear-gradient(162deg, rgba(31, 24, 16, 0.88) 0%, rgba(17, 13, 8, 0.94) 100%) !important;
+    border: 1px solid rgba(214, 176, 102, 0.24) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.07), 0 4px 14px rgba(0, 0, 0, 0.34) !important;
+  }
+  .th-hud-ava-card {
+    flex-direction: row !important; align-items: center !important; gap: 9px !important;
+    padding: 8px 9px !important;
+  }
+  .th-hud-ava-ring {
+    width: 36px !important; height: 36px !important; border-radius: 9px !important;
+    overflow: hidden !important; flex: 0 0 auto !important; position: relative !important;
+    border: 1px solid rgba(226, 184, 87, 0.56) !important;
+    background: radial-gradient(circle at 50% 35%, rgba(48, 37, 22, 0.95), rgba(16, 12, 8, 0.98)) !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 238, 196, 0.16) !important;
+  }
+  .th-hud-ava-meta {
+    flex: 1 1 auto !important; min-width: 0 !important;
+    display: flex !important; flex-direction: column !important; gap: 2px !important;
+  }
+  .th-hud-ava-title {
+    font-size: 12px !important; font-weight: 600 !important; color: #f3e4c3 !important;
+    line-height: 1.2 !important; white-space: nowrap !important;
+  }
+  .th-hud-ava-sub {
+    font-size: 10px !important; color: rgba(196, 180, 152, 0.72) !important;
+    line-height: 1.2 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  }
+  .th-hud-ava-acts {
+    display: flex !important; align-items: center !important; gap: 4px !important; flex: 0 0 auto !important;
+  }
+  .th-hud-mini-pill {
+    height: 24px !important; padding: 0 9px !important; border-radius: 999px !important;
+    font-size: 11px !important; font-weight: 600 !important; line-height: 1 !important;
+    cursor: pointer !important; white-space: nowrap !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    transition: background .16s ease, border-color .16s ease, color .16s ease !important;
+  }
+  .th-hud-mini-pill.is-gold {
+    background: linear-gradient(155deg, rgba(164, 126, 54, 0.34), rgba(92, 68, 28, 0.42)) !important;
+    border: 1px solid rgba(232, 194, 114, 0.58) !important; color: #f9e8be !important;
+  }
+  .th-hud-mini-pill.is-gold:hover {
+    background: linear-gradient(155deg, rgba(204, 160, 74, 0.46), rgba(118, 86, 34, 0.56)) !important;
+    border-color: rgba(246, 214, 140, 0.86) !important; color: #fff8e4 !important;
+  }
+  .th-hud-mini-pill.is-ghost {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(214, 176, 102, 0.22) !important; color: rgba(212, 198, 174, 0.78) !important;
+  }
+  .th-hud-mini-pill.is-ghost:hover {
+    background: rgba(239, 68, 68, 0.14) !important;
+    border-color: rgba(248, 113, 113, 0.48) !important; color: #fca5a5 !important;
+  }
+  .th-hud-card-row {
+    display: flex !important; align-items: center !important; justify-content: space-between !important;
+    gap: 8px !important; min-height: 29px !important; padding: 3px 0 !important;
+  }
+  .th-hud-card-row + .th-hud-card-row {
+    border-top: 1px solid rgba(214, 176, 102, 0.11) !important;
+  }
+  .th-hud-row-label {
+    font-size: 11.5px !important; font-weight: 500 !important; color: rgba(234, 222, 198, 0.90) !important;
+    white-space: nowrap !important; flex: 1 1 auto !important;
+  }
+  .th-hud-style-pill {
+    height: 24px !important; padding: 0 10px !important; border-radius: 999px !important;
+    background: linear-gradient(155deg, rgba(164, 126, 54, 0.26), rgba(84, 62, 26, 0.34)) !important;
+    border: 1px solid rgba(226, 186, 106, 0.48) !important; color: #f6e0aa !important;
+    font-size: 11px !important; font-weight: 600 !important; cursor: pointer !important;
+    display: inline-flex !important; align-items: center !important; gap: 4px !important;
+    white-space: nowrap !important; transition: all .16s ease !important;
+  }
+  .th-hud-style-pill:hover {
+    border-color: rgba(246, 214, 140, 0.85) !important;
+    background: linear-gradient(155deg, rgba(204, 160, 74, 0.38), rgba(110, 80, 32, 0.48)) !important;
+    color: #fff6dc !important;
+  }
+  .th-hud-stepper {
+    display: inline-grid !important; grid-template-columns: 24px 1fr 24px !important;
+    align-items: center !important; width: 102px !important; height: 23px !important;
+    flex: 0 0 auto !important; border-radius: 999px !important; overflow: hidden !important;
+    background: rgba(12, 9, 6, 0.82) !important;
+    border: 1px solid rgba(214, 176, 102, 0.30) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+  }
+  .th-hud-step-btn {
+    width: 100% !important; height: 100% !important; padding: 0 !important; margin: 0 !important;
+    border: none !important; background: transparent !important;
+    color: rgba(235, 206, 146, 0.86) !important; font-size: 13px !important; font-weight: 600 !important;
+    line-height: 1 !important; cursor: pointer !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    transition: background .14s ease, color .14s ease !important;
+  }
+  .th-hud-step-btn:hover {
+    background: rgba(214, 176, 102, 0.22) !important; color: #fff6da !important;
+  }
+  .th-hud-step-btn:active { background: rgba(214, 176, 102, 0.34) !important; }
+  .th-hud-step-val {
+    text-align: center !important; font-size: 11px !important; font-weight: 700 !important;
+    color: #f0cf88 !important; font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important; user-select: none !important;
+    border-left: 1px solid rgba(214, 176, 102, 0.14) !important;
+    border-right: 1px solid rgba(214, 176, 102, 0.14) !important;
+    line-height: 21px !important;
+  }
+  .th-hud-sw-row {
+    display: flex !important; align-items: center !important; justify-content: space-between !important;
+    gap: 10px !important; padding: 4px 0 !important;
+  }
+  .th-hud-sw-row + .th-hud-sw-row {
+    border-top: 1px solid rgba(214, 176, 102, 0.11) !important;
+    margin-top: 2px !important; padding-top: 7px !important;
+  }
+  .th-hud-sw-info {
+    display: flex !important; flex-direction: column !important; gap: 2px !important;
+    flex: 1 1 auto !important; min-width: 0 !important;
+  }
+  .th-hud-sw-title {
+    font-size: 11.5px !important; font-weight: 600 !important; color: #f2e4c4 !important; line-height: 1.2 !important;
+  }
+  .th-hud-sw-desc {
+    font-size: 10px !important; color: rgba(192, 176, 148, 0.72) !important; line-height: 1.2 !important;
+    white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  }
+  .th-hud-sw-btn {
+    position: relative !important; width: 40px !important; height: 22px !important;
+    flex: 0 0 auto !important; padding: 0 !important; border-radius: 999px !important;
+    background: rgba(18, 14, 9, 0.92) !important;
+    border: 1px solid rgba(214, 176, 102, 0.34) !important;
+    cursor: pointer !important; transition: background .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55) !important;
+  }
+  .th-hud-sw-btn::after {
+    content: "" !important; position: absolute !important; top: 2px !important; left: 2px !important;
+    width: 16px !important; height: 16px !important; border-radius: 50% !important;
+    background: linear-gradient(145deg, #c9b998, #8c7b5c) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
+    transition: transform .2s cubic-bezier(.22,.8,.36,1), background .2s ease !important;
+  }
+  .th-hud-sw-btn.is-on {
+    background: linear-gradient(135deg, rgba(210, 162, 66, 0.85), rgba(154, 104, 34, 0.92)) !important;
+    border-color: rgba(248, 218, 146, 0.88) !important;
+    box-shadow: 0 0 10px rgba(214, 176, 102, 0.34), inset 0 1px 1px rgba(255, 245, 214, 0.35) !important;
+  }
+  .th-hud-sw-btn.is-on::after {
+    transform: translateX(18px) !important;
+    background: linear-gradient(145deg, #fffaf0, #f3d796) !important;
+  }
+
   .th-gal-hud-input-row {
     display: flex !important; gap: 6px !important; align-items: stretch !important;
     padding: 8px 10px 10px !important; flex: 0 0 auto !important;
@@ -16013,7 +16177,7 @@ function buildShellDOM() {
 
     '<div class="th-gal-hud-panel" id="th-gal-hud-panel">' +
       '<div class="th-gal-hud-panel-head">' +
-        '<span class="th-gal-hud-panel-title">🎛 功能</span>' +
+        '<span class="th-gal-hud-panel-title">✦ 功能</span>' +
         '<button type="button" class="th-gal-hud-x" data-th-hudclose="1" title="收起">✕</button>' +
       '</div>' +
       '<div class="th-gal-hud-panel-body" id="th-gal-hud-panel-body"></div>' +
@@ -27766,7 +27930,7 @@ function thApplyDlgLook() {
     var n3 = getDoc().getElementById('th-alpha-both');
     if (n3) n3.textContent = Math.round(((o.bg + o.txt) / 2) * 100) + '%';
     var nm = getDoc().getElementById('th-dlgs-name');
-    if (nm) nm.textContent = '当前：' + ['默认', '双层金线', '樱花压边', '厚描边', '金框樱花'][o.skin];
+    if (nm) nm.textContent = ['默认', '双层金线', '樱花压边', '厚描边', '金框樱花'][o.skin] + ' ▸';
   } catch (e) {}
 }
 
@@ -27850,9 +28014,19 @@ function thPaintIllustBlockUI() {
       ib.classList.toggle('is-on', onI);
     }
     var b1 = d && d.querySelector('[data-illblock]');
-    if (b1) b1.textContent = thIllustBlockOn() ? '🚫 开' : '关';
+    if (b1) {
+      var on1 = thIllustBlockOn();
+      b1.classList.toggle('is-on', on1);
+      b1.setAttribute('aria-pressed', on1 ? 'true' : 'false');
+      b1.setAttribute('title', on1 ? '已开启插图屏蔽（点击关闭）' : '未屏蔽插图（点击开启屏蔽）');
+    }
     var b2 = d && d.querySelector('[data-spriteblock]');
-    if (b2) b2.textContent = thSpriteBlockOn() ? '🚫 开' : '关';
+    if (b2) {
+      var on2 = thSpriteBlockOn();
+      b2.classList.toggle('is-on', on2);
+      b2.setAttribute('aria-pressed', on2 ? 'true' : 'false');
+      b2.setAttribute('title', on2 ? '已开启立绘屏蔽（点击关闭）' : '未屏蔽立绘（点击开启屏蔽）');
+    }
   } catch (e) {}
 }
 function thApplyIllustBlock() {
@@ -28184,7 +28358,7 @@ function thBuildHudPanel(shell) {
   var GROUPS = [
     { t: '人物', keys: ['th-gal-btn-history', 'th-gal-btn-cheat'] },
     { t: '剧情', keys: ['th-gal-btn-deduce', 'th-gal-btn-reopen-dialogue'] },
-    { t: '世界', keys: ['th-gal-btn-arc', 'th-gal-btn-season', 'th-gal-btn-weather', 'th-gal-btn-art', 'th-gal-btn-map', 'th-gal-btn-bag', 'th-gal-btn-home', 'th-gal-btn-music-toggle'] },
+    { t: '世界', keys: ['th-gal-btn-season', 'th-gal-btn-art', 'th-gal-btn-map', 'th-gal-btn-bag', 'th-gal-btn-home', 'th-gal-btn-music-toggle'] },
     /* ★ v150 新增：原顶栏急救键（重载图片 / 变量自愈） */
     { t: '修复', keys: ['th-gal-btn-reloadimg', 'th-gal-btn-mvu-heal'] }
   ];
@@ -28207,68 +28381,74 @@ function thBuildHudPanel(shell) {
 
 
   var html = ''
-    + '<div style="padding:2px 2px 8px;"><span id="th-wb-fresh" '
-    + 'style="color:#9c9389;font-size:12px;padding:6px 10px;">世界书检测中…</span></div>'
-    /* ★ 2026-11-19：以下整块**搬到世界书版本下面**（作者指定顺序） */
-    + '<div style="height:1px;background:rgba(217,187,122,.18);margin:2px 2px 10px;"></div>'
-    + '<div style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
-     
-    + '<button type="button" id="th-roster-diag" class="th-gal-shell-act-btn" style="font-size:12px;">🩺 在场诊断</button>'
-    + '</div>'
-    + '<div class="th-avatar-row" style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
-    + '<span id="th-avatar-preview" style="width:28px;height:28px;border-radius:50%;overflow:hidden;border:1px solid rgba(226,184,87,.55);background:rgba(24,20,16,.92);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;position:relative;">'
-    + '<span class="th-ava-q" style="font-size:12px;font-weight:800;color:rgba(226,184,87,.85);line-height:1;">?</span>'
-    + '<img class="th-ava-img" alt="" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:none;">'
+    + '<div class="th-hud-fresh-bar"><span id="th-wb-fresh">世界书检测中…</span></div>'
+    /* 卡片 1 · 玩家头像 */
+    + '<div class="th-hud-card th-hud-ava-card th-avatar-row">'
+    + '<span id="th-avatar-preview" class="th-hud-ava-ring">'
+    + '<span class="th-ava-q" style="font-size:14px;font-weight:700;color:rgba(226,184,87,.85);line-height:1;">?</span>'
+    + '<img class="th-ava-img" alt="" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px;display:none;">'
     + '</span>'
-    + '<button type="button" id="th-avatar-pick" class="th-gal-shell-act-btn" style="font-size:12px;cursor:pointer;">🖼 上传玩家头像</button>'
+    + '<div class="th-hud-ava-meta">'
+    + '<span class="th-hud-ava-title">玩家头像</span>'
+    + '<span class="th-hud-ava-sub">状态栏同步</span>'
+    + '</div>'
+    + '<div class="th-hud-ava-acts">'
+    + '<button type="button" id="th-avatar-pick" class="th-hud-mini-pill is-gold">上传</button>'
     + '<input type="file" id="th-avatar-file" accept="image/*" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">'
-    + '<button type="button" id="th-avatar-clear" class="th-gal-shell-act-btn" style="font-size:12px;opacity:.75;">删除头像</button>'
+    + '<button type="button" id="th-avatar-clear" class="th-hud-mini-pill is-ghost">清除</button>'
     + '</div>'
-    + '<div style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
-    + '<button type="button" id="th-dlgs-btn" class="th-gal-shell-act-btn" style="font-size:12px;">🎨 对话框样式</button>'
-    + '<span id="th-dlgs-name" style="font-size:11.5px;color:#b9a99a;">当前：默认</span>'
     + '</div>'
-    + '<div style="padding:0 2px 8px;display:flex;flex-direction:column;gap:6px;">'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">字体</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-dsz="fs" data-d="-1" style="font-size:12px;padding:1px 9px;">−</button>'
-    + '<span id="th-dlg-fs-val" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">12px</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-dsz="fs" data-d="1" style="font-size:12px;padding:1px 9px;">+</button>'
+    /* 卡片 2 · 对话框外观与微调 */
+    + '<div class="th-hud-card th-hud-dlg-card">'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">对话框样式</span>'
+    + '<button type="button" id="th-dlgs-btn" class="th-hud-style-pill"><span id="th-dlgs-name">默认 ▸</span></button>'
     + '</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">对话框高度</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-dsz="h" data-d="-1" style="font-size:12px;padding:1px 9px;">−</button>'
-    + '<span id="th-dlg-h-val" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">自动</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-dsz="h" data-d="1" style="font-size:12px;padding:1px 9px;">+</button>'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">字体大小</span>'
+    + '<div class="th-hud-stepper">'
+    + '<button type="button" class="th-hud-step-btn" data-dsz="fs" data-d="-1" aria-label="减小字号">−</button>'
+    + '<span id="th-dlg-fs-val" class="th-hud-step-val">12px</span>'
+    + '<button type="button" class="th-hud-step-btn" data-dsz="fs" data-d="1" aria-label="增大字号">+</button>'
+    + '</div></div>'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">对话框高度</span>'
+    + '<div class="th-hud-stepper">'
+    + '<button type="button" class="th-hud-step-btn" data-dsz="h" data-d="-1" aria-label="减小高度">−</button>'
+    + '<span id="th-dlg-h-val" class="th-hud-step-val">自动</span>'
+    + '<button type="button" class="th-hud-step-btn" data-dsz="h" data-d="1" aria-label="增大高度">+</button>'
+    + '</div></div>'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">框体透明度</span>'
+    + '<div class="th-hud-stepper">'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="bg" data-dir="-1" aria-label="降低框体透明度">−</button>'
+    + '<span id="th-alpha-bg" class="th-hud-step-val">76%</span>'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="bg" data-dir="1" aria-label="提高框体透明度">+</button>'
+    + '</div></div>'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">文字透明度</span>'
+    + '<div class="th-hud-stepper">'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="txt" data-dir="-1" aria-label="降低文字透明度">−</button>'
+    + '<span id="th-alpha-txt" class="th-hud-step-val">100%</span>'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="txt" data-dir="1" aria-label="提高文字透明度">+</button>'
+    + '</div></div>'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">同调透明度</span>'
+    + '<div class="th-hud-stepper">'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="both" data-dir="-1" aria-label="降低整体透明度">−</button>'
+    + '<span id="th-alpha-both" class="th-hud-step-val">—</span>'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="both" data-dir="1" aria-label="提高整体透明度">+</button>'
+    + '</div></div>'
     + '</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">对话框透明度</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="bg" data-dir="-1" style="font-size:12px;padding:1px 9px;">−</button>'
-    + '<span id="th-alpha-bg" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">76%</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="bg" data-dir="1" style="font-size:12px;padding:1px 9px;">+</button>'
+    /* 卡片 3 · 画面显示开关 */
+    + '<div class="th-hud-card th-hud-toggle-card">'
+    + '<div class="th-hud-sw-row">'
+    + '<div class="th-hud-sw-info"><span class="th-hud-sw-title">插图屏蔽</span><span class="th-hud-sw-desc">开启后隐藏剧情插图</span></div>'
+    + '<button type="button" class="th-hud-sw-btn" data-illblock="1" aria-pressed="false" aria-label="插图屏蔽"></button>'
     + '</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">字体透明度</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="txt" data-dir="-1" style="font-size:12px;padding:1px 9px;">−</button>'
-    + '<span id="th-alpha-txt" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">100%</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="txt" data-dir="1" style="font-size:12px;padding:1px 9px;">+</button>'
-    + '</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">同调透明度</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="both" data-dir="-1" style="font-size:12px;padding:1px 9px;">−</button>'
-    + '<span id="th-alpha-both" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">—</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="both" data-dir="1" style="font-size:12px;padding:1px 9px;">+</button>'
-    + '</div>'
-     
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">插图屏蔽</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-illblock="1" style="font-size:12px;padding:1px 12px;">关</button>'
-    + '<span style="font-size:11px;color:#8b8175;">开启后外置 / 内置插图都不显示</span>'
-    + '</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">立绘屏蔽</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-spriteblock="1" style="font-size:12px;padding:1px 12px;">关</button>'
-    + '<span style="font-size:11px;color:#8b8175;">开启后人物立绘也不显示</span>'
+    + '<div class="th-hud-sw-row">'
+    + '<div class="th-hud-sw-info"><span class="th-hud-sw-title">立绘屏蔽</span><span class="th-hud-sw-desc">开启后隐藏舞台与对话立绘</span></div>'
+    + '<button type="button" class="th-hud-sw-btn" data-spriteblock="1" aria-pressed="false" aria-label="立绘屏蔽"></button>'
     + '</div>'
     + '</div>';
 
@@ -28287,6 +28467,9 @@ function thBuildHudPanel(shell) {
         'data-th-orig="' + k + '" title="' + String(orig.getAttribute('title') || label).replace(/"/g, '&quot;') + '">' +
         label + '</button>';
     });
+    if (grpTitle === '修复') {
+      inner += '<button type="button" id="th-roster-diag" class="th-gal-shell-act-btn" title="诊断在场人物立绘加载与变量状态">🩺 在场诊断</button>';
+    }
     if (!inner) return;
     html += '<div class="th-gal-hud-grp"><div class="th-gal-hud-grp-t">' + grpTitle + '</div>' +
       '<div class="th-gal-hud-grid">' + inner + '</div></div>';
@@ -28318,7 +28501,7 @@ function thBuildHudPanel(shell) {
 
 
 
-      '<button type="button" class="th-gal-shell-act-btn" data-th-illtoggle="1" title="打开 / 关闭内置插图（卡里自带的图组）">🖼 插图：开</button>' +
+      '<button type="button" class="th-gal-shell-act-btn" data-th-illtoggle="1" title="打开 / 关闭内置插图（卡里自带的图组）">✦ 重开插图</button>' +
     '</div></div>' +
 
     
@@ -28969,9 +29152,9 @@ function thBuildHudPanel(shell) {
     if (!illToggleBtn) return;
     /* ★ 2026-11-18：插图常开 ⇒ 文案永远是「开」，不再出现「关」这个状态。 */
     var on = true;
-    illToggleBtn.textContent = '🖼 重新打开插图';
+    illToggleBtn.textContent = '✦ 重开插图';
     illToggleBtn.classList.toggle('is-off', !on);
-    illToggleBtn.title = '点一下重新打开插图（插图默认常开，关掉只到本次会话结束）';
+    illToggleBtn.title = '重新展开当前轮次已退出的插图';
   }
   if (illToggleBtn) {
     paintIllustBtn();
@@ -39229,7 +39412,7 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       toUserNiu: '同楼邻居 · 苦主白石恭介的妻子',
       storyNiu: '自由画家、艺术份子，平日也偏爱收藏与品鉴香水，寡言、眼睛厉害，看人像在打量画作与试香。丈夫白石恭介替几家香水品牌跑原料，能一口报出任何一批新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出一点别人的味道——他坚信自己最懂她，这份自信正是他最看不见东西的地方。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
     { id: '朝仓茜野', name: '朝仓茜野', arc: '公寓', fam: '朝仓家', role: '405 住户 · 18岁高三辣妹',
-      toUser: '405 邻居', story: '18岁高中生（高三），独居幸福公寓 405 室的浅金发大波浪冷艳辣妹。平时话短尾音下沉，爱单手撑下巴靠墙站着，冷脸慵懒却极具老练诱惑；妹妹朝仓日和偶来借住。',
+      toUser: '405 邻居', story: '18岁高中生（高三），独居幸福公寓 405 室的浅金发大波浪冷艳辣妹，常穿微敞白衬衫配黑色百褶短裙与微透连裤黑丝。平时话短尾音下沉，爱单手撑下巴靠墙站着，冷脸慵懒却极具老练诱惑；妹妹朝仓日和偶来借住。',
       roleNiu: '405 住户 · 18岁高三辣妹 · 中村拓真的女友',
       toUserNiu: '405 邻居 · 苦主中村拓真的女友',
       storyNiu: '18岁高中生（高三），独居幸福公寓 405 室的浅金发大波浪冷艳辣妹。男友中村拓真（18岁高中生）未搬入，常来 405 找她。她平时话短尾音下沉、慵懒老练，反差极大。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },

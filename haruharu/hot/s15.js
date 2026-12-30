@@ -18,7 +18,7 @@
   if(H.__kxqMountModule)H.__kxqMountModule(m)
 })(15,"spring",function(kxqLife){
 const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=255;window.__SPR_CARD_VER="v2.50";window.__SPR_CARD_LABEL__="v2.50（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=256;window.__SPR_CARD_VER="v2.51";window.__SPR_CARD_LABEL__="v2.51（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = true;
  
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -322,7 +322,7 @@ var CONVENIENCE_STORE_IMG = CONVENIENCE_FRONT_IMG;
 
  
 var VILLAGE_INIT_PATCH_JSON = "[{\"op\":\"replace\",\"path\":\"/时间/年份\",\"value\":2018},{\"op\":\"replace\",\"path\":\"/时间/月份\",\"value\":7},{\"op\":\"replace\",\"path\":\"/时间/日期\",\"value\":26},{\"op\":\"replace\",\"path\":\"/时间/精确时间\",\"value\":\"07:40\"},{\"op\":\"insert\",\"path\":\"/主要角色列表/西村百花\",\"value\":{\"姓名\":\"西村百花\",\"心里话\":\"太郎是不是又赖床了，味增汤都要凉了。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"和服下藏着粉润紧致的名器蜜缝，平日干爽洁净，动情时却泥泞得一塌糊涂。\",\"奶子\":\"E罩杯凝脂雪乳挺拔圆润，淡粉乳晕小巧，深V和服领口间若隐若现。\",\"足部\":\"踩惯木屐的冷白玉足纤长秀气，足弓弧度凌厉优美，趾尖透着淡粉。\",\"大腿\":\"常年掩在和服下摆里的雪白大腿紧实丰润，内侧嫩肉滑腻且极度怕痒。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"西村太郎家·厨房\",\"在场状态\":false,\"正在做\":\"下厨\",\"具体正在做\":\"站在灶台前撇味增汤的浮沫，锅边摆着三只碗\",\"穿着\":\"深V领的淡紫色和服式家居服，领口一路开到胸口，腰间系一条宽黑带，下摆宽松及踝\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/山上椿芽\",\"value\":{\"姓名\":\"山上椿芽\",\"心里话\":\"被单再不收回来，就要被露水打湿了。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"温润饱满的良家熟肉花唇柔软闭合，温度偏高，轻轻一碰便沁出清亮蜜水。\",\"奶子\":\"硕大E罩杯熟乳软糯丰盈，浅粉乳晕圆润柔和，随家务俯身沉甸甸轻晃。\",\"足部\":\"白净圆润的居家玉足肉感柔和，脚踝纤细，脚心软嫩温热。\",\"大腿\":\"丰腴白皙的人妻肉腿圆润匀称，合拢时毫无缝隙，触感如温热软玉。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"山上左寻家·厨房\",\"在场状态\":false,\"正在做\":\"做家务\",\"具体正在做\":\"在灶间淘米，顺手把昨夜的碗筷泡进木盆里\",\"穿着\":\"米白色短袖上衣，外面罩一条米色罩裙式围裙（肩带用木扣固定），下身深灰近黑的百褶长裙\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/春日久美子\",\"value\":{\"姓名\":\"春日久美子\",\"心里话\":\"真可爱呢，这么久不见，今晚必须得做点好吃的。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"熟透丰满的绯红阴唇温热肥美，久旷紧涩却包容极深，熟妇气息浓郁。\",\"奶子\":\"哺育过两女的E罩杯丰乳白软微垂，浅褐乳晕熟美诱人，抓握感极沉。\",\"足部\":\"成熟端庄的白皙美足保养整洁，趾甲修剪齐整，足背线条温润秀美。\",\"大腿\":\"大腿根部丰腴雪白、肉感饱满，小腿带着持家劳作的匀称柔韧线条。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"春日大平家·客厅\",\"在场状态\":true,\"正在做\":\"娱乐\",\"具体正在做\":\"坐在{{user}}对面，双手交叠放在围裙前，耳根泛红\",\"穿着\":\"黑白横条纹的蕾丝边吊带背心（细肩带、领口缀一圈镂空花边），外面披一件米白粗针织开衫，下身浅灰色高腰长裤，裤腰有双排扣\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/春日葵\",\"value\":{\"姓名\":\"春日葵\",\"心里话\":\"表弟这家伙好像又壮了一点啊，似乎还帅了一点？\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"小麦色腿根间藏着反差鲜明的嫩粉窄缝，紧致弹牙，热力十足。\",\"奶子\":\"E罩杯少女豪乳高耸弹挺，毫无下垂，乳尖娇嫩鲜粉，跑动时波涛汹涌。\",\"足部\":\"常年赤脚奔跑的浅蜜色健美玉足，足弓紧实有力，脚趾圆润可爱。\",\"大腿\":\"田径短跑练就的蜜色修长美腿紧致有弹性，大腿根内侧却白嫩得晃眼。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"春日大平家·客厅\",\"在场状态\":true,\"正在做\":\"娱乐\",\"具体正在做\":\"赤脚站在榻榻米上，双手叉腰凑近了打量{{user}}的脸\",\"穿着\":\"浅绿色短袖T恤，衣摆略短露一点腰，下身蓝色牛仔短裤（裤脚磨毛、翻边），系一条棕色宽皮带，赤脚\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/春日静奈\",\"value\":{\"姓名\":\"春日静奈\",\"心里话\":\"表弟还是这么可爱呢，改天带他去河边走走吧。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"未经日晒的凝脂腿间闭合着浅粉一线蜜缝，娇嫩纯净，内壁柔软湿滑。\",\"奶子\":\"E罩杯双乳呈完美挺翘的水滴形，雪白细腻，淡樱色乳尖小巧敏感。\",\"足部\":\"纤尘不染的雪白淑女裸足，脚背纤薄莹润，十趾如葱管般秀美粉嫩。\",\"大腿\":\"毫无晒痕的冷白长腿柔嫩修长，膝盖圆润干净，并拢时曲线温婉诱人。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"春日大平家·客厅\",\"在场状态\":true,\"正在做\":\"娱乐\",\"具体正在做\":\"把盛满麦茶的玻璃杯轻轻搁在{{user}}面前\",\"穿着\":\"白色宽松背心（圆领、肩带下露出紫色内搭的肩带），下身米色高腰百褶长裙，腰间一条同色细腰带\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/吉川美穗\",\"value\":{\"姓名\":\"吉川美穗\",\"心里话\":\"那孩子现在长成什么样子了呢，真好奇。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"丰熟肥美的蜜桃色花唇饱满多汁，内里温热绵软，仿佛随时能融化吸紧。\",\"奶子\":\"泛着甜暖奶香的E罩杯巨乳浑圆硕大，乳肉绵软如酥，乳头饱满易挺。\",\"足部\":\"丰润白嫩的熟女玉足脚背微肉，脚跟透着淡粉，踩在榻榻米上温软勾人。\",\"大腿\":\"丰满滑腻的白皙肉腿极富弹性，蹲下教导人时裙下臀腿弧度惊心动魄。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"吉川大田家·厨房\",\"在场状态\":false,\"正在做\":\"下厨\",\"具体正在做\":\"把腌好的鱼码进竹屉，蹲下身拨了拨灶膛里的柴\",\"穿着\":\"白色宽松T恤（领口略大、袖子宽），外面系一条米色系带围裙（在腰前打蝴蝶结），下身蓝色牛仔裤\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/香本千玲\",\"value\":{\"姓名\":\"香本千玲\",\"心里话\":\"今天要是能多卖出去几瓶汽水就好了。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"百褶长裙下掩着干净匀称的浅绯花瓣，入口紧窄，越往深处越温热湿软。\",\"奶子\":\"针织衫下藏着分量惊人的E罩杯饱满雪乳，乳沟深邃，弹性紧实诱人。\",\"足部\":\"脚踝纤细伶仃的白皙玉足，足弓秀挺，脚趾修长白净，透着知性色气。\",\"大腿\":\"久坐柜台养出的雪白双腿笔直柔滑，大腿内侧肌肤薄透得能看清淡青血管。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"小卖铺里\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"站在柜台后面点昨天的零钱，电扇对着后颈吹\",\"穿着\":\"白色细吊带背心（大U领、面料薄），下身深灰色高腰百褶长裙，腰间一条黑色细带\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/西村太郎\",\"value\":{\"姓名\":\"西村太郎\",\"心里话\":\"再睡五分钟……今天约好了去找左寻玩的。\",\"地点\":\"西村太郎家·次卧1\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"睡觉\",\"具体正在做\":\"四仰八叉摊在凉席上，被子早踢到了脚边\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/西村诚\",\"value\":{\"姓名\":\"西村诚\",\"心里话\":\"这批木料今天得送到，晚了又要被农协的人念。\",\"地点\":\"村口大门\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"出村办事\",\"具体正在做\":\"蹲在巴士站牌下抽烟，等七点二十那班车去镇上拉货\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/山上左寻\",\"value\":{\"姓名\":\"山上左寻\",\"心里话\":\"等会儿我去找太郎玩吧，那家伙合我胃口。\",\"地点\":\"山上左寻家·次卧1\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"睡觉\",\"具体正在做\":\"抱着枕头趴着睡，一只脚丫伸在被子外面\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/山上和也\",\"value\":{\"姓名\":\"山上和也\",\"心里话\":\"今天日头毒，中午得找个树荫躺一会儿。\",\"地点\":\"伐木场\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"上工\",\"具体正在做\":\"靠在原木堆上歇第二壶茶，锯子泡在溪水里\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/吉川大田\",\"value\":{\"姓名\":\"吉川大田\",\"心里话\":\"好困啊……今天得找个借口溜出去玩。\",\"地点\":\"吉川大田家·次卧1\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"睡觉\",\"具体正在做\":\"睡相极差地横在榻榻米上，一只手还抓着游戏机\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/吉川宏\",\"value\":{\"姓名\":\"吉川宏\",\"心里话\":\"这天气干活跟上刑一样。\",\"地点\":\"伐木场\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"上工\",\"具体正在做\":\"光着膀子抡斧头劈柴，柴火已经堆了半人高\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/春日大平\",\"value\":{\"姓名\":\"春日大平\",\"心里话\":\"难得{{user}}来了，必须得准备准备。\",\"地点\":\"春日大平家·客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":true,\"正在做\":\"娱乐\",\"具体正在做\":\"在门槛边卷着裤腿，说去厨房看看火\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/香本悠\",\"value\":{\"姓名\":\"香本悠\",\"心里话\":\"姐姐说写完这一页就给我拿一根冰棍。\",\"地点\":\"小卖铺里\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"趴在柜台角落写暑假作业，铅笔头咬得全是牙印\"}},{\"op\":\"insert\",\"path\":\"/主角信息/地点\",\"value\":\"春日大平家·客厅\"},{\"op\":\"insert\",\"path\":\"/主角信息/零花钱\",\"value\":0},{\"op\":\"insert\",\"path\":\"/主角信息/精力值\",\"value\":100},{\"op\":\"insert\",\"path\":\"/主角信息/背包\",\"value\":{}},{\"op\":\"insert\",\"path\":\"/全局/商店\",\"value\":{\"麦芽糖\":{\"物品名\":\"麦芽糖\",\"类型\":\"物品\",\"用途\":\"送给主要角色。送出后该角色好感度+5。小孩和女人都爱吃，谁都拒绝不了。\",\"价格\":20},\"冰镇汽水\":{\"物品名\":\"冰镇汽水\",\"类型\":\"物品\",\"用途\":\"送给主要角色。送出后该角色好感度+10。三伏天里没有人会拒绝一瓶冰的。\",\"价格\":40},\"冰毛巾\":{\"物品名\":\"冰毛巾\",\"类型\":\"物品\",\"用途\":\"替她擦汗的借口。可以从后颈一路擦到锁骨，她不好意思拒绝，擦完了还会说一声谢谢。\",\"价格\":25},\"发绳\":{\"物品名\":\"发绳\",\"类型\":\"物品\",\"用途\":\"送给她。她会顺手把头发扎起来，露出后颈和耳后。夏天里格外好看。\",\"价格\":30},\"蚊香\":{\"物品名\":\"蚊香\",\"类型\":\"物品\",\"用途\":\"在缘侧或房间里点上，旁边的人会放松下来，警惕值-20。傍晚谁都会凑过来坐。\",\"价格\":60},\"防晒霜\":{\"物品名\":\"防晒霜\",\"类型\":\"物品\",\"用途\":\"借口帮她涂后背和肩膀，能光明正大地碰到她的皮肤。涂的时候她得把衣领往下拉一点。\",\"价格\":90},\"浴盐\":{\"物品名\":\"浴盐\",\"类型\":\"物品\",\"用途\":\"丢进浴室的热水里。她泡澡时会放松下来，泡得比平时久，门也容易忘记反锁。\",\"价格\":120},\"米酒\":{\"物品名\":\"米酒\",\"类型\":\"物品\",\"用途\":\"给苦主喝，他三杯就倒，喝完睡得跟死猪一样。给主要角色喝，她脸红得很快，说话也开始不设防。\",\"价格\":150},\"手电筒\":{\"物品名\":\"手电筒\",\"类型\":\"道具\",\"用途\":\"夜里出门、进废弃的村分校、走林间小路时用。村里没有路灯。\",\"价格\":180},\"望远镜\":{\"物品名\":\"望远镜\",\"类型\":\"道具\",\"用途\":\"隔着窗户、树丛或者河对岸，看清远处的人和东西。\",\"价格\":260},\"小黄书\":{\"物品名\":\"小黄书\",\"类型\":\"道具\",\"用途\":\"使用方式为不小心遗落在她旁边，让她自己捡到、自己翻开。看到之后，该角色恶堕值 +30（当天只能靠它涨一次）。她会红着脸把书塞还给你，接下来几天看你的眼神都不一样。\",\"价格\":300},\"照相机\":{\"物品名\":\"照相机\",\"类型\":\"道具\",\"用途\":\"趁她在浴室洗澡、在房间换衣服、在厕所时用来偷拍。拍成功一次，那个角色的被偷拍照片+1。\",\"价格\":500},\"迷魂散\":{\"物品名\":\"迷魂散\",\"类型\":\"道具\",\"用途\":\"悄悄下在饮料或饭菜里。喝下的人会昏睡一到两个钟头，醒来只当自己太累了，绝不会怀疑到{{user}}头上。昏睡期间她对外界毫无知觉，事后也不记得。\",\"价格\":800}}}]";
-var APARTMENT_INIT_PATCH_JSON = "[{\"op\":\"replace\",\"path\":\"/时间/年份\",\"value\":2018},{\"op\":\"replace\",\"path\":\"/时间/月份\",\"value\":7},{\"op\":\"replace\",\"path\":\"/时间/日期\",\"value\":28},{\"op\":\"replace\",\"path\":\"/时间/精确时间\",\"value\":\"21:40\"},{\"op\":\"replace\",\"path\":\"/全局/当前篇章\",\"value\":\"公寓\"},{\"op\":\"insert\",\"path\":\"/主要角色列表/神谷奈绪\",\"value\":{\"姓名\":\"神谷奈绪\",\"心里话\":\"他昨天就走过这段楼梯。我就是想让他再上来一次。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"饱满柔软的浅粉花唇紧密贴合，平日安静内敛，情动时却泥泞滚烫。\",\"奶子\":\"E罩杯圆水滴状丰乳挺立饱满，浅粉乳晕细腻，短开衫下弧度惊人。\",\"足部\":\"小巧白皙的纤秀裸足，脚背线条柔和干净，脚趾害羞时会轻轻蜷起。\",\"大腿\":\"高腰长裙遮掩下的白嫩大腿丰腴紧致，与纤细腰肢形成诱人的蜜桃反差。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"公寓2楼走廊-203号门\",\"在场状态\":false,\"正在做\":\"做家务\",\"具体正在做\":\"蹲在203门口给垃圾袋打结，打完了拎起来起身关门\",\"穿着\":\"黑色短款开衫（长袖、下摆只到胸下），内搭白色低领背心，下身米黄色高腰半身裙（前片有斜裁的褶）\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/桃崎千鹤\",\"value\":{\"姓名\":\"桃崎千鹤\",\"心里话\":\"汤再煮一会儿就稠了。今天多煮了一些，也不知道煮给谁。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"干净粉润的轻熟花瓣饱满柔嫩，敏感易湿，夹裹时带着温柔缠人的吸力。\",\"奶子\":\"薄吊带几乎兜不住的E罩杯高挺雪乳，乳肉滑腻饱满，浅粉乳尖娇俏。\",\"足部\":\"保养精致的都市御姐白足，脚背修长莹白，踝骨纤巧，趾尖粉润动人。\",\"大腿\":\"匀称修长的白皙美腿柔韧舒展，大腿根肉感丰盈，贴靠时温热滑腻。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"公寓3楼走廊-303号门\",\"在场状态\":false,\"正在做\":\"下厨\",\"具体正在做\":\"站在303门口，手里捏着刚摘下来的发圈，头发松了一半\",\"穿着\":\"白色细吊带背心（面料薄、贴身），外面披一件米白粗针织开衫（麻花纹、袖子宽松），下身驼色高腰百褶长裤\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/白坂结奈\",\"value\":{\"姓名\":\"白坂结奈\",\"心里话\":\"弟弟总算搬来了这栋楼，以后想见他连车都不用开。\",\"剧情线\":\"初始日常\",\"好感度\":90,\"小穴\":\"丰润红嫩的熟软蜜唇极易为弟弟湿透，内壁绵密温热，缠裹感甜腻销魂。\",\"奶子\":\"E罩杯御姐豪乳雪白丰满、乳沟深不见底，乳肉软弹晃眼，乳尖粉润娇嫩。\",\"足部\":\"黑色薄丝袜包裹下的精致玉足若隐若现，足弓优美，隔着丝袜暗香勾人。\",\"大腿\":\"薄黑丝紧裹的丰腴嫩白大腿肉感绝佳，牛仔短裤勒出一圈令人血脉偾张的软肉。\",\"警惕值\":0,\"恶堕值\":80,\"被偷拍照片\":0,\"地点\":\"301室-客厅\",\"在场状态\":true,\"正在做\":\"做家务\",\"具体正在做\":\"在 301 的客厅里把最后一摞纸箱推到墙边，直起腰抹了把汗\",\"穿着\":\"白色宽松长袖T恤（圆领、袖子挽到小臂），下身蓝色牛仔短裤（裤脚翻边），腿上黑色薄丝袜\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/水野千晴\",\"value\":{\"姓名\":\"水野千晴\",\"心里话\":\"今天锅里又多煮了一份……大概只是习惯吧。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"熟透温润的饱满蜜壶柔软多汁，花瓣丰腴娇嫩，带着成熟太太的浓郁体香。\",\"奶子\":\"硕大无朋的G罩杯雪白巨乳沉甸甸坠手，淡粉乳晕温润，深沟能将人彻底埋没。\",\"足部\":\"温婉白净的丰润玉足，脚踝纤细柔和，脚掌绵软温暖，透着居家熟韵。\",\"大腿\":\"棉麻长裙下丰满滚圆的白皙肉腿，走动时臀腿软肉轻轻荡漾，触感极酥。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"公寓4楼走廊\",\"在场状态\":false,\"正在做\":\"做家务\",\"具体正在做\":\"端着刚擦干净的窗台抹布，听见楼梯响，回头看了一眼\",\"穿着\":\"淡色系棉麻长裙，外面搭一条半身围裙\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/藤宫紫苑\",\"value\":{\"姓名\":\"藤宫紫苑\",\"心里话\":\"雨、旧棉布。今天多了点别的，一时说不上来。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"萦绕淡雅香气的饱满花唇紧致湿滑，内壁褶皱细腻，如丝绸般勾魂蚀骨。\",\"奶子\":\"G罩杯凝脂巨乳饱满绵软，浅褐色乳晕熟艳迷人，薄纱吊带下半遮半露。\",\"足部\":\"涂着浅淡香膏的纤长冷白玉足，足弓高挑优雅，每一根脚趾都精致如玉雕。\",\"大腿\":\"细腰宽胯下的雪白丰腴长腿圆润紧致，薄纱裙摆拂过时尽显妖娆曲线。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"公寓4楼走廊-407号门\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"倚在 407 门边，隔着走廊抬眼，笑意留在眼尾，没把话说完\",\"穿着\":\"浅紫色吊带长裙（细肩带、裙身垂坠），外面罩一件米白薄纱长外套（料子透、袖子宽），腰间系一条金色编织腰链\"}},{\"op\":\"insert\",\"path\":\"/主角信息/地点\",\"value\":\"301室-客厅\"},{\"op\":\"insert\",\"path\":\"/主角信息/零花钱\",\"value\":0},{\"op\":\"insert\",\"path\":\"/主角信息/精力值\",\"value\":40},{\"op\":\"insert\",\"path\":\"/主角信息/背包\",\"value\":{}},{\"op\":\"insert\",\"path\":\"/苦主列表/智本大和\",\"value\":{\"姓名\":\"智本大和\",\"心里话\":\"她弟弟来了……那我今天是不是该早点走。\",\"地点\":\"301室-客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":true,\"正在做\":\"娱乐\",\"具体正在做\":\"坐在 301 客厅的沙发边上，手放在膝盖上，几次想开口又咽了回去\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/神谷健太\",\"value\":{\"姓名\":\"神谷健太\",\"心里话\":\"今天上线折腾到现在，洗完澡早点睡吧，家里的事奈绪都会安排好。\",\"地点\":\"203室-客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"刚加完班回到203室，瘫在客厅沙发上刷手机等电视广告\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/早川慎二\",\"value\":{\"姓名\":\"早川慎二\",\"心里话\":\"明天一早要见客户，把衬衫熨好就陪千鹤早点休息。\",\"地点\":\"303室-客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"做家务\",\"具体正在做\":\"在303室客厅茶几旁整理明天的商社报价单和领带\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/冈坂日川\",\"value\":{\"姓名\":\"冈坂日川\",\"心里话\":\"千晴今天又煮了一大锅热汤，娶到这么贤惠的妻子真是我最大的福气。\",\"地点\":\"305室-客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"在305室客厅餐桌前喝着热茶看晚间新闻，等千晴回屋\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/冈坂太郎\",\"value\":{\"姓名\":\"冈坂太郎\",\"心里话\":\"明天要把新画的霸王龙拿给妈妈和隔壁的大哥哥看。\",\"地点\":\"305室-次卧1\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"睡觉\",\"具体正在做\":\"在305室次卧小床上抱着恐龙玩偶迷迷糊糊打哈欠准备入睡\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/白石恭介\",\"value\":{\"姓名\":\"白石恭介\",\"心里话\":\"今天谈下两单新香原料，顺便问问紫苑新画到哪一步了。\",\"地点\":\"407室-客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"在407室客厅茶几边翻看香料报价单，顺手品尝桌上刚泡的红茶\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/朝仓茜野\",\"value\":{\"姓名\":\"朝仓茜野\",\"心里话\":\"刚搬进 301 的那个男生好像挺有意思的，明天倒是可以顺路看看。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"冷白柔嫩、紧致敏感，带着淡淡香水味。\",\"奶子\":\"75D 罩杯挺拔紧实、弹性极佳，微敞衬衫下若隐若现。\",\"足部\":\"白皙修长、脚踝纤细精致。\",\"大腿\":\"修长笔直、紧致嫩白晃眼。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"405室-客厅\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"在405室客厅沙发上单手托腮刷手机，脚尖轻晃着听音乐\",\"穿着\":\"领口改低、最上两颗扣子不扣的微敞白衬衫，配剪短一截的百褶短裙\",\"服装\":\"便服\",\"服装状态\":\"不漏\",\"角色状态\":\"正常\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/中村拓真\",\"value\":{\"姓名\":\"中村拓真\",\"心里话\":\"茜野今天怎么还没回消息……该不会生气了吧，明天放学再给她带她喜欢的甜点好了。\",\"地点\":\"公寓楼下\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"赶路\",\"具体正在做\":\"刚送完笔记从幸福公寓楼下走出来，低头一遍遍刷手机等茜野回复\"}}]";
+var APARTMENT_INIT_PATCH_JSON = "[{\"op\":\"replace\",\"path\":\"/时间/年份\",\"value\":2018},{\"op\":\"replace\",\"path\":\"/时间/月份\",\"value\":7},{\"op\":\"replace\",\"path\":\"/时间/日期\",\"value\":28},{\"op\":\"replace\",\"path\":\"/时间/精确时间\",\"value\":\"21:40\"},{\"op\":\"replace\",\"path\":\"/全局/当前篇章\",\"value\":\"公寓\"},{\"op\":\"insert\",\"path\":\"/主要角色列表/神谷奈绪\",\"value\":{\"姓名\":\"神谷奈绪\",\"心里话\":\"他昨天就走过这段楼梯。我就是想让他再上来一次。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"饱满柔软的浅粉花唇紧密贴合，平日安静内敛，情动时却泥泞滚烫。\",\"奶子\":\"E罩杯圆水滴状丰乳挺立饱满，浅粉乳晕细腻，短开衫下弧度惊人。\",\"足部\":\"小巧白皙的纤秀裸足，脚背线条柔和干净，脚趾害羞时会轻轻蜷起。\",\"大腿\":\"高腰长裙遮掩下的白嫩大腿丰腴紧致，与纤细腰肢形成诱人的蜜桃反差。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"公寓2楼走廊-203号门\",\"在场状态\":false,\"正在做\":\"做家务\",\"具体正在做\":\"蹲在203门口给垃圾袋打结，打完了拎起来起身关门\",\"穿着\":\"黑色短款开衫（长袖、下摆只到胸下），内搭白色低领背心，下身米黄色高腰半身裙（前片有斜裁的褶）\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/桃崎千鹤\",\"value\":{\"姓名\":\"桃崎千鹤\",\"心里话\":\"汤再煮一会儿就稠了。今天多煮了一些，也不知道煮给谁。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"干净粉润的轻熟花瓣饱满柔嫩，敏感易湿，夹裹时带着温柔缠人的吸力。\",\"奶子\":\"薄吊带几乎兜不住的E罩杯高挺雪乳，乳肉滑腻饱满，浅粉乳尖娇俏。\",\"足部\":\"保养精致的都市御姐白足，脚背修长莹白，踝骨纤巧，趾尖粉润动人。\",\"大腿\":\"匀称修长的白皙美腿柔韧舒展，大腿根肉感丰盈，贴靠时温热滑腻。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"公寓3楼走廊-303号门\",\"在场状态\":false,\"正在做\":\"下厨\",\"具体正在做\":\"站在303门口，手里捏着刚摘下来的发圈，头发松了一半\",\"穿着\":\"白色细吊带背心（面料薄、贴身），外面披一件米白粗针织开衫（麻花纹、袖子宽松），下身驼色高腰百褶长裤\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/白坂结奈\",\"value\":{\"姓名\":\"白坂结奈\",\"心里话\":\"弟弟总算搬来了这栋楼，以后想见他连车都不用开。\",\"剧情线\":\"初始日常\",\"好感度\":90,\"小穴\":\"丰润红嫩的熟软蜜唇极易为弟弟湿透，内壁绵密温热，缠裹感甜腻销魂。\",\"奶子\":\"E罩杯御姐豪乳雪白丰满、乳沟深不见底，乳肉软弹晃眼，乳尖粉润娇嫩。\",\"足部\":\"黑色薄丝袜包裹下的精致玉足若隐若现，足弓优美，隔着丝袜暗香勾人。\",\"大腿\":\"薄黑丝紧裹的丰腴嫩白大腿肉感绝佳，牛仔短裤勒出一圈令人血脉偾张的软肉。\",\"警惕值\":0,\"恶堕值\":80,\"被偷拍照片\":0,\"地点\":\"301室-客厅\",\"在场状态\":true,\"正在做\":\"做家务\",\"具体正在做\":\"在 301 的客厅里把最后一摞纸箱推到墙边，直起腰抹了把汗\",\"穿着\":\"白色宽松长袖T恤（圆领、袖子挽到小臂），下身蓝色牛仔短裤（裤脚翻边），腿上黑色薄丝袜\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/水野千晴\",\"value\":{\"姓名\":\"水野千晴\",\"心里话\":\"今天锅里又多煮了一份……大概只是习惯吧。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"熟透温润的饱满蜜壶柔软多汁，花瓣丰腴娇嫩，带着成熟太太的浓郁体香。\",\"奶子\":\"硕大无朋的G罩杯雪白巨乳沉甸甸坠手，淡粉乳晕温润，深沟能将人彻底埋没。\",\"足部\":\"温婉白净的丰润玉足，脚踝纤细柔和，脚掌绵软温暖，透着居家熟韵。\",\"大腿\":\"棉麻长裙下丰满滚圆的白皙肉腿，走动时臀腿软肉轻轻荡漾，触感极酥。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"公寓4楼走廊\",\"在场状态\":false,\"正在做\":\"做家务\",\"具体正在做\":\"端着刚擦干净的窗台抹布，听见楼梯响，回头看了一眼\",\"穿着\":\"淡色系棉麻长裙，外面搭一条半身围裙\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/藤宫紫苑\",\"value\":{\"姓名\":\"藤宫紫苑\",\"心里话\":\"雨、旧棉布。今天多了点别的，一时说不上来。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"萦绕淡雅香气的饱满花唇紧致湿滑，内壁褶皱细腻，如丝绸般勾魂蚀骨。\",\"奶子\":\"G罩杯凝脂巨乳饱满绵软，浅褐色乳晕熟艳迷人，薄纱吊带下半遮半露。\",\"足部\":\"涂着浅淡香膏的纤长冷白玉足，足弓高挑优雅，每一根脚趾都精致如玉雕。\",\"大腿\":\"细腰宽胯下的雪白丰腴长腿圆润紧致，薄纱裙摆拂过时尽显妖娆曲线。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"公寓4楼走廊-407号门\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"倚在 407 门边，隔着走廊抬眼，笑意留在眼尾，没把话说完\",\"穿着\":\"浅紫色吊带长裙（细肩带、裙身垂坠），外面罩一件米白薄纱长外套（料子透、袖子宽），腰间系一条金色编织腰链\"}},{\"op\":\"insert\",\"path\":\"/主角信息/地点\",\"value\":\"301室-客厅\"},{\"op\":\"insert\",\"path\":\"/主角信息/零花钱\",\"value\":0},{\"op\":\"insert\",\"path\":\"/主角信息/精力值\",\"value\":40},{\"op\":\"insert\",\"path\":\"/主角信息/背包\",\"value\":{}},{\"op\":\"insert\",\"path\":\"/苦主列表/智本大和\",\"value\":{\"姓名\":\"智本大和\",\"心里话\":\"她弟弟来了……那我今天是不是该早点走。\",\"地点\":\"301室-客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":true,\"正在做\":\"娱乐\",\"具体正在做\":\"坐在 301 客厅的沙发边上，手放在膝盖上，几次想开口又咽了回去\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/神谷健太\",\"value\":{\"姓名\":\"神谷健太\",\"心里话\":\"今天上线折腾到现在，洗完澡早点睡吧，家里的事奈绪都会安排好。\",\"地点\":\"203室-客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"刚加完班回到203室，瘫在客厅沙发上刷手机等电视广告\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/早川慎二\",\"value\":{\"姓名\":\"早川慎二\",\"心里话\":\"明天一早要见客户，把衬衫熨好就陪千鹤早点休息。\",\"地点\":\"303室-客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"做家务\",\"具体正在做\":\"在303室客厅茶几旁整理明天的商社报价单和领带\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/冈坂日川\",\"value\":{\"姓名\":\"冈坂日川\",\"心里话\":\"千晴今天又煮了一大锅热汤，娶到这么贤惠的妻子真是我最大的福气。\",\"地点\":\"305室-客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"在305室客厅餐桌前喝着热茶看晚间新闻，等千晴回屋\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/冈坂太郎\",\"value\":{\"姓名\":\"冈坂太郎\",\"心里话\":\"明天要把新画的霸王龙拿给妈妈和隔壁的大哥哥看。\",\"地点\":\"305室-次卧1\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"睡觉\",\"具体正在做\":\"在305室次卧小床上抱着恐龙玩偶迷迷糊糊打哈欠准备入睡\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/白石恭介\",\"value\":{\"姓名\":\"白石恭介\",\"心里话\":\"今天谈下两单新香原料，顺便问问紫苑新画到哪一步了。\",\"地点\":\"407室-客厅\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"在407室客厅茶几边翻看香料报价单，顺手品尝桌上刚泡的红茶\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/朝仓茜野\",\"value\":{\"姓名\":\"朝仓茜野\",\"心里话\":\"刚搬进 301 的那个男生好像挺有意思的，明天倒是可以顺路看看。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"冷白柔嫩、紧致敏感，带着淡淡香水味。\",\"奶子\":\"75D 罩杯挺拔紧实、弹性极佳，微敞衬衫下若隐若现。\",\"足部\":\"包裹在细腻黑丝里的足型修长精致，脚踝纤细勾人。\",\"大腿\":\"修长笔直、丰润紧致，裹着微透连裤黑丝，透出冷白肤色格外勾人。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"405室-客厅\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"在405室客厅沙发上单手托腮刷手机，脚尖轻晃着听音乐\",\"穿着\":\"领口改低、最上两颗扣子不扣的微敞白衬衫，配剪短一截的黑色百褶短裙与微透连裤黑丝\",\"服装\":\"便服\",\"服装状态\":\"不漏\",\"角色状态\":\"正常\"}},{\"op\":\"insert\",\"path\":\"/苦主列表/中村拓真\",\"value\":{\"姓名\":\"中村拓真\",\"心里话\":\"茜野今天怎么还没回消息……该不会生气了吧，明天放学再给她带她喜欢的甜点好了。\",\"地点\":\"公寓楼下\",\"心理阶段\":\"阶段一-无敌意\",\"在场状态\":false,\"正在做\":\"赶路\",\"具体正在做\":\"刚送完笔记从幸福公寓楼下走出来，低头一遍遍刷手机等茜野回复\"}}]";
 var SHRINE_INIT_PATCH_JSON = "[{\"op\":\"replace\",\"path\":\"/时间/年份\",\"value\":2018},{\"op\":\"replace\",\"path\":\"/时间/月份\",\"value\":7},{\"op\":\"replace\",\"path\":\"/时间/日期\",\"value\":30},{\"op\":\"replace\",\"path\":\"/时间/精确时间\",\"value\":\"17:20\"},{\"op\":\"replace\",\"path\":\"/全局/当前篇章\",\"value\":\"神社\"},{\"op\":\"replace\",\"path\":\"/全局/商店\",\"value\":{}},{\"op\":\"replace\",\"path\":\"/苦主列表\",\"value\":{}},{\"op\":\"insert\",\"path\":\"/主要角色列表/神代凛音\",\"value\":{\"姓名\":\"神代凛音\",\"心里话\":\"果然还是不死心去后山试了一圈。既然回来了，今晚就老老实实待在我看得见的地方吧。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"绯袴深处藏着未经俗染的浅绯紧窄蜜缝，花瓣端整娇嫩，内里滚烫紧致。\",\"奶子\":\"标准巫女白衣下挺拔傲人的E罩杯半球雪乳，浅红乳晕鲜妍，乳肉紧实弹手。\",\"足部\":\"包裹在洁白足袋里的修长玉足，脱下后冷白如雪、足弓漂亮、趾尖微粉。\",\"大腿\":\"笔直修长的雪白美腿紧实匀称，在绯红巫女袴的映衬下更显圣洁又色气。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"神龛佛堂外\",\"在场状态\":true,\"正在做\":\"与user互动\",\"具体正在做\":\"抱臂站在檐廊灯火下等{{user}}从后山折返，准备带他去认客房的规矩\",\"穿着\":\"标准巫女装：白色小袖（交领、袖口宽大，袖缘有一道红色细纹），下身绯红色袴，腰后打一个大的红色蝴蝶结\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/月读澪\",\"value\":{\"姓名\":\"月读澪\",\"心里话\":\"跑了一圈山路肯定饿了。阿铃嘴上嘟囔，刚才还是悄悄往他那碗里多添了一勺肉。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"三十岁熟透丰润的蜜唇温暖湿软，像浸了甜酒般绵密多汁，吸附力极强。\",\"奶子\":\"E罩杯熟女雪乳饱满沉实、软绵坠手，淡粉乳晕圆润，带着微醺甜酒暖香。\",\"足部\":\"偏小巧玲珑的白皙玉足，脚踝纤细得一手可握，踩在木阶上慵懒勾人。\",\"大腿\":\"丰润雪白的熟女肉腿沉得住手，肌肤细腻温热，盘坐或交叠时肉感十足。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"神社小铺外\",\"在场状态\":true,\"正在做\":\"下厨\",\"具体正在做\":\"端着刚从小铺小灶上盛好的热汤与晚膳托盘站在木阶边，顺手温着第二壶甜酒\",\"穿着\":\"白色巫女小袖（领口与袖缘有红色细滚边），下身绯红色袴，腰后一个大红蝴蝶结\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/斋宫若叶\",\"value\":{\"姓名\":\"斋宫若叶\",\"心里话\":\"山里夜露那么凉，得先让他好好泡个热水澡暖暖身子……今晚可得把他照顾得妥妥帖帖的。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"柔软肥美的粉润蜜穴极度敏感贪食，稍加挑逗便春水泛滥，绞紧时不肯松口。\",\"奶子\":\"E罩杯丰满圆润的雪乳弹性惊人，温润淡粉乳晕如花瓣盛开，母性肉感爆棚。\",\"足部\":\"白皙圆润的温柔美足，脚背莹白细腻，趾尖圆润泛粉，透着洁净暖意。\",\"大腿\":\"丰腴白嫩的大腿肉感饱满，走动时绯袴下的臀腿曲线轻轻摇曳生姿。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"神龛佛堂外\",\"在场状态\":true,\"正在做\":\"与user互动\",\"具体正在做\":\"捧着叠好的干净浴衣和毛巾站在前庭迎候，盘算着先带{{user}}去温泉泡掉寒气\",\"穿着\":\"白色巫女小袖（袖口内侧有红色缝线装饰），下身绯红色袴，腰后一个大红蝴蝶结\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/白蔵主\",\"value\":{\"姓名\":\"白蔵主\",\"心里话\":\"好久没闯进来这么有意思的活人了，耳根红起来的样子倒挺好玩，改天再去檐廊逗逗他。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"九尾掩映下的雪白腿根藏着浅粉名器狐穴，内壁滚烫紧窄，夹吸如活物轻吮。\",\"奶子\":\"G罩杯凝脂狐乳硕大浑圆、雪白晃眼，乳沟深邃挺翘，乳尖娇嫩如春樱。\",\"足部\":\"不染尘埃的冷白狐仙裸足纤巧玲珑，足弓柔美，尾尖偶尔扫过雪白脚踝。\",\"大腿\":\"细腰丰臀下的雪白肉腿丰腴紧致，肌肤滑腻微凉，尾根与腿根交界处极度敏感。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"后山·苔庭与石组\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"斜倚在苔庭青石上晃着九条蓬松白尾，望着{{user}}回前庭的背影轻笑\",\"穿着\":\"宽袖微敞的素白狐巫长衣，银发垂腰，头顶雪白墨尖狐耳，身后九条蓬松大白尾慵懒铺开\"}},{\"op\":\"insert\",\"path\":\"/主要角色列表/御神木之灵\",\"value\":{\"姓名\":\"御神木之灵\",\"心里话\":\"身上带着很干净温热的气息呢……有他在院子里住下，今年夏天的山林也会热闹不少吧。\",\"剧情线\":\"初始日常\",\"好感度\":20,\"小穴\":\"携着草木晨露清香的丰润蜜壶温热绵软，神躯花瓣娇嫩饱满，甘露盈盈。\",\"奶子\":\"呼之欲出的H罩杯丰饶神乳硕大无匹、沉甸甸雪白如玉，乳肉绵厚温香。\",\"足部\":\"踏过青苔与花瓣的莹白神足秀美圆润，趾尖透着珍珠般柔和的淡粉色泽。\",\"大腿\":\"极细腰肢下连接着滚圆丰硕的雪白肉腿，左大腿根箍着一圈金环勒出诱人软肉。\",\"警惕值\":0,\"恶堕值\":0,\"被偷拍照片\":0,\"地点\":\"后山林道·苔石与老杉\",\"在场状态\":false,\"正在做\":\"娱乐\",\"具体正在做\":\"立在注连绳老杉下目送{{user}}平安走下石阶，随手拨散林道上湿冷的夜雾\",\"穿着\":\"翠白交织的轻薄神衣纱裙，苔绿长发配金色月桂叶冠与翠玉额饰，左大腿根箍着一圈金环\"}},{\"op\":\"replace\",\"path\":\"/主角信息/地点\",\"value\":\"神社客房\"},{\"op\":\"replace\",\"path\":\"/主角信息/零花钱\",\"value\":0},{\"op\":\"replace\",\"path\":\"/主角信息/精力值\",\"value\":80},{\"op\":\"replace\",\"path\":\"/主角信息/背包\",\"value\":{}}]";
 
 var VILLAGE_OPENING_CONTENT = "<content>\n那些关于夏天的旧事，在你的脑海里总是泛着一层被烈日烤得发干的白光。\n\n你已经好些年没有踩上夏越村这片土地了。在你的记忆深处，这地方仿佛永远停留在那个没有尽头的悠长暑假。只要闭上眼睛，耳朵里立刻就会塞满震耳欲聋的蝉鸣，鼻尖也能闻到混合着泥土腥味和杂草被晒蔫之后的焦涩香气。\n\n曾经的你，在这座深山褶皱里的村落里留下过不少脚印。\n\n那会儿你最喜欢赖在吉川美穗身边。那个有着棕红色长发、说话温温柔柔的女人，身上总带着一股甜甜的奶香。她家太郎还小的时候，你还抢过太郎的奶碗，把美穗闹得满脸通红。她那时候总是无可奈何地笑着，一边护着胸口，一边叹气说你力气真大。\n\n还有西村百花。即便在热得让人喘不过气的盛夏，百花也总是规规矩矩地穿着淡紫色的和服，冷着一张绝美清秀的脸孔。你调皮捣蛋把泥巴蹭到她衣角时，她总会蹙起眉头，用那副居高临下的语气毫不留情地数落你，可数落完了，又会端出一碗冰镇过的麦茶塞进你手里。\n\n至于山上椿芽，记忆里的她总是将那条温婉的辫子垂在胸前，系着半身围裙站在院子前。无论你和左寻打闹得多不像样，椿芽都会露出极具包容力的亲切微笑，轻声细语地替你擦干净脸上的汗水，柔声嘱咐着慢点跑、别摔着。\n\n这些零碎的记忆，就像藏在柜子底下的旧弹珠，随着绿皮电车摇摇晃晃的节奏，一颗接着一颗在你的胸膛里轻轻撞击。那种混杂着往昔岁月的无拘无束与漫长分别带来的陌生感，让你在推开老宅木门的那一瞬间，脚步都变得有些迟疑。\n\n当然，你知道你不该这么想。你深陷回忆的间隙，随着风铃发出清脆的撞击声，现实的气息扑面而来。\n\n<剧情连携移动>|春日大平家·客厅</剧情连携移动>\n\n七月末清晨的燥热已经开始在走廊里蔓延。头顶的旧电风扇吱呀吱呀地转动着，吃力地搅动着屋里黏稠沉闷的空气。你正坐在春日家宽敞却显得昏暗的木质客厅里，脚底下是有些磨损的榻榻米。\n\n{春日久美子}「哎呀，真是长大了呢……」\n\n坐在你对面的春日久美子表姨微微低着头，双手交叠放在围裙前。她那头乌黑柔顺的低马尾一直垂在身侧，眉眼间带着局促的温和笑意。她悄悄抬眼看了你一眼，似乎还有些不太习惯和你这样面对面坐着，耳根在闷热的空气里泛着浅浅的红。\n\n*变得这么沉稳挺拔了，都不好意思像以前那样摸头了呢。*\n\n{春日葵}「喂，你这家伙，发什么呆呢！」\n\n肩膀忽然挨了重重的一记拍打。穿着浅绿色背心和牛仔短裤的春日葵赤着脚踩在地板上，大大咧咧地凑到了你的跟前。她那头被阳光晒成浅金色的短发显得乱蓬蓬的，小麦色的手臂和修长结实的大腿毫无防备地展露着，额角还挂着早晨晨跑后留下的晶莹汗珠。\n\n葵双手叉着腰，凑得很近地盯着你的脸看，随即噗嗤一声笑了出来。\n\n{春日葵}「变帅了一点嘛，不过眼神还是呆呆的，跟以前被我拽着到处跑的时候一模一样。」\n\n{春日静奈}「弟弟酱好像长高了一点。」\n\n坐在稍远一些矮桌旁的春日静奈温和道，她穿着白色背心与居家长裙，深蓝色的长发随意地搭在白皙的肩头。她将盛满麦茶的玻璃杯轻轻搁在你面前的桌面上，杯壁上凝结的水珠顺着滑落下来，滴在木桌上留下一小滩深色的印记。\n\n静奈那双温柔端庄的眼眸落在你的身上。\n\n{春日静奈}「坐了那么久的车，很累了吧？先喝点水润润嗓子。」\n\n一直沉默地蹲坐在门槛边卷裤腿的春日大平这时候才回过头来，那张被常年跑车晒得黝黑木讷的脸上挤出一个局促的笑容，他习惯性地在粗糙的工作裤上蹭了蹭手掌。\n\n{春日大平}「呃……那个，早饭马上就好了，我去厨房看看火。」\n\n总之，你的乡下假期生活，就这样开始了。\n</content>";
@@ -11833,6 +11833,170 @@ var STYLE = `<style id="th-gal-shell-style">
     display: flex !important; align-items: center !important; justify-content: center !important;
     overflow: hidden !important; white-space: nowrap !important; text-overflow: ellipsis !important;
   }
+  /* ★ 2026-12-30 v2.51 暗金高定设置卡片（头像 / 对话框外观 / 屏蔽拨动开关） */
+  .th-hud-fresh-bar {
+    display: flex !important; align-items: center !important; justify-content: space-between !important;
+    padding: 5px 9px !important; border-radius: 7px !important;
+    background: rgba(214, 176, 102, 0.06) !important;
+    border: 1px solid rgba(214, 176, 102, 0.16) !important;
+  }
+  .th-hud-fresh-bar #th-wb-fresh {
+    font-size: 11px !important; color: rgba(214, 198, 172, 0.82) !important;
+    padding: 0 !important; line-height: 1.35 !important; letter-spacing: 0.02em !important;
+  }
+  .th-hud-card {
+    display: flex !important; flex-direction: column !important; gap: 0 !important;
+    padding: 8px 10px !important; border-radius: 10px !important;
+    background: linear-gradient(162deg, rgba(31, 24, 16, 0.88) 0%, rgba(17, 13, 8, 0.94) 100%) !important;
+    border: 1px solid rgba(214, 176, 102, 0.24) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 238, 196, 0.07), 0 4px 14px rgba(0, 0, 0, 0.34) !important;
+  }
+  .th-hud-ava-card {
+    flex-direction: row !important; align-items: center !important; gap: 9px !important;
+    padding: 8px 9px !important;
+  }
+  .th-hud-ava-ring {
+    width: 36px !important; height: 36px !important; border-radius: 9px !important;
+    overflow: hidden !important; flex: 0 0 auto !important; position: relative !important;
+    border: 1px solid rgba(226, 184, 87, 0.56) !important;
+    background: radial-gradient(circle at 50% 35%, rgba(48, 37, 22, 0.95), rgba(16, 12, 8, 0.98)) !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 238, 196, 0.16) !important;
+  }
+  .th-hud-ava-meta {
+    flex: 1 1 auto !important; min-width: 0 !important;
+    display: flex !important; flex-direction: column !important; gap: 2px !important;
+  }
+  .th-hud-ava-title {
+    font-size: 12px !important; font-weight: 600 !important; color: #f3e4c3 !important;
+    line-height: 1.2 !important; white-space: nowrap !important;
+  }
+  .th-hud-ava-sub {
+    font-size: 10px !important; color: rgba(196, 180, 152, 0.72) !important;
+    line-height: 1.2 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  }
+  .th-hud-ava-acts {
+    display: flex !important; align-items: center !important; gap: 4px !important; flex: 0 0 auto !important;
+  }
+  .th-hud-mini-pill {
+    height: 24px !important; padding: 0 9px !important; border-radius: 999px !important;
+    font-size: 11px !important; font-weight: 600 !important; line-height: 1 !important;
+    cursor: pointer !important; white-space: nowrap !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    transition: background .16s ease, border-color .16s ease, color .16s ease !important;
+  }
+  .th-hud-mini-pill.is-gold {
+    background: linear-gradient(155deg, rgba(164, 126, 54, 0.34), rgba(92, 68, 28, 0.42)) !important;
+    border: 1px solid rgba(232, 194, 114, 0.58) !important; color: #f9e8be !important;
+  }
+  .th-hud-mini-pill.is-gold:hover {
+    background: linear-gradient(155deg, rgba(204, 160, 74, 0.46), rgba(118, 86, 34, 0.56)) !important;
+    border-color: rgba(246, 214, 140, 0.86) !important; color: #fff8e4 !important;
+  }
+  .th-hud-mini-pill.is-ghost {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(214, 176, 102, 0.22) !important; color: rgba(212, 198, 174, 0.78) !important;
+  }
+  .th-hud-mini-pill.is-ghost:hover {
+    background: rgba(239, 68, 68, 0.14) !important;
+    border-color: rgba(248, 113, 113, 0.48) !important; color: #fca5a5 !important;
+  }
+  .th-hud-card-row {
+    display: flex !important; align-items: center !important; justify-content: space-between !important;
+    gap: 8px !important; min-height: 29px !important; padding: 3px 0 !important;
+  }
+  .th-hud-card-row + .th-hud-card-row {
+    border-top: 1px solid rgba(214, 176, 102, 0.11) !important;
+  }
+  .th-hud-row-label {
+    font-size: 11.5px !important; font-weight: 500 !important; color: rgba(234, 222, 198, 0.90) !important;
+    white-space: nowrap !important; flex: 1 1 auto !important;
+  }
+  .th-hud-style-pill {
+    height: 24px !important; padding: 0 10px !important; border-radius: 999px !important;
+    background: linear-gradient(155deg, rgba(164, 126, 54, 0.26), rgba(84, 62, 26, 0.34)) !important;
+    border: 1px solid rgba(226, 186, 106, 0.48) !important; color: #f6e0aa !important;
+    font-size: 11px !important; font-weight: 600 !important; cursor: pointer !important;
+    display: inline-flex !important; align-items: center !important; gap: 4px !important;
+    white-space: nowrap !important; transition: all .16s ease !important;
+  }
+  .th-hud-style-pill:hover {
+    border-color: rgba(246, 214, 140, 0.85) !important;
+    background: linear-gradient(155deg, rgba(204, 160, 74, 0.38), rgba(110, 80, 32, 0.48)) !important;
+    color: #fff6dc !important;
+  }
+  .th-hud-stepper {
+    display: inline-grid !important; grid-template-columns: 24px 1fr 24px !important;
+    align-items: center !important; width: 102px !important; height: 23px !important;
+    flex: 0 0 auto !important; border-radius: 999px !important; overflow: hidden !important;
+    background: rgba(12, 9, 6, 0.82) !important;
+    border: 1px solid rgba(214, 176, 102, 0.30) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+  }
+  .th-hud-step-btn {
+    width: 100% !important; height: 100% !important; padding: 0 !important; margin: 0 !important;
+    border: none !important; background: transparent !important;
+    color: rgba(235, 206, 146, 0.86) !important; font-size: 13px !important; font-weight: 600 !important;
+    line-height: 1 !important; cursor: pointer !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    transition: background .14s ease, color .14s ease !important;
+  }
+  .th-hud-step-btn:hover {
+    background: rgba(214, 176, 102, 0.22) !important; color: #fff6da !important;
+  }
+  .th-hud-step-btn:active { background: rgba(214, 176, 102, 0.34) !important; }
+  .th-hud-step-val {
+    text-align: center !important; font-size: 11px !important; font-weight: 700 !important;
+    color: #f0cf88 !important; font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important; user-select: none !important;
+    border-left: 1px solid rgba(214, 176, 102, 0.14) !important;
+    border-right: 1px solid rgba(214, 176, 102, 0.14) !important;
+    line-height: 21px !important;
+  }
+  .th-hud-sw-row {
+    display: flex !important; align-items: center !important; justify-content: space-between !important;
+    gap: 10px !important; padding: 4px 0 !important;
+  }
+  .th-hud-sw-row + .th-hud-sw-row {
+    border-top: 1px solid rgba(214, 176, 102, 0.11) !important;
+    margin-top: 2px !important; padding-top: 7px !important;
+  }
+  .th-hud-sw-info {
+    display: flex !important; flex-direction: column !important; gap: 2px !important;
+    flex: 1 1 auto !important; min-width: 0 !important;
+  }
+  .th-hud-sw-title {
+    font-size: 11.5px !important; font-weight: 600 !important; color: #f2e4c4 !important; line-height: 1.2 !important;
+  }
+  .th-hud-sw-desc {
+    font-size: 10px !important; color: rgba(192, 176, 148, 0.72) !important; line-height: 1.2 !important;
+    white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  }
+  .th-hud-sw-btn {
+    position: relative !important; width: 40px !important; height: 22px !important;
+    flex: 0 0 auto !important; padding: 0 !important; border-radius: 999px !important;
+    background: rgba(18, 14, 9, 0.92) !important;
+    border: 1px solid rgba(214, 176, 102, 0.34) !important;
+    cursor: pointer !important; transition: background .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55) !important;
+  }
+  .th-hud-sw-btn::after {
+    content: "" !important; position: absolute !important; top: 2px !important; left: 2px !important;
+    width: 16px !important; height: 16px !important; border-radius: 50% !important;
+    background: linear-gradient(145deg, #c9b998, #8c7b5c) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
+    transition: transform .2s cubic-bezier(.22,.8,.36,1), background .2s ease !important;
+  }
+  .th-hud-sw-btn.is-on {
+    background: linear-gradient(135deg, rgba(210, 162, 66, 0.85), rgba(154, 104, 34, 0.92)) !important;
+    border-color: rgba(248, 218, 146, 0.88) !important;
+    box-shadow: 0 0 10px rgba(214, 176, 102, 0.34), inset 0 1px 1px rgba(255, 245, 214, 0.35) !important;
+  }
+  .th-hud-sw-btn.is-on::after {
+    transform: translateX(18px) !important;
+    background: linear-gradient(145deg, #fffaf0, #f3d796) !important;
+  }
+
   .th-gal-hud-input-row {
     display: flex !important; gap: 6px !important; align-items: stretch !important;
     padding: 8px 10px 10px !important; flex: 0 0 auto !important;
@@ -15684,7 +15848,7 @@ function buildShellDOM() {
 
     '<div class="th-gal-hud-panel" id="th-gal-hud-panel">' +
       '<div class="th-gal-hud-panel-head">' +
-        '<span class="th-gal-hud-panel-title">🎛 功能</span>' +
+        '<span class="th-gal-hud-panel-title">✦ 功能</span>' +
         '<button type="button" class="th-gal-hud-x" data-th-hudclose="1" title="收起">✕</button>' +
       '</div>' +
       '<div class="th-gal-hud-panel-body" id="th-gal-hud-panel-body"></div>' +
@@ -27347,7 +27511,7 @@ function thApplyDlgLook() {
     var n3 = getDoc().getElementById('th-alpha-both');
     if (n3) n3.textContent = Math.round(((o.bg + o.txt) / 2) * 100) + '%';
     var nm = getDoc().getElementById('th-dlgs-name');
-    if (nm) nm.textContent = '当前：' + ['默认', '双层金线', '樱花压边', '厚描边', '金框樱花'][o.skin];
+    if (nm) nm.textContent = ['默认', '双层金线', '樱花压边', '厚描边', '金框樱花'][o.skin] + ' ▸';
   } catch (e) {}
 }
 
@@ -27426,9 +27590,19 @@ function thPaintIllustBlockUI() {
       ib.classList.toggle('is-on', onI);
     }
     var b1 = d && d.querySelector('[data-illblock]');
-    if (b1) b1.textContent = thIllustBlockOn() ? '🚫 开' : '关';
+    if (b1) {
+      var on1 = thIllustBlockOn();
+      b1.classList.toggle('is-on', on1);
+      b1.setAttribute('aria-pressed', on1 ? 'true' : 'false');
+      b1.setAttribute('title', on1 ? '已开启插图屏蔽（点击关闭）' : '未屏蔽插图（点击开启屏蔽）');
+    }
     var b2 = d && d.querySelector('[data-spriteblock]');
-    if (b2) b2.textContent = thSpriteBlockOn() ? '🚫 开' : '关';
+    if (b2) {
+      var on2 = thSpriteBlockOn();
+      b2.classList.toggle('is-on', on2);
+      b2.setAttribute('aria-pressed', on2 ? 'true' : 'false');
+      b2.setAttribute('title', on2 ? '已开启立绘屏蔽（点击关闭）' : '未屏蔽立绘（点击开启屏蔽）');
+    }
   } catch (e) {}
 }
 function thApplyIllustBlock() {
@@ -27760,7 +27934,7 @@ function thBuildHudPanel(shell) {
   var GROUPS = [
     { t: '人物', keys: ['th-gal-btn-history', 'th-gal-btn-cheat'] },
     { t: '剧情', keys: ['th-gal-btn-deduce', 'th-gal-btn-reopen-dialogue'] },
-    { t: '世界', keys: ['th-gal-btn-arc', 'th-gal-btn-season', 'th-gal-btn-weather', 'th-gal-btn-map', 'th-gal-btn-bag', 'th-gal-btn-home', 'th-gal-btn-music-toggle'] },
+    { t: '世界', keys: ['th-gal-btn-season', 'th-gal-btn-map', 'th-gal-btn-bag', 'th-gal-btn-home', 'th-gal-btn-music-toggle'] },
     /* ★ v150 新增：原顶栏急救键（重载图片 / 变量自愈） */
     { t: '修复', keys: ['th-gal-btn-reloadimg', 'th-gal-btn-mvu-heal'] }
   ];
@@ -27783,68 +27957,74 @@ function thBuildHudPanel(shell) {
 
 
   var html = ''
-    + '<div style="padding:2px 2px 8px;"><span id="th-wb-fresh" '
-    + 'style="color:#9c9389;font-size:12px;padding:6px 10px;">世界书检测中…</span></div>'
-    /* ★ 2026-11-19：以下整块**搬到世界书版本下面**（作者指定顺序） */
-    + '<div style="height:1px;background:rgba(217,187,122,.18);margin:2px 2px 10px;"></div>'
-    + '<div style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
-     
-    + '<button type="button" id="th-roster-diag" class="th-gal-shell-act-btn" style="font-size:12px;">🩺 在场诊断</button>'
-    + '</div>'
-    + '<div class="th-avatar-row" style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
-    + '<span id="th-avatar-preview" style="width:28px;height:28px;border-radius:50%;overflow:hidden;border:1px solid rgba(226,184,87,.55);background:rgba(24,20,16,.92);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;position:relative;">'
-    + '<span class="th-ava-q" style="font-size:12px;font-weight:800;color:rgba(226,184,87,.85);line-height:1;">?</span>'
-    + '<img class="th-ava-img" alt="" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:none;">'
+    + '<div class="th-hud-fresh-bar"><span id="th-wb-fresh">世界书检测中…</span></div>'
+    /* 卡片 1 · 玩家头像 */
+    + '<div class="th-hud-card th-hud-ava-card th-avatar-row">'
+    + '<span id="th-avatar-preview" class="th-hud-ava-ring">'
+    + '<span class="th-ava-q" style="font-size:14px;font-weight:700;color:rgba(226,184,87,.85);line-height:1;">?</span>'
+    + '<img class="th-ava-img" alt="" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px;display:none;">'
     + '</span>'
-    + '<button type="button" id="th-avatar-pick" class="th-gal-shell-act-btn" style="font-size:12px;cursor:pointer;">🖼 上传玩家头像</button>'
+    + '<div class="th-hud-ava-meta">'
+    + '<span class="th-hud-ava-title">玩家头像</span>'
+    + '<span class="th-hud-ava-sub">状态栏同步</span>'
+    + '</div>'
+    + '<div class="th-hud-ava-acts">'
+    + '<button type="button" id="th-avatar-pick" class="th-hud-mini-pill is-gold">上传</button>'
     + '<input type="file" id="th-avatar-file" accept="image/*" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">'
-    + '<button type="button" id="th-avatar-clear" class="th-gal-shell-act-btn" style="font-size:12px;opacity:.75;">删除头像</button>'
+    + '<button type="button" id="th-avatar-clear" class="th-hud-mini-pill is-ghost">清除</button>'
     + '</div>'
-    + '<div style="padding:2px 2px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
-    + '<button type="button" id="th-dlgs-btn" class="th-gal-shell-act-btn" style="font-size:12px;">🎨 对话框样式</button>'
-    + '<span id="th-dlgs-name" style="font-size:11.5px;color:#b9a99a;">当前：默认</span>'
     + '</div>'
-    + '<div style="padding:0 2px 8px;display:flex;flex-direction:column;gap:6px;">'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">字体</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-dsz="fs" data-d="-1" style="font-size:12px;padding:1px 9px;">−</button>'
-    + '<span id="th-dlg-fs-val" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">12px</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-dsz="fs" data-d="1" style="font-size:12px;padding:1px 9px;">+</button>'
+    /* 卡片 2 · 对话框外观与微调 */
+    + '<div class="th-hud-card th-hud-dlg-card">'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">对话框样式</span>'
+    + '<button type="button" id="th-dlgs-btn" class="th-hud-style-pill"><span id="th-dlgs-name">默认 ▸</span></button>'
     + '</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">对话框高度</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-dsz="h" data-d="-1" style="font-size:12px;padding:1px 9px;">−</button>'
-    + '<span id="th-dlg-h-val" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">自动</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-dsz="h" data-d="1" style="font-size:12px;padding:1px 9px;">+</button>'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">字体大小</span>'
+    + '<div class="th-hud-stepper">'
+    + '<button type="button" class="th-hud-step-btn" data-dsz="fs" data-d="-1" aria-label="减小字号">−</button>'
+    + '<span id="th-dlg-fs-val" class="th-hud-step-val">12px</span>'
+    + '<button type="button" class="th-hud-step-btn" data-dsz="fs" data-d="1" aria-label="增大字号">+</button>'
+    + '</div></div>'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">对话框高度</span>'
+    + '<div class="th-hud-stepper">'
+    + '<button type="button" class="th-hud-step-btn" data-dsz="h" data-d="-1" aria-label="减小高度">−</button>'
+    + '<span id="th-dlg-h-val" class="th-hud-step-val">自动</span>'
+    + '<button type="button" class="th-hud-step-btn" data-dsz="h" data-d="1" aria-label="增大高度">+</button>'
+    + '</div></div>'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">框体透明度</span>'
+    + '<div class="th-hud-stepper">'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="bg" data-dir="-1" aria-label="降低框体透明度">−</button>'
+    + '<span id="th-alpha-bg" class="th-hud-step-val">76%</span>'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="bg" data-dir="1" aria-label="提高框体透明度">+</button>'
+    + '</div></div>'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">文字透明度</span>'
+    + '<div class="th-hud-stepper">'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="txt" data-dir="-1" aria-label="降低文字透明度">−</button>'
+    + '<span id="th-alpha-txt" class="th-hud-step-val">100%</span>'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="txt" data-dir="1" aria-label="提高文字透明度">+</button>'
+    + '</div></div>'
+    + '<div class="th-hud-card-row">'
+    + '<span class="th-hud-row-label">同调透明度</span>'
+    + '<div class="th-hud-stepper">'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="both" data-dir="-1" aria-label="降低整体透明度">−</button>'
+    + '<span id="th-alpha-both" class="th-hud-step-val">—</span>'
+    + '<button type="button" class="th-hud-step-btn" data-th-alpha="both" data-dir="1" aria-label="提高整体透明度">+</button>'
+    + '</div></div>'
     + '</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">对话框透明度</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="bg" data-dir="-1" style="font-size:12px;padding:1px 9px;">−</button>'
-    + '<span id="th-alpha-bg" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">76%</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="bg" data-dir="1" style="font-size:12px;padding:1px 9px;">+</button>'
+    /* 卡片 3 · 画面显示开关 */
+    + '<div class="th-hud-card th-hud-toggle-card">'
+    + '<div class="th-hud-sw-row">'
+    + '<div class="th-hud-sw-info"><span class="th-hud-sw-title">插图屏蔽</span><span class="th-hud-sw-desc">开启后隐藏剧情插图</span></div>'
+    + '<button type="button" class="th-hud-sw-btn" data-illblock="1" aria-pressed="false" aria-label="插图屏蔽"></button>'
     + '</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">字体透明度</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="txt" data-dir="-1" style="font-size:12px;padding:1px 9px;">−</button>'
-    + '<span id="th-alpha-txt" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">100%</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="txt" data-dir="1" style="font-size:12px;padding:1px 9px;">+</button>'
-    + '</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">同调透明度</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="both" data-dir="-1" style="font-size:12px;padding:1px 9px;">−</button>'
-    + '<span id="th-alpha-both" style="flex:0 0 46px;text-align:center;color:#e6c884;font-weight:700;">—</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-th-alpha="both" data-dir="1" style="font-size:12px;padding:1px 9px;">+</button>'
-    + '</div>'
-     
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">插图屏蔽</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-illblock="1" style="font-size:12px;padding:1px 12px;">关</button>'
-    + '<span style="font-size:11px;color:#8b8175;">开启后外置 / 内置插图都不显示</span>'
-    + '</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#d7cbb6;">'
-    + '<span style="flex:0 0 84px;">立绘屏蔽</span>'
-    + '<button type="button" class="th-gal-shell-act-btn" data-spriteblock="1" style="font-size:12px;padding:1px 12px;">关</button>'
-    + '<span style="font-size:11px;color:#8b8175;">开启后人物立绘也不显示</span>'
+    + '<div class="th-hud-sw-row">'
+    + '<div class="th-hud-sw-info"><span class="th-hud-sw-title">立绘屏蔽</span><span class="th-hud-sw-desc">开启后隐藏舞台与对话立绘</span></div>'
+    + '<button type="button" class="th-hud-sw-btn" data-spriteblock="1" aria-pressed="false" aria-label="立绘屏蔽"></button>'
     + '</div>'
     + '</div>';
 
@@ -27863,6 +28043,9 @@ function thBuildHudPanel(shell) {
         'data-th-orig="' + k + '" title="' + String(orig.getAttribute('title') || label).replace(/"/g, '&quot;') + '">' +
         label + '</button>';
     });
+    if (grpTitle === '修复') {
+      inner += '<button type="button" id="th-roster-diag" class="th-gal-shell-act-btn" title="诊断在场人物立绘加载与变量状态">🩺 在场诊断</button>';
+    }
     if (!inner) return;
     html += '<div class="th-gal-hud-grp"><div class="th-gal-hud-grp-t">' + grpTitle + '</div>' +
       '<div class="th-gal-hud-grid">' + inner + '</div></div>';
@@ -27894,7 +28077,7 @@ function thBuildHudPanel(shell) {
 
 
 
-      '<button type="button" class="th-gal-shell-act-btn" data-th-illtoggle="1" title="打开 / 关闭内置插图（卡里自带的图组）">🖼 插图：开</button>' +
+      '<button type="button" class="th-gal-shell-act-btn" data-th-illtoggle="1" title="打开 / 关闭内置插图（卡里自带的图组）">✦ 重开插图</button>' +
     '</div></div>' +
 
     
@@ -28545,9 +28728,9 @@ function thBuildHudPanel(shell) {
     if (!illToggleBtn) return;
     /* ★ 2026-11-18：插图常开 ⇒ 文案永远是「开」，不再出现「关」这个状态。 */
     var on = true;
-    illToggleBtn.textContent = '🖼 重新打开插图';
+    illToggleBtn.textContent = '✦ 重开插图';
     illToggleBtn.classList.toggle('is-off', !on);
-    illToggleBtn.title = '点一下重新打开插图（插图默认常开，关掉只到本次会话结束）';
+    illToggleBtn.title = '重新展开当前轮次已退出的插图';
   }
   if (illToggleBtn) {
     paintIllustBtn();
@@ -38706,7 +38889,7 @@ try { setTimeout(thLocalTagProbe, 6000); } catch (eLp1) {}
       toUserNiu: '同楼邻居 · 苦主白石恭介的妻子',
       storyNiu: '自由画家、艺术份子，平日也偏爱收藏与品鉴香水，寡言、眼睛厉害，看人像在打量画作与试香。丈夫白石恭介替几家香水品牌跑原料，能一口报出任何一批新香的前中调，却从没注意过她换了洗衣粉、换了香水、或身上多出一点别人的味道——他坚信自己最懂她，这份自信正是他最看不见东西的地方。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
     { id: '朝仓茜野', name: '朝仓茜野', arc: '公寓', fam: '朝仓家', role: '405 住户 · 18岁高三辣妹',
-      toUser: '405 邻居', story: '18岁高中生（高三），独居幸福公寓 405 室的浅金发大波浪冷艳辣妹。平时话短尾音下沉，爱单手撑下巴靠墙站着，冷脸慵懒却极具老练诱惑；妹妹朝仓日和偶来借住。',
+      toUser: '405 邻居', story: '18岁高中生（高三），独居幸福公寓 405 室的浅金发大波浪冷艳辣妹，常穿微敞白衬衫配黑色百褶短裙与微透连裤黑丝。平时话短尾音下沉，爱单手撑下巴靠墙站着，冷脸慵懒却极具老练诱惑；妹妹朝仓日和偶来借住。',
       roleNiu: '405 住户 · 18岁高三辣妹 · 中村拓真的女友',
       toUserNiu: '405 邻居 · 苦主中村拓真的女友',
       storyNiu: '18岁高中生（高三），独居幸福公寓 405 室的浅金发大波浪冷艳辣妹。男友中村拓真（18岁高中生）未搬入，常来 405 找她。她平时话短尾音下沉、慵懒老练，反差极大。按《苦主阶段》推进心理：可以写隐奸 NTR、当面 NTR、偷情与苦主视角，禁止胁迫 / 下药 / 羞辱 / 要挟。' },
