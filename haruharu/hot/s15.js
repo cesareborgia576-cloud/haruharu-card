@@ -18,7 +18,7 @@
   if(H.__kxqMountModule)H.__kxqMountModule(m)
 })(15,"spring",function(kxqLife){
 const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=256;window.__SPR_CARD_VER="v2.51";window.__SPR_CARD_LABEL__="v2.51（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=257;window.__SPR_CARD_VER="v2.52";window.__SPR_CARD_LABEL__="v2.52（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = true;
  
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -7711,16 +7711,122 @@ var STYLE = `<style id="th-gal-shell-style">
     padding-left: calc(30% + 6px) !important;
   }
 
-  @media (max-width: 520px) {
+  /* ★ 2026-12-31：沉浸模式同步隐藏移动场景条、切换场景与在场胶囊（与 s07 双保险） */
+  .th-gal-shell-root.th-gal-immersive #th-scene-nav-bar,
+  .th-gal-shell-root.th-gal-immersive #th-scene-switch,
+  .th-gal-shell-root.th-gal-immersive .th-scene-switch-btn,
+  .th-gal-shell-root.th-gal-immersive .th-gal-multi-wrap,
+  .th-gal-shell-root.th-gal-immersive .th-gal-minimap {
+    display: none !important;
+  }
+  /* ★ 2026-12-31：确保出插图时左下角对话立绘及其图片始终可见且层级高于插图(35)与对话框底板(80) */
+  .th-gal-shell-root.th-gal-cg-on .th-gal-dlg-char-layer.is-on,
+  .th-gal-shell-root.th-gal-cg-on .th-gal-dlg-char-layer.is-on .th-gal-standing-slot,
+  .th-gal-shell-root.th-gal-cg-on .th-gal-dlg-char-layer.is-on .th-gal-standing-char,
+  .th-gal-shell-root.th-gal-cg-on .th-gal-dlg-char-layer.is-on .th-gal-standing-img {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .th-gal-dialogue-name,
+  .th-gal-dialogue-body {
+    position: relative !important;
+    z-index: 86 !important;
+  }
+  .th-gal-dialogue-floating-tools {
+    z-index: 88 !important;
+  }
+  /* ★ 2026-12-31：手机端 / 窄视口对话框防撞车排版：
+     1) 工具条取消绝对定位硬盖，改为顶右紧凑流式行，隐藏 "· DOM" 调试后缀；
+     2) 名牌紧贴左侧立绘右肩、位于工具条下方与正文正上方，物理上 100% 零重叠；
+     3) 左侧对话立绘宽度收精至 clamp(86px, 28%, 118px)，释放正文横向阅读空间。 */
+  @media (max-width: 640px) {
+    .th-gal-dialogue-stage {
+      padding: 5px 8px 6px 8px !important;
+    }
+    .th-gal-dialogue-stage .th-gal-dialogue-floating-tools {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      align-self: flex-end !important;
+      order: -1 !important;
+      margin: 0 0 3px auto !important;
+      gap: 4px !important;
+      padding: 2px 6px !important;
+      max-width: 100% !important;
+      flex-wrap: nowrap !important;
+    }
+    .th-gal-dialogue-stage .th-gal-dialogue-page-indicator .th-dlg-src-tag {
+      display: none !important;
+    }
+    .th-gal-dialogue-stage .th-gal-dialogue-btn {
+      padding: 0 6px !important;
+      height: 19px !important;
+      font-size: 10px !important;
+      white-space: nowrap !important;
+    }
+    .th-gal-dialogue-stage .th-gal-dialogue-page-indicator {
+      font-size: 10px !important;
+      white-space: nowrap !important;
+    }
     .th-gal-dlg-char-layer .th-gal-standing-stage {
-      left: 6px !important;
-      width: 38% !important;
+      left: 4px !important;
+      width: clamp(86px, 28%, 118px) !important;
+      max-height: min(56dvh, 340px) !important;
     }
     .th-gal-shell-root.has-dlg-standing .th-gal-dialogue-name {
-      margin-left: calc(38% + 6px) !important;
+      margin: 0 0 4px calc(clamp(86px, 28%, 118px) + 6px) !important;
+      max-width: calc(100% - clamp(86px, 28%, 118px) - 10px) !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
     }
     .th-gal-shell-root.has-dlg-standing .th-gal-dialogue-body {
-      padding-left: calc(38% + 6px) !important;
+      padding-left: calc(clamp(86px, 28%, 118px) + 6px) !important;
+    }
+  }
+  @container springfield (max-width: 580px) {
+    .th-gal-dialogue-stage {
+      padding: 5px 8px 6px 8px !important;
+    }
+    .th-gal-dialogue-stage .th-gal-dialogue-floating-tools {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      align-self: flex-end !important;
+      order: -1 !important;
+      margin: 0 0 3px auto !important;
+      gap: 4px !important;
+      padding: 2px 6px !important;
+      max-width: 100% !important;
+      flex-wrap: nowrap !important;
+    }
+    .th-gal-dialogue-stage .th-gal-dialogue-page-indicator .th-dlg-src-tag {
+      display: none !important;
+    }
+    .th-gal-dialogue-stage .th-gal-dialogue-btn {
+      padding: 0 6px !important;
+      height: 19px !important;
+      font-size: 10px !important;
+      white-space: nowrap !important;
+    }
+    .th-gal-dialogue-stage .th-gal-dialogue-page-indicator {
+      font-size: 10px !important;
+      white-space: nowrap !important;
+    }
+    .th-gal-dlg-char-layer .th-gal-standing-stage {
+      left: 4px !important;
+      width: clamp(86px, 28%, 118px) !important;
+      max-height: min(56dvh, 340px) !important;
+    }
+    .th-gal-shell-root.has-dlg-standing .th-gal-dialogue-name {
+      margin: 0 0 4px calc(clamp(86px, 28%, 118px) + 6px) !important;
+      max-width: calc(100% - clamp(86px, 28%, 118px) - 10px) !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+    .th-gal-shell-root.has-dlg-standing .th-gal-dialogue-body {
+      padding-left: calc(clamp(86px, 28%, 118px) + 6px) !important;
     }
   }
   .th-gal-dialogue-floating-tools {
@@ -19401,6 +19507,15 @@ function thStripHtmlDecorBlocks(text, droppedCollector) {
   if (s.indexOf('<') < 0) return s;
   try {
     /* 1. 强非正文原生 HTML 元素（pre 代码块、details、style、script、iframe、button、table 等）：整块连内容清除 */
+    /* 若 Markdown 因段前 4 空格把 <!-- ... -->正文 误包进了 <pre><code>，先剥掉注释解救后面的真·正文 */
+    s = s.replace(/<\s*pre(?=\s|>)[^>]*>\s*(?:<\s*code(?=\s|>)[^>]*>)?([\s\S]*?)(?:<\s*\/\s*code\s*>)?\s*<\s*\/\s*pre\s*>/gi, function (full, inner) {
+      if (/(?:<!--|&lt;!--)/.test(inner)) {
+        var rescued = thStripHtmlComments(decodeEntities(inner), droppedCollector).trim();
+        if (rescued && !thNativeLooksLikeCssText(rescued) && !thNativeLooksLikeHtmlCodeText(rescued)) return '\n<p>' + rescued + '</p>\n';
+      }
+      if (droppedCollector && inner) droppedCollector.push(inner);
+      return '\n';
+    });
     s = s.replace(/<\s*(script|style|details|summary|iframe|frame|object|embed|svg|canvas|form|button|select|textarea|nav|aside|header|footer|menu|table|fieldset|dialog|pre|template|noscript)(?=[\s>])[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '\n');
     s = s.replace(/<\s*(script|style|details|iframe|svg|form|table|pre)(?=[\s>])[^>]*>[\s\S]*$/i, '\n');
   } catch (e0) {}
@@ -19501,7 +19616,7 @@ function thCollectDroppedAndKeptRaw(rawText) {
     noThink = noThink.replace(/＜\s*(\/?)\s*(重要记忆|后台推演|UpdateVariable|JSONPatch|Analysis|在场人物|剧情连携移动|连携转移|连携移动|开门|地点|插图)([^＞]{0,80})＞/gi, '<$1$2$3>');
     noThink = noThink.replace(RE_NON_PROSE, function (m) { dropped.push(m); return '\n'; });
     var kept = thStripCodeFencesAndCustomTags(noThink, dropped);
-    keptFlat = kept.replace(/<!--[sS]*?-->/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+    keptFlat = thStripHtmlComments(kept).replace(/<[^>]+>/g, '').replace(/\s+/g, '');
   } catch (e) {}
   return { dropped: dropped, keptFlat: keptFlat };
 }
@@ -19688,10 +19803,54 @@ var TH_THINK_CLOSE = /<\s*\/\s*(think(?:_[A-Za-z0-9]+)*|thinking|thought|dream_t
 var TH_BODY_ANCHOR = /(?:^|\n)[ \t]*<\s*(?:content|dream_plot|dream_body|game|gametext|maintext|正文|正文内容|text|对话框显示)(?=[\s>])[^>]*>/i;
 var TH_THINK_SENTINEL = '\n</think>\n';
 
+/* ★ 2026-12-31：纯机制剥离闭合与流式未闭合 HTML 注释（含段前缩进多注释链、注释内箭头 A --> B、实体转义注释），并同步收集至 droppedCollector */
+var TH_HTML_COMMENT_CLOSED_RE = /(?:^[ \t]+(?=<!--))?<!--([\s\S]*?)-->(?:((?:(?!<!--|\n\s*\n|[。！？][」』”"])[\s\S]){0,160}?)-->)*/gm;
+var TH_HTML_COMMENT_OPEN_RE = /(?:^[ \t]+)?<!--(?![\s\S]*?-->)([\s\S]*)$/m;
+var TH_ESC_COMMENT_CLOSED_RE = /(?:^[ \t]+(?=&lt;!--))?&lt;!--([\s\S]*?)--&gt;(?:((?:(?!&lt;!--|\n\s*\n|[。！？][」』”"])[\s\S]){0,160}?)--&gt;)*/gm;
+var TH_ESC_COMMENT_OPEN_RE = /(?:^[ \t]+)?&lt;!--(?![\s\S]*?--&gt;)([\s\S]*)$/m;
+
+function thStripHtmlComments(text, droppedCollector) {
+  var s = String(text == null ? '' : text);
+  if (!s) return s;
+  /* 若段前 4 空格注释被 Markdown 误包进 <pre><code><!-- ... -->正文</code></pre>，在剥注释同时直接拆掉误包的 <pre><code> 外壳 */
+  if (/<\s*pre\b/i.test(s) && /(?:<!--|&lt;!--)/.test(s)) {
+    s = s.replace(/<\s*pre(?=\s|>)[^>]*>\s*(?:<\s*code(?=\s|>)[^>]*>)?([ \t]*(?:<!--|&lt;!--)[\s\S]*?)(?:<\s*\/\s*code\s*>)?\s*<\s*\/\s*pre\s*>/gi, function (full, inner) {
+      return '\n' + inner + '\n';
+    });
+  }
+  if (s.indexOf('<!--') >= 0) {
+    s = s.replace(TH_HTML_COMMENT_CLOSED_RE, function (full, c1, c2) {
+      if (droppedCollector) {
+        if (c1) droppedCollector.push(c1);
+        if (c2) droppedCollector.push(c2);
+      }
+      return '';
+    });
+    s = s.replace(TH_HTML_COMMENT_OPEN_RE, function (full, tail) {
+      if (droppedCollector && tail) droppedCollector.push(tail);
+      return '';
+    });
+  }
+  if (s.indexOf('&lt;!--') >= 0) {
+    s = s.replace(TH_ESC_COMMENT_CLOSED_RE, function (full, c1, c2) {
+      if (droppedCollector) {
+        if (c1) droppedCollector.push(c1);
+        if (c2) droppedCollector.push(c2);
+      }
+      return '';
+    });
+    s = s.replace(TH_ESC_COMMENT_OPEN_RE, function (full, tail) {
+      if (droppedCollector && tail) droppedCollector.push(tail);
+      return '';
+    });
+  }
+  return s;
+}
+
 function thStripThinkChains(text, droppedCollector) {
   var s = String(text == null ? '' : text);
   if (!s) return s;
-  s = s.replace(/<!--[\s\S]*?-->/g, '');
+  s = thStripHtmlComments(s, droppedCollector);
 
   TH_THINK_OPEN.lastIndex = 0;
   if (!TH_THINK_OPEN.test(s)) {
@@ -20537,7 +20696,7 @@ var thSlAppliedN = 0;
 
 
 function thSlExtract(text) {
-  var out = String(text == null ? '' : text);
+  var out = thStripHtmlComments(String(text == null ? '' : text));
   TH_SL_MAP = [];
   TH_SL_POS = [];
   TH_SL_EDGE = [];
@@ -25735,6 +25894,21 @@ function thNativeProjection(box, mode) {
         } catch (eLi) { liveEl = null; }
 
         var drop = !!forbidden[tag];
+        /* 若玩家未开正则导致 4 空格缩进的 <!-- 注释 -->正文 被 Markdown 包成 <pre><code>，剥除注释后把剩余真·正文解救为 <p> */
+        if (drop && tag === 'pre') {
+          try {
+            var _preRaw = String(el.textContent || '');
+            if (_preRaw.indexOf('<!--') >= 0) {
+              var _preRescued = thStripHtmlComments(_preRaw).trim();
+              if (_preRescued && !thNativeLooksLikeHtmlCodeText(_preRescued) && !thNativeLooksLikeCssText(_preRescued)) {
+                var _pNode = el.ownerDocument.createElement('p');
+                _pNode.textContent = _preRescued;
+                if (el.parentNode) el.parentNode.replaceChild(_pNode, el);
+                continue;
+              }
+            }
+          } catch (ePreR) {}
+        }
 
         /* <code> 若呈代码块形态（含 language- 或 hljs class 或 HTML/CSS/JS 代码特征），整块删除 */
         if (!drop && tag === 'code') {
@@ -26206,10 +26380,16 @@ function syncDialogueStanding(shell) {
   
 
 
-  try {
-    var _dsBox = shell.querySelector('.th-gal-dialogue-stage');
-    if (_dsBox) layer.style.setProperty('--th-dlg-full-h', Math.round(_dsBox.getBoundingClientRect().height) + 'px');
-  } catch (eH) {}
+  function _syncDlgHeightNow() {
+    try {
+      var _dsBox = shell.querySelector('.th-gal-dialogue-stage');
+      var _dh = _dsBox && !_dsBox.hasAttribute('hidden') ? Math.round(_dsBox.getBoundingClientRect().height) : 0;
+      if (_dh >= 44) layer.style.setProperty('--th-dlg-full-h', _dh + 'px');
+      else layer.style.removeProperty('--th-dlg-full-h');
+    } catch (eH) {}
+  }
+  _syncDlgHeightNow();
+  try { requestAnimationFrame(_syncDlgHeightNow); } catch (eRafH) {}
   try { shell.classList.add('has-dlg-standing'); } catch (e4) {}
   layer.classList.add('is-on');
 
@@ -26222,14 +26402,19 @@ function syncDialogueStanding(shell) {
     html = renderStandingChar({ name: wantName, loc: '', doing: '', mind: '', detail: '', source: 'dlg' }, oneFit[0]);
   } catch (e5) { html = ''; }
 
-  
-
   slot.innerHTML = html;
-   
+
   try {
     var _ims = slot.querySelectorAll('[style]');
     for (var _ii = 0; _ii < _ims.length; _ii++) _ims[_ii].removeAttribute('style');
   } catch (e8) {}
+  /* ★ 2026-12-31：给左下角对话立绘绑定四路镜像自动容灾（github.io → gh-proxy → raw → statically），彻底杜绝手机直连超时变空白 */
+  try {
+    if (standingUrl && typeof thImgBind === 'function') {
+      var _dlgImg = slot.querySelector('img.th-gal-standing-img');
+      if (_dlgImg) thImgBind(_dlgImg, standingUrl, { silent: true });
+    }
+  } catch (eBindDlg) {}
   slot.__sprStandingUrl = standingUrl;
   layer.setAttribute('data-dlg-name', wantName);
   return true;
@@ -26385,6 +26570,12 @@ var DialogueReader = {
         var domHealthy = !!domFlat;
         if (domHealthy && rawFlat.length >= 40 && domFlat.length < Math.max(16, Math.floor(rawFlat.length * 0.25))) {
           domHealthy = false;
+        }
+        /* 若 .mes_text 因外部预设把段前注释/草稿拆行转义导致残留字数显著膨胀，无缝切回纯净 detect.text */
+        if (domHealthy && /(?:<!--|&lt;!--)/.test(String(rawText || ''))) {
+          if (!rawFlat || domFlat.indexOf('<!--') >= 0 || (rawFlat.length >= 16 && domFlat.length > Math.floor(rawFlat.length * 1.35) + 28)) {
+            domHealthy = false;
+          }
         }
         if (domHealthy) {
           content = domCleaned;
@@ -27024,9 +27215,13 @@ var DialogueReader = {
       
 
       var _pgTxt = (this.currentIndex + 1) + ' / ' + this.pages.length;
-      indicator.textContent = (this.lastSource === 'raw')
-        ? ('未检测到正文标签已展示原文 · ' + _pgTxt)
-        : (_pgTxt + srcTag);
+      if (this.lastSource === 'raw') {
+        indicator.textContent = '未检测到正文标签已展示原文 · ' + _pgTxt;
+      } else if (srcTag) {
+        indicator.innerHTML = _pgTxt + '<span class="th-dlg-src-tag">' + srcTag.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+      } else {
+        indicator.textContent = _pgTxt;
+      }
       try {
         indicator.title = '正文来源：' + (this.lastSource === 'dom'
           ? '酒馆渲染后的 DOM（机制判据已跑）'
@@ -33263,6 +33458,18 @@ if(kxqBlocked())return false;
   }
 
 
+  /* ★ 2026-12-31：现场立绘统一接入四路镜像容灾回退 */
+  try {
+    if (typeof thImgBind === 'function' && singleRoomLayer) {
+      qa('img.th-gal-standing-img', singleRoomLayer).forEach(function (im) {
+        var u0 = im.getAttribute('src') || '';
+        if (u0 && im.__thImgBoundSrc !== u0) {
+          im.__thImgBoundSrc = u0;
+          thImgBind(im, u0, { silent: true });
+        }
+      });
+    }
+  } catch (eRoomBind) {}
   /* ★ v31：点立绘不再直接糊一个信息框，改成弹小框给三个动作 */
   qa('.th-gal-standing-char', shell).forEach(function (node) {
     node.onclick = function (e) {
@@ -36971,6 +37178,11 @@ function __thStatusVerSnapshot() {
   };
 }
 try { window.__thStatusVer = __thStatusVerSnapshot; } catch (eSV0) {}
+try {
+  var __thWbInvFn = function () { _thWbVer.at = 0; _thWbVer.loading = false; try { thWbVerRefresh(true); } catch (eRf) {} };
+  window.__thWbVerInvalidate = __thWbInvFn;
+  if (window.top && window.top !== window) window.top.__thWbVerInvalidate = __thWbInvFn;
+} catch (eWbInv) {}
 try { window.__thWbDebug = function () { return thWbSelfRead(); }; } catch (eWbD) {}
 try { if (window.top && window.top !== window) window.top.__thWbDebug = window.__thWbDebug; } catch (eWbD2) {}
 try { if (window.top && window.top !== window) window.top.__thStatusVer = __thStatusVerSnapshot; } catch (eSV1) {}
@@ -37517,6 +37729,10 @@ function thWbVerRefresh(force) {
     }
     try { thWbFreshPaint(); } catch (eF) {}
     try { __thVlogRedraw(); } catch (e1) {}
+    try {
+      var _stInv = (window.top && window.top.__haruStatusVerInvalidate) || window.__haruStatusVerInvalidate;
+      if (typeof _stInv === 'function') _stInv();
+    } catch (eStInv) {}
   }, function (e) {
     try { if (_thWbVer.hardTimer) { clearTimeout(_thWbVer.hardTimer); _thWbVer.hardTimer = null; } } catch (eh2) {}
     _thWbVer.loading = false;

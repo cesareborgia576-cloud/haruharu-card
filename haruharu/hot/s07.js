@@ -573,18 +573,15 @@
          ⚠ 状态卡必须 display:none（不是 opacity:0）：它 pointer-events 本来是 none，
            但藏不干净会继续占着左上角那块，控制条飞过去就被它压着（z-index 46 > 47？不，47 更高，
            但视觉上会叠字）。整块摘掉最干净。 */
-      '.th-gal-shell-root.th-gal-immersive .th-gal-status-card {',
+      '.th-gal-shell-root.th-gal-immersive .th-gal-status-card,',
+      '.th-gal-shell-root.th-gal-immersive #th-scene-nav-bar,',
+      '.th-gal-shell-root.th-gal-immersive #th-scene-switch,',
+      '.th-gal-shell-root.th-gal-immersive .th-scene-switch-btn,',
+      '.th-gal-shell-root.th-gal-immersive .th-gal-multi-wrap,',
+      '.th-gal-shell-root.th-gal-immersive .th-gal-minimap,',
+      'body.gal-cg-immersive #spr-sw-root,',
+      'body.gal-cg-immersive #spr-sw-ball {',
       '  display: none !important;',
-      '}',
-      /* 小地图走「折叠」而不是「隐藏」：折成那颗 40px 朱印圆，
-         想要地图的玩家还能点开（这是「折叠」二字的原意）。
-         形态复用 .is-mm-folded，不在这里重写一套 40px 圆 —— 见 JS 里 immersiveApply()。 */
-      '.th-gal-shell-root.th-gal-immersive .th-gal-minimap {',
-      '  opacity: 0.62 !important;',
-      '  transition: opacity 0.22s ease !important;',
-      '}',
-      '.th-gal-shell-root.th-gal-immersive .th-gal-minimap:hover {',
-      '  opacity: 1 !important;',
       '}',
       /* 沉浸态时把「展开顶栏」那颗拉手也压下去 —— 它钉在右边中间，
          是常驻可点的，会破坏沉浸感。留在原地但变淡，想点还是点得到。 */
@@ -1051,18 +1048,18 @@
        没有状态卡就没有可收的东西，但按钮文案得对，所以类还是照挂。 */
     try {
       if (shell && shell.classList) shell.classList.toggle('th-gal-immersive', !!on);
+      if (doc && doc.body && doc.body.classList) doc.body.classList.toggle('gal-cg-immersive', !!on);
     } catch (eS) {}
 
     /* 控制条挪位：placeCtl 读壳上的类决定去 8/8 还是状态卡下方 */
     try { placeCtl(); } catch (eP) {}
-    /* ★ 退出沉浸时状态卡刚从 display:none 回来，**同一帧里量不到高度**
-       （cr.height 会是 0），placeCtl 就会退回 72px 常量 ——
-       于是控制条跳到「状态卡下方」时压住了卡片。
-       下一帧再量一次就准了。只用 rAF，不挂 setTimeout（rAF 跟着渲染走，页签切走不会乱跑）。 */
     if (!on) {
       try {
         (HOST.requestAnimationFrame || window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(
-          function () { try { placeCtl(); } catch (eP2) {} }
+          function () {
+            try { placeCtl(); } catch (eP2) {}
+            try { if (HOST && HOST.dispatchEvent) HOST.dispatchEvent(new Event('resize')); } catch (eRs) {}
+          }
         );
       } catch (eRaf) {}
     }
@@ -1079,7 +1076,7 @@
     if (b.classList) b.classList.toggle('is-on', on);
     var ico = b.querySelector('.imm-ico');
     var lab = b.querySelector('.imm-label');
-    if (ico) ico.textContent = on ? '✕' : '🖼';
+    if (ico) ico.textContent = on ? '✕' : '✦';
     if (lab) lab.textContent = on ? '退出沉浸' : '沉浸观看';
     b.title = on
       ? '退出沉浸：地图与状态卡回到原来那样'
@@ -1159,12 +1156,19 @@
       }
       if (ctl.classList) ctl.classList.remove('is-immersive');
       var card = doc.getElementById('th-gal-status-card');
+      var navBar = doc.getElementById('th-scene-nav-bar');
       var top = 0;
       var host = ctl.offsetParent || ctl.parentNode;
-      if (card && host && host.getBoundingClientRect && card.getBoundingClientRect) {
-        var cr = card.getBoundingClientRect();
+      if (host && host.getBoundingClientRect) {
         var hr = host.getBoundingClientRect();
-        if (cr.height > 0) top = Math.round(cr.bottom - hr.top + 8);
+        if (card && card.getBoundingClientRect) {
+          var cr = card.getBoundingClientRect();
+          if (cr.height > 0) top = Math.max(top, Math.round(cr.bottom - hr.top + 8));
+        }
+        if (navBar && (!navBar.classList || !navBar.classList.contains('is-inline')) && navBar.getBoundingClientRect) {
+          var nr = navBar.getBoundingClientRect();
+          if (nr.height > 0) top = Math.max(top, Math.round(nr.bottom - hr.top + 8));
+        }
       }
       if (!(top > 0)) top = 72;
       /* ★ 必须带 important：基础规则里写的是 top: 72px !important，

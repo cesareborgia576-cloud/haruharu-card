@@ -837,16 +837,19 @@
      这里若还只认两位，补进来的人会被 arcFilterState 当成外篇人物剔出去 —— 推演里就永远看不到她们。
      现在：公寓 5 位女主 + 6 位苦主、夏日乡间 9 + 10、神社 3 + 0。
      改名单时两边要一起改（_v165_test_deduce_sync.js 会查）。 */
+  var SUMMER_WORK_PEOPLE = ['美雪', '结衣', '莉音', '镜', '灯里', '凉花', '雫', '美月'];
   var ARC_PEOPLE = {
     '公寓': ['神谷奈绪', '桃崎千鹤', '白坂结奈', '水野千晴', '藤宫紫苑', '朝仓茜野',
           '神谷健太', '早川慎二', '白石恭介', '智本大和', '冈坂日川', '冈坂太郎', '中村拓真'],
     '神社': ['神代凛音', '月读澪', '斋宫若叶', '白蔵主', '御神木之灵'],
-    '夏日乡间': ['美雪', '结衣', '莉音', '镜', '灯里', '凉花', '雫', '美月']
+    '夏日乡间': ['春日久美子', '春日葵', '春日静奈', '西村百花', '山上椿芽', '吉川美穗', '香本千玲', '朝仓日和', '黑川纱纪',
+          '春日大平', '吉川宏', '吉川大田', '西村诚', '西村太郎', '山上和也', '山上左寻', '香本悠']
   };
   function inArcName(n) {
     var name = String(n || '').trim();
     if (!name) return false;
-try{if(window.top.sprWorkModeNow&&window.top.sprWorkModeNow()==='summer')return ARC_PEOPLE['夏日乡间'].includes(name);}catch(eSummerNames){}
+    try { if (window.top.sprWorkModeNow && window.top.sprWorkModeNow() === 'summer') return SUMMER_WORK_PEOPLE.includes(name); } catch (eSummerNames) {}
+    if (SUMMER_WORK_PEOPLE.indexOf(name) >= 0) return false;
     var cur = currentArcOf();
     if ((ARC_PEOPLE[cur] || []).indexOf(name) >= 0) return true;
     /* 在别的篇章名单里的，一律不算本篇章的人 */
@@ -2559,10 +2562,18 @@ try{if(window.top.sprWorkModeNow&&window.top.sprWorkModeNow()==='summer')return 
   }
   function sceneKey() {
     var n = shellNode();
-    if (!n) return '';
+    if (n) {
+      try {
+        return [n.getAttribute('data-scene') || '', n.getAttribute('data-current-house') || '', n.getAttribute('data-room') || ''].join('|');
+      } catch (e) {}
+    }
+    /* ★ 2026-12-31：文字版无 #th-gal-shell-root，回退读取 MVU 实时地点，使文字版切地点推演同样生效 */
     try {
-      return [n.getAttribute('data-scene') || '', n.getAttribute('data-current-house') || '', n.getAttribute('data-room') || ''].join('|');
-    } catch (e) { return ''; }
+      var sd = readState() || {};
+      var loc = String((sd['主角信息'] && sd['主角信息']['地点']) || '').trim();
+      if (loc && loc !== '开场白') return loc + '||';
+    } catch (eTxtLoc) {}
+    return '';
   }
   /* ★ v1.26：换了聊天之后，不许把上一条聊天的推演结果 / 提示词 / 历史 / 记忆指纹带过来。
      记录本身是按 chatId 存的，窗口里那份是给核心脚本看的，换聊天就得丢掉。
@@ -3018,7 +3029,7 @@ try{if(window.top.sprWorkModeNow&&window.top.sprWorkModeNow()==='summer')return 
       '<button type="button" id="th-deduce-tr-scene">🗺 每次切场景推一次</button></div>';
     /* ── 状态（勾完就能在这里看到有没有真的在跑） ── */
     html += '<div class="stat">状态：' + escapeHtml(st2.enabled ? (S.statusText || '待机') : '已关闭') + '</div>';
-    html += '<div class="stat">模型：' + escapeHtml(st2.model) + (st2.key ? '' : '（还没填钥匙）') + (S.usedStrict ? '　（上一轮走了严格模式）' : '') + '</div>';
+    html += '<div class="stat">模型：' + (st2.useHostModel ? '<b>当前酒馆主模型</b>（免填 API）' : (escapeHtml(st2.model) + (st2.key ? '' : '（还没填钥匙）'))) + (S.usedStrict ? '　（上一轮走了严格模式）' : '') + '</div>';
     html += '<div class="stat">最多输出：' + escapeHtml(String(st2.maxTokens)) + ' token' + (Number(st2.maxTokens) < 4000 ? '　<b style="color:#e2b857">⚠ 偏小</b>' : '') + '</div>';
     /* ★ v163：这条建议收进「说明」折叠块 */
     if (Number(st2.maxTokens) < 4000) {
@@ -3131,20 +3142,21 @@ try{if(window.top.sprWorkModeNow&&window.top.sprWorkModeNow()==='summer')return 
     html += '<div class="row"><button type="button" id="th-deduce-wide">' + (S.wide ? '缩小面板' : '放大面板') + '</button></div>';
     }   /* /开发者：这一轮发生了什么 */
 
+    S.panel = p;
     p.innerHTML = html;
     /* ★ v1.25：挂上之后再按结构裹卡片、点胶囊，不改动拼好的 html 字符串本身（字符串里的标签不一定闭合） */
     beautifyDeducePanel(p);
 
     var bind = function (id, ev, fn) { var n = p.querySelector('#' + id); if (n) n['on' + ev] = fn; };
-    bind('th-deduce-hostmodel', 'change', function (e) { S.settings.useHostModel = e.target.checked; saveSettings(); toast(e.target.checked ? '已切换：用当前酒馆模型推演（不用填 API）' : '已切换：用你自己填的 API'); });
-    bind('th-deduce-enabled', 'change', function (e) { S.settings.enabled = e.target.checked; saveSettings(); setStatus(S.settings.enabled ? 'idle' : 'off', S.settings.enabled ? '待机' : '已关闭'); });
+    bind('th-deduce-hostmodel', 'change', function (e) { pullInputsInto(p); S.settings.useHostModel = !!e.target.checked; saveSettings(); toast(S.settings.useHostModel ? '已切换：用当前酒馆模型推演（不用填 API）' : '已切换：用你自己填的 API'); renderPanel(); });
+    bind('th-deduce-enabled', 'change', function (e) { pullInputsInto(p); S.settings.enabled = !!e.target.checked; saveSettings(); setStatus(S.settings.enabled ? 'idle' : 'off', S.settings.enabled ? '待机' : '已关闭'); renderPanel(); });
     /* ★ 推演时机：两个按钮互斥（推进 / 切场景） */
     function syncTriggerBtns() {
       var a = p.querySelector('#th-deduce-tr-adv');
       var b = p.querySelector('#th-deduce-tr-scene');
       var mode = (S.settings.trigger === 'scene') ? 'scene' : 'advance';
-      if (a) a.style.background = (mode === 'advance') ? 'rgba(56,189,248,.28)' : '';
-      if (b) b.style.background = (mode === 'scene') ? 'rgba(56,189,248,.28)' : '';
+      if (a) { a.classList.toggle('is-on', mode === 'advance'); a.style.background = (mode === 'advance') ? 'rgba(212,176,106,.28)' : ''; }
+      if (b) { b.classList.toggle('is-on', mode === 'scene'); b.style.background = (mode === 'scene') ? 'rgba(212,176,106,.28)' : ''; }
     }
     bind('th-deduce-tr-adv', 'click', function (e) { e.stopPropagation(); S.settings.trigger = 'advance'; S.lastAdvanceKey = advanceKey(); saveSettings(); syncTriggerBtns(); toast('推演时机：每次推进推一次'); });
     bind('th-deduce-tr-scene', 'click', function (e) { e.stopPropagation(); S.settings.trigger = 'scene'; S.lastSceneKeyForRun = sceneKey(); saveSettings(); syncTriggerBtns(); toast('推演时机：每次切换场景推一次'); });

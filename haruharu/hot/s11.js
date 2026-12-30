@@ -479,7 +479,13 @@ window.addEventListener("pagehide",function(){if(TOP.__springArt===springArt){de
 '#' + HOST_ID + ' #th-deduce-panel .th-deduce-card h4{background:transparent !important;border-left:0 !important;border-bottom:1px solid rgba(200,164,92,.22) !important;padding:0 0 6px !important;margin:0 0 6px !important;}',
 '#' + HOST_ID + ' #th-deduce-panel .row{display:flex !important;gap:8px !important;align-items:center !important;flex-wrap:wrap !important;margin:5px 0 !important;}',
 '#' + HOST_ID + ' #th-deduce-panel label,#haru-status-host #th-deduce-panel .th-deduce-help,#haru-status-host #th-deduce-panel .th-deduce-note{color:#b3a68c !important;}',
-'#' + HOST_ID + ' #th-deduce-panel input,#haru-status-host #th-deduce-panel textarea,#haru-status-host #th-deduce-panel select{background:#0c0c0e !important;color:#e8e4dc !important;border:1px solid rgba(212,176,106,.24) !important;border-radius:6px !important;padding:4px 8px !important;}',
+'#' + HOST_ID + ' #th-deduce-panel input:not([type="checkbox"]):not([type="radio"]),#haru-status-host #th-deduce-panel textarea,#haru-status-host #th-deduce-panel select{background:#0c0c0e !important;color:#e8e4dc !important;border:1px solid rgba(212,176,106,.24) !important;border-radius:6px !important;padding:4px 8px !important;}',
+'#' + HOST_ID + ' #th-deduce-panel input[type="checkbox"],#haru-status-host #th-deduce-panel input[type="radio"]{-webkit-appearance:checkbox !important;-moz-appearance:checkbox !important;appearance:auto !important;width:15px !important;height:15px !important;min-width:15px !important;min-height:15px !important;padding:0 !important;margin:0 4px 0 0 !important;border:0 !important;outline:none !important;background:transparent !important;overflow:visible !important;accent-color:#d4b06a !important;cursor:pointer !important;pointer-events:auto !important;flex:0 0 auto !important;vertical-align:middle !important;}',
+'#' + HOST_ID + ' #th-deduce-panel input[type="checkbox"]::before,#' + HOST_ID + ' #th-deduce-panel input[type="checkbox"]::after{content:none !important;display:none !important;}',
+'#' + HOST_ID + ' #th-deduce-panel label.th-deduce-chip,#' + HOST_ID + ' #th-deduce-panel .row label{display:inline-flex !important;align-items:center !important;gap:5px !important;cursor:pointer !important;pointer-events:auto !important;user-select:none !important;}',
+'#' + HOST_ID + ' #th-deduce-panel label.th-deduce-chip:has(input[type="checkbox"]:checked){border-color:rgba(226,184,87,.76) !important;background:rgba(212,176,106,.22) !important;color:#fff4d2 !important;box-shadow:0 0 10px rgba(212,176,106,.16) !important;}',
+'#' + HOST_ID + ' #th-deduce-panel button.is-on{background:linear-gradient(160deg,#e0b96f,#c89a42) !important;color:#1a1206 !important;border-color:#ffe39e !important;font-weight:800 !important;}',
+'#' + HOST_ID + ' #th-deduce-panel #th-deduce-close,#' + HOST_ID + ' #th-deduce-panel #th-deduce-wide{display:none !important;}',
 '#' + HOST_ID + ' #th-deduce-panel button{background:linear-gradient(180deg,rgba(212,176,106,.16),rgba(168,130,64,.08)),#18181b !important;color:#ebd29c !important;border:1px solid rgba(212,176,106,.34) !important;border-radius:6px !important;padding:4px 10px !important;font-weight:600 !important;}',
 '#' + HOST_ID + ' #th-deduce-panel button:hover{background:rgba(212,176,106,.22) !important;border-color:rgba(212,176,106,.56) !important;color:#f8e8c4 !important;}',
 /* 白纸主题：米纸卡片 + 深墨字 + 金线 */
@@ -487,7 +493,15 @@ window.addEventListener("pagehide",function(){if(TOP.__springArt===springArt){de
 'body.haru-skin-white #haru-status-host #th-deduce-panel h4{background:#efe4cf !important;color:#5a3f16 !important;border-left:3px solid #b08a45 !important;}',
 'body.haru-skin-white #haru-status-host #th-deduce-panel .th-deduce-card{background:#f6efe2 !important;border-color:#d8c8a8 !important;}',
 'body.haru-skin-white #haru-status-host #th-deduce-panel label,body.haru-skin-white #haru-status-host #th-deduce-panel .th-deduce-help,body.haru-skin-white #haru-status-host #th-deduce-panel .th-deduce-note{color:#6b5a42 !important;}',
-'body.haru-skin-white #haru-status-host #th-deduce-panel input,body.haru-skin-white #haru-status-host #th-deduce-panel textarea,body.haru-skin-white #haru-status-host #th-deduce-panel select{background:#fffdf8 !important;color:#2b2418 !important;border-color:#d8c8a8 !important;}',
+'body.haru-skin-white #haru-status-host #th-deduce-panel input:not([type="checkbox"]):not([type="radio"]),body.haru-skin-white #haru-status-host #th-deduce-panel textarea,body.haru-skin-white #haru-status-host #th-deduce-panel select{background:#fffdf8 !important;color:#2b2418 !important;border-color:#d8c8a8 !important;}',
+'body.haru-skin-white #haru-status-host #th-deduce-panel input[type="checkbox"]{accent-color:#9e7328 !important;background:transparent !important;}',
+'body.haru-skin-white #haru-status-host #th-deduce-panel label.th-deduce-chip{background:#fffdf8 !important;border-color:#cbb68e !important;color:#3b2e1a !important;}',
+'body.haru-skin-white #haru-status-host #th-deduce-panel label.th-deduce-chip:hover{background:#f3e7cf !important;color:#241a0b !important;}',
+'body.haru-skin-white #haru-status-host #th-deduce-panel label.th-deduce-chip:has(input[type="checkbox"]:checked){border-color:#9e7328 !important;background:#efe2c4 !important;color:#3b2708 !important;font-weight:600 !important;}',
+'body.haru-skin-white #haru-status-host #th-deduce-panel .stat{color:#3b2e1a !important;}',
+'body.haru-skin-white #haru-status-host #th-deduce-panel .muted{color:#78664c !important;}',
+'body.haru-skin-white #haru-status-host #th-deduce-panel .out{background:#faf4e6 !important;border-color:#d8c8a8 !important;color:#2b2418 !important;}',
+'body.haru-skin-white #haru-status-host #th-deduce-panel button.is-on{background:linear-gradient(160deg,#d8ae5e,#b88934) !important;color:#1f1506 !important;border-color:#8c6520 !important;font-weight:800 !important;}',
 'body.haru-skin-white #haru-status-host #th-deduce-panel button{background:#f6efe2 !important;color:#2b2418 !important;border-color:#c9b48a !important;}',
 'body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-map-node,body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-map-node .t,body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-map-head,body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-map-tab,body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-map-title,body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-map-sub,body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-map-foot,body.haru-skin-white #haru-status-host #th-gal-mapmodal .th-map-area-name{color:#111111 !important;}',
 '#' + HOST_ID + ' #th-gal-mapmodal{position:relative !important;inset:auto !important;width:100% !important;height:100% !important;z-index:auto !important;background:transparent !important;display:flex !important;}',
@@ -1125,6 +1139,23 @@ if(/^(游乐场|银座|餐厅|大超市|游泳馆|商业街|女装店)(?:[-·]|$
       wb = String(snap.wb || '');
       run = String(snap.run || '');
       live = String(snap.live || '');
+      /* ★ 2026-12-31：文字版/状态栏检测到已绑定的世界书版本落后于卡版本（如 v2.50 vs v2.51）时，自动静默同步一次并即时重刷 */
+      try {
+        if (snap.wbNow && snap.wbWant && snap.wbNow !== snap.wbWant && !TOP.__thS11WbSyncBusy) {
+          var _autoFn = pickFn('__TH_WB_AUTOSYNC__');
+          if (typeof _autoFn === 'function') {
+            TOP.__thS11WbSyncBusy = true;
+            Promise.resolve().then(function () { return _autoFn(); }).then(function (res) {
+              TOP.__thS11WbSyncBusy = false;
+              if (res && res.ok && !res.skipped) {
+                try { var inv = pickFn('__thWbVerInvalidate'); if (typeof inv === 'function') inv(); } catch (eI0) {}
+                verNew.at = 0; state.lastSig = '';
+                setTimeout(function () { try { verNew.at = 0; state.lastSig = ''; render(true); } catch (eR0) {} }, 220);
+              }
+            }, function () { TOP.__thS11WbSyncBusy = false; });
+          }
+        }
+      } catch (eAutoWb) {}
     }
     if (!card) card = String(winGet('__SPR_CARD_VER') || winGet('__SPR_CARD_VER__') || winGet('__TH_WB_EXPECT_VER__') || '');
     if (!wb) {
@@ -1269,8 +1300,16 @@ if(/^(游乐场|银座|餐厅|大超市|游泳馆|商业街|女装店)(?:[-·]|$
     } catch (e4) {}
     return '';
   }
-  function isSummerWork() {
-    try { var wm = pickFn('sprWorkModeNow'); return typeof wm === 'function' && wm() === 'summer'; } catch (e) { return false; }
+  function isSummerWork(sdOpt) {
+    try {
+      var sd = sdOpt || readSD() || {};
+      var g = sd['全局'] || {};
+      var chars = sd['主要角色列表'] || {};
+      if (g['作品模式'] === '原创' || /^(夏越村|公寓|神社)$/.test(String(g['当前篇章'] || ''))) return false;
+      if (chars['白坂结奈'] || chars['春日久美子'] || chars['神代凛音'] || chars['神谷奈绪'] || chars['朝仓茜野']) return false;
+      if (g['作品模式'] === '原作' || chars['结衣'] || chars['莉音'] || chars['美雪']) return true;
+      return s11WorkMode() === 'summer';
+    } catch (e) { return false; }
   }
   function pageDeduce(sd) {
     if (isSummerWork()) return '<div class="k-sect"><b>后台推演</b></div><div class="k-empty">后台推演在《夏日狂想曲》中不生效。</div>';
@@ -2036,6 +2075,11 @@ function openIlluManager() {
   /* ★ 2026-11-25：有没有新版本（「版本」两个字发红光用）。
      8 秒缓存 —— 快照会读世界书条目，不能每 1.5 秒都跑一遍。 */
   var verNew = { at: 0, has: false };
+  try {
+    var _invStatusVer = function () { verNew.at = 0; state.lastSig = ''; try { render(true); } catch (eR) {} };
+    window.__haruStatusVerInvalidate = _invStatusVer;
+    if (TOP && TOP !== window) TOP.__haruStatusVerInvalidate = _invStatusVer;
+  } catch (eInvS) {}
   function readVerNew() {
     var now = Date.now();
     if (verNew.at && (now - verNew.at) < 8000) return verNew.has;

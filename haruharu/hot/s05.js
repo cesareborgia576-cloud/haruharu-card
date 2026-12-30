@@ -99,12 +99,13 @@ var STYLES = '<style id="' + STYLE_ID + '">' +
    下面只保留「单人立绘防超宽被 overflow 切掉」这一层兜底，不改人物大小。
    现场单人 / 说话立绘层两个来源都覆盖。 */
 '@media (orientation: portrait) {' +
-'#' + PORTAL_ID + '.active .th-gal-standing-stage.is-solo .th-gal-standing-img, ' +
-'#' + PORTAL_ID + '.active .th-gal-dlg-char-layer .th-gal-standing-img {' +
+'#' + PORTAL_ID + '.active .th-gal-shell-single-room-layer .th-gal-standing-stage.is-solo .th-gal-standing-img {' +
 '  max-width: 92% !important; max-height: 82% !important;' +
 '  object-fit: contain !important; object-position: bottom center !important;' +
 '}' +
 '}' +
+'body.gal-cg-immersive #' + TRIGGER_ID + ' { opacity: 0.24 !important; transition: opacity .2s ease !important; }' +
+'body.gal-cg-immersive #' + TRIGGER_ID + ':hover { opacity: 1 !important; }' +
 '</style>';
 
 var originalParent = null;
