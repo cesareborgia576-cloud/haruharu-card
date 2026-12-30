@@ -2,11 +2,11 @@
   "project": "icefire",
   "format": 1,
   "channel": "dev",
-  "version": "0.75",
+  "version": "0.76",
   "compat": "0.60-s1",
-  "seq": 11,
-  "sha256": "2b8a5c44a18fd7422c5d1b3a6d5046123c105f432238cac86417d16263ef8853",
-  "bookHash": "ba310cf47aac2886f3eeeb3fdded09b7a5c11dd4e06978f108413b9b8f546aa0",
-  "updated": "2026-12-29T23:53:41.838Z",
-  "note": "v0.75 正式版：开局剧情左右双框+纯圆感叹号说明默认折叠+26px精致顶栏、势力等高双层盾徽重构、百科立绘头像、全线去jsDelivr四路容灾"
+  "seq": 12,
+  "sha256": "696e48211a67228355cdbbedfb2766b333e5714cf9878c68c49c89d519fc6f3d",
+  "bookHash": "1c247269771c964f790febd5c2e34235a0399fddf69add531fde641c9855cdd0",
+  "updated": "2026-12-30T17:59:13.851Z",
+  "note": "v0.76 正式版：国内免梯七路热更+离线兜底、版本更新循环修复、势力弹层与幕后暗流全面重构"
 }
