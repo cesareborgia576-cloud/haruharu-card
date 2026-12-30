@@ -4,9 +4,9 @@
   "channel": "stable",
   "version": "0.76",
   "compat": "0.60-s1",
-  "seq": 13,
-  "sha256": "5e82a42288cdc50c5845cd58896eba085f5b15b4c14dc7eb0a70af0879487c10",
+  "seq": 14,
+  "sha256": "e3ce060275ffbf6172c6782590e17c5dcf5361b8c25569965db23a923a7cdd4f",
   "bookHash": "1c247269771c964f790febd5c2e34235a0399fddf69add531fde641c9855cdd0",
-  "updated": "2026-12-30T18:22:29.757Z",
+  "updated": "2026-12-30T18:26:55.969Z",
   "note": "v0.76 正式版：国内免梯七路热更+离线兜底、版本更新循环修复、势力弹层与幕后暗流全面重构"
 }
