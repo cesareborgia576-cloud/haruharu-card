@@ -1,15 +1,8 @@
 (function registerGame(id,work,run){
   const H=window.top||window;
   const mode=(H.location.hash.match(/#sprmode=(game|text)/i)||[])[1]||H.localStorage.getItem('SPR_UI_MODE')||H.localStorage.getItem('SPR_UNIFIED_MODE')||'game';
-  if(mode==='text'){
-    run({
-      active:true,
-      on:(n,...args)=>n.addEventListener(...args),observe:(C,f)=>new C(f),listen:(f,...args)=>f(...args),
-      setTimeout:window.setTimeout.bind(window),clearTimeout:window.clearTimeout.bind(window),
-      setInterval:window.setInterval.bind(window),clearInterval:window.clearInterval.bind(window)
-    });
-    return
-  }
+  /* ★ 2027-01-01：回忆功能仅属游戏版，文字版不加载回忆模块 */
+  if(mode==='text') return;
   const modules=H.__kxqGameModules||(H.__kxqGameModules=new Map());
   const m={id,work,run,core:id===2||id===15,frame:window,life:null};
   modules.get(id)?.life?.stop();

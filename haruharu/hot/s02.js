@@ -18,7 +18,7 @@
   if(H.__kxqMountModule)H.__kxqMountModule(m)
 })(2,"summer",function(kxqLife){
 const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=258;window.__SPR_CARD_VER="v2.53";window.__SPR_CARD_LABEL__="v2.53（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=259;window.__SPR_CARD_VER="v2.54";window.__SPR_CARD_LABEL__="v2.54（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = false;
  
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -3990,7 +3990,9 @@ if(kxqGame)return summerData.places.slice();
     if (area === '公寓' && /^\d{3}室$/.test(k)) continue;
     var ka = '夏越村';
     try { ka = thMapAreaOf(k); } catch (e1) { ka = '夏越村'; }
-    if (ka !== area) continue;
+    if (ka === '夏日乡间') ka = '夏越村';
+    var _wantA = (area === '夏日乡间') ? '夏越村' : area;
+    if (ka !== _wantA) continue;
     out.push(k);
   }
   return out;
@@ -4320,6 +4322,7 @@ if(kxqGame)return summerData.groups;
   
 
   var PAIRS = [];
+  if (area === '夏日乡间') area = '夏越村';
   if (area === '夏越村') PAIRS = [
     { name: '小卖铺', out: '小卖铺前', in: '小卖铺里' },
     { name: '林间庙宇', out: '林间庙宇前', in: '林间庙宇里' }
@@ -5190,6 +5193,12 @@ function thMapFitArea(areaKey, focusKey) {
 }
 function thMapClose() {
   var m = thEl('th-gal-mapmodal');   /* ★ v155 */
+  /* ★ 2027-01-01：文字版将 #th-gal-mapmodal 内嵌在状态栏「地点」分页（#haru-status-host / #page-map）内，点场景卡后绝不能 display:none 隐藏地图！ */
+  if (m && m.closest && m.closest('#haru-status-host, #page-map')) {
+    try { m.removeAttribute('hidden'); m.style.setProperty('display', 'flex', 'important'); } catch (eKeepM) {}
+    try { var _cdK = m.ownerDocument || document; if (_cdK && _cdK.body) _cdK.body.classList.remove('th-scene-modal-open'); } catch (eKeepM2) {}
+    return;
+  }
   if (m) {
     try { m.setAttribute('hidden', ''); m.style.setProperty('display', 'none', 'important'); } catch (eC) {}
     try { var _cd = m.ownerDocument || document; if (_cd && _cd.body) _cd.body.classList.remove('th-scene-modal-open'); } catch (eC2) {}
@@ -8044,6 +8053,31 @@ var STYLE = `<style id="th-gal-shell-style">
   }
   .th-gal-dialogue-floating-tools {
     z-index: 88 !important;
+  }
+  @keyframes thDlgPulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.88); }
+    50% { opacity: 1; transform: scale(1.12); }
+  }
+  .th-gal-dlg-streaming {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: #e6c884 !important;
+    font-size: 1em !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em !important;
+    padding: 4px 2px !important;
+    opacity: 0.94 !important;
+  }
+  .th-gal-dlg-stream-dot {
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: #d4b06a !important;
+    box-shadow: 0 0 8px rgba(212, 176, 106, 0.8) !important;
+    animation: thDlgPulse 1.15s ease-in-out infinite !important;
+    flex: 0 0 auto !important;
   }
   /* ★ 2026-12-31：手机端 / 窄视口对话框防撞车排版：
      1) 工具条取消绝对定位硬盖，改为顶右紧凑流式行，隐藏 "· DOM" 调试后缀；
@@ -11366,7 +11400,7 @@ var STYLE = `<style id="th-gal-shell-style">
   }
   #th-scene-nav-bar.is-inline {
     position: static !important; top: auto !important; right: auto !important;
-    height: 34px !important; margin: 0 auto 0 0 !important; flex: 0 0 auto !important;
+    height: 34px !important; width: fit-content !important; max-width: 100% !important; margin: 0 auto 0 0 !important; flex: 0 0 auto !important;
   }
   #th-scene-nav-bar.is-inline, #th-scene-nav-bar.is-inline * { pointer-events: auto !important; }
   #th-scene-nav-bar .th-nav-btn {
@@ -15783,11 +15817,10 @@ var TH_MAP_MODAL_HTML =
           '<span class="th-map-title">世界地图</span>' +
           '<span class="th-map-sub">拖动平移 · 滚轮缩放 · 点格子选目的地 · 确认后按格数结算时间与精力</span>' +
           '<div class="th-map-tabs">' +
-
-
-
-
-'' +
+            '<button type="button" class="th-map-tab is-on" data-th-mapact="area:全部">全部</button>' +
+            '<button type="button" class="th-map-tab" data-th-mapact="area:夏越村">夏越村</button>' +
+            '<button type="button" class="th-map-tab" data-th-mapact="area:公寓">幸福公寓</button>' +
+            '<button type="button" class="th-map-tab" data-th-mapact="area:神社">神社</button>' +
           '</div>' +
           '<div class="th-map-head-acts">' +
             '<button type="button" class="th-map-tbtn th-map-tbtn-locate" data-th-mapact="locate" title="把地图移回我所在的位置">定位到我</button>' +
@@ -21649,9 +21682,16 @@ function resetForNewChat() {
     DialogueReader.pages = [];
     DialogueReader.currentIndex = 0;
     DialogueReader.isOpen = false;
+    DialogueReader._generating = false;
+    DialogueReader._lastMsgKey = '';
+    DialogueReader._lastContent = '';
     DialogueReader.lastSig = '';
     DialogueReader.lastSplitAt = 0;
     DialogueReader.lastSource = '';
+    _genBaselineKey = '';
+    _genBaselineRaw = '';
+    _genProseStarted = false;
+    try { if (HOST) HOST.__thGenActive = false; } catch (eGA0) {}
   } catch (e3) {}
   /* 外置推演那份记录是按聊天存的，窗口里那份属于上一局，丢掉 */
   try { window.__thGalExternalDeduction = null; } catch (e4) {}
@@ -24553,6 +24593,7 @@ var _isGeneratingPersistentLock = false;
 async function executeSlashTriggerSend(text) {
   if (!text) return;
   /* ★ v81：发出去立刻进生成态，并把「等回复」那一段也认成生成中 */
+  thMarkGenTurnBaseline();
   _isGeneratingPersistentLock = true;
   _genLockAt = Date.now();
   _genSeenAt = _genLockAt;
@@ -24610,41 +24651,110 @@ function abortGeneration() {
 var _thGenPrevOn = false;
 var _thGenEndAt = 0;
 var _thGenOpenTimer = 0;
+var _genBaselineKey = '';
+var _genBaselineRaw = '';
+var _genProseStarted = false;
+
+function thMarkGenTurnBaseline() {
+  try {
+    _genBaselineKey = latestAiMessageKey();
+    _genBaselineRaw = String(getLatestAIRawText() || '');
+  } catch (eBase) {
+    _genBaselineKey = '';
+    _genBaselineRaw = '';
+  }
+  _genProseStarted = false;
+}
+
+function thIsWaitingNewFloor(origRaw) {
+  try {
+    var c = getStContext();
+    var ch = c && Array.isArray(c.chat) ? c.chat : null;
+    if (ch && ch.length) {
+      for (var i = ch.length - 1; i >= 0; i--) {
+        var m = ch[i];
+        if (!m || m.is_system) continue;
+        if (m.is_user || m.role === 'user') return true;
+        break;
+      }
+    }
+  } catch (eW0) {}
+  try {
+    var kNow = latestAiMessageKey();
+    if (_genBaselineKey && kNow === _genBaselineKey && String(origRaw || '') === _genBaselineRaw) {
+      return true;
+    }
+  } catch (eW1) {}
+  var tr = String(origRaw || '').trim();
+  if (!tr || tr === '...' || tr === '…') return true;
+  return false;
+}
 
 function setGeneratingState(isGen) {
   var _genOn = !!isGen;
+  var _genJustStarted = !_thGenPrevOn && _genOn;
   var _genJustEnded = _thGenPrevOn && !_genOn;
   _thGenPrevOn = _genOn;
+  try { if (HOST) HOST.__thGenActive = _genOn; window.__thGenActive = _genOn; } catch (eGenFlag) {}
   var shell = getDoc().querySelector('#th-gal-shell-root');
   if (!shell) return;
-  /* ★ v93：顶栏徽标同步（全屏模式下玩家看不到酒馆原生界面，靠它判断还在不在推进） */
+  /* ★ 2027-01-01：推进一开始立刻清掉上一楼插图并切入「正在出字中...」；一旦新楼真正吐出正文立即真流式展示并撤掉「正在推进中…」横幅 */
+  if (_genJustStarted) {
+    if (!_genBaselineKey) thMarkGenTurnBaseline();
+    _genProseStarted = false;
+    try { clearTimeout(_thGenOpenTimer); } catch (eCT0) {}
+    try { if (HOST && typeof HOST.__sprGalClearForGen === 'function') HOST.__sprGalClearForGen(); } catch (eCgClr) {}
+    try {
+      if (typeof DialogueReader !== 'undefined' && DialogueReader && typeof DialogueReader.setGenerating === 'function') {
+        DialogueReader.setGenerating(true);
+      }
+    } catch (eDlgGen0) {}
+  }
   try {
+    var showWaitingBanner = _genOn && !_genProseStarted;
     var badge = shell.querySelector('.th-gal-gen-badge');
-    if (badge) badge.style.display = isGen ? 'inline-block' : 'none';
-    if (isGen) shell.classList.add('th-gal-gen-on');
+    if (badge) badge.style.display = showWaitingBanner ? 'inline-block' : 'none';
+    if (_genOn) shell.classList.add('th-gal-gen-on');
     else shell.classList.remove('th-gal-gen-on');
-    
 
     if (_genJustEnded) {
       _thGenEndAt = Date.now();
+      var _hadLiveProse = !!_genProseStarted;
+      _genProseStarted = false;
+      _genBaselineKey = '';
+      _genBaselineRaw = '';
+      try {
+        if (typeof DialogueReader !== 'undefined' && DialogueReader) {
+          DialogueReader._generating = false;
+          /* ⚠ 绝不清 _lastMsgKey 与 _lastContent，仅清 lastSig 促使终稿刷新，保留玩家流式期间已翻到的页码！ */
+          DialogueReader.lastSig = '';
+          DialogueReader.lastRaw = '';
+          if (!_hadLiveProse) DialogueReader._lastContent = '';
+        }
+      } catch (eDlgGenEnd0) {}
       try { clearTimeout(_thGenOpenTimer); } catch (eCT) {}
       _thGenOpenTimer = setTimeout(function () {
         try {
+          if (HOST && typeof HOST.__galBeat === 'function') HOST.__galBeat();
+        } catch (eCgBeat) {}
+        try {
           if (typeof DialogueReader === 'undefined' || !DialogueReader) return;
-          
-
+          if (_isGeneratingPersistentLock) return;
+          DialogueReader._generating = false;
+          try {
+            var _finRaw = getLatestAIRawText();
+            DialogueReader.setRawText(_finRaw, false);
+          } catch (eFinLoad) {}
           if (!(DialogueReader.pages && DialogueReader.pages.length > 0)) return;
-          
-
-          if (DialogueReader._userClosed && (DialogueReader._userClosedAt || 0) >= _thGenEndAt) return;
+          if (DialogueReader._userClosed && (_hadLiveProse || (DialogueReader._userClosedAt || 0) >= _thGenEndAt)) return;
           DialogueReader._userClosed = false;
           DialogueReader.isOpen = true;
           DialogueReader.render();
         } catch (eOpen) {}
-      }, 260);
+      }, 220);
     }
-     
-    try { __thGenBanner(isGen); } catch (eGB) {}
+
+    try { __thGenBanner(showWaitingBanner, _genOn && _genProseStarted); } catch (eGB) {}
   } catch (eB) {}
   
 
@@ -25146,7 +25256,7 @@ function buildCleanProseClone(box) {
             if (_bTxt2 && !/^[「『“"]/.test(_bTxt2)) _bTxt2 = '「' + _bTxt2 + '」';
             _tx2 = (_nm2 ? '{' + String(_nm2.textContent || '').trim() + '}' : '') + _bTxt2;
           }
-          if (_tx2) { if (ce.parentNode) ce.parentNode.replaceChild(ce.ownerDocument.createTextNode(_tx2), ce); }
+          if (_tx2) { if (ce.parentNode) { var _pTh2 = ce.ownerDocument.createElement('p'); _pTh2.textContent = _tx2; ce.parentNode.replaceChild(_pTh2, ce); } }
           else { if (ce.parentNode) ce.parentNode.removeChild(ce); }
           continue;
         }
@@ -26270,7 +26380,7 @@ function thNativeProjection(box, mode) {
               if (_bTxt && !/^[「『“"]/.test(_bTxt)) _bTxt = '「' + _bTxt + '」';
               _tx = (_nm ? '{' + String(_nm.textContent || '').trim() + '}' : '') + _bTxt;
             }
-            if (_tx) { if (el.parentNode) el.parentNode.replaceChild(el.ownerDocument.createTextNode(_tx), el); }
+            if (_tx) { if (el.parentNode) { var _pTh1 = el.ownerDocument.createElement('p'); _pTh1.textContent = _tx; el.parentNode.replaceChild(_pTh1, el); } }
             else { if (el.parentNode) el.parentNode.removeChild(el); }
             continue;
           }
@@ -26536,12 +26646,14 @@ function renderedProseFromDom() {
     if (!newest) { try { window.__thProseFail = 'no-latest-ai-mes'; } catch (eF0) {} }
     var text = listTextFromMes(newest);
     if (text) return text;
-    var shell = doc.querySelector('#th-gal-shell-root');
-    var host = null;
-    try { host = (shell && shell.closest) ? shell.closest('.mes') : null; } catch (e0) {}
-    if (host && host !== newest) text = listTextFromMes(host);
-    if (text) return text;
-    try { window.__thProseFail = (window.__thProseFail || '') + ' → 壳所在楼层也读不到'; } catch (eF5) {}
+    if (!newest) {
+      var shell = doc.querySelector('#th-gal-shell-root');
+      var host = null;
+      try { host = (shell && shell.closest) ? shell.closest('.mes') : null; } catch (e0) {}
+      if (host) text = listTextFromMes(host);
+      if (text) return text;
+      try { window.__thProseFail = (window.__thProseFail || '') + ' → 壳所在楼层也读不到'; } catch (eF5) {}
+    }
   } catch (e9) {}
   
 
@@ -26553,15 +26665,12 @@ function renderedProseFromDom() {
     if (chat && chat.length) {
       for (var i = chat.length - 1; i >= 0; i--) {
         var mm = chat[i];
-        
-
-
-
-
-        if (mm && !mm.is_user && mm.mes) {
-          var mmDecoded = decodeEntities(String(mm.mes));
+        if (mm && !mm.is_user && !mm.is_system && mm.role !== 'user') {
+          var mmRaw = String(mm.mes || '').trim();
+          if (!mmRaw || mmRaw === '...' || mmRaw === '…') return '';
+          var mmDecoded = decodeEntities(mmRaw);
           if (!parseContentWithLayer(mmDecoded).text) { try { window.__thProseFail = (window.__thProseFail || '') + ' → 该楼读不出正文内容'; } catch (eV0) {} return ''; }
-          return sanitizeRawProse(String(mm.mes));
+          return sanitizeRawProse(mmRaw);
         }
       }
     }
@@ -26811,7 +26920,7 @@ function syncDialogueStanding(shell) {
 }
 
  
-function thRecallPlayText(t) { try { DialogueReader.setRawText(String(t || ''), false); return true; } catch (e) { return false; } }
+function thRecallPlayText(t) { try { DialogueReader._lastMsgKey = '__recall__'; DialogueReader._lastContent = ''; DialogueReader.currentIndex = 0; DialogueReader.setRawText(String(t || ''), false); return true; } catch (e) { return false; } }
 function thRecallRestore() {
   try {
     var c = (function () { try { return HOST.SillyTavern.getContext(); } catch (e1) { return null; } })();
@@ -26828,11 +26937,44 @@ var DialogueReader = {
   speakers: [],
   currentIndex: 0,
   isOpen: false,
+  _generating: false,
+  _lastMsgKey: '',
   lastTextSignature: '',
   lastGeom: '',
   lastRaw: '',
+  setGenerating: function(on) {
+    var active = !!on;
+    if (!active) {
+      this._generating = false;
+      return;
+    }
+    var wasGen = !!this._generating;
+    this._generating = true;
+    this.pages = [];
+    this.speakers = [];
+    this.currentIndex = 0;
+    this._nativeProjectionHTML = '';
+    this.lastSig = '';
+    this.lastRaw = '';
+    this._lastContent = '';
+    this._lastMsgKey = '';
+    this._fbFloor = '';
+    this._fbSig = '';
+    this._fbDone = '';
+    this._emptyReply = false;
+    if (!wasGen) {
+      this._userClosed = false;
+      this.isOpen = true;
+    }
+    try { this.render(); } catch (eGenRen) {}
+  },
   setRawText: function(rawText, isGenerating) {
    var origRawText = String(rawText ?? '');
+   var _trimRawGen = origRawText.trim();
+   if ((isGenerating && !_genProseStarted && thIsWaitingNewFloor(origRawText)) || _trimRawGen === '...' || _trimRawGen === '…') {
+     this.setGenerating(true);
+     return;
+   }
    rawText = origRawText.replace(/(?:<|&lt;)\/?(?:人物立绘|StatusPlaceHolderImpl)\s*\/?(?:>|&gt;)/gi,'');
    try { rawText = thSlExtract(rawText); } catch (eSl) {}
     
@@ -26845,6 +26987,7 @@ var DialogueReader = {
 
     try { this._emptyReply = (String(rawText == null ? '' : String(rawText)).trim() === ''); } catch (eER) { this._emptyReply = false; }
     if (this._emptyReply) {
+      if (isGenerating && _genProseStarted) return;
       /* ★ 07:40：回空时把上一次的页清干净，否则页码还显示 1/20 这种上一楼的数据 */
       this.pages = [];
       this.speakers = [];
@@ -27077,6 +27220,11 @@ var DialogueReader = {
 
 
 
+      if (isGenerating) {
+        if (!_genProseStarted) this.setGenerating(true);
+        return;
+      }
+      this._generating = false;
       var _fbText = '';
       
 
@@ -27162,6 +27310,16 @@ var DialogueReader = {
     }
     
 
+    this._generating = false;
+    if (isGenerating && !_genProseStarted) {
+      _genProseStarted = true;
+      try {
+        var _shLive = getDoc().querySelector('#th-gal-shell-root');
+        var _bgLive = _shLive ? _shLive.querySelector('.th-gal-gen-badge') : null;
+        if (_bgLive) _bgLive.style.display = 'none';
+        __thGenBanner(false, true);
+      } catch (eHideGenB) {}
+    }
     if (this._fbFloor && this._fbFloor === String(rawText || '') && this._fbSig) {
       return;
     }
@@ -27204,30 +27362,23 @@ var DialogueReader = {
     /* 还在生成、正文一直在长：最多 0.7 秒重排一次，别把每一次流式增量都拿来重排 */
     var nowTs = Date.now();
     var first = !this.lastSig;
-    if (!first && isGenerating && this.lastSplitAt && (nowTs - this.lastSplitAt) < 700) return;
+    if (!first && isGenerating && this.lastSplitAt && (nowTs - this.lastSplitAt) < 300) return;
 
     var shell = _sh0 || getDoc().querySelector('#th-gal-shell-root');
     var body = _bd0 || (shell ? shell.querySelector('.th-gal-dialogue-body') : null);
-    var keep = this.isOpen ? this.currentIndex : 0;
-    
-
-
-
-
-
-
-
-
-
-
-
-
+    var keep = Math.max(0, this.currentIndex | 0);
+    var _prevPageText = (this.pages && this.pages[keep]) ? String(this.pages[keep]) : '';
+    var _curMsgKey = '';
+    try { _curMsgKey = latestAiMessageKey(); } catch (eMk0) {}
+    var _sameFloor = !!(_curMsgKey && this._lastMsgKey && _curMsgKey === this._lastMsgKey);
+    var _normFull = function (x) {
+      return String(x || '').replace(/\{[^{}\n]{1,24}\}/g, '').replace(/[「」『』“”"\s\u2063]/g, '');
+    };
+    var _normHead = function (x) { return _normFull(x).slice(0, 24); };
     var _prevTxt = String(this._lastContent || '');
-    var _sameReply = !!_prevTxt && content.length >= _prevTxt.length
-      && content.slice(0, 40) === _prevTxt.slice(0, 40);
+    var _hNew = _normHead(content), _hOld = _normHead(_prevTxt);
+    var _sameReply = _sameFloor || (!!_hNew && !!_hOld && (_hNew === _hOld || _hNew.indexOf(_hOld.slice(0, 12)) === 0 || _hOld.indexOf(_hNew.slice(0, 12)) === 0));
     if (!_sameReply) keep = 0;
-
-    
 
     if (_nativeShowHtml) {
       this.pages = [TH_NATIVE_PAGE_TOKEN];
@@ -27237,6 +27388,7 @@ var DialogueReader = {
       this.lastSig = sig;
       this.lastSplitAt = nowTs;
       this._lastContent = content;
+      this._lastMsgKey = _curMsgKey;
       this.lastSource = 'dom';
       if (!this._userClosed) this.isOpen = true;
       this.render();
@@ -27247,12 +27399,22 @@ var DialogueReader = {
     var pages = gal.pages;
     this.speakers = gal.speakers || [];
     if (!pages.length) return;
+    /* 同楼层重排锚定：若接近结尾/切 DOM 引起页边界微移 ±1 页，按当前阅读页文本锚点精准锁定原页，绝不回首页！ */
+    var _nextIdx = _sameReply ? Math.min(keep, pages.length - 1) : 0;
+    if (_sameReply && keep > 0 && _prevPageText) {
+      var _pAnchor = _normFull(_prevPageText).slice(0, 14);
+      if (_pAnchor.length >= 6 && _normFull(pages[_nextIdx]).indexOf(_pAnchor) < 0) {
+        for (var _pi = 0; _pi < pages.length; _pi++) {
+          if (_normFull(pages[_pi]).indexOf(_pAnchor) >= 0) { _nextIdx = _pi; break; }
+        }
+      }
+    }
     this.lastSig = sig;
     this.lastSplitAt = nowTs;
     this.pages = pages;
-    /* 新的一条正文才回到第一页；生成中正文只会往后长、页只会变多，保留用户翻到的页 */
-    this.currentIndex = (first || !_sameReply) ? 0 : Math.min(keep, pages.length - 1);
+    this.currentIndex = _nextIdx;
     this._lastContent = content;
+    this._lastMsgKey = _curMsgKey;
     
 
 
@@ -27267,6 +27429,11 @@ var DialogueReader = {
   reopen: function() {
     /* 玩家主动要开 → 解除"手关"锁 */
     this._userClosed = false;
+    if (this._generating) {
+      this.isOpen = true;
+      this.render();
+      return;
+    }
     
 
 
@@ -27337,6 +27504,7 @@ var DialogueReader = {
     }
   },
   next: function() {
+    if (this._generating) return;
     PixelAudio.playPageBlip();
     if (this.currentIndex < this.pages.length - 1) {
       this.currentIndex++;
@@ -27414,6 +27582,35 @@ var DialogueReader = {
     }
     
 
+
+    if (this._generating) {
+      stage.removeAttribute('hidden');
+      try { shell.classList.remove('th-gal-dlg-fallback'); } catch (eGenFb) {}
+      try { hideDialogueFallbackNote(); } catch (eGenFbN) {}
+      try { hideDialogueBrokenNote(); } catch (eGenBrkN) {}
+      try { fitDialogueStage(shell); } catch (eGenFit) {}
+      try {
+        body.innerHTML = '<div class="th-gal-dlg-streaming"><span class="th-gal-dlg-stream-dot"></span><span>正在出字中...</span></div>';
+      } catch (eGenBody) {}
+      syncChoiceOverlayWithDialogue(false);
+      if (setupInteractions.syncDialogueBtn) setupInteractions.syncDialogueBtn();
+      try {
+        var genNameEl = shell.querySelector('.th-gal-dialogue-name');
+        if (genNameEl) {
+          genNameEl.textContent = '...';
+          genNameEl.style.opacity = '0.78';
+          genNameEl.style.fontStyle = 'italic';
+          genNameEl.removeAttribute('hidden');
+        }
+      } catch (eGenNm) {}
+      try { syncDialogueStanding(shell); } catch (eGenSt) {}
+      try {
+        if (indicator) { indicator.textContent = '出字中'; indicator.title = 'AI 正在生成本轮回复，请稍候'; }
+        if (prevBtn) prevBtn.setAttribute('hidden', '');
+        if (topBtn) topBtn.setAttribute('hidden', '');
+      } catch (eGenInd) {}
+      return;
+    }
 
     if (this.pages.length === 0 && this._emptyReply) {
       
@@ -36058,6 +36255,9 @@ function stopVisible(el) {
 }
 function hostGenEvidence() {
   try {
+    var _ctxG = getStContext();
+    if (_ctxG && _ctxG.streamingProcessor) return true;
+    if (HOST && HOST.is_send_press) return true;
     var doc = getDoc();
     var b = doc.querySelector('#send_but');
     if (b) {
@@ -36582,15 +36782,26 @@ try {
     });
     kxqLife.listen(eventOn,evs.GENERATION_STARTED || 'GENERATION_STARTED', function() {
       genRoundStart();   /* ★ v93：新的一轮，清掉停止闩锁 */
-      
-
-
+      if (!_genBaselineKey) thMarkGenTurnBaseline();
       _sawHostSignal = false;
       _hostSeenAt = 0;
       _isGeneratingPersistentLock = true;
       setGeneratingState(true);
       try { MvuSelfHealing.markStreaming(); } catch (eMvuStart) {}
     });
+    try {
+      var _tokTickAt = 0;
+      kxqLife.listen(eventOn, evs.STREAM_TOKEN_RECEIVED || 'STREAM_TOKEN_RECEIVED', function () {
+        var _tn = Date.now();
+        if (_tn - _tokTickAt < 260) return;
+        _tokTickAt = _tn;
+        try {
+          if (typeof DialogueReader !== 'undefined' && DialogueReader && _isGeneratingPersistentLock) {
+            DialogueReader.setRawText(getLatestAIRawText(), true);
+          }
+        } catch (eTok) {}
+      });
+    } catch (eTokReg) {}
     kxqLife.listen(eventOn,evs.GENERATION_STOPPED || 'GENERATION_STOPPED', function() {
       _isGeneratingPersistentLock = false;
       setGeneratingState(false);
@@ -36618,9 +36829,11 @@ try {
       kxqLife.listen(eventOn,evs.MESSAGE_SENT || 'MESSAGE_SENT', function() {
         genRoundStart();
         /* ★ v96：玩家发起推进的这一刻就清干净（新一轮，从零开始判） */
+        thMarkGenTurnBaseline();
         _sawHostSignal = false;
         _hostSeenAt = 0;
         genMarkActive();
+        setGeneratingState(true);
       });
     } catch (eMs) { try { console.warn('MESSAGE_SENT 事件不可用，已跳过'); } catch (e3) {} }
 
@@ -39352,7 +39565,7 @@ function __thLiveVerTick(force) {
 
 var __thGenHideTimer = null;
 var __thGenWasOn = false;
-function __thGenBanner(on) {
+function __thGenBanner(on, silent) {
   try {
     var d = getDoc();
     if (!d || !d.body) return;
@@ -39379,6 +39592,10 @@ function __thGenBanner(on) {
       return;
     }
     if (on) {
+      if (_genProseStarted) {
+        try { el.style.display = 'none'; } catch (eHp0) {}
+        return;
+      }
       __thGenWasOn = true;
       el.textContent = '⏳ 正在推进中…';
       el.style.background = 'linear-gradient(160deg,rgba(120,53,15,.96),rgba(69,26,3,.96))';
@@ -39388,6 +39605,10 @@ function __thGenBanner(on) {
       el.style.display = 'block';
     } else {
       __thGenWasOn = false;
+      if (silent) {
+        try { el.style.display = 'none'; } catch (eHs0) {}
+        return;
+      }
       el.textContent = '✅ 推进结束';
       el.style.background = 'linear-gradient(160deg,rgba(20,83,45,.96),rgba(6,46,26,.96))';
       el.style.border = '1px solid rgba(74,222,128,.5)';
@@ -39417,6 +39638,16 @@ function __thDoReroll() {
       var b = td.getElementById('regenerate_button') || td.querySelector('.mes_regenerate');
       if (b) { b.click(); done = true; }
     } catch (e1) {}
+  }
+  if (done) {
+    try {
+      thMarkGenTurnBaseline();
+      genRoundStart();
+      _sawHostSignal = false;
+      _hostSeenAt = 0;
+      genMarkActive();
+      setGeneratingState(true);
+    } catch (eRrG) {}
   }
   if (!done) { try { popToast('找不到重 roll 入口，请用酒馆原生按钮'); } catch (e2) {} }
 }

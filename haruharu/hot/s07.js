@@ -1273,7 +1273,42 @@
     } catch (eN) {}
   }
 
+  var _cgPaintSeq = 0;
+  /* ★ 2027-01-01：推进/出字期间严禁显示上一楼或半截流式插图（彻底根治推进期间插图反复闪烁 2~3 次） */
+  function isTurnAdvancing() {
+    try {
+      var H = (typeof HOST !== 'undefined' && HOST) ? HOST : window;
+      if (H && (H.__thGenActive === true || H.is_send_press === true)) return true;
+      var doc = getDoc();
+      var sh = doc && doc.getElementById('th-gal-shell-root');
+      if (sh && sh.classList && sh.classList.contains('th-gal-gen-on')) return true;
+      var ctx = null;
+      try { if (H && H.SillyTavern && typeof H.SillyTavern.getContext === 'function') ctx = H.SillyTavern.getContext(); } catch (eC0) {}
+      if (!ctx) { try { if (window.SillyTavern && typeof window.SillyTavern.getContext === 'function') ctx = window.SillyTavern.getContext(); } catch (eC1) {} }
+      if (ctx && ctx.streamingProcessor) return true;
+      if (doc) {
+        var stop = doc.getElementById('mes_stop');
+        if (stop && stop.offsetParent !== null && stop.style.display !== 'none' && stop.style.visibility !== 'hidden') return true;
+        var sb = doc.querySelector('#send_but');
+        if (sb && (sb.classList.contains('generating') || sb.classList.contains('stop') || sb.querySelector('.fa-spinner,.fa-stop,.fa-circle-stop,.fa-square'))) return true;
+      }
+      var chat = ctx && ctx.chat;
+      if (Array.isArray(chat) && chat.length) {
+        for (var i = chat.length - 1; i >= 0; i--) {
+          var m = chat[i];
+          if (!m || m.is_system === true || m.isSystem === true || m.role === 'system') continue;
+          if (m.is_user === true || m.isUser === true || m.role === 'user') return true;
+          var tr = String(m.mes || m.message || '').trim();
+          if (!tr || tr === '...' || tr === '…') return true;
+          break;
+        }
+      }
+    } catch (eAdv) {}
+    return false;
+  }
+
   function paint() {
+    var mySeq = ++_cgPaintSeq;
     syncCgRect();
     var doc = getDoc();
     var cgBox = doc.getElementById(CG_CONTAINER_ID);
@@ -1297,6 +1332,7 @@
     /* ★ v99：这一轮一个图组都没有 → 连黑幕一起收干净，壳的场景图与立绘回来。
        以前这里只关 opacity，不动壳，所以「没插图了」时立绘也不会回来。 */
     if (!group || !group.length) {
+      try { var _ldOff = doc.getElementById('gal-cg-loading'); if (_ldOff) _ldOff.style.display = 'none'; } catch (eLdOff) {}
       cgBox.classList.remove('active');
       try { cgBox.style.backgroundImage = ''; } catch (eB) {}
       if (figEl) { figEl.classList.remove('active'); figEl.removeAttribute('src'); }
@@ -1397,7 +1433,7 @@
           try { var _ld2 = doc.getElementById('gal-cg-loading'); if (_ld2) _ld2.style.display = 'none'; } catch (eLd2) {}
           if (failT) { clearTimeout(failT); failT = null; }
           if (!probe.naturalWidth || !probe.naturalHeight) return;
-          if (currentUrl() !== url) return;          /* 又推进 / 换动作了：这一张作废 */
+          if (mySeq !== _cgPaintSeq || isTurnAdvancing() || currentUrl() !== url) return;          /* 又推进 / 换动作了：这一张作废 */
           if (figEl) {
             if (figEl.getAttribute('src') !== url) figEl.setAttribute('src', url);
             applyFit(url);
@@ -1580,6 +1616,10 @@
      ⚠ 单独成函数是为了**能被单测直接调**：这段逻辑（顺序 / 去重 / 前戏置顶）
        光靠 grep 代码字符串验不出来，必须真喂一段正文看结果。 */
   function buildQueue(rawText) {
+    var cleanText = String(rawText || '')
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<!--(?![\s\S]*?-->)[\s\S]*$/g, '')
+      .replace(/<\s*(think(?:_[a-zA-Z0-9]+)*|thinking|thought|dream_think|simple_thinking|reasoning|cot|scratchpad|antmlThinking|antml_thinking|inner_thought|chain_of_thought|analysis|Interleaving|内心独白|思考过程)(?=[\s>])[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '');
     var tagRe = /<\s*插图\s*>([\s\S]*?)(?:<\s*\/\s*插图\s*>|$)/gi;
     var queue = [];
     var seenUrl = {};
@@ -1589,7 +1629,7 @@
     /* ★ 安全检查：正则一旦被人改掉 g 标志，exec 不会再前进 → while 死循环、页面直接卡死。
        加一个 64 条的上限：标签再多也到不了，但真出问题时是「少显示几张」而不是「整页冻住」。 */
     var guard = 0;
-    while ((mt = tagRe.exec(String(rawText || ''))) !== null) {
+    while ((mt = tagRe.exec(cleanText)) !== null) {
       if (++guard > 64) break;
       var parts = String(mt[1] || '').split(/[|｜]/);
       /* ★ v99：标签残缺（只写人物没写动作）就跳过它自己，
@@ -1649,6 +1689,7 @@
       else untagged.push({ t: t, tag: tag });
     };
 
+    var _chatLatestAiIdx = -1;
     /* ① 酒馆原始聊天数据：最后一条 AI 消息（就是「这一楼」） */
     try {
       var ctx = null;
@@ -1658,7 +1699,9 @@
       if (chat && chat.length) {
         for (var i = chat.length - 1; i >= 0; i--) {
           var m = chat[i];
-          if (!m) continue;
+          if (!m || m.is_system === true || m.isSystem === true || m.role === 'system') continue;
+          /* ★ 2027-01-01：最新一条是玩家消息 → 已经发起新一轮推进，严禁回退读上一楼的旧插图！ */
+          if (m.is_user === true || m.isUser === true || m.role === 'user') return { text: '', src: 'waiting-user' };
           /* ⛔ ★★ 2026-11-18：**玩家楼层必须是 user 的三种写法全跳过**
              ─────────────────────────────────────────────────────────────────
              作者原话：「当玩家输入后并推进，则此时虽然显示对话框为上一轮正文内容
@@ -1694,7 +1737,9 @@
             }
           } catch (eSw) { txt = ''; }
           if (!txt) txt = m.mes || m.message || '';
-          if (!txt) continue;
+          var _trTxt = String(txt || '').trim();
+          if (!_trTxt || _trTxt === '...' || _trTxt === '…') return { text: '', src: 'empty-latest-ai' };
+          _chatLatestAiIdx = i;
           pushTag(String(txt), 'chat#' + i + '/sw' + swId);
           break;
         }
@@ -1710,11 +1755,11 @@
         var got = TH.getChatMessages('-1-0') || [];
         for (var j = got.length - 1; j >= 0; j--) {
           var g = got[j];
-          var gt = g && (g.message || g.mes);
-          if (!gt) continue;
-          /* ★ 2026-11-18：与上面 ① 同一判据（三种写法都认），否则玩家楼层又会被当 AI */
-          if (g.is_user === true || g.isUser === true || g.role === 'user') continue;
-          if (g.is_system === true || g.isSystem === true || g.role === 'system') continue;
+          if (!g || g.is_system === true || g.isSystem === true || g.role === 'system') continue;
+          if (g.is_user === true || g.isUser === true || g.role === 'user') break;
+          if (_chatLatestAiIdx >= 0 && g.message_id != null && Number(g.message_id) !== _chatLatestAiIdx) break;
+          var gt = g.message || g.mes;
+          if (!gt) break;
           pushTag(String(gt), 'TH#' + j);
           break;
         }
@@ -1726,9 +1771,10 @@
          最后一个节点就是**玩家楼层**，于是把玩家那句当成本楼正文。
          现在从后往前找第一条不是 user 的消息。 */
     try {
-      var nodes = Array.from(doc.querySelectorAll('.mes_text, .mes, .message, #chat .mes'));
+      var nodes = Array.from(doc.querySelectorAll('#chat .mes, .mes, .message'));
       for (var ni = nodes.length - 1; ni >= 0; ni--) {
         var el = nodes[ni];
+        if (!el || (el.classList && el.classList.contains('is_system'))) continue;
         var isU = false;
         try {
           var holder = (el.closest && el.closest('.mes')) || el;
@@ -1736,8 +1782,11 @@
                 !!(holder && holder.classList && holder.classList.contains('is_user')) ||
                 (holder && holder.getAttribute && holder.getAttribute('is_user') === 'true');
         } catch (eUdom) { isU = false; }
-        if (isU) continue;
-        pushTag(el.textContent || el.innerText || '', 'dom');
+        if (isU) break;
+        var _midAttr = el.getAttribute && el.getAttribute('mesid');
+        if (_chatLatestAiIdx >= 0 && _midAttr != null && _midAttr !== '' && Number(_midAttr) !== _chatLatestAiIdx) break;
+        var _mtNode = (el.querySelector && el.querySelector('.mes_text')) || el;
+        pushTag(_mtNode.textContent || _mtNode.innerText || '', 'dom');
         break;
       }
     } catch (e4) {}
@@ -1758,6 +1807,10 @@
   function parseAndRender() {
     ensureStyles();
     ensureDOM();
+    if (isTurnAdvancing()) {
+      setQueue('', []);
+      return;
+    }
 
     var doc = getDoc();
     /* ★ 姓名牌交给 02 的对话框（贴在对话框左上角）。
@@ -1781,7 +1834,7 @@
     var gotT = readLatestText();
     var rawText = gotT.text;
     var srcUsed = gotT.src;
-    if (!rawText) return;
+    if (!rawText) { setQueue('', []); return; }
     try {
       var _hasTagNow = (rawText.indexOf('插图') !== -1 || rawText.indexOf('图床') !== -1);
       var _dbgSig = (_hasTagNow ? 'TAG' : 'none') + '|' + rawText.length + '|' + srcUsed;
@@ -1939,6 +1992,10 @@
       window.__sprImmersive = HOST.__sprImmersive;
     } catch (eImmApi) {}
     try {
+      HOST.__sprGalClearForGen = function () {
+        try { _cgPaintSeq++; setQueue('', []); } catch (eClrG) {}
+      };
+      window.__sprGalClearForGen = HOST.__sprGalClearForGen;
       HOST.__sprGalRepaint = function () {
         try { paint(); } catch (eRp1) {}
       };
