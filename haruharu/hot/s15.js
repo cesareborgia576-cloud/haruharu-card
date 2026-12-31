@@ -18,7 +18,7 @@
   if(H.__kxqMountModule)H.__kxqMountModule(m)
 })(15,"spring",function(kxqLife){
 const {setInterval,clearInterval,setTimeout,clearTimeout}=kxqLife;
-window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=257;window.__SPR_CARD_VER="v2.52";window.__SPR_CARD_LABEL__="v2.52（正式版）";window.__SPR_LOCAL_FIXNO__=1;
+window.__SPR_LOCAL_CHAN__="player";window.__SPR_LOCAL_CARD_SEQ__=258;window.__SPR_CARD_VER="v2.53";window.__SPR_CARD_LABEL__="v2.53（正式版）";window.__SPR_LOCAL_FIXNO__=1;
 var __THIS_CORE_IS_SPRING__ = true;
  
 try { window.__TH_CORE_LOADED__ = true; if (window.top && window.top !== window) { try { window.top.__TH_CORE_LOADED__ = true; } catch (e1) {} } } catch (e0) {}
@@ -19616,6 +19616,7 @@ function thCollectDroppedAndKeptRaw(rawText) {
     noThink = noThink.replace(/＜\s*(\/?)\s*(重要记忆|后台推演|UpdateVariable|JSONPatch|Analysis|在场人物|剧情连携移动|连携转移|连携移动|开门|地点|插图)([^＞]{0,80})＞/gi, '<$1$2$3>');
     noThink = noThink.replace(RE_NON_PROSE, function (m) { dropped.push(m); return '\n'; });
     var kept = thStripCodeFencesAndCustomTags(noThink, dropped);
+    kept = kept.replace(/^[ \t]*#{1,6}[ \t]*(正文|正文内容|剧情正文|小说正文)[ \t]*$/gm, function (_, h) { dropped.push(h); return '\n'; });
     keptFlat = thStripHtmlComments(kept).replace(/<[^>]+>/g, '').replace(/\s+/g, '');
   } catch (e) {}
   return { dropped: dropped, keptFlat: keptFlat };
@@ -19695,6 +19696,7 @@ function stripNonProse(text) {
   out = out.replace(RE_NON_PROSE, '');          /* 本卡完整系统标签，连内容剥 */
   out = out.replace(RE_NON_PROSE_OPEN, '');     /* 本卡未闭合系统标签，砍到下一边界或结尾 */
   out = thStripCodeFencesAndCustomTags(out);    /* 纯机制：代码围栏 + 第三方非正文自定义 XML 块 */
+  out = out.replace(/^[ \t]*#{1,6}[ \t]*(?:正文|正文内容|剧情正文|小说正文)[ \t]*$/gm, '');
   out = thStripBareMemoryLines(out);            /* 本卡 <重要记忆> 剥壳后裸字段兜底 */
   return out;
 }
@@ -20696,88 +20698,41 @@ var thSlAppliedN = 0;
 
 
 function thSlExtract(text) {
-  var out = thStripHtmlComments(String(text == null ? '' : text));
+  /* ★ 2027-01-01：必须先剥除思维链与 HTML 注释，且仅匹配单行有界闭合对（严禁跨行/跨标签状态机误把思维链里的 `<剧情连携移动>` 示例当开口吞掉 </thinking> 与半篇旁白！） */
+  var out = thDialogueStripThink(String(text == null ? '' : text));
   TH_SL_MAP = [];
   TH_SL_POS = [];
   TH_SL_EDGE = [];
   TH_SL_ANCHOR = [];
-  
-
-
-
-
-
-
-
-
-
-
   thSlMarksExpected = 0;
   thSlMarksFound = 0;
   thSlMarksScanned = false;
   if (out.indexOf(TH_SL_TAG) < 0) return out;
-   
-  var reTag = new RegExp('<\\s*(\\/?)\\s*' + TH_SL_TAG + '\\s*>', 'g');
+  var rePair = new RegExp('<\\s*' + TH_SL_TAG + '\\s*>([^<>\\x60\\r\\n]{1,80})<\\s*\\/?\\s*' + TH_SL_TAG + '\\s*>', 'g');
   var res = '';
-  var cursor = 0;      /* 原串里还没搬走的位置 */
-  var bodyStart = -1;  /* 当前开口标签之后的正文起点；-1 = 没有待闭合的开口 */
+  var cursor = 0;
   var m;
-  while ((m = reTag.exec(out)) !== null) {
-    if (bodyStart >= 0) {
-      
-
-
-      var info = thSlParseBody(out.slice(bodyStart, m.index));
-      if (info) {
-        
-
-
-        TH_SL_POS.push(countVisible(res));
-        
-
-
-
-
-        TH_SL_ANCHOR.push({
-          b: thSlEdgeWord(res, true),
-          a: thSlEdgeWord(out.slice(m.index + m[0].length), false)
-        });
-        
-
-
-
-        var atLineStart = /(^|\n)[\s\u3000]*$/.test(res);
-        res += TH_SL_MARK;
-        
-
-
-
-
-
-
-
-        var afterProbe = out.slice(m.index + m[0].length);
-        var firstReal = afterProbe.search(/[^\s\u3000]/);
-        var gapHasBreak = (firstReal < 0) ? true : /\n/.test(afterProbe.slice(0, firstReal));
-        
-
-        TH_SL_EDGE.push((gapHasBreak && !atLineStart) ? 'tail' : 'head');
-        TH_SL_MAP.push(info);
-      }
-       
-    } else {
-      /* 没有待闭合的开口：这个标签之前的正文原样搬过去 */
-      res += out.slice(cursor, m.index);
-      /* 孤立闭口（前面没有开口）：只搬前面的正文，标签本身什么都不输出 = 抹掉 */
+  while ((m = rePair.exec(out)) !== null) {
+    res += out.slice(cursor, m.index);
+    var info = thSlParseBody(m[1]);
+    if (info) {
+      TH_SL_POS.push(countVisible(res));
+      TH_SL_ANCHOR.push({
+        b: thSlEdgeWord(res, true),
+        a: thSlEdgeWord(out.slice(m.index + m[0].length), false)
+      });
+      var atLineStart = /(^|\n)[\s\u3000]*$/.test(res);
+      res += TH_SL_MARK;
+      var afterProbe = out.slice(m.index + m[0].length);
+      var firstReal = afterProbe.search(/[^\s\u3000]/);
+      var gapHasBreak = (firstReal < 0) ? true : /\n/.test(afterProbe.slice(0, firstReal));
+      TH_SL_EDGE.push((gapHasBreak && !atLineStart) ? 'tail' : 'head');
+      TH_SL_MAP.push(info);
     }
     cursor = m.index + m[0].length;
-    /* 闭口 ⇒ 处理完了；开口 ⇒ 从这里开始等闭合（少打斜杠的写法也一样） */
-    bodyStart = (m[1] === '/') ? -1 : cursor;
   }
-  
-
   res += out.slice(cursor);
-   
+  res = res.replace(new RegExp('<\\s*\\/?\\s*' + TH_SL_TAG + '\\s*>', 'g'), '');
   thSlMarksExpected = TH_SL_MAP.length;
   return res;
 }
@@ -24768,7 +24723,9 @@ function buildCleanProseClone(box) {
             _tx2 = String((_nt2 || le).textContent || '').trim();
           } else {
             var _nm2 = le.querySelector('.thdl-name'), _bub2 = le.querySelector('.thdl-bubble');
-            _tx2 = (_nm2 ? '{' + String(_nm2.textContent || '').trim() + '}' : '') + (_bub2 ? String(_bub2.textContent || '').trim() : '');
+            var _bTxt2 = _bub2 ? String(_bub2.textContent || '').trim() : '';
+            if (_bTxt2 && !/^[「『“"]/.test(_bTxt2)) _bTxt2 = '「' + _bTxt2 + '」';
+            _tx2 = (_nm2 ? '{' + String(_nm2.textContent || '').trim() + '}' : '') + _bTxt2;
           }
           if (_tx2) { if (ce.parentNode) ce.parentNode.replaceChild(ce.ownerDocument.createTextNode(_tx2), ce); }
           else { if (ce.parentNode) ce.parentNode.removeChild(ce); }
@@ -25425,13 +25382,18 @@ function thNativeHardHidden(el) {
 
 
 
-var TH_CHOICE_HINT = /(?:^|[\s>])[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑴⑵⑶⑷⑸]|^\s*(?:\d{1,2}[.、)）]|[一二三四五六七八九十][、.]|[▶►→←↑↓＞>])|(?:上前|走向|走到|前往|返回|回到|进入|离开|推开|走向|拥抱|抱住|亲吻|牵手|搭话|开口|说点|询问|问道|查看|观察|使用|拿出|收起|坐下|站起|躺下|靠近|后退|点头|摇头|沉默|回答|答应|拒绝|跟上去|追上去|回头看)/;
+var TH_CHOICE_PREFIX_RE = /^(?:[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑴⑵⑶⑷⑸▶►→←↑↓＞>]|(?:\d{1,2}|[一二三四五六七八九十])[.、)）])\s*\S/;
+var TH_CHOICE_VERB_RE = /(?:上前|走向|走到|前往|返回|回到|进入|离开|推开|拥抱|抱住|亲吻|牵手|搭话|开口|说点|询问|问道|查看|观察|使用|拿出|收起|坐下|站起|躺下|靠近|后退|点头|摇头|沉默|回答|答应|拒绝|跟上去|追上去|回头看)/;
 function thNativeChoiceLike(el) {
   try {
     if (!el || !el.getAttribute) return false;
     var t = String(el.textContent || '').trim();
-    if (!t || t.length > 200) return false;   /* 太长的是正文，不是选项行 */
-    return TH_CHOICE_HINT.test(t);
+    if (!t || t.length > 90) return false;
+    if (TH_CHOICE_PREFIX_RE.test(t)) return t.length <= 72 && (t.match(/[。！？]/g) || []).length <= 2;
+    if (t.length > 26) return false;
+    if ((t.match(/[，、；。！？]/g) || []).length >= 2) return false;
+    if (/^[「『“"{]/.test(t)) return false;
+    return TH_CHOICE_VERB_RE.test(t);
   } catch (e) { return false; }
 }
 
@@ -25756,18 +25718,25 @@ function thNativeIsDecorNode(judge, tag, totalTextLen) {
 
     if (!hasBox && !hasUiRole && !hasClsOrId && !hasInter && !hasChoiceGrp) return false;
 
-    /* 整篇正文全局主题皮肤外壳保护：占全文 >= 68%、非选项组、非 UI role，且内部包含长朴素正文 <p>（>= 26 字）→
+    /* 自然叙述段落 <p> 保护：主题/预设 CSS 常给 .mes_text p 加浅底色/圆角/内边距或段落类名，只要非选项、非 UI role、无交互控件且具自然叙述句特征，绝不当成装饰组件误删 */
+    if (tag === 'p' && !hasUiRole && !thNativeHasInteractiveOrCode(judge) && !thNativeChoiceLike(judge)) {
+      if (ownLen >= 10 && /[。！？…，、「」『』“”]/.test(visTxt) && (visTxt.match(/[｜|]/g) || []).length < 2) {
+        return false;
+      }
+    }
+
+    /* 整篇正文全局主题皮肤外壳保护：占全文 >= 68%、非选项组、非 UI role，且内部包含长叙述 <p>（>= 26 字）或对白气泡 →
        不整块删，剥掉外层美化属性后递归进去剥掉内部所有美化子块 */
     if (!hasChoiceGrp && !hasUiRole && ratio >= 0.68) {
       var longProseP = false;
       try {
         var ps2 = judge.querySelectorAll ? judge.querySelectorAll('p') : [];
         for (var j = 0; j < ps2.length && j < 30; j++) {
-          var pc = String(ps2[j].getAttribute('class') || '');
-          if (pc && !/^q$/i.test(pc)) continue;
-          if (thNativeHasBoxDeco(ps2[j])) continue;
-          if (String(ps2[j].textContent || '').replace(/\s+/g, '').length >= 26) { longProseP = true; break; }
+          if (thNativeChoiceLike(ps2[j]) || thNativeHasInteractiveOrCode(ps2[j])) continue;
+          var pTxt2 = String(ps2[j].textContent || '').replace(/\s+/g, '');
+          if (pTxt2.length >= 26 && /[。！？…，、「」『』“”]/.test(pTxt2)) { longProseP = true; break; }
         }
+        if (!longProseP && judge.querySelector && judge.querySelector('.thdl-wrap') && ownLen >= 60) longProseP = true;
       } catch (eP2) {}
       if (longProseP) return false;
     }
@@ -25878,7 +25847,9 @@ function thNativeProjection(box, mode) {
               _tx = String((_nt || el).textContent || '').trim();
             } else {
               var _nm = el.querySelector('.thdl-name'), _bub = el.querySelector('.thdl-bubble');
-              _tx = (_nm ? '{' + String(_nm.textContent || '').trim() + '}' : '') + (_bub ? String(_bub.textContent || '').trim() : '');
+              var _bTxt = _bub ? String(_bub.textContent || '').trim() : '';
+              if (_bTxt && !/^[「『“"]/.test(_bTxt)) _bTxt = '「' + _bTxt + '」';
+              _tx = (_nm ? '{' + String(_nm.textContent || '').trim() + '}' : '') + _bTxt;
             }
             if (_tx) { if (el.parentNode) el.parentNode.replaceChild(el.ownerDocument.createTextNode(_tx), el); }
             else { if (el.parentNode) el.parentNode.removeChild(el); }
@@ -26442,13 +26413,9 @@ var DialogueReader = {
   lastGeom: '',
   lastRaw: '',
   setRawText: function(rawText, isGenerating) {
-   rawText=String(rawText??'').replace(/(?:<|&lt;)\/?(?:人物立绘|StatusPlaceHolderImpl)\s*\/?(?:>|&gt;)/gi,'');
-    
-
-
-
-
-    try { rawText = thSlExtract(rawText); } catch (eSl) {}
+   var origRawText = String(rawText ?? '');
+   rawText = origRawText.replace(/(?:<|&lt;)\/?(?:人物立绘|StatusPlaceHolderImpl)\s*\/?(?:>|&gt;)/gi,'');
+   try { rawText = thSlExtract(rawText); } catch (eSl) {}
     
 
 
@@ -26474,7 +26441,7 @@ var DialogueReader = {
       var _mtSig = _lmSig && _lmSig.querySelector ? _lmSig.querySelector('.mes_text') : null;
       if (_mtSig) _curDomSig = String((_mtSig.innerHTML || '').length) + ':' + String(_mtSig.childElementCount || 0) + ':' + String((_mtSig.textContent || '').length);
     } catch (eDSig) {}
-    if (!isGenerating && !(TH_NATIVE_PROJECTION && thNativeProjectionMode() === 'beautify') && rawText === this.lastRaw && _curDomSig === this.lastDomSig && this.lastSource) {
+    if (!isGenerating && !(TH_NATIVE_PROJECTION && thNativeProjectionMode() === 'beautify') && origRawText === this.lastRaw && _curDomSig === this.lastDomSig && this.lastSource) {
       var bodyCheck = this.stage ? this.stage.querySelector('.th-gal-dialogue-body') : null;
       var currentGeom = bodyCheck ? dialogueGeomKey(bodyCheck) : '';
       if (currentGeom && currentGeom === this.lastGeom) {
@@ -26564,15 +26531,24 @@ var DialogueReader = {
       if (TH_NATIVE_PROJECTION) {
         /* ★ 2026-12-30：映射原生酒馆 .mes_text 渲染结果（纯机制剥离美化及内容），与原文被剥除块（含思维链与自定义非正文块）做集合差净化；
            若 .mes_text 已被外部/旧卡正则破坏（清洗后为空或正文严重残缺），自动无缝回退到纯净原文正文 detect.text！ */
-        var domCleaned = thSubtractDroppedFromDomText(fromDom, rawText);
+        var domCleaned = thSubtractDroppedFromDomText(fromDom, origRawText);
         var domFlat = String(domCleaned || '').replace(/\s+/g, '');
-        var rawFlat = String(content || '').replace(/\s+/g, '');
+        var rawFlat = String(thSlStripMarks(content) || '').replace(/\s+/g, '');
         var domHealthy = !!domFlat;
-        if (domHealthy && rawFlat.length >= 40 && domFlat.length < Math.max(16, Math.floor(rawFlat.length * 0.25))) {
+        if (domHealthy && rawFlat.length >= 60 && domFlat.length < Math.max(16, Math.floor(rawFlat.length * 0.65))) {
           domHealthy = false;
         }
+        /* ★ 2027-01-01：旁白完整性守卫 —— 若原文含充足旁白叙述，但 DOM 被第三方美化/正则误删旁白（旁白留存 < 75%），无缝切回纯净 detect.text */
+        if (domHealthy && rawFlat.length >= 60) {
+          var _stripDlgRe = /\{[^{}\n]{1,24}\}\s*[「『“"][^」』”"\n]*[」』”"]|[「『“"][^」』”"\n]*[」』”"]/g;
+          var _rawNarr = String(thSlStripMarks(content) || '').replace(_stripDlgRe, '').replace(/\s+/g, '');
+          var _domNarr = String(domCleaned || '').replace(_stripDlgRe, '').replace(/\s+/g, '');
+          if (_rawNarr.length >= 60 && _domNarr.length < Math.floor(_rawNarr.length * 0.75)) {
+            domHealthy = false;
+          }
+        }
         /* 若 .mes_text 因外部预设把段前注释/草稿拆行转义导致残留字数显著膨胀，无缝切回纯净 detect.text */
-        if (domHealthy && /(?:<!--|&lt;!--)/.test(String(rawText || ''))) {
+        if (domHealthy && /(?:<!--|&lt;!--)/.test(origRawText)) {
           if (!rawFlat || domFlat.indexOf('<!--') >= 0 || (rawFlat.length >= 16 && domFlat.length > Math.floor(rawFlat.length * 1.35) + 28)) {
             domHealthy = false;
           }
@@ -26804,7 +26780,7 @@ var DialogueReader = {
     var geomKey = _bd0 ? dialogueGeomKey(_bd0) : '';
     var geomChanged = (geomKey !== this.lastGeom);
     this.lastGeom = geomKey;
-    this.lastRaw = rawText;
+    this.lastRaw = origRawText;
     if (sig === this.lastSig && !geomChanged) return;
     /* 还在生成、正文一直在长：最多 0.7 秒重排一次，别把每一次流式增量都拿来重排 */
     var nowTs = Date.now();
