@@ -1,10 +1,10 @@
 {
-  "version": "v2.52",
-  "seq": 257,
+  "version": "v2.53",
+  "seq": 258,
   "fixNo": 1,
-  "label": "v2.52（正式版）",
-  "stableRef": "f0898fc61bf955a1da0ceda6e0de756bfd4f5fe1",
-  "updated": "2026-12-30T18:39:20.802Z",
+  "label": "v2.53（正式版）",
+  "stableRef": "5f06c7dd6f8278d8940efd72c2d5d1983f56576f",
+  "updated": "2026-12-31T21:47:12.809Z",
   "repo": "cesareborgia576-cloud/haruharu-card",
   "dir": "haruharu/",
   "files": {
